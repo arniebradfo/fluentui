@@ -40,6 +40,8 @@
       Roboto, 'Helvetica Neue', sans-serif; /* 1 read, 1 file */
 
     /* Typography: sizes */
+    /* Naming cleanup for sizes and line heights: Base changes to Hero at 700.
+       Keep one numeric scale, e.g. --fontSize700 and --lineHeight700. */
     --fontSizeBase100: 10px; /* 11 reads, 7 files */
     --fontSizeBase200: 12px; /* 57 reads, 36 files */
     --fontSizeBase300: 14px; /* 42 reads, 36 files */
