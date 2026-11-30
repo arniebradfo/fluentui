@@ -54,6 +54,8 @@
     --fontSizeHero1000: 68px; /* 1 read, 1 file */
 
     /* Typography: line heights */
+    /* Future cleanup: inherit a unitless line-height so it scales with each element's font size.
+       Keep explicit overrides only where a component needs a specific line height. */
     --lineHeightBase100: 14px; /* 5 reads, 5 files */
     --lineHeightBase200: 16px; /* 34 reads, 26 files */
     --lineHeightBase300: 20px; /* 48 reads, 37 files */
@@ -72,7 +74,10 @@
     --fontWeightBold: 700; /* 1 read, 1 file */
 
     /* Spacing */
-    /* Horizontal and vertical use the same steps today. Spacing uses S/M/L; radii use Small/Medium/Large. */
+    /* Horizontal and vertical steps have identical values. Use one shared scale
+       unless a theme needs to tune the two axes independently. */
+    /* Spacing uses S/M/L; radii use Small/Medium/Large. Nudge does not say
+       which direction it goes: SNudge (6px) and MNudge (10px) are both below their named steps. */
     --spacingHorizontalNone: 0; /* 2 reads, 2 files */
     --spacingHorizontalXXS: 2px; /* 36 reads, 20 files */
     --spacingHorizontalXS: 4px; /* 51 reads, 36 files */
@@ -98,6 +103,7 @@
 
     /* Shape: corner radii */
     /* 2XLarge through 6XLarge have no direct preview CSS reads. */
+    /* Circular means fully rounded: it also makes pills on non-square boxes. */
     --borderRadiusNone: 0; /* 18 reads, 11 files */
     --borderRadiusSmall: 2px; /* 8 reads, 7 files */
     --borderRadiusMedium: 4px; /* 62 reads, 37 files */
@@ -117,6 +123,7 @@
     --strokeWidthThickest: 4px; /* 17 reads, 9 files */
 
     /* Motion: durations */
+    /* Naming cleanup: Gentle breaks the speed scale. Prefer ordered names for durations and use easing to describe feel. */
     --durationUltraFast: 50ms; /* 1 read, 1 file */
     --durationFaster: 100ms; /* 4 reads, 3 files */
     --durationFast: 150ms; /* 0 reads, 0 files */
@@ -127,6 +134,8 @@
     --durationUltraSlow: 500ms; /* 7 reads, 4 files */
 
     /* Motion: easing */
+    /* EasyEase is the gentler counterpart to EasyEaseMax. EasyEaseMin would match
+       AccelerateMin and DecelerateMin without implying a missing Mid curve. */
     --curveLinear: cubic-bezier(0, 0, 1, 1); /* 7 reads, 3 files */
     --curveAccelerateMin: cubic-bezier(0.8, 0, 0.78, 1); /* 0 reads, 0 files */
     --curveAccelerateMid: cubic-bezier(1, 0, 1, 1); /* 2 reads, 2 files */
@@ -161,6 +170,8 @@
     --colorBrandShadowKey: rgba(0, 0, 0, 0.25); /* 0 reads, 0 files */
 
     /* Focus */
+    /* Focus1/2 name colors, not drawing methods: Focus2 is used for borders,
+       outlines, and inset shadows. Prefer a focus-color role over a property name. */
     --colorStrokeFocus1: #ffffff; /* 16 reads, 2 files */
     --colorStrokeFocus2: #000000; /* 30 reads, 17 files */
 
@@ -180,6 +191,8 @@
     --colorNeutralForegroundInvertedLinkSelected: #ffffff; /* 0 reads, 0 files */
 
     /* Neutral: text and icons */
+    /* The numbers are not a shade scale: Foreground5 repeats the resting
+       Foreground3 color in both modes. The Foreground5 family has no direct reads. */
     --colorNeutralForegroundDisabled: #bdbdbd; /* 64 reads, 34 files */
     --colorNeutralForeground1: #242424; /* 42 reads, 27 files */
     --colorNeutralForeground1Hover: #242424; /* 8 reads, 6 files */
@@ -215,6 +228,8 @@
     --colorNeutralForegroundStaticInverted: #ffffff; /* 8 reads, 5 files */
 
     /* Neutral: surfaces */
+    /* Static does not consistently mean mode-independent: NeutralBackgroundStatic
+       changes in dark mode, while BrandBackgroundStatic does not. */
     --colorNeutralBackgroundDisabled: #f0f0f0; /* 11 reads, 9 files */
     --colorNeutralBackground1: #ffffff; /* 25 reads, 16 files */
     --colorNeutralBackground1Hover: #f5f5f5; /* 7 reads, 7 files */
@@ -236,6 +251,8 @@
     --colorNeutralBackground5Hover: #f5f5f5; /* 0 reads, 0 files */
     --colorNeutralBackground5Pressed: #f0f0f0; /* 0 reads, 0 files */
     --colorNeutralBackground5Selected: #fafafa; /* 0 reads, 0 files */
+    /* Levels 6 and 8 have no interaction variants. Level 7 defines Hover, Pressed, and Selected,
+       but neither level 7 nor 8 has any direct preview CSS reads. */
     --colorNeutralBackground6: #e6e6e6; /* 7 reads, 3 files */
     --colorNeutralBackground7: #00000000; /* 0 reads, 0 files */
     --colorNeutralBackground7Hover: #ebebeb; /* 0 reads, 0 files */
@@ -341,6 +358,8 @@
     --colorCompoundBrandBackgroundPressed: #0f548c; /* 9 reads, 6 files */
 
     /* Brand: borders */
+    /* Stroke2Contrast matches Stroke2 in both modes. Its only direct reader
+       is Spinner, where it colors the track via background-color. */
     --colorBrandStroke1: #0f6cbd; /* 11 reads, 9 files */
     --colorBrandStroke2: #b4d6fa; /* 2 reads, 2 files */
     --colorBrandStroke2Hover: #77b7f7; /* 1 read, 1 file */
@@ -355,6 +374,7 @@
     --colorScrollbarOverlay: rgba(0, 0, 0, 0.5); /* 0 reads, 0 files */
 
     /* Loading: stencil */
+    /* Stencil1/2 hide the roles: Skeleton uses them for the base and sweep highlight. */
     --colorNeutralStencil1: #e6e6e6; /* 6 reads, 1 file */
     --colorNeutralStencil1Alpha: rgba(0, 0, 0, 0.1); /* 4 reads, 1 file */
     --colorNeutralStencil2: #fafafa; /* 2 reads, 1 file */
@@ -465,6 +485,7 @@
 
     /* Palette: persona and shared hues */
     /* Each of these tokens is read once by Avatar. One read here still represents a named color option. */
+    /* BorderActive supplies the Avatar activity ring, not a CSS :active color. */
     --colorPaletteAnchorBackground2: #bcc3c7; /* 1 read, 1 file */
     --colorPaletteAnchorForeground2: #202427; /* 1 read, 1 file */
     --colorPaletteAnchorBorderActive: #394146; /* 1 read, 1 file */
