@@ -16,13 +16,16 @@ permission notice, when copying or adapting the source.
 
 ```tsx
 import { Button } from './src/button';
-import { FluentProvider } from './src/provider';
-import { webLightTheme } from './src/theme';
+import { Provider } from '@fluentui/react-headless-components-preview/provider';
+import './src/tokens.css';
+import './src/Icon.css';
 
 export const Example = () => (
-  <FluentProvider theme={webLightTheme}>
-    <Button appearance="primary">Save</Button>
-  </FluentProvider>
+  <Provider dir="ltr">
+    <div className="fluent-css-theme" data-fluent-theme="web-light" dir="ltr">
+      <Button appearance="primary">Save</Button>
+    </div>
+  </Provider>
 );
 ```
 
@@ -66,10 +69,16 @@ module.exports = {
 Other bundlers can resolve these specifiers to TypeScript themselves. SSR builds
 must use matching server/client CSS Module identifiers.
 
-The optional `FluentProvider` emits theme variables and supplies headless
-direction/target-document context. Nested partial themes inherit their parent.
-It imports [Icon.css](./src/Icon.css); import that stylesheet yourself if you
-provide your own theme root.
+Edit [tokens.css](./src/tokens.css) to change the theme. It starts with the
+existing Fluent values: Web Light is the default and the other built-in themes
+set only the values that differ. To select one, set `data-fluent-theme` on a
+`.fluent-css-theme` wrapper. Use a plain descendant for a partial override; a
+second `.fluent-css-theme` starts a fresh theme. The headless `Provider` adds
+no DOM element; set `dir` on the wrapper as well as on the provider.
+
+The CSS files are also available at the `tokens.css` and `icons.css` package
+subpaths. The optional styled `FluentProvider` still supports theme objects,
+but writes tokens inline. Use the plain wrapper instead when CSS owns the theme.
 
 Component rules use the `fluent-components` layer. Unlayered consumer CSS
 overrides that layer; class-name string order is not CSS precedence.

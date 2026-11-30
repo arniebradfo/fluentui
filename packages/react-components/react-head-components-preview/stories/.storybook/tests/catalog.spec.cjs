@@ -25,9 +25,30 @@ for (const story of stories) {
       }
     });
     await page.goto(`/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`);
-    await expect(page.locator('#storybook-root .fui-FluentProvider').first()).toBeVisible();
+    await expect(page.locator('#storybook-root .fluent-css-theme').first()).toBeVisible();
     await expect(page.locator('.sb-errordisplay')).toBeHidden();
     expect(errors).toEqual([]);
+  });
+}
+
+for (const mode of ['light', 'dark']) {
+  test(`preview buttons take their ${mode} theme from CSS without changing stock v9`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=css-modules-visual-comparison--${mode}&viewMode=story`);
+    const candidateRoot = page.getByTestId('candidate');
+    const candidate = candidateRoot.getByRole('button', { name: 'Primary button' });
+    const stock = page.getByTestId('stock').getByRole('button', { name: 'Primary button' });
+    await expect(candidate).toBeVisible();
+    const [before] = await stock.evaluateAll(readStyles, ['backgroundColor']);
+    await expect(candidate).toHaveCSS('background-color', before.backgroundColor);
+    await expect(candidateRoot).toHaveAttribute('data-fluent-theme', `web-${mode}`);
+
+    const [{ color }] = await candidateRoot.evaluateAll(readStyles, ['color']);
+    expect(color).not.toBe(before.backgroundColor);
+    await page.addStyleTag({
+      content: '[data-testid="candidate"] { --colorBrandBackground: var(--colorNeutralForeground1); }',
+    });
+    await expect(candidate).toHaveCSS('background-color', color);
+    await expect(stock).toHaveCSS('background-color', before.backgroundColor);
   });
 }
 

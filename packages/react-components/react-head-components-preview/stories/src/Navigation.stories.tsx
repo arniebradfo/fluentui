@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { CssThemeScope } from './CssThemeScope';
 import {
   Button as StockButton,
   FluentProvider as StockProvider,
@@ -17,7 +18,6 @@ import {
 import { bundleIcon, Home20Filled, Home20Regular } from '@fluentui/react-icons';
 import {
   Button,
-  FluentProvider,
   Nav,
   NavCategory,
   NavCategoryItem,
@@ -195,7 +195,7 @@ export const StockStyleRegressions = () => (
         </StockNavDrawerFooter>
       </StockNavDrawer>
     </StockProvider>
-    <FluentProvider theme={webLightTheme} style={regressionLayout} data-testid="candidate-navigation">
+    <CssThemeScope style={regressionLayout} data-testid="candidate-navigation">
       <Nav aria-label="Icon switching" defaultSelectedValue="other">
         <NavItem value="home" icon={<NavigationGlyph filled />}>
           Icon target
@@ -230,6 +230,6 @@ export const StockStyleRegressions = () => (
           <NavItem value="footer">Full-width footer item</NavItem>
         </NavDrawerFooter>
       </NavDrawer>
-    </FluentProvider>
+    </CssThemeScope>
   </div>
 );

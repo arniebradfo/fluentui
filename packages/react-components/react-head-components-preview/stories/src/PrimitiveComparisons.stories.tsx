@@ -6,6 +6,7 @@ import { DatePicker as V9DatePicker } from '@fluentui/react-datepicker-compat';
 import { bundleIcon, Home20Filled, Home20Regular } from '@fluentui/react-icons';
 import { RangeSlider as V9RangeSlider } from '@fluentui/react-range-slider-preview';
 import * as Preview from '../../library/src';
+import { CssThemeScope } from './CssThemeScope';
 
 export default { title: 'CSS Modules/Primitive comparisons', parameters: { layout: 'fullscreen' } };
 
@@ -62,11 +63,17 @@ function Comparison({
           {examples.map(({ id, label, render }) => (
             <React.Fragment key={id}>
               <h2 style={{ gridColumn: '1 / -1', marginBlockEnd: 0, fontSize: tokens.fontSizeBase400 }}>{label}</h2>
-              {columns.map(({ id: side, ui }) => (
-                <ui.FluentProvider key={side} theme={theme} dir={dir} style={panel} data-testid={`${id}-${side}`}>
-                  {render(ui, side)}
-                </ui.FluentProvider>
-              ))}
+              <V9.FluentProvider theme={theme} dir={dir} style={panel} data-testid={`${id}-stock`}>
+                {render(stock, 'stock')}
+              </V9.FluentProvider>
+              <CssThemeScope
+                mode={globals.theme === 'dark' ? 'web-dark' : 'web-light'}
+                dir={dir}
+                style={panel}
+                data-testid={`${id}-candidate`}
+              >
+                {render(Preview, 'candidate')}
+              </CssThemeScope>
             </React.Fragment>
           ))}
         </div>

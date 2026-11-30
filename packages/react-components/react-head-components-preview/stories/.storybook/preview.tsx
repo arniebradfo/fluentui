@@ -1,7 +1,8 @@
 import * as React from 'react';
 import type { Decorator } from '@storybook/react';
 import { polyfillBodyAndObserve } from '@microsoft/focusgroup-polyfill/shadowless';
-import { FluentProvider, webDarkTheme, webLightTheme, tokens } from '../../library/src';
+import { tokens } from '../../library/src/theme';
+import { CssThemeScope } from '../src/CssThemeScope';
 import * as rootPreview from '../../../../../.storybook/preview';
 
 polyfillBodyAndObserve();
@@ -22,13 +23,13 @@ export const initialGlobals = { theme: 'light', direction: 'ltr' };
 export const decorators: Decorator[] = [
   ...rootPreview.decorators,
   (Story, context) => (
-    <FluentProvider
-      theme={context.globals.theme === 'dark' ? webDarkTheme : webLightTheme}
+    <CssThemeScope
+      mode={context.globals.theme === 'dark' ? 'web-dark' : 'web-light'}
       dir={context.globals.direction === 'rtl' ? 'rtl' : 'ltr'}
       style={{ padding: tokens.spacingVerticalL }}
     >
       <Story />
-    </FluentProvider>
+    </CssThemeScope>
   ),
 ];
 

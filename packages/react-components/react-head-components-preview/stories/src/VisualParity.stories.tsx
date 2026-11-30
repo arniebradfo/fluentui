@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { CssThemeScope } from './CssThemeScope';
 import {
   Avatar as StockAvatar,
   Button as StockButton,
@@ -18,7 +19,6 @@ import {
   Button,
   Checkbox,
   Field,
-  FluentProvider,
   Input,
   Tab,
   TabList,
@@ -67,7 +67,7 @@ function Comparison({ dark = false, dir = 'ltr' }: { dark?: boolean; dir?: 'ltr'
           <StockTab value="other">Other tab</StockTab>
         </StockTabList>
       </StockProvider>
-      <FluentProvider theme={theme} dir={dir} style={layout} data-testid="candidate">
+      <CssThemeScope mode={dark ? 'web-dark' : 'web-light'} dir={dir} style={layout} data-testid="candidate">
         <Button appearance="primary">Primary button</Button>
         <Button appearance="primary" disabled>
           Disabled primary
@@ -89,7 +89,7 @@ function Comparison({ dark = false, dir = 'ltr' }: { dark?: boolean; dir?: 'ltr'
           </Tab>
           <Tab value="other">Other tab</Tab>
         </TabList>
-      </FluentProvider>
+      </CssThemeScope>
     </div>
   );
 }
@@ -163,7 +163,7 @@ export const ToastPositionOffsets = () => {
             data-testid="stock-toast-stack"
           />
         </StockProvider>
-        <FluentProvider theme={webLightTheme} dir={rtl ? 'rtl' : 'ltr'}>
+        <CssThemeScope dir={rtl ? 'rtl' : 'ltr'}>
           <Button onClick={() => showToasts('candidate')}>Show candidate toasts</Button>
           <Button onClick={() => candidate.dismissAllToasts()}>Dismiss candidate toasts</Button>
           <Toaster
@@ -178,7 +178,7 @@ export const ToastPositionOffsets = () => {
             }
             data-testid="candidate-toast-stack"
           />
-        </FluentProvider>
+        </CssThemeScope>
       </div>
     </div>
   );

@@ -1,8 +1,9 @@
 import * as React from 'react';
+import { CssThemeScope } from './CssThemeScope';
 import { Calendar as StockCalendar, DateRangeType } from '@fluentui/react-calendar-compat';
 import { DatePicker as StockDatePicker } from '@fluentui/react-datepicker-compat';
 import { FluentProvider as StockProvider } from '@fluentui/react-components';
-import { Calendar, DatePicker, Field, FluentProvider, Text, tokens, webLightTheme } from '../../library/src';
+import { Calendar, DatePicker, Field, Text, tokens, webLightTheme } from '../../library/src';
 
 export default {
   title: 'CSS Modules/Calendar and date picker',
@@ -110,7 +111,7 @@ export const DatePickerGapComparison = () => (
         </div>
       ))}
     </StockProvider>
-    <FluentProvider theme={webLightTheme} dir="ltr" style={comparisonPanel} data-testid="candidate-date-gaps">
+    <CssThemeScope dir="ltr" style={comparisonPanel} data-testid="candidate-date-gaps">
       {datePickerGapCases.map(({ id, size, editable }) => {
         const props = { 'aria-label': id, today: referenceDate, value: referenceDate, open: false, size };
         return (
@@ -119,7 +120,7 @@ export const DatePickerGapComparison = () => (
           </div>
         );
       })}
-    </FluentProvider>
+    </CssThemeScope>
   </div>
 );
 
@@ -174,7 +175,7 @@ export const CalendarStateComparison = () => {
             }}
           />
         </StockProvider>
-        <FluentProvider theme={webLightTheme} dir="ltr" style={comparisonPanel} data-testid="candidate-calendar-states">
+        <CssThemeScope dir="ltr" style={comparisonPanel} data-testid="candidate-calendar-states">
           <Calendar
             key={String(range)}
             today={calendarToday}
@@ -198,7 +199,7 @@ export const CalendarStateComparison = () => {
               }),
             }}
           />
-        </FluentProvider>
+        </CssThemeScope>
       </div>
     </div>
   );
@@ -240,12 +241,7 @@ export const CalendarGeometryComparison = () => {
             showGoToToday
           />
         </StockProvider>
-        <FluentProvider
-          theme={webLightTheme}
-          dir="ltr"
-          style={comparisonPanel}
-          data-testid="candidate-calendar-geometry"
-        >
+        <CssThemeScope dir="ltr" style={comparisonPanel} data-testid="candidate-calendar-geometry">
           <Calendar
             key={fixture}
             today={referenceDate}
@@ -254,7 +250,7 @@ export const CalendarGeometryComparison = () => {
             calendarMonthColumns={4}
             calendarYearColumns={4}
           />
-        </FluentProvider>
+        </CssThemeScope>
       </div>
     </div>
   );

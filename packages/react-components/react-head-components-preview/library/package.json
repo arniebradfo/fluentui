@@ -17,6 +17,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./icons.css": "./src/Icon.css",
+    "./tokens.css": "./src/tokens.css",
     "./package.json": "./package.json",
     "./accordion": "./src/accordion.ts",
     "./avatar": "./src/avatar.ts",

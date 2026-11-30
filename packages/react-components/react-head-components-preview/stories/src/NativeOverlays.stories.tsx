@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { CssThemeScope } from './CssThemeScope';
 import { useId } from '@fluentui/react-utilities';
 import {
   FluentProvider as StockProvider,
@@ -20,7 +21,6 @@ import {
   DrawerHeader,
   DrawerHeaderTitle,
   Field,
-  FluentProvider,
   Input,
   Menu,
   MenuItem,
@@ -203,7 +203,7 @@ export const SplitSeparatorComparison = () => (
         </StockMenuSplitGroup>
       </StockMenuList>
     </StockProvider>
-    <FluentProvider theme={webLightTheme} dir="rtl" data-testid="candidate-split">
+    <CssThemeScope dir="rtl" data-testid="candidate-split">
       <MenuList>
         <MenuSplitGroup data-testid="plain-split">
           <MenuItem>Save</MenuItem>
@@ -214,6 +214,6 @@ export const SplitSeparatorComparison = () => (
           <MenuItem aria-label="More detailed save options" hasSubmenu />
         </MenuSplitGroup>
       </MenuList>
-    </FluentProvider>
+    </CssThemeScope>
   </div>
 );

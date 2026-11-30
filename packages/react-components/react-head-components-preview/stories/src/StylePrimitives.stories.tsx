@@ -1,4 +1,5 @@
 import * as React from 'react';
+import styles from './StylePrimitives.module.css';
 import { TagRegular } from '@fluentui/react-icons';
 import {
   Accordion,
@@ -25,7 +26,6 @@ import {
   DrawerHeaderTitle,
   Dropdown,
   Field,
-  FluentProvider,
   InfoLabel,
   Input,
   InteractionTag,
@@ -66,7 +66,6 @@ import {
   Textarea,
   Tooltip,
   tokens,
-  webLightTheme,
   type TagPickerAppearance,
 } from '../../library/src';
 
@@ -190,11 +189,11 @@ export const InputFocus = () => (
       <Field label="Select with rounded corners">
         <Select>{nativeOptions}</Select>
       </Field>
-      <FluentProvider theme={{ borderRadiusMedium: webLightTheme.borderRadiusNone }}>
+      <div className={styles.squareSelect}>
         <Field label="Select with square corners">
           <Select>{nativeOptions}</Select>
         </Field>
-      </FluentProvider>
+      </div>
     </ExampleGroup>
     <ExampleGroup label="Textarea and DatePicker">
       <Field label="Resizable Textarea">
