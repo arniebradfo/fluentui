@@ -1,4 +1,5 @@
 const { test, expect } = require('@playwright/test');
+const { normalizeComputedColors } = require('../computed-colors.cjs');
 
 test.use({ viewport: { width: 1280, height: 900 } });
 
@@ -38,11 +39,13 @@ async function openStory(page, id, ready, media = {}) {
   await page.mouse.move(0, 0);
 }
 
-const readStyles = (locator, properties) =>
-  locator.evaluate((node, names) => {
+async function readStyles(locator, properties) {
+  const values = await locator.evaluate((node, names) => {
     const style = node.ownerDocument.defaultView.getComputedStyle(node);
     return Object.fromEntries(names.map(name => [name, style[name]]));
   }, properties);
+  return normalizeComputedColors(locator.page(), values);
+}
 
 async function hoverAndPress(page, target, read) {
   await target.hover();
@@ -278,7 +281,7 @@ test('Calendar forced-colors markers, borders and month states match stock', asy
     expect(await monthButton('September').evaluate(node => node.disabled)).toBe(true);
     observations[implementation] = {
       marker: await readStyles(marker, ['backgroundColor', 'forcedColorAdjust', 'width', 'height']),
-      circle,
+      circle: await normalizeComputedColors(page, circle),
       todayLabel: await readStyles(todayLabel, ['color', 'forcedColorAdjust']),
       selectedBorder: await readStyles(selected.locator('button'), ['borderTopColor', 'borderTopStyle']),
       outsideMonth: await readStyles(calendarCell(root, '2026-07-28'), ['color']),

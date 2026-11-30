@@ -69,11 +69,24 @@ module.exports = {
 Other bundlers can resolve these specifiers to TypeScript themselves. SSR builds
 must use matching server/client CSS Module identifiers.
 
-Edit [tokens.css](./src/tokens.css) to change the theme. Light is the default.
+Edit the OKLCH colors in [tokens.css](./src/tokens.css) to change the theme. Light is the default.
+For literal colors, use up to three decimal places for lightness as a percentage,
+five for chroma, and two for hue. Keep alpha at its existing precision.
 Set `data-fluent-theme="dark"` on a `.fluent-css-theme` wrapper for dark mode.
 Use a plain descendant for a partial override; a second
 `.fluent-css-theme` starts a fresh theme. The headless `Provider` adds
 no DOM element; set `dir` on the wrapper as well as on the provider.
+
+Neutral background levels 1-3 have fixed OKLCH values for hover, pressed, and
+selected states in both modes. Other roles that share a color can point to
+the same token. For example, neutral foreground states reuse existing
+foreground colors, and light and dark brand roles select steps from one
+brand ramp. Both spacing axes use one scale. Shadows share geometry and
+color channels, with separate opacity for each layer.
+
+Set shared inputs on the theme wrapper itself. A descendant override does not
+recompute an alias inherited from an ancestor. Override the role token directly
+to change just that role.
 
 The CSS files are also available at the `tokens.css` and `icons.css` package
 subpaths. The optional styled `FluentProvider` still supports theme objects,

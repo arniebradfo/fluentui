@@ -1,14 +1,21 @@
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
+const { normalizeComputedColors } = require('../computed-colors.cjs');
 
 const index = JSON.parse(readFileSync(path.resolve(__dirname, '../../dist/storybook/index.json'), 'utf8'));
 const stories = Object.values(index.entries).filter(entry => entry.type === 'story');
-const readStyles = (nodes, keys) =>
-  nodes.map(node => {
-    const css = getComputedStyle(node);
-    return Object.fromEntries(keys.map(key => [key, css[key]]));
-  });
+async function readStyles(locator, keys) {
+  const values = await locator.evaluateAll(
+    (nodes, names) =>
+      nodes.map(node => {
+        const css = node.ownerDocument.defaultView.getComputedStyle(node);
+        return Object.fromEntries(names.map(key => [key, css[key]]));
+      }),
+    keys,
+  );
+  return normalizeComputedColors(locator.page(), values);
+}
 
 for (const story of stories) {
   test(`renders ${story.id}`, async ({ page }) => {
@@ -38,17 +45,17 @@ for (const mode of ['light', 'dark']) {
     const candidate = candidateRoot.getByRole('button', { name: 'Primary button' });
     const stock = page.getByTestId('stock').getByRole('button', { name: 'Primary button' });
     await expect(candidate).toBeVisible();
-    const [before] = await stock.evaluateAll(readStyles, ['backgroundColor']);
-    await expect(candidate).toHaveCSS('background-color', before.backgroundColor);
+    const [before] = await readStyles(stock, ['backgroundColor']);
+    await expect.poll(() => readStyles(candidate, ['backgroundColor'])).toEqual([before]);
     await expect(candidateRoot).toHaveAttribute('data-fluent-theme', mode);
 
-    const [{ color }] = await candidateRoot.evaluateAll(readStyles, ['color']);
+    const [{ color }] = await readStyles(candidateRoot, ['color']);
     expect(color).not.toBe(before.backgroundColor);
     await page.addStyleTag({
       content: '[data-testid="candidate"] { --colorBrandBackground: var(--colorNeutralForeground1); }',
     });
-    await expect(candidate).toHaveCSS('background-color', color);
-    await expect(stock).toHaveCSS('background-color', before.backgroundColor);
+    await expect.poll(() => readStyles(candidate, ['backgroundColor'])).toEqual([{ backgroundColor: color }]);
+    await expect.poll(() => readStyles(stock, ['backgroundColor'])).toEqual([before]);
   });
 }
 
@@ -87,9 +94,7 @@ test('multiselect options draw the v9 checkbox marker without nesting a control'
   const marker = option => option.locator('.fui-Option__checkIcon');
   const properties = ['width', 'height', 'backgroundColor', 'borderRadius', 'borderTopColor', 'color'];
   await expect(marker(pear)).toHaveAttribute('aria-hidden', 'true');
-  expect(await marker(pear).evaluateAll(readStyles, properties)).toEqual(
-    await marker(stockPear).evaluateAll(readStyles, properties),
-  );
+  expect(await readStyles(marker(pear), properties)).toEqual(await readStyles(marker(stockPear), properties));
 });
 
 for (const theme of ['light', 'dark']) {
@@ -99,7 +104,7 @@ for (const theme of ['light', 'dark']) {
     );
     const checkboxes = page.getByTestId('checkboxes-candidate');
     const options = page.getByTestId('multiselect-options-candidate');
-    const readMarker = marker => marker.evaluateAll(readStyles, ['borderTopColor', 'backgroundColor']);
+    const readMarker = marker => readStyles(marker, ['borderTopColor', 'backgroundColor']);
     const sample = async (target, marker) => {
       await target.hover();
       const hover = await readMarker(marker);
@@ -180,15 +185,15 @@ for (const variant of ['light', 'dark', 'right-to-left']) {
       ['.fui-Checkbox__indicator', ['backgroundColor', 'borderColor', 'width', 'height']],
       ['.fui-Avatar', ['backgroundColor', 'color', 'borderRadius', 'width', 'height']],
     ]) {
-      const expected = await stock.locator(selector).evaluateAll(readStyles, properties);
-      const actual = await candidate.locator(selector).evaluateAll(readStyles, properties);
+      const expected = await readStyles(stock.locator(selector), properties);
+      const actual = await readStyles(candidate.locator(selector), properties);
       expect(actual, `${variant}: ${selector}`).toEqual(expected);
     }
   });
 }
 
-const readTabColors = tab =>
-  tab.evaluate(root => {
+async function readTabColors(tab) {
+  const values = await tab.evaluate(root => {
     for (const animation of root.getAnimations({ subtree: true })) {
       animation.finish();
     }
@@ -203,6 +208,8 @@ const readTabColors = tab =>
       icon: getComputedStyle(icon).color,
     };
   });
+  return normalizeComputedColors(tab.page(), values);
+}
 
 for (const variant of ['light', 'dark', 'right-to-left']) {
   for (const forcedColors of ['active', 'none']) {
@@ -276,9 +283,9 @@ test('matches stock NavDivider and bundled-icon selection', async ({ page }) => 
       before: getComputedStyle(root, '::before').borderTopColor,
       after: getComputedStyle(root, '::after').borderTopColor,
     }));
-  expect(await candidate.locator('.fui-NavDivider').evaluateAll(readDivider)).toEqual(
-    await stock.locator('.fui-NavDivider').evaluateAll(readDivider),
-  );
+  const dividerStyles = async root =>
+    normalizeComputedColors(page, await root.locator('.fui-NavDivider').evaluateAll(readDivider));
+  expect(await dividerStyles(candidate)).toEqual(await dividerStyles(stock));
 
   const readIcon = item =>
     item.evaluate(root => {
@@ -342,14 +349,10 @@ test('matches stock NavDrawer exposed edges and intrinsic footer controls', asyn
   const candidate = page.getByTestId('candidate-navigation');
   await expect(candidate).toBeVisible();
   for (const fixture of ['body-only', 'header-body', 'body-footer']) {
-    const expected = await stock
-      .getByTestId(fixture)
-      .locator('.fui-NavDrawerBody')
-      .evaluateAll(readStyles, ['paddingTop', 'paddingBottom']);
-    const actual = await candidate
-      .getByTestId(fixture)
-      .locator('.fui-NavDrawerBody')
-      .evaluateAll(readStyles, ['paddingTop', 'paddingBottom']);
+    const bodyStyles = root =>
+      readStyles(root.getByTestId(fixture).locator('.fui-NavDrawerBody'), ['paddingTop', 'paddingBottom']);
+    const expected = await bodyStyles(stock);
+    const actual = await bodyStyles(candidate);
     expect(expected).toHaveLength(1);
     expect(actual, fixture).toEqual(expected);
   }

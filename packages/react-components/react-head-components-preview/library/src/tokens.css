@@ -36,8 +36,7 @@
     --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto,
       'Helvetica Neue', sans-serif; /* 54 reads, 41 files */
     --fontFamilyMonospace: Consolas, 'Courier New', Courier, monospace; /* 1 read, 1 file */
-    --fontFamilyNumeric: Bahnschrift, 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont,
-      Roboto, 'Helvetica Neue', sans-serif; /* 1 read, 1 file */
+    --fontFamilyNumeric: Bahnschrift, var(--fontFamilyBase); /* 1 read, 1 file */
 
     /* Typography: sizes */
     /* Naming cleanup for sizes and line heights: Base changes to Hero at 700.
@@ -74,32 +73,42 @@
     --fontWeightBold: 700; /* 1 read, 1 file */
 
     /* Spacing */
-    /* Horizontal and vertical steps have identical values. Use one shared scale
-       unless a theme needs to tune the two axes independently. */
     /* Spacing uses S/M/L; radii use Small/Medium/Large. Nudge does not say
        which direction it goes: SNudge (6px) and MNudge (10px) are both below their named steps. */
-    --spacingHorizontalNone: 0; /* 2 reads, 2 files */
-    --spacingHorizontalXXS: 2px; /* 36 reads, 20 files */
-    --spacingHorizontalXS: 4px; /* 51 reads, 36 files */
-    --spacingHorizontalSNudge: 6px; /* 31 reads, 19 files */
-    --spacingHorizontalS: 8px; /* 55 reads, 36 files */
-    --spacingHorizontalMNudge: 10px; /* 21 reads, 12 files */
-    --spacingHorizontalM: 12px; /* 44 reads, 31 files */
-    --spacingHorizontalL: 16px; /* 10 reads, 8 files */
-    --spacingHorizontalXL: 20px; /* 5 reads, 4 files */
-    --spacingHorizontalXXL: 24px; /* 8 reads, 6 files */
-    --spacingHorizontalXXXL: 32px; /* 0 reads, 0 files */
-    --spacingVerticalNone: 0; /* 2 reads, 2 files */
-    --spacingVerticalXXS: 2px; /* 34 reads, 18 files */
-    --spacingVerticalXS: 4px; /* 35 reads, 25 files */
-    --spacingVerticalSNudge: 6px; /* 20 reads, 15 files */
-    --spacingVerticalS: 8px; /* 33 reads, 22 files */
-    --spacingVerticalMNudge: 10px; /* 9 reads, 8 files */
-    --spacingVerticalM: 12px; /* 13 reads, 9 files */
-    --spacingVerticalL: 16px; /* 12 reads, 10 files */
-    --spacingVerticalXL: 20px; /* 4 reads, 3 files */
-    --spacingVerticalXXL: 24px; /* 6 reads, 4 files */
-    --spacingVerticalXXXL: 32px; /* 0 reads, 0 files */
+    /* New shared spacing scale. Each axis can still override its own token. */
+    --spacingNone: 0;
+    --spacingXXS: 2px;
+    --spacingXS: 4px;
+    --spacingSNudge: 6px;
+    --spacingS: 8px;
+    --spacingMNudge: 10px;
+    --spacingM: 12px;
+    --spacingL: 16px;
+    --spacingXL: 20px;
+    --spacingXXL: 24px;
+    --spacingXXXL: 32px;
+    --spacingHorizontalNone: var(--spacingNone); /* 2 reads, 2 files */
+    --spacingHorizontalXXS: var(--spacingXXS); /* 36 reads, 20 files */
+    --spacingHorizontalXS: var(--spacingXS); /* 51 reads, 36 files */
+    --spacingHorizontalSNudge: var(--spacingSNudge); /* 31 reads, 19 files */
+    --spacingHorizontalS: var(--spacingS); /* 55 reads, 36 files */
+    --spacingHorizontalMNudge: var(--spacingMNudge); /* 21 reads, 12 files */
+    --spacingHorizontalM: var(--spacingM); /* 44 reads, 31 files */
+    --spacingHorizontalL: var(--spacingL); /* 10 reads, 8 files */
+    --spacingHorizontalXL: var(--spacingXL); /* 5 reads, 4 files */
+    --spacingHorizontalXXL: var(--spacingXXL); /* 8 reads, 6 files */
+    --spacingHorizontalXXXL: var(--spacingXXXL); /* 0 reads, 0 files */
+    --spacingVerticalNone: var(--spacingNone); /* 2 reads, 2 files */
+    --spacingVerticalXXS: var(--spacingXXS); /* 34 reads, 18 files */
+    --spacingVerticalXS: var(--spacingXS); /* 35 reads, 25 files */
+    --spacingVerticalSNudge: var(--spacingSNudge); /* 20 reads, 15 files */
+    --spacingVerticalS: var(--spacingS); /* 33 reads, 22 files */
+    --spacingVerticalMNudge: var(--spacingMNudge); /* 9 reads, 8 files */
+    --spacingVerticalM: var(--spacingM); /* 13 reads, 9 files */
+    --spacingVerticalL: var(--spacingL); /* 12 reads, 10 files */
+    --spacingVerticalXL: var(--spacingXL); /* 4 reads, 3 files */
+    --spacingVerticalXXL: var(--spacingXXL); /* 6 reads, 4 files */
+    --spacingVerticalXXXL: var(--spacingXXXL); /* 0 reads, 0 files */
 
     /* Shape: corner radii */
     /* 2XLarge through 6XLarge have no direct preview CSS reads. */
@@ -148,773 +157,770 @@
 
     /* Elevation: shadows and shadow colors */
     /* The preview does not read the six Brand shadow levels. Shadow colors and full shadows are separate tokens. */
-    --shadow2: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14); /* 4 reads, 2 files */
-    --shadow4: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14); /* 7 reads, 5 files */
-    --shadow8: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14); /* 4 reads, 3 files */
-    --shadow16: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14); /* 2 reads, 2 files */
-    --shadow28: 0 0 8px rgba(0, 0, 0, 0.12), 0 14px 28px rgba(0, 0, 0, 0.14); /* 1 read, 1 file */
-    --shadow64: 0 0 8px rgba(0, 0, 0, 0.12), 0 32px 64px rgba(0, 0, 0, 0.14); /* 2 reads, 2 files */
-    --shadow2Brand: 0 0 2px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.25); /* 0 reads, 0 files */
-    --shadow4Brand: 0 0 2px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.25); /* 0 reads, 0 files */
-    --shadow8Brand: 0 0 2px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.25); /* 0 reads, 0 files */
-    --shadow16Brand: 0 0 2px rgba(0, 0, 0, 0.3), 0 8px 16px rgba(0, 0, 0, 0.25); /* 0 reads, 0 files */
-    --shadow28Brand: 0 0 8px rgba(0, 0, 0, 0.3), 0 14px 28px rgba(0, 0, 0, 0.25); /* 0 reads, 0 files */
-    --shadow64Brand: 0 0 8px rgba(0, 0, 0, 0.3), 0 32px 64px rgba(0, 0, 0, 0.25); /* 0 reads, 0 files */
-    --colorNeutralShadowAmbientLighter: rgba(0, 0, 0, 0.06); /* 0 reads, 0 files */
-    --colorNeutralShadowAmbient: rgba(0, 0, 0, 0.12); /* 1 read, 1 file */
-    --colorNeutralShadowAmbientDarker: rgba(0, 0, 0, 0.2); /* 0 reads, 0 files */
-    --colorNeutralShadowKeyLighter: rgba(0, 0, 0, 0.07); /* 0 reads, 0 files */
-    --colorNeutralShadowKey: rgba(0, 0, 0, 0.14); /* 1 read, 1 file */
-    --colorNeutralShadowKeyDarker: rgba(0, 0, 0, 0.24); /* 0 reads, 0 files */
-    --colorBrandShadowAmbient: rgba(0, 0, 0, 0.3); /* 0 reads, 0 files */
-    --colorBrandShadowKey: rgba(0, 0, 0, 0.25); /* 0 reads, 0 files */
+    /* New geometry inputs shared by neutral and brand shadows. */
+    /* New shadow color channels; ambient and key layers set their own opacity. */
+    --shadowColorChannels: 0% 0 0;
+    --shadowAmbientNearGeometry: 0 0 2px;
+    --shadowAmbientWideGeometry: 0 0 8px;
+    --shadowKey2Geometry: 0 1px 2px;
+    --shadowKey4Geometry: 0 2px 4px;
+    --shadowKey8Geometry: 0 4px 8px;
+    --shadowKey16Geometry: 0 8px 16px;
+    --shadowKey28Geometry: 0 14px 28px;
+    --shadowKey64Geometry: 0 32px 64px;
+    --shadow2: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
+      var(--shadowKey2Geometry) var(--colorNeutralShadowKey); /* 4 reads, 2 files */
+    --shadow4: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
+      var(--shadowKey4Geometry) var(--colorNeutralShadowKey); /* 7 reads, 5 files */
+    --shadow8: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
+      var(--shadowKey8Geometry) var(--colorNeutralShadowKey); /* 4 reads, 3 files */
+    --shadow16: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
+      var(--shadowKey16Geometry) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
+    --shadow28: var(--shadowAmbientWideGeometry) var(--colorNeutralShadowAmbient),
+      var(--shadowKey28Geometry) var(--colorNeutralShadowKey); /* 1 read, 1 file */
+    --shadow64: var(--shadowAmbientWideGeometry) var(--colorNeutralShadowAmbient),
+      var(--shadowKey64Geometry) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
+    --shadow2Brand: var(--shadowAmbientNearGeometry) var(--colorBrandShadowAmbient),
+      var(--shadowKey2Geometry) var(--colorBrandShadowKey); /* 0 reads, 0 files */
+    --shadow4Brand: var(--shadowAmbientNearGeometry) var(--colorBrandShadowAmbient),
+      var(--shadowKey4Geometry) var(--colorBrandShadowKey); /* 0 reads, 0 files */
+    --shadow8Brand: var(--shadowAmbientNearGeometry) var(--colorBrandShadowAmbient),
+      var(--shadowKey8Geometry) var(--colorBrandShadowKey); /* 0 reads, 0 files */
+    --shadow16Brand: var(--shadowAmbientNearGeometry) var(--colorBrandShadowAmbient),
+      var(--shadowKey16Geometry) var(--colorBrandShadowKey); /* 0 reads, 0 files */
+    --shadow28Brand: var(--shadowAmbientWideGeometry) var(--colorBrandShadowAmbient),
+      var(--shadowKey28Geometry) var(--colorBrandShadowKey); /* 0 reads, 0 files */
+    --shadow64Brand: var(--shadowAmbientWideGeometry) var(--colorBrandShadowAmbient),
+      var(--shadowKey64Geometry) var(--colorBrandShadowKey); /* 0 reads, 0 files */
+    --colorNeutralShadowAmbientLighter: oklch(var(--shadowColorChannels) / 0.06); /* 0 reads, 0 files */
+    --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.12); /* 1 read, 1 file */
+    --colorNeutralShadowAmbientDarker: oklch(var(--shadowColorChannels) / 0.2); /* 0 reads, 0 files */
+    --colorNeutralShadowKeyLighter: oklch(var(--shadowColorChannels) / 0.07); /* 0 reads, 0 files */
+    --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
+    --colorNeutralShadowKeyDarker: oklch(var(--shadowColorChannels) / 0.24); /* 0 reads, 0 files */
+    --colorBrandShadowAmbient: oklch(var(--shadowColorChannels) / 0.3); /* 0 reads, 0 files */
+    --colorBrandShadowKey: oklch(var(--shadowColorChannels) / 0.25); /* 0 reads, 0 files */
 
     /* Focus */
     /* Focus1/2 name colors, not drawing methods: Focus2 is used for borders,
        outlines, and inset shadows. Prefer a focus-color role over a property name. */
-    --colorStrokeFocus1: #ffffff; /* 16 reads, 2 files */
-    --colorStrokeFocus2: #000000; /* 30 reads, 17 files */
+    --colorStrokeFocus1: oklch(100% 0 0); /* 16 reads, 2 files */
+    --colorStrokeFocus2: oklch(0% 0 0); /* 30 reads, 17 files */
 
     /* Links */
     /* All three families define Selected, but preview CSS reads only the base, Hover, and Pressed colors. */
-    --colorBrandForegroundLink: #115ea3; /* 1 read, 1 file */
-    --colorBrandForegroundLinkHover: #0f548c; /* 1 read, 1 file */
-    --colorBrandForegroundLinkPressed: #0c3b5e; /* 1 read, 1 file */
-    --colorBrandForegroundLinkSelected: #115ea3; /* 0 reads, 0 files */
-    --colorNeutralForeground2Link: #424242; /* 1 read, 1 file */
-    --colorNeutralForeground2LinkHover: #242424; /* 1 read, 1 file */
-    --colorNeutralForeground2LinkPressed: #242424; /* 1 read, 1 file */
-    --colorNeutralForeground2LinkSelected: #242424; /* 0 reads, 0 files */
-    --colorNeutralForegroundInvertedLink: #ffffff; /* 1 read, 1 file */
-    --colorNeutralForegroundInvertedLinkHover: #ffffff; /* 1 read, 1 file */
-    --colorNeutralForegroundInvertedLinkPressed: #ffffff; /* 1 read, 1 file */
-    --colorNeutralForegroundInvertedLinkSelected: #ffffff; /* 0 reads, 0 files */
+    --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
+    --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
+    --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
+    --colorBrandForegroundLinkSelected: var(--colorBrandForegroundLink); /* 0 reads, 0 files */
+    --colorNeutralForeground2Link: var(--colorNeutralForeground2); /* 1 read, 1 file */
+    --colorNeutralForeground2LinkHover: var(--colorNeutralForeground2Hover); /* 1 read, 1 file */
+    --colorNeutralForeground2LinkPressed: var(--colorNeutralForeground2Pressed); /* 1 read, 1 file */
+    --colorNeutralForeground2LinkSelected: var(--colorNeutralForeground2Selected); /* 0 reads, 0 files */
+    --colorNeutralForegroundInvertedLink: oklch(100% 0 0); /* 1 read, 1 file */
+    --colorNeutralForegroundInvertedLinkHover: var(--colorNeutralForegroundInvertedLink); /* 1 read, 1 file */
+    --colorNeutralForegroundInvertedLinkPressed: var(--colorNeutralForegroundInvertedLink); /* 1 read, 1 file */
+    --colorNeutralForegroundInvertedLinkSelected: var(--colorNeutralForegroundInvertedLink); /* 0 reads, 0 files */
 
     /* Neutral: text and icons */
     /* The numbers are not a shade scale: Foreground5 repeats the resting
        Foreground3 color in both modes. The Foreground5 family has no direct reads. */
-    --colorNeutralForegroundDisabled: #bdbdbd; /* 64 reads, 34 files */
-    --colorNeutralForeground1: #242424; /* 42 reads, 27 files */
-    --colorNeutralForeground1Hover: #242424; /* 8 reads, 6 files */
-    --colorNeutralForeground1Pressed: #242424; /* 5 reads, 5 files */
-    --colorNeutralForeground1Selected: #242424; /* 5 reads, 3 files */
-    --colorNeutralForeground1Static: #242424; /* 8 reads, 3 files */
-    --colorNeutralForeground2: #424242; /* 24 reads, 20 files */
-    --colorNeutralForeground2Hover: #242424; /* 11 reads, 8 files */
-    --colorNeutralForeground2Pressed: #242424; /* 10 reads, 7 files */
-    --colorNeutralForeground2Selected: #242424; /* 3 reads, 3 files */
-    --colorNeutralForeground2BrandHover: #0f6cbd; /* 8 reads, 6 files */
-    --colorNeutralForeground2BrandPressed: #115ea3; /* 8 reads, 6 files */
-    --colorNeutralForeground2BrandSelected: #0f6cbd; /* 6 reads, 6 files */
-    --colorNeutralForeground3: #616161; /* 24 reads, 17 files */
-    --colorNeutralForeground3Hover: #424242; /* 4 reads, 3 files */
-    --colorNeutralForeground3Pressed: #424242; /* 4 reads, 3 files */
-    --colorNeutralForeground3Selected: #424242; /* 0 reads, 0 files */
-    --colorNeutralForeground3BrandHover: #0f6cbd; /* 0 reads, 0 files */
-    --colorNeutralForeground3BrandPressed: #115ea3; /* 0 reads, 0 files */
-    --colorNeutralForeground3BrandSelected: #0f6cbd; /* 0 reads, 0 files */
-    --colorNeutralForeground4: #707070; /* 7 reads, 6 files */
-    --colorNeutralForeground5: #616161; /* 0 reads, 0 files */
-    --colorNeutralForeground5Hover: #242424; /* 0 reads, 0 files */
-    --colorNeutralForeground5Pressed: #242424; /* 0 reads, 0 files */
-    --colorNeutralForeground5Selected: #242424; /* 0 reads, 0 files */
-    --colorNeutralForegroundInverted: #ffffff; /* 8 reads, 6 files */
-    --colorNeutralForegroundInvertedHover: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralForegroundInvertedPressed: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralForegroundInvertedSelected: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralForegroundInvertedDisabled: rgba(255, 255, 255, 0.4); /* 0 reads, 0 files */
-    --colorNeutralForegroundInverted2: #ffffff; /* 5 reads, 3 files */
-    --colorNeutralForegroundOnBrand: #ffffff; /* 44 reads, 12 files */
-    --colorNeutralForegroundStaticInverted: #ffffff; /* 8 reads, 5 files */
+    --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
+    --colorNeutralForeground1: oklch(26.032% 0 0); /* 42 reads, 27 files */
+    --colorNeutralForeground1Hover: var(--colorNeutralForeground1); /* 8 reads, 6 files */
+    --colorNeutralForeground1Pressed: var(--colorNeutralForeground1); /* 5 reads, 5 files */
+    --colorNeutralForeground1Selected: var(--colorNeutralForeground1); /* 5 reads, 3 files */
+    --colorNeutralForeground1Static: oklch(26.032% 0 0); /* 8 reads, 3 files */
+    --colorNeutralForeground2: oklch(37.909% 0 0); /* 24 reads, 20 files */
+    --colorNeutralForeground2Hover: var(--colorNeutralForeground1); /* 11 reads, 8 files */
+    --colorNeutralForeground2Pressed: var(--colorNeutralForeground1); /* 10 reads, 7 files */
+    --colorNeutralForeground2Selected: var(--colorNeutralForeground1); /* 3 reads, 3 files */
+    --colorNeutralForeground2BrandHover: var(--colorBrandRamp80); /* 8 reads, 6 files */
+    --colorNeutralForeground2BrandPressed: var(--colorBrandRamp70); /* 8 reads, 6 files */
+    --colorNeutralForeground2BrandSelected: var(--colorNeutralForeground2BrandHover); /* 6 reads, 6 files */
+    --colorNeutralForeground3: oklch(49.261% 0 0); /* 24 reads, 17 files */
+    --colorNeutralForeground3Hover: var(--colorNeutralForeground2); /* 4 reads, 3 files */
+    --colorNeutralForeground3Pressed: var(--colorNeutralForeground2); /* 4 reads, 3 files */
+    --colorNeutralForeground3Selected: var(--colorNeutralForeground2); /* 0 reads, 0 files */
+    --colorNeutralForeground3BrandHover: var(--colorNeutralForeground2BrandHover); /* 0 reads, 0 files */
+    --colorNeutralForeground3BrandPressed: var(--colorNeutralForeground2BrandPressed); /* 0 reads, 0 files */
+    --colorNeutralForeground3BrandSelected: var(--colorNeutralForeground2BrandSelected); /* 0 reads, 0 files */
+    --colorNeutralForeground4: oklch(54.517% 0 0); /* 7 reads, 6 files */
+    --colorNeutralForeground5: var(--colorNeutralForeground3); /* 0 reads, 0 files */
+    --colorNeutralForeground5Hover: var(--colorNeutralForeground1); /* 0 reads, 0 files */
+    --colorNeutralForeground5Pressed: var(--colorNeutralForeground1); /* 0 reads, 0 files */
+    --colorNeutralForeground5Selected: var(--colorNeutralForeground1); /* 0 reads, 0 files */
+    --colorNeutralForegroundInverted: oklch(100% 0 0); /* 8 reads, 6 files */
+    --colorNeutralForegroundInvertedHover: var(--colorNeutralForegroundInverted); /* 0 reads, 0 files */
+    --colorNeutralForegroundInvertedPressed: var(--colorNeutralForegroundInverted); /* 0 reads, 0 files */
+    --colorNeutralForegroundInvertedSelected: var(--colorNeutralForegroundInverted); /* 0 reads, 0 files */
+    --colorNeutralForegroundInvertedDisabled: oklch(100% 0 0 / 0.4); /* 0 reads, 0 files */
+    --colorNeutralForegroundInverted2: var(--colorNeutralForegroundInverted); /* 5 reads, 3 files */
+    --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 44 reads, 12 files */
+    --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 8 reads, 5 files */
 
     /* Neutral: surfaces */
     /* Static does not consistently mean mode-independent: NeutralBackgroundStatic
        changes in dark mode, while BrandBackgroundStatic does not. */
-    --colorNeutralBackgroundDisabled: #f0f0f0; /* 11 reads, 9 files */
-    --colorNeutralBackground1: #ffffff; /* 25 reads, 16 files */
-    --colorNeutralBackground1Hover: #f5f5f5; /* 7 reads, 7 files */
-    --colorNeutralBackground1Pressed: #e0e0e0; /* 8 reads, 7 files */
-    --colorNeutralBackground1Selected: #ebebeb; /* 4 reads, 3 files */
-    --colorNeutralBackground2: #fafafa; /* 2 reads, 2 files */
-    --colorNeutralBackground2Hover: #f0f0f0; /* 1 read, 1 file */
-    --colorNeutralBackground2Pressed: #dbdbdb; /* 2 reads, 1 file */
-    --colorNeutralBackground2Selected: #e6e6e6; /* 2 reads, 1 file */
-    --colorNeutralBackground3: #f5f5f5; /* 10 reads, 8 files */
-    --colorNeutralBackground3Hover: #ebebeb; /* 4 reads, 4 files */
-    --colorNeutralBackground3Pressed: #d6d6d6; /* 4 reads, 4 files */
-    --colorNeutralBackground3Selected: #e0e0e0; /* 0 reads, 0 files */
-    --colorNeutralBackground4: #f0f0f0; /* 3 reads, 2 files */
-    --colorNeutralBackground4Hover: #fafafa; /* 1 read, 1 file */
-    --colorNeutralBackground4Pressed: #f5f5f5; /* 1 read, 1 file */
-    --colorNeutralBackground4Selected: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralBackground5: #ebebeb; /* 2 reads, 2 files */
-    --colorNeutralBackground5Hover: #f5f5f5; /* 0 reads, 0 files */
-    --colorNeutralBackground5Pressed: #f0f0f0; /* 0 reads, 0 files */
-    --colorNeutralBackground5Selected: #fafafa; /* 0 reads, 0 files */
+    --colorNeutralBackgroundDisabled: oklch(95.514% 0 0); /* 11 reads, 9 files */
+    --colorNeutralBackground1: oklch(100% 0 0); /* 25 reads, 16 files */
+    --colorNeutralBackground1Hover: oklch(97% 0 0); /* 7 reads, 7 files */
+    --colorNeutralBackground1Pressed: oklch(90.6% 0 0); /* 8 reads, 7 files */
+    --colorNeutralBackground1Selected: oklch(93.8% 0 0); /* 4 reads, 3 files */
+    --colorNeutralBackground2: oklch(98.51% 0 0); /* 2 reads, 2 files */
+    --colorNeutralBackground2Hover: oklch(95.51% 0 0); /* 1 read, 1 file */
+    --colorNeutralBackground2Pressed: oklch(89.11% 0 0); /* 2 reads, 1 file */
+    --colorNeutralBackground2Selected: oklch(92.31% 0 0); /* 2 reads, 1 file */
+    --colorNeutralBackground3: oklch(97.015% 0 0); /* 10 reads, 8 files */
+    --colorNeutralBackground3Hover: oklch(94.015% 0 0); /* 4 reads, 4 files */
+    --colorNeutralBackground3Pressed: oklch(87.615% 0 0); /* 4 reads, 4 files */
+    --colorNeutralBackground3Selected: oklch(90.815% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackground4: oklch(95.514% 0 0); /* 3 reads, 2 files */
+    --colorNeutralBackground4Hover: oklch(98.51% 0 0); /* 1 read, 1 file */
+    --colorNeutralBackground4Pressed: oklch(97.015% 0 0); /* 1 read, 1 file */
+    --colorNeutralBackground4Selected: oklch(100% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackground5: oklch(94.007% 0 0); /* 2 reads, 2 files */
+    --colorNeutralBackground5Hover: oklch(97.015% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackground5Pressed: oklch(95.514% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackground5Selected: oklch(98.51% 0 0); /* 0 reads, 0 files */
     /* Levels 6 and 8 have no interaction variants. Level 7 defines Hover, Pressed, and Selected,
        but neither level 7 nor 8 has any direct preview CSS reads. */
-    --colorNeutralBackground6: #e6e6e6; /* 7 reads, 3 files */
-    --colorNeutralBackground7: #00000000; /* 0 reads, 0 files */
-    --colorNeutralBackground7Hover: #ebebeb; /* 0 reads, 0 files */
-    --colorNeutralBackground7Pressed: #d6d6d6; /* 0 reads, 0 files */
-    --colorNeutralBackground7Selected: #00000000; /* 0 reads, 0 files */
-    --colorNeutralBackground8: #fcfcfc; /* 0 reads, 0 files */
-    --colorNeutralBackgroundAlpha: rgba(255, 255, 255, 0.5); /* 0 reads, 0 files */
-    --colorNeutralBackgroundAlpha2: rgba(255, 255, 255, 0.8); /* 0 reads, 0 files */
-    --colorNeutralBackgroundDisabled2: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralBackgroundInverted: #292929; /* 1 read, 1 file */
-    --colorNeutralBackgroundInvertedHover: #3d3d3d; /* 0 reads, 0 files */
-    --colorNeutralBackgroundInvertedPressed: #1f1f1f; /* 0 reads, 0 files */
-    --colorNeutralBackgroundInvertedSelected: #383838; /* 0 reads, 0 files */
-    --colorNeutralBackgroundInvertedDisabled: rgba(255, 255, 255, 0.1); /* 0 reads, 0 files */
-    --colorNeutralBackgroundStatic: #333333; /* 1 read, 1 file */
-    --colorNeutralCardBackground: #fafafa; /* 0 reads, 0 files */
-    --colorNeutralCardBackgroundHover: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralCardBackgroundPressed: #f5f5f5; /* 0 reads, 0 files */
-    --colorNeutralCardBackgroundSelected: #ebebeb; /* 0 reads, 0 files */
-    --colorNeutralCardBackgroundDisabled: #f0f0f0; /* 0 reads, 0 files */
-    --colorSubtleBackground: transparent; /* 11 reads, 7 files */
-    --colorSubtleBackgroundHover: #f5f5f5; /* 9 reads, 8 files */
-    --colorSubtleBackgroundPressed: #e0e0e0; /* 10 reads, 8 files */
-    --colorSubtleBackgroundSelected: #ebebeb; /* 4 reads, 3 files */
-    --colorSubtleBackgroundInverted: transparent; /* 0 reads, 0 files */
-    --colorSubtleBackgroundInvertedHover: rgba(0, 0, 0, 0.1); /* 0 reads, 0 files */
-    --colorSubtleBackgroundInvertedPressed: rgba(0, 0, 0, 0.3); /* 0 reads, 0 files */
-    --colorSubtleBackgroundInvertedSelected: rgba(0, 0, 0, 0.2); /* 0 reads, 0 files */
-    --colorSubtleBackgroundLightAlphaHover: rgba(255, 255, 255, 0.7); /* 1 read, 1 file */
-    --colorSubtleBackgroundLightAlphaPressed: rgba(255, 255, 255, 0.5); /* 1 read, 1 file */
-    --colorSubtleBackgroundLightAlphaSelected: transparent; /* 0 reads, 0 files */
-    --colorTransparentBackground: transparent; /* 49 reads, 32 files */
-    --colorTransparentBackgroundHover: transparent; /* 9 reads, 7 files */
-    --colorTransparentBackgroundPressed: transparent; /* 10 reads, 7 files */
-    --colorTransparentBackgroundSelected: transparent; /* 5 reads, 3 files */
+    --colorNeutralBackground6: oklch(92.494% 0 0); /* 7 reads, 3 files */
+    --colorNeutralBackground7: oklch(0% 0 0 / 0); /* 0 reads, 0 files */
+    --colorNeutralBackground7Hover: oklch(94.007% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackground7Pressed: oklch(87.61% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackground7Selected: oklch(0% 0 0 / 0); /* 0 reads, 0 files */
+    --colorNeutralBackground8: oklch(99.107% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackgroundAlpha: oklch(100% 0 0 / 0.5); /* 0 reads, 0 files */
+    --colorNeutralBackgroundAlpha2: oklch(100% 0 0 / 0.8); /* 0 reads, 0 files */
+    --colorNeutralBackgroundDisabled2: oklch(100% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackgroundInverted: oklch(28.094% 0 0); /* 1 read, 1 file */
+    --colorNeutralBackgroundInvertedHover: oklch(36.002% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackgroundInvertedPressed: oklch(23.929% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackgroundInvertedSelected: oklch(34.07% 0 0); /* 0 reads, 0 files */
+    --colorNeutralBackgroundInvertedDisabled: oklch(100% 0 0 / 0.1); /* 0 reads, 0 files */
+    --colorNeutralBackgroundStatic: oklch(32.109% 0 0); /* 1 read, 1 file */
+    --colorNeutralCardBackground: oklch(98.51% 0 0); /* 0 reads, 0 files */
+    --colorNeutralCardBackgroundHover: oklch(100% 0 0); /* 0 reads, 0 files */
+    --colorNeutralCardBackgroundPressed: oklch(97.015% 0 0); /* 0 reads, 0 files */
+    --colorNeutralCardBackgroundSelected: oklch(94.007% 0 0); /* 0 reads, 0 files */
+    --colorNeutralCardBackgroundDisabled: oklch(95.514% 0 0); /* 0 reads, 0 files */
+    --colorSubtleBackground: oklch(0% 0 0 / 0); /* 11 reads, 7 files */
+    --colorSubtleBackgroundHover: oklch(97.015% 0 0); /* 9 reads, 8 files */
+    --colorSubtleBackgroundPressed: oklch(90.67% 0 0); /* 10 reads, 8 files */
+    --colorSubtleBackgroundSelected: oklch(94.007% 0 0); /* 4 reads, 3 files */
+    --colorSubtleBackgroundInverted: oklch(0% 0 0 / 0); /* 0 reads, 0 files */
+    --colorSubtleBackgroundInvertedHover: oklch(0% 0 0 / 0.1); /* 0 reads, 0 files */
+    --colorSubtleBackgroundInvertedPressed: oklch(0% 0 0 / 0.3); /* 0 reads, 0 files */
+    --colorSubtleBackgroundInvertedSelected: oklch(0% 0 0 / 0.2); /* 0 reads, 0 files */
+    --colorSubtleBackgroundLightAlphaHover: oklch(100% 0 0 / 0.7); /* 1 read, 1 file */
+    --colorSubtleBackgroundLightAlphaPressed: oklch(100% 0 0 / 0.5); /* 1 read, 1 file */
+    --colorSubtleBackgroundLightAlphaSelected: oklch(0% 0 0 / 0); /* 0 reads, 0 files */
+    --colorTransparentBackground: oklch(0% 0 0 / 0); /* 49 reads, 32 files */
+    --colorTransparentBackgroundHover: var(--colorTransparentBackground); /* 9 reads, 7 files */
+    --colorTransparentBackgroundPressed: var(--colorTransparentBackground); /* 10 reads, 7 files */
+    --colorTransparentBackgroundSelected: var(--colorTransparentBackground); /* 5 reads, 3 files */
 
     /* Neutral: borders and separators */
     /* Stroke levels 1 and 4 have interaction states; levels 2 and 3 do not. */
-    --colorNeutralStrokeDisabled: #e0e0e0; /* 22 reads, 18 files */
-    --colorNeutralStroke1: #d1d1d1; /* 23 reads, 18 files */
-    --colorNeutralStroke1Hover: #c7c7c7; /* 12 reads, 10 files */
-    --colorNeutralStroke1Pressed: #b3b3b3; /* 14 reads, 10 files */
-    --colorNeutralStroke1Selected: #bdbdbd; /* 3 reads, 3 files */
-    --colorNeutralStroke2: #e0e0e0; /* 7 reads, 4 files */
-    --colorNeutralStroke3: #f0f0f0; /* 1 read, 1 file */
-    --colorNeutralStroke4: #ebebeb; /* 0 reads, 0 files */
-    --colorNeutralStroke4Hover: #e0e0e0; /* 0 reads, 0 files */
-    --colorNeutralStroke4Pressed: #d6d6d6; /* 0 reads, 0 files */
-    --colorNeutralStroke4Selected: #ebebeb; /* 0 reads, 0 files */
-    --colorNeutralStrokeAccessible: #616161; /* 13 reads, 11 files */
-    --colorNeutralStrokeAccessibleHover: #575757; /* 13 reads, 9 files */
-    --colorNeutralStrokeAccessiblePressed: #4d4d4d; /* 15 reads, 10 files */
-    --colorNeutralStrokeAccessibleSelected: #0f6cbd; /* 0 reads, 0 files */
-    --colorNeutralStrokeAlpha: rgba(0, 0, 0, 0.05); /* 0 reads, 0 files */
-    --colorNeutralStrokeAlpha2: rgba(255, 255, 255, 0.2); /* 1 read, 1 file */
-    --colorNeutralStrokeDisabled2: #ebebeb; /* 0 reads, 0 files */
-    --colorNeutralStrokeInvertedDisabled: rgba(255, 255, 255, 0.4); /* 0 reads, 0 files */
-    --colorNeutralStrokeOnBrand: #ffffff; /* 2 reads, 2 files */
-    --colorNeutralStrokeOnBrand2: #ffffff; /* 2 reads, 2 files */
-    --colorNeutralStrokeOnBrand2Hover: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralStrokeOnBrand2Pressed: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralStrokeOnBrand2Selected: #ffffff; /* 0 reads, 0 files */
-    --colorNeutralStrokeSubtle: #e0e0e0; /* 0 reads, 0 files */
-    --colorTransparentStroke: transparent; /* 38 reads, 27 files */
-    --colorTransparentStrokeDisabled: transparent; /* 5 reads, 5 files */
-    --colorTransparentStrokeInteractive: transparent; /* 7 reads, 5 files */
+    --colorNeutralStrokeDisabled: oklch(90.67% 0 0); /* 22 reads, 18 files */
+    --colorNeutralStroke1: oklch(86.069% 0 0); /* 23 reads, 18 files */
+    --colorNeutralStroke1Hover: oklch(82.968% 0 0); /* 12 reads, 10 files */
+    --colorNeutralStroke1Pressed: oklch(76.676% 0 0); /* 14 reads, 10 files */
+    --colorNeutralStroke1Selected: oklch(79.837% 0 0); /* 3 reads, 3 files */
+    --colorNeutralStroke2: oklch(90.67% 0 0); /* 7 reads, 4 files */
+    --colorNeutralStroke3: oklch(95.514% 0 0); /* 1 read, 1 file */
+    --colorNeutralStroke4: oklch(94.007% 0 0); /* 0 reads, 0 files */
+    --colorNeutralStroke4Hover: oklch(90.67% 0 0); /* 0 reads, 0 files */
+    --colorNeutralStroke4Pressed: oklch(87.61% 0 0); /* 0 reads, 0 files */
+    --colorNeutralStroke4Selected: var(--colorNeutralStroke4); /* 0 reads, 0 files */
+    --colorNeutralStrokeAccessible: oklch(49.261% 0 0); /* 13 reads, 11 files */
+    --colorNeutralStrokeAccessibleHover: oklch(45.678% 0 0); /* 13 reads, 9 files */
+    --colorNeutralStrokeAccessiblePressed: oklch(42.024% 0 0); /* 15 reads, 10 files */
+    --colorNeutralStrokeAccessibleSelected: var(--colorBrandRamp80); /* 0 reads, 0 files */
+    --colorNeutralStrokeAlpha: oklch(0% 0 0 / 0.05); /* 0 reads, 0 files */
+    --colorNeutralStrokeAlpha2: oklch(100% 0 0 / 0.2); /* 1 read, 1 file */
+    --colorNeutralStrokeDisabled2: oklch(94.007% 0 0); /* 0 reads, 0 files */
+    --colorNeutralStrokeInvertedDisabled: oklch(100% 0 0 / 0.4); /* 0 reads, 0 files */
+    --colorNeutralStrokeOnBrand: oklch(100% 0 0); /* 2 reads, 2 files */
+    --colorNeutralStrokeOnBrand2: oklch(100% 0 0); /* 2 reads, 2 files */
+    --colorNeutralStrokeOnBrand2Hover: var(--colorNeutralStrokeOnBrand2); /* 0 reads, 0 files */
+    --colorNeutralStrokeOnBrand2Pressed: var(--colorNeutralStrokeOnBrand2); /* 0 reads, 0 files */
+    --colorNeutralStrokeOnBrand2Selected: var(--colorNeutralStrokeOnBrand2); /* 0 reads, 0 files */
+    --colorNeutralStrokeSubtle: oklch(90.67% 0 0); /* 0 reads, 0 files */
+    --colorTransparentStroke: oklch(0% 0 0 / 0); /* 38 reads, 27 files */
+    --colorTransparentStrokeDisabled: var(--colorTransparentStroke); /* 5 reads, 5 files */
+    --colorTransparentStrokeInteractive: var(--colorTransparentStroke); /* 7 reads, 5 files */
+    /* New shared brand ramp. Light and dark select fixed steps for each role. */
+
+    --colorBrandRamp10: oklch(19.727% 0.03513 243.31);
+    --colorBrandRamp20: oklch(24.78% 0.05148 245.6);
+    --colorBrandRamp30: oklch(29.195% 0.0649 246.42);
+    --colorBrandRamp40: oklch(34.125% 0.07827 246.07);
+    --colorBrandRamp50: oklch(38.832% 0.09606 248.43);
+    --colorBrandRamp60: oklch(43.643% 0.11229 249.12);
+    --colorBrandRamp70: oklch(47.636% 0.13103 251.42);
+    --colorBrandRamp80: oklch(52.63% 0.14931 251.63);
+    --colorBrandRamp90: oklch(61.098% 0.15813 251.19);
+    --colorBrandRamp100: oklch(68.627% 0.1534 251.07);
+    --colorBrandRamp110: oklch(72.499% 0.13095 250.37);
+    --colorBrandRamp120: oklch(76.169% 0.11363 249.52);
+    --colorBrandRamp130: oklch(81.166% 0.08968 250.95);
+    --colorBrandRamp140: oklch(86.344% 0.06195 250.03);
+    --colorBrandRamp150: oklch(91.014% 0.0376 249.48);
+    --colorBrandRamp160: oklch(96.074% 0.01481 251.16);
 
     /* Brand: text and icons */
     /* Foreground1 has no Hover or Pressed token; Foreground2 and CompoundBrandForeground1 have both. */
-    --colorBrandForeground1: #0f6cbd; /* 6 reads, 6 files */
-    --colorBrandForeground2: #115ea3; /* 7 reads, 6 files */
-    --colorBrandForeground2Hover: #0f548c; /* 1 read, 1 file */
-    --colorBrandForeground2Pressed: #0a2e4a; /* 1 read, 1 file */
-    --colorBrandForegroundInverted: #479ef5; /* 4 reads, 2 files */
-    --colorBrandForegroundInvertedHover: #62abf5; /* 0 reads, 0 files */
-    --colorBrandForegroundInvertedPressed: #479ef5; /* 0 reads, 0 files */
-    --colorBrandForegroundOnLight: #0f6cbd; /* 0 reads, 0 files */
-    --colorBrandForegroundOnLightHover: #115ea3; /* 3 reads, 1 file */
-    --colorBrandForegroundOnLightPressed: #0e4775; /* 3 reads, 1 file */
-    --colorBrandForegroundOnLightSelected: #0f548c; /* 0 reads, 0 files */
-    --colorCompoundBrandForeground1: #0f6cbd; /* 6 reads, 6 files */
-    --colorCompoundBrandForeground1Hover: #115ea3; /* 9 reads, 9 files */
-    --colorCompoundBrandForeground1Pressed: #0f548c; /* 10 reads, 9 files */
+    --colorBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
+    --colorBrandForeground2: var(--colorBrandRamp70); /* 7 reads, 6 files */
+    --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 1 read, 1 file */
+    --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 1 read, 1 file */
+    --colorBrandForegroundInverted: var(--colorBrandRamp100); /* 4 reads, 2 files */
+    --colorBrandForegroundInvertedHover: var(--colorBrandRamp110); /* 0 reads, 0 files */
+    --colorBrandForegroundInvertedPressed: var(--colorBrandRamp100); /* 0 reads, 0 files */
+    --colorBrandForegroundOnLight: var(--colorBrandRamp80); /* 0 reads, 0 files */
+    --colorBrandForegroundOnLightHover: var(--colorBrandRamp70); /* 3 reads, 1 file */
+    --colorBrandForegroundOnLightPressed: var(--colorBrandRamp50); /* 3 reads, 1 file */
+    --colorBrandForegroundOnLightSelected: var(--colorBrandRamp60); /* 0 reads, 0 files */
+    --colorCompoundBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
+    --colorCompoundBrandForeground1Hover: var(--colorBrandRamp70); /* 9 reads, 9 files */
+    --colorCompoundBrandForeground1Pressed: var(--colorBrandRamp60); /* 10 reads, 9 files */
 
     /* Brand: surfaces */
     /* The first background is unnumbered. Background2 has Hover and Pressed but no Selected. */
-    --colorBrandBackground: #0f6cbd; /* 14 reads, 10 files */
-    --colorBrandBackgroundHover: #115ea3; /* 8 reads, 6 files */
-    --colorBrandBackgroundPressed: #0c3b5e; /* 8 reads, 6 files */
-    --colorBrandBackgroundSelected: #0f548c; /* 1 read, 1 file */
-    --colorBrandBackground2: #ebf3fc; /* 6 reads, 6 files */
-    --colorBrandBackground2Hover: #cfe4fa; /* 3 reads, 3 files */
-    --colorBrandBackground2Pressed: #96c6fa; /* 3 reads, 3 files */
-    --colorBrandBackgroundStatic: #0f6cbd; /* 1 read, 1 file */
-    --colorBrandBackground3Static: #0f548c; /* 0 reads, 0 files */
-    --colorBrandBackground4Static: #0c3b5e; /* 0 reads, 0 files */
-    --colorBrandBackgroundInverted: #ffffff; /* 0 reads, 0 files */
-    --colorBrandBackgroundInvertedHover: #ebf3fc; /* 6 reads, 1 file */
-    --colorBrandBackgroundInvertedPressed: #b4d6fa; /* 7 reads, 1 file */
-    --colorBrandBackgroundInvertedSelected: #cfe4fa; /* 3 reads, 1 file */
-    --colorCompoundBrandBackground: #0f6cbd; /* 8 reads, 6 files */
-    --colorCompoundBrandBackgroundHover: #115ea3; /* 7 reads, 5 files */
-    --colorCompoundBrandBackgroundPressed: #0f548c; /* 9 reads, 6 files */
+    --colorBrandBackground: var(--colorBrandRamp80); /* 14 reads, 10 files */
+    --colorBrandBackgroundHover: var(--colorBrandRamp70); /* 8 reads, 6 files */
+    --colorBrandBackgroundPressed: var(--colorBrandRamp40); /* 8 reads, 6 files */
+    --colorBrandBackgroundSelected: var(--colorBrandRamp60); /* 1 read, 1 file */
+    --colorBrandBackground2: var(--colorBrandRamp160); /* 6 reads, 6 files */
+    --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 3 reads, 3 files */
+    --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 3 reads, 3 files */
+    --colorBrandBackgroundStatic: var(--colorBrandRamp80); /* 1 read, 1 file */
+    --colorBrandBackground3Static: var(--colorBrandRamp60); /* 0 reads, 0 files */
+    --colorBrandBackground4Static: var(--colorBrandRamp40); /* 0 reads, 0 files */
+    --colorBrandBackgroundInverted: oklch(100% 0 0); /* 0 reads, 0 files */
+    --colorBrandBackgroundInvertedHover: var(--colorBrandRamp160); /* 6 reads, 1 file */
+    --colorBrandBackgroundInvertedPressed: var(--colorBrandRamp140); /* 7 reads, 1 file */
+    --colorBrandBackgroundInvertedSelected: var(--colorBrandRamp150); /* 3 reads, 1 file */
+    --colorCompoundBrandBackground: var(--colorBrandRamp80); /* 8 reads, 6 files */
+    --colorCompoundBrandBackgroundHover: var(--colorBrandRamp70); /* 7 reads, 5 files */
+    --colorCompoundBrandBackgroundPressed: var(--colorBrandRamp60); /* 9 reads, 6 files */
 
     /* Brand: borders */
     /* Stroke2Contrast matches Stroke2 in both modes. Its only direct reader
        is Spinner, where it colors the track via background-color. */
-    --colorBrandStroke1: #0f6cbd; /* 11 reads, 9 files */
-    --colorBrandStroke2: #b4d6fa; /* 2 reads, 2 files */
-    --colorBrandStroke2Hover: #77b7f7; /* 1 read, 1 file */
-    --colorBrandStroke2Pressed: #0f6cbd; /* 2 reads, 1 file */
-    --colorBrandStroke2Contrast: #b4d6fa; /* 1 read, 1 file */
-    --colorCompoundBrandStroke: #0f6cbd; /* 8 reads, 7 files */
-    --colorCompoundBrandStrokeHover: #115ea3; /* 8 reads, 7 files */
-    --colorCompoundBrandStrokePressed: #0f548c; /* 13 reads, 8 files */
+    --colorBrandStroke1: var(--colorBrandRamp80); /* 11 reads, 9 files */
+    --colorBrandStroke2: var(--colorBrandRamp140); /* 2 reads, 2 files */
+    --colorBrandStroke2Hover: var(--colorBrandRamp120); /* 1 read, 1 file */
+    --colorBrandStroke2Pressed: var(--colorBrandRamp80); /* 2 reads, 1 file */
+    --colorBrandStroke2Contrast: var(--colorBrandStroke2); /* 1 read, 1 file */
+    --colorCompoundBrandStroke: var(--colorBrandRamp80); /* 8 reads, 7 files */
+    --colorCompoundBrandStrokeHover: var(--colorBrandRamp70); /* 8 reads, 7 files */
+    --colorCompoundBrandStrokePressed: var(--colorBrandRamp60); /* 13 reads, 8 files */
 
     /* Overlays and browser chrome */
-    --colorBackgroundOverlay: rgba(0, 0, 0, 0.4); /* 3 reads, 3 files */
-    --colorScrollbarOverlay: rgba(0, 0, 0, 0.5); /* 0 reads, 0 files */
+    --colorBackgroundOverlay: oklch(0% 0 0 / 0.4); /* 3 reads, 3 files */
+    --colorScrollbarOverlay: oklch(0% 0 0 / 0.5); /* 0 reads, 0 files */
 
     /* Loading: stencil */
     /* Stencil1/2 hide the roles: Skeleton uses them for the base and sweep highlight. */
-    --colorNeutralStencil1: #e6e6e6; /* 6 reads, 1 file */
-    --colorNeutralStencil1Alpha: rgba(0, 0, 0, 0.1); /* 4 reads, 1 file */
-    --colorNeutralStencil2: #fafafa; /* 2 reads, 1 file */
-    --colorNeutralStencil2Alpha: rgba(0, 0, 0, 0.05); /* 0 reads, 0 files */
+    --colorNeutralStencil1: oklch(92.494% 0 0); /* 6 reads, 1 file */
+    --colorNeutralStencil1Alpha: oklch(0% 0 0 / 0.1); /* 4 reads, 1 file */
+    --colorNeutralStencil2: oklch(98.51% 0 0); /* 2 reads, 1 file */
+    --colorNeutralStencil2Alpha: oklch(0% 0 0 / 0.05); /* 0 reads, 0 files */
 
     /* Feedback: semantic status roles */
     /* Only Danger has Background3 Hover and Pressed variants. Palette hues are a separate set of colors. */
-    --colorStatusSuccessBackground1: #f1faf1; /* 1 read, 1 file */
-    --colorStatusSuccessBackground2: #9fd89f; /* 0 reads, 0 files */
-    --colorStatusSuccessBackground3: #107c10; /* 0 reads, 0 files */
-    --colorStatusSuccessForeground1: #0e700e; /* 2 reads, 2 files */
-    --colorStatusSuccessForeground2: #094509; /* 0 reads, 0 files */
-    --colorStatusSuccessForeground3: #107c10; /* 0 reads, 0 files */
-    --colorStatusSuccessForegroundInverted: #54b054; /* 1 read, 1 file */
-    --colorStatusSuccessBorder1: #9fd89f; /* 1 read, 1 file */
-    --colorStatusSuccessBorder2: #107c10; /* 0 reads, 0 files */
-    --colorStatusSuccessBorderActive: #107c10; /* 0 reads, 0 files */
-    --colorStatusWarningBackground1: #fff9f5; /* 1 read, 1 file */
-    --colorStatusWarningBackground2: #fdcfb4; /* 0 reads, 0 files */
-    --colorStatusWarningBackground3: #f7630c; /* 0 reads, 0 files */
-    --colorStatusWarningForeground1: #bc4b09; /* 1 read, 1 file */
-    --colorStatusWarningForeground2: #8a3707; /* 0 reads, 0 files */
-    --colorStatusWarningForeground3: #bc4b09; /* 1 read, 1 file */
-    --colorStatusWarningForegroundInverted: #faa06b; /* 1 read, 1 file */
-    --colorStatusWarningBorder1: #fdcfb4; /* 1 read, 1 file */
-    --colorStatusWarningBorder2: #bc4b09; /* 0 reads, 0 files */
-    --colorStatusWarningBorderActive: #f7630c; /* 0 reads, 0 files */
-    --colorStatusDangerBackground1: #fdf3f4; /* 1 read, 1 file */
-    --colorStatusDangerBackground2: #eeacb2; /* 0 reads, 0 files */
-    --colorStatusDangerBackground3: #c50f1f; /* 0 reads, 0 files */
-    --colorStatusDangerBackground3Hover: #b10e1c; /* 0 reads, 0 files */
-    --colorStatusDangerBackground3Pressed: #960b18; /* 0 reads, 0 files */
-    --colorStatusDangerForeground1: #b10e1c; /* 2 reads, 2 files */
-    --colorStatusDangerForeground2: #6e0811; /* 0 reads, 0 files */
-    --colorStatusDangerForeground3: #c50f1f; /* 0 reads, 0 files */
-    --colorStatusDangerForegroundInverted: #dc626d; /* 1 read, 1 file */
-    --colorStatusDangerBorder1: #eeacb2; /* 1 read, 1 file */
-    --colorStatusDangerBorder2: #c50f1f; /* 0 reads, 0 files */
-    --colorStatusDangerBorderActive: #c50f1f; /* 0 reads, 0 files */
+    --colorStatusSuccessBackground1: oklch(97.589% 0.01517 145.46); /* 1 read, 1 file */
+    --colorStatusSuccessBackground2: oklch(82.824% 0.09815 144.63); /* 0 reads, 0 files */
+    --colorStatusSuccessBackground3: oklch(51.035% 0.1654 142.67); /* 0 reads, 0 files */
+    --colorStatusSuccessForeground1: oklch(47.465% 0.15342 142.68); /* 2 reads, 2 files */
+    --colorStatusSuccessForeground2: oklch(34.105% 0.10638 142.8); /* 0 reads, 0 files */
+    --colorStatusSuccessForeground3: var(--colorStatusSuccessBackground3); /* 0 reads, 0 files */
+    --colorStatusSuccessForegroundInverted: oklch(67.935% 0.15637 143.61); /* 1 read, 1 file */
+    --colorStatusSuccessBorder1: var(--colorStatusSuccessBackground2); /* 1 read, 1 file */
+    --colorStatusSuccessBorder2: var(--colorStatusSuccessForeground3); /* 0 reads, 0 files */
+    --colorStatusSuccessBorderActive: var(--colorStatusSuccessBackground3); /* 0 reads, 0 files */
+    --colorStatusWarningBackground1: oklch(98.563% 0.00835 56.32); /* 1 read, 1 file */
+    --colorStatusWarningBackground2: oklch(88.75% 0.06351 52.03); /* 0 reads, 0 files */
+    --colorStatusWarningBackground3: oklch(68.002% 0.19809 42.96); /* 0 reads, 0 files */
+    --colorStatusWarningForeground1: oklch(55.615% 0.15982 43.37); /* 1 read, 1 file */
+    --colorStatusWarningForeground2: oklch(44.609% 0.12509 44.07); /* 0 reads, 0 files */
+    --colorStatusWarningForeground3: var(--colorStatusWarningForeground1); /* 1 read, 1 file */
+    --colorStatusWarningForegroundInverted: oklch(78.546% 0.12745 50.54); /* 1 read, 1 file */
+    --colorStatusWarningBorder1: var(--colorStatusWarningBackground2); /* 1 read, 1 file */
+    --colorStatusWarningBorder2: var(--colorStatusWarningForeground3); /* 0 reads, 0 files */
+    --colorStatusWarningBorderActive: var(--colorStatusWarningBackground3); /* 0 reads, 0 files */
+    --colorStatusDangerBackground1: oklch(97.221% 0.01083 10.33); /* 1 read, 1 file */
+    --colorStatusDangerBackground2: oklch(80.798% 0.07791 12.91); /* 0 reads, 0 files */
+    --colorStatusDangerBackground3: oklch(52.271% 0.20633 25.85); /* 0 reads, 0 files */
+    --colorStatusDangerBackground3Hover: oklch(48.341% 0.18982 25.69); /* 0 reads, 0 files */
+    --colorStatusDangerBackground3Pressed: oklch(42.849% 0.1675 25.21); /* 0 reads, 0 files */
+    --colorStatusDangerForeground1: oklch(48.341% 0.18982 25.69); /* 2 reads, 2 files */
+    --colorStatusDangerForeground2: oklch(34.425% 0.13236 24.72); /* 0 reads, 0 files */
+    --colorStatusDangerForeground3: var(--colorStatusDangerBackground3); /* 0 reads, 0 files */
+    --colorStatusDangerForegroundInverted: oklch(64.927% 0.15297 16.87); /* 1 read, 1 file */
+    --colorStatusDangerBorder1: var(--colorStatusDangerBackground2); /* 1 read, 1 file */
+    --colorStatusDangerBorder2: var(--colorStatusDangerForeground3); /* 0 reads, 0 files */
+    --colorStatusDangerBorderActive: var(--colorStatusDangerBackground3); /* 0 reads, 0 files */
 
     /* Palette: hues with status roles */
-    --colorPaletteBerryBackground1: #fdf5fc; /* 0 reads, 0 files */
-    --colorPaletteBerryBackground2: #edbbe7; /* 0 reads, 0 files */
-    --colorPaletteBerryBackground3: #c239b3; /* 0 reads, 0 files */
-    --colorPaletteBerryForeground1: #af33a1; /* 0 reads, 0 files */
-    --colorPaletteBerryForeground2: #6d2064; /* 0 reads, 0 files */
-    --colorPaletteBerryForeground3: #c239b3; /* 2 reads, 1 file */
-    --colorPaletteBerryBorder1: #edbbe7; /* 0 reads, 0 files */
-    --colorPaletteBerryBorder2: #c239b3; /* 0 reads, 0 files */
-    --colorPaletteBerryBorderActive: #c239b3; /* 0 reads, 0 files */
-    --colorPaletteDarkOrangeBackground1: #fdf6f3; /* 1 read, 1 file */
-    --colorPaletteDarkOrangeBackground2: #f4bfab; /* 0 reads, 0 files */
-    --colorPaletteDarkOrangeBackground3: #da3b01; /* 2 reads, 2 files */
-    --colorPaletteDarkOrangeForeground1: #c43501; /* 2 reads, 2 files */
-    --colorPaletteDarkOrangeForeground2: #7a2101; /* 0 reads, 0 files */
-    --colorPaletteDarkOrangeForeground3: #da3b01; /* 1 read, 1 file */
-    --colorPaletteDarkOrangeBorder1: #f4bfab; /* 1 read, 1 file */
-    --colorPaletteDarkOrangeBorder2: #da3b01; /* 0 reads, 0 files */
-    --colorPaletteDarkOrangeBorderActive: #da3b01; /* 0 reads, 0 files */
-    --colorPaletteGreenBackground1: #f1faf1; /* 1 read, 1 file */
-    --colorPaletteGreenBackground2: #9fd89f; /* 0 reads, 0 files */
-    --colorPaletteGreenBackground3: #107c10; /* 2 reads, 2 files */
-    --colorPaletteGreenForeground1: #0e700e; /* 2 reads, 2 files */
-    --colorPaletteGreenForeground2: #094509; /* 0 reads, 0 files */
-    --colorPaletteGreenForeground3: #107c10; /* 1 read, 1 file */
-    --colorPaletteGreenForegroundInverted: #359b35; /* 0 reads, 0 files */
-    --colorPaletteGreenBorder1: #9fd89f; /* 1 read, 1 file */
-    --colorPaletteGreenBorder2: #107c10; /* 1 read, 1 file */
-    --colorPaletteGreenBorderActive: #107c10; /* 0 reads, 0 files */
-    --colorPaletteLightGreenBackground1: #f2fbf2; /* 0 reads, 0 files */
-    --colorPaletteLightGreenBackground2: #a7e3a5; /* 0 reads, 0 files */
-    --colorPaletteLightGreenBackground3: #13a10e; /* 0 reads, 0 files */
-    --colorPaletteLightGreenForeground1: #11910d; /* 0 reads, 0 files */
-    --colorPaletteLightGreenForeground2: #0b5a08; /* 0 reads, 0 files */
-    --colorPaletteLightGreenForeground3: #13a10e; /* 2 reads, 1 file */
-    --colorPaletteLightGreenBorder1: #a7e3a5; /* 0 reads, 0 files */
-    --colorPaletteLightGreenBorder2: #13a10e; /* 0 reads, 0 files */
-    --colorPaletteLightGreenBorderActive: #13a10e; /* 0 reads, 0 files */
-    --colorPaletteMarigoldBackground1: #fefbf4; /* 0 reads, 0 files */
-    --colorPaletteMarigoldBackground2: #f9e2ae; /* 2 reads, 2 files */
-    --colorPaletteMarigoldBackground3: #eaa300; /* 1 read, 1 file */
-    --colorPaletteMarigoldForeground1: #d39300; /* 0 reads, 0 files */
-    --colorPaletteMarigoldForeground2: #835b00; /* 1 read, 1 file */
-    --colorPaletteMarigoldForeground3: #eaa300; /* 0 reads, 0 files */
-    --colorPaletteMarigoldBorder1: #f9e2ae; /* 0 reads, 0 files */
-    --colorPaletteMarigoldBorder2: #eaa300; /* 0 reads, 0 files */
-    --colorPaletteMarigoldBorderActive: #eaa300; /* 2 reads, 2 files */
-    --colorPaletteRedBackground1: #fdf6f6; /* 1 read, 1 file */
-    --colorPaletteRedBackground2: #f1bbbc; /* 1 read, 1 file */
-    --colorPaletteRedBackground3: #d13438; /* 4 reads, 3 files */
-    --colorPaletteRedForeground1: #bc2f32; /* 4 reads, 3 files */
-    --colorPaletteRedForeground2: #751d1f; /* 1 read, 1 file */
-    --colorPaletteRedForeground3: #d13438; /* 2 reads, 2 files */
-    --colorPaletteRedForegroundInverted: #dc5e62; /* 0 reads, 0 files */
-    --colorPaletteRedBorder1: #f1bbbc; /* 1 read, 1 file */
-    --colorPaletteRedBorder2: #d13438; /* 11 reads, 8 files */
-    --colorPaletteRedBorderActive: #d13438; /* 1 read, 1 file */
-    --colorPaletteYellowBackground1: #fffef5; /* 1 read, 1 file */
-    --colorPaletteYellowBackground2: #fef7b2; /* 0 reads, 0 files */
-    --colorPaletteYellowBackground3: #fde300; /* 1 read, 1 file */
-    --colorPaletteYellowForeground1: #817400; /* 1 read, 1 file */
-    --colorPaletteYellowForeground2: #817400; /* 1 read, 1 file */
-    --colorPaletteYellowForeground3: #fde300; /* 0 reads, 0 files */
-    --colorPaletteYellowForegroundInverted: #fef7b2; /* 0 reads, 0 files */
-    --colorPaletteYellowBorder1: #fef7b2; /* 1 read, 1 file */
-    --colorPaletteYellowBorder2: #fde300; /* 0 reads, 0 files */
-    --colorPaletteYellowBorderActive: #fde300; /* 0 reads, 0 files */
+    --colorPaletteBerryBackground1: oklch(97.831% 0.01251 329.56); /* 0 reads, 0 files */
+    --colorPaletteBerryBackground2: oklch(84.996% 0.08111 330.31); /* 0 reads, 0 files */
+    --colorPaletteBerryBackground3: oklch(58.946% 0.21636 332.77); /* 0 reads, 0 files */
+    --colorPaletteBerryForeground1: oklch(54.622% 0.19956 332.91); /* 0 reads, 0 files */
+    --colorPaletteBerryForeground2: oklch(39.128% 0.13668 332.89); /* 0 reads, 0 files */
+    --colorPaletteBerryForeground3: var(--colorPaletteBerryBackground3); /* 2 reads, 1 file */
+    --colorPaletteBerryBorder1: var(--colorPaletteBerryBackground2); /* 0 reads, 0 files */
+    --colorPaletteBerryBorder2: var(--colorPaletteBerryForeground3); /* 0 reads, 0 files */
+    --colorPaletteBerryBorderActive: var(--colorPaletteBerryBackground3); /* 0 reads, 0 files */
+    --colorPaletteDarkOrangeBackground1: oklch(97.772% 0.00853 44.89); /* 1 read, 1 file */
+    --colorPaletteDarkOrangeBackground2: oklch(84.691% 0.06723 41.65); /* 0 reads, 0 files */
+    --colorPaletteDarkOrangeBackground3: oklch(58.784% 0.20264 35.63); /* 2 reads, 2 files */
+    --colorPaletteDarkOrangeForeground1: oklch(54.37% 0.18641 35.84); /* 2 reads, 2 files */
+    --colorPaletteDarkOrangeForeground2: oklch(38.812% 0.12851 37.14); /* 0 reads, 0 files */
+    --colorPaletteDarkOrangeForeground3: var(--colorPaletteDarkOrangeBackground3); /* 1 read, 1 file */
+    --colorPaletteDarkOrangeBorder1: var(--colorPaletteDarkOrangeBackground2); /* 1 read, 1 file */
+    --colorPaletteDarkOrangeBorder2: var(--colorPaletteDarkOrangeForeground3); /* 0 reads, 0 files */
+    --colorPaletteDarkOrangeBorderActive: var(--colorPaletteDarkOrangeBackground3); /* 0 reads, 0 files */
+    --colorPaletteGreenBackground1: oklch(97.589% 0.01517 145.46); /* 1 read, 1 file */
+    --colorPaletteGreenBackground2: oklch(82.824% 0.09815 144.63); /* 0 reads, 0 files */
+    --colorPaletteGreenBackground3: oklch(51.035% 0.1654 142.67); /* 2 reads, 2 files */
+    --colorPaletteGreenForeground1: oklch(47.465% 0.15342 142.68); /* 2 reads, 2 files */
+    --colorPaletteGreenForeground2: oklch(34.105% 0.10638 142.8); /* 0 reads, 0 files */
+    --colorPaletteGreenForeground3: var(--colorPaletteGreenBackground3); /* 1 read, 1 file */
+    --colorPaletteGreenForegroundInverted: oklch(60.886% 0.1686 143.16); /* 0 reads, 0 files */
+    --colorPaletteGreenBorder1: var(--colorPaletteGreenBackground2); /* 1 read, 1 file */
+    --colorPaletteGreenBorder2: var(--colorPaletteGreenForeground3); /* 1 read, 1 file */
+    --colorPaletteGreenBorderActive: var(--colorPaletteGreenBackground3); /* 0 reads, 0 files */
+    --colorPaletteLightGreenBackground1: oklch(97.888% 0.01516 145.46); /* 0 reads, 0 files */
+    --colorPaletteLightGreenBackground2: oklch(85.913% 0.10443 143.82); /* 0 reads, 0 files */
+    --colorPaletteLightGreenBackground3: oklch(61.615% 0.20398 142.4); /* 0 reads, 0 files */
+    --colorPaletteLightGreenForeground1: oklch(57.083% 0.18835 142.43); /* 0 reads, 0 files */
+    --colorPaletteLightGreenForeground2: oklch(40.736% 0.13169 142.38); /* 0 reads, 0 files */
+    --colorPaletteLightGreenForeground3: var(--colorPaletteLightGreenBackground3); /* 2 reads, 1 file */
+    --colorPaletteLightGreenBorder1: var(--colorPaletteLightGreenBackground2); /* 0 reads, 0 files */
+    --colorPaletteLightGreenBorder2: var(--colorPaletteLightGreenForeground3); /* 0 reads, 0 files */
+    --colorPaletteLightGreenBorderActive: var(--colorPaletteLightGreenBackground3); /* 0 reads, 0 files */
+    --colorPaletteMarigoldBackground1: oklch(98.847% 0.00977 87.47); /* 0 reads, 0 files */
+    --colorPaletteMarigoldBackground2: oklch(91.91% 0.07155 86.9); /* 2 reads, 2 files */
+    --colorPaletteMarigoldBackground3: oklch(76.468% 0.15973 77.42); /* 1 read, 1 file */
+    --colorPaletteMarigoldForeground1: oklch(70.82% 0.14779 77.68); /* 0 reads, 0 files */
+    --colorPaletteMarigoldForeground2: oklch(50.093% 0.10411 78.88); /* 1 read, 1 file */
+    --colorPaletteMarigoldForeground3: var(--colorPaletteMarigoldBackground3); /* 0 reads, 0 files */
+    --colorPaletteMarigoldBorder1: var(--colorPaletteMarigoldBackground2); /* 0 reads, 0 files */
+    --colorPaletteMarigoldBorder2: var(--colorPaletteMarigoldForeground3); /* 0 reads, 0 files */
+    --colorPaletteMarigoldBorderActive: var(--colorPaletteMarigoldBackground3); /* 2 reads, 2 files */
+    --colorPaletteRedBackground1: oklch(97.855% 0.0075 17.28); /* 1 read, 1 file */
+    --colorPaletteRedBackground2: oklch(84.08% 0.06249 17.24); /* 1 read, 1 file */
+    --colorPaletteRedBackground3: oklch(56.967% 0.19344 24.68); /* 4 reads, 3 files */
+    --colorPaletteRedForeground1: oklch(52.75% 0.17764 24.76); /* 4 reads, 3 files */
+    --colorPaletteRedForeground2: oklch(37.716% 0.1219 24.09); /* 1 read, 1 file */
+    --colorPaletteRedForeground3: var(--colorPaletteRedBackground3); /* 2 reads, 2 files */
+    --colorPaletteRedForegroundInverted: oklch(64.149% 0.15829 20.76); /* 0 reads, 0 files */
+    --colorPaletteRedBorder1: var(--colorPaletteRedBackground2); /* 1 read, 1 file */
+    --colorPaletteRedBorder2: var(--colorPaletteRedForeground3); /* 11 reads, 8 files */
+    --colorPaletteRedBorderActive: var(--colorPaletteRedBackground3); /* 1 read, 1 file */
+    --colorPaletteYellowBackground1: oklch(99.534% 0.01186 101.47); /* 1 read, 1 file */
+    --colorPaletteYellowBackground2: oklch(96.561% 0.0875 103); /* 0 reads, 0 files */
+    --colorPaletteYellowBackground3: oklch(90.891% 0.18958 100.95); /* 1 read, 1 file */
+    --colorPaletteYellowForeground1: var(--colorPaletteYellowForeground2); /* 1 read, 1 file */
+    --colorPaletteYellowForeground2: oklch(55.371% 0.11577 101.61); /* 1 read, 1 file */
+    --colorPaletteYellowForeground3: var(--colorPaletteYellowBackground3); /* 0 reads, 0 files */
+    --colorPaletteYellowForegroundInverted: var(--colorPaletteYellowBackground2); /* 0 reads, 0 files */
+    --colorPaletteYellowBorder1: var(--colorPaletteYellowBackground2); /* 1 read, 1 file */
+    --colorPaletteYellowBorder2: var(--colorPaletteYellowForeground3); /* 0 reads, 0 files */
+    --colorPaletteYellowBorderActive: var(--colorPaletteYellowBackground3); /* 0 reads, 0 files */
 
     /* Palette: persona and shared hues */
     /* Each of these tokens is read once by Avatar. One read here still represents a named color option. */
     /* BorderActive supplies the Avatar activity ring, not a CSS :active color. */
-    --colorPaletteAnchorBackground2: #bcc3c7; /* 1 read, 1 file */
-    --colorPaletteAnchorForeground2: #202427; /* 1 read, 1 file */
-    --colorPaletteAnchorBorderActive: #394146; /* 1 read, 1 file */
-    --colorPaletteBeigeBackground2: #d7d4d4; /* 1 read, 1 file */
-    --colorPaletteBeigeForeground2: #444241; /* 1 read, 1 file */
-    --colorPaletteBeigeBorderActive: #7a7574; /* 1 read, 1 file */
-    --colorPaletteBlueBackground2: #a9d3f2; /* 1 read, 1 file */
-    --colorPaletteBlueForeground2: #004377; /* 1 read, 1 file */
-    --colorPaletteBlueBorderActive: #0078d4; /* 1 read, 1 file */
-    --colorPaletteBrassBackground2: #e0cea2; /* 1 read, 1 file */
-    --colorPaletteBrassForeground2: #553e06; /* 1 read, 1 file */
-    --colorPaletteBrassBorderActive: #986f0b; /* 1 read, 1 file */
-    --colorPaletteBrownBackground2: #ddc3b0; /* 1 read, 1 file */
-    --colorPaletteBrownForeground2: #50301a; /* 1 read, 1 file */
-    --colorPaletteBrownBorderActive: #8e562e; /* 1 read, 1 file */
-    --colorPaletteCornflowerBackground2: #c8d1fa; /* 1 read, 1 file */
-    --colorPaletteCornflowerForeground2: #2c3c85; /* 1 read, 1 file */
-    --colorPaletteCornflowerBorderActive: #4f6bed; /* 1 read, 1 file */
-    --colorPaletteCranberryBackground2: #eeacb2; /* 1 read, 1 file */
-    --colorPaletteCranberryForeground2: #6e0811; /* 1 read, 1 file */
-    --colorPaletteCranberryBorderActive: #c50f1f; /* 1 read, 1 file */
-    --colorPaletteDarkGreenBackground2: #9ad29a; /* 1 read, 1 file */
-    --colorPaletteDarkGreenForeground2: #063b06; /* 1 read, 1 file */
-    --colorPaletteDarkGreenBorderActive: #0b6a0b; /* 1 read, 1 file */
-    --colorPaletteDarkRedBackground2: #d69ca5; /* 1 read, 1 file */
-    --colorPaletteDarkRedForeground2: #420610; /* 1 read, 1 file */
-    --colorPaletteDarkRedBorderActive: #750b1c; /* 1 read, 1 file */
-    --colorPaletteForestBackground2: #bdd99b; /* 1 read, 1 file */
-    --colorPaletteForestForeground2: #294903; /* 1 read, 1 file */
-    --colorPaletteForestBorderActive: #498205; /* 1 read, 1 file */
-    --colorPaletteGoldBackground2: #ecdfa5; /* 1 read, 1 file */
-    --colorPaletteGoldForeground2: #6c5700; /* 1 read, 1 file */
-    --colorPaletteGoldBorderActive: #c19c00; /* 1 read, 1 file */
-    --colorPaletteGrapeBackground2: #d9a7e0; /* 1 read, 1 file */
-    --colorPaletteGrapeForeground2: #4c0d55; /* 1 read, 1 file */
-    --colorPaletteGrapeBorderActive: #881798; /* 1 read, 1 file */
-    --colorPaletteLavenderBackground2: #d2ccf8; /* 1 read, 1 file */
-    --colorPaletteLavenderForeground2: #3f3682; /* 1 read, 1 file */
-    --colorPaletteLavenderBorderActive: #7160e8; /* 1 read, 1 file */
-    --colorPaletteLightTealBackground2: #a6e9ed; /* 1 read, 1 file */
-    --colorPaletteLightTealForeground2: #00666d; /* 1 read, 1 file */
-    --colorPaletteLightTealBorderActive: #00b7c3; /* 1 read, 1 file */
-    --colorPaletteLilacBackground2: #e6bfed; /* 1 read, 1 file */
-    --colorPaletteLilacForeground2: #63276d; /* 1 read, 1 file */
-    --colorPaletteLilacBorderActive: #b146c2; /* 1 read, 1 file */
-    --colorPaletteMagentaBackground2: #eca5d1; /* 1 read, 1 file */
-    --colorPaletteMagentaForeground2: #6b0043; /* 1 read, 1 file */
-    --colorPaletteMagentaBorderActive: #bf0077; /* 1 read, 1 file */
-    --colorPaletteMinkBackground2: #cecccb; /* 1 read, 1 file */
-    --colorPaletteMinkForeground2: #343231; /* 1 read, 1 file */
-    --colorPaletteMinkBorderActive: #5d5a58; /* 1 read, 1 file */
-    --colorPaletteNavyBackground2: #a3b2e8; /* 1 read, 1 file */
-    --colorPaletteNavyForeground2: #001665; /* 1 read, 1 file */
-    --colorPaletteNavyBorderActive: #0027b4; /* 1 read, 1 file */
-    --colorPalettePeachBackground2: #ffddb3; /* 1 read, 1 file */
-    --colorPalettePeachForeground2: #8f4e00; /* 1 read, 1 file */
-    --colorPalettePeachBorderActive: #ff8c00; /* 1 read, 1 file */
-    --colorPalettePinkBackground2: #f7c0e3; /* 1 read, 1 file */
-    --colorPalettePinkForeground2: #80215d; /* 1 read, 1 file */
-    --colorPalettePinkBorderActive: #e43ba6; /* 1 read, 1 file */
-    --colorPalettePlatinumBackground2: #cdd6d8; /* 1 read, 1 file */
-    --colorPalettePlatinumForeground2: #3b4447; /* 1 read, 1 file */
-    --colorPalettePlatinumBorderActive: #69797e; /* 1 read, 1 file */
-    --colorPalettePlumBackground2: #d696c0; /* 1 read, 1 file */
-    --colorPalettePlumForeground2: #43002b; /* 1 read, 1 file */
-    --colorPalettePlumBorderActive: #77004d; /* 1 read, 1 file */
-    --colorPalettePumpkinBackground2: #efc4ad; /* 1 read, 1 file */
-    --colorPalettePumpkinForeground2: #712d09; /* 1 read, 1 file */
-    --colorPalettePumpkinBorderActive: #ca5010; /* 1 read, 1 file */
-    --colorPalettePurpleBackground2: #c6b1de; /* 1 read, 1 file */
-    --colorPalettePurpleForeground2: #341a51; /* 1 read, 1 file */
-    --colorPalettePurpleBorderActive: #5c2e91; /* 1 read, 1 file */
-    --colorPaletteRoyalBlueBackground2: #9abfdc; /* 1 read, 1 file */
-    --colorPaletteRoyalBlueForeground2: #002c4e; /* 1 read, 1 file */
-    --colorPaletteRoyalBlueBorderActive: #004e8c; /* 1 read, 1 file */
-    --colorPaletteSeafoamBackground2: #a8f0cd; /* 1 read, 1 file */
-    --colorPaletteSeafoamForeground2: #00723b; /* 1 read, 1 file */
-    --colorPaletteSeafoamBorderActive: #00cc6a; /* 1 read, 1 file */
-    --colorPaletteSteelBackground2: #94c8d4; /* 1 read, 1 file */
-    --colorPaletteSteelForeground2: #00333f; /* 1 read, 1 file */
-    --colorPaletteSteelBorderActive: #005b70; /* 1 read, 1 file */
-    --colorPaletteTealBackground2: #9bd9db; /* 1 read, 1 file */
-    --colorPaletteTealForeground2: #02494c; /* 1 read, 1 file */
-    --colorPaletteTealBorderActive: #038387; /* 1 read, 1 file */
+    --colorPaletteAnchorBackground2: oklch(81.291% 0.00959 232.4); /* 1 read, 1 file */
+    --colorPaletteAnchorForeground2: oklch(25.75% 0.00813 240.18); /* 1 read, 1 file */
+    --colorPaletteAnchorBorderActive: oklch(36.986% 0.01366 235.22); /* 1 read, 1 file */
+    --colorPaletteBeigeBackground2: oklch(87.231% 0.0033 17.22); /* 1 read, 1 file */
+    --colorPaletteBeigeForeground2: oklch(38.07% 0.00321 48.65); /* 1 read, 1 file */
+    --colorPaletteBeigeBorderActive: oklch(56.654% 0.00637 31.07); /* 1 read, 1 file */
+    --colorPaletteBlueBackground2: oklch(84.733% 0.06199 240.42); /* 1 read, 1 file */
+    --colorPaletteBlueForeground2: oklch(37.689% 0.1064 249.9); /* 1 read, 1 file */
+    --colorPaletteBlueBorderActive: oklch(56.769% 0.16654 251.31); /* 1 read, 1 file */
+    --colorPaletteBrassBackground2: oklch(85.537% 0.06135 88.39); /* 1 read, 1 file */
+    --colorPaletteBrassForeground2: oklch(37.942% 0.07431 83.48); /* 1 read, 1 file */
+    --colorPaletteBrassBorderActive: oklch(56.833% 0.11408 82.07); /* 1 read, 1 file */
+    --colorPaletteBrownBackground2: oklch(83.41% 0.03938 58.34); /* 1 read, 1 file */
+    --colorPaletteBrownForeground2: oklch(34.345% 0.05793 54.04); /* 1 read, 1 file */
+    --colorPaletteBrownBorderActive: oklch(50.858% 0.0923 54.46); /* 1 read, 1 file */
+    --colorPaletteCornflowerBackground2: oklch(86.716% 0.0577 275.41); /* 1 read, 1 file */
+    --colorPaletteCornflowerForeground2: oklch(38.645% 0.12354 270.33); /* 1 read, 1 file */
+    --colorPaletteCornflowerBorderActive: oklch(57.948% 0.19771 269.97); /* 1 read, 1 file */
+    --colorPaletteCranberryBackground2: oklch(80.798% 0.07791 12.91); /* 1 read, 1 file */
+    --colorPaletteCranberryForeground2: oklch(34.425% 0.13236 24.72); /* 1 read, 1 file */
+    --colorPaletteCranberryBorderActive: oklch(52.271% 0.20633 25.85); /* 1 read, 1 file */
+    --colorPaletteDarkGreenBackground2: oklch(81.051% 0.09691 144.62); /* 1 read, 1 file */
+    --colorPaletteDarkGreenForeground2: oklch(30.754% 0.09671 142.77); /* 1 read, 1 file */
+    --colorPaletteDarkGreenBorderActive: oklch(45.617% 0.14854 142.65); /* 1 read, 1 file */
+    --colorPaletteDarkRedBackground2: oklch(75.041% 0.07017 8.59); /* 1 read, 1 file */
+    --colorPaletteDarkRedForeground2: oklch(24.784% 0.08882 18.03); /* 1 read, 1 file */
+    --colorPaletteDarkRedBorderActive: oklch(36.201% 0.13659 20.67); /* 1 read, 1 file */
+    --colorPaletteForestBackground2: oklch(84.93% 0.0879 127.9); /* 1 read, 1 file */
+    --colorPaletteForestForeground2: oklch(36.634% 0.09997 132.5); /* 1 read, 1 file */
+    --colorPaletteForestBorderActive: oklch(54.583% 0.1532 133.44); /* 1 read, 1 file */
+    --colorPaletteGoldBackground2: oklch(90.031% 0.07607 96.99); /* 1 read, 1 file */
+    --colorPaletteGoldForeground2: oklch(46.454% 0.09507 92.55); /* 1 read, 1 file */
+    --colorPaletteGoldBorderActive: oklch(70.623% 0.14444 91.73); /* 1 read, 1 file */
+    --colorPaletteGrapeBackground2: oklch(79.27% 0.09585 322.28); /* 1 read, 1 file */
+    --colorPaletteGrapeForeground2: oklch(30.87% 0.129 322.26); /* 1 read, 1 file */
+    --colorPaletteGrapeBorderActive: oklch(45.989% 0.20166 322.14); /* 1 read, 1 file */
+    --colorPaletteLavenderBackground2: oklch(86.425% 0.06076 291.32); /* 1 read, 1 file */
+    --colorPaletteLavenderForeground2: oklch(38.627% 0.12321 284.41); /* 1 read, 1 file */
+    --colorPaletteLavenderBorderActive: oklch(57.886% 0.19767 284.03); /* 1 read, 1 file */
+    --colorPaletteLightTealBackground2: oklch(89.079% 0.06714 200.7); /* 1 read, 1 file */
+    --colorPaletteLightTealForeground2: oklch(46.488% 0.07917 203.05); /* 1 read, 1 file */
+    --colorPaletteLightTealBorderActive: oklch(71.014% 0.12095 203.13); /* 1 read, 1 file */
+    --colorPaletteLilacBackground2: oklch(85.279% 0.07545 321.17); /* 1 read, 1 file */
+    --colorPaletteLilacForeground2: oklch(38.968% 0.1286 321.71); /* 1 read, 1 file */
+    --colorPaletteLilacBorderActive: oklch(58.66% 0.20352 321.94); /* 1 read, 1 file */
+    --colorPaletteMagentaBackground2: oklch(80.302% 0.10046 341.9); /* 1 read, 1 file */
+    --colorPaletteMagentaForeground2: oklch(34.736% 0.1445 350.85); /* 1 read, 1 file */
+    --colorPaletteMagentaBorderActive: oklch(52.789% 0.2184 352.49); /* 1 read, 1 file */
+    --colorPaletteMinkBackground2: oklch(84.652% 0.00262 48.71); /* 1 read, 1 file */
+    --colorPaletteMinkForeground2: oklch(31.882% 0.00335 48.62); /* 1 read, 1 file */
+    --colorPaletteMinkBorderActive: oklch(46.973% 0.00503 56.29); /* 1 read, 1 file */
+    --colorPaletteNavyBackground2: oklch(77.131% 0.0793 272.4); /* 1 read, 1 file */
+    --colorPaletteNavyForeground2: oklch(25.84% 0.13915 263.57); /* 1 read, 1 file */
+    --colorPaletteNavyBorderActive: oklch(38.121% 0.21887 263.96); /* 1 read, 1 file */
+    --colorPalettePeachBackground2: oklch(91.57% 0.06642 72.72); /* 1 read, 1 file */
+    --colorPalettePeachForeground2: oklch(49.17% 0.11532 59.99); /* 1 read, 1 file */
+    --colorPalettePeachBorderActive: oklch(75.054% 0.17911 58.28); /* 1 read, 1 file */
+    --colorPalettePinkBackground2: oklch(86.707% 0.07714 340.38); /* 1 read, 1 file */
+    --colorPalettePinkForeground2: oklch(42.043% 0.1437 346.29); /* 1 read, 1 file */
+    --colorPalettePinkBorderActive: oklch(63.715% 0.22653 346.7); /* 1 read, 1 file */
+    --colorPalettePlatinumBackground2: oklch(86.977% 0.01018 212.52); /* 1 read, 1 file */
+    --colorPalettePlatinumForeground2: oklch(37.96% 0.01288 219.82); /* 1 read, 1 file */
+    --colorPalettePlatinumBorderActive: oklch(56.471% 0.02048 218.54); /* 1 read, 1 file */
+    --colorPalettePlumBackground2: oklch(74.819% 0.09399 340.13); /* 1 read, 1 file */
+    --colorPalettePlumForeground2: oklch(25.339% 0.10642 348.18); /* 1 read, 1 file */
+    --colorPalettePlumBorderActive: oklch(37.554% 0.15686 349.69); /* 1 read, 1 file */
+    --colorPalettePumpkinBackground2: oklch(85.192% 0.05839 49.68); /* 1 read, 1 file */
+    --colorPalettePumpkinForeground2: oklch(38.875% 0.10606 43.72); /* 1 read, 1 file */
+    --colorPalettePumpkinBorderActive: oklch(58.54% 0.16892 42.34); /* 1 read, 1 file */
+    --colorPalettePurpleBackground2: oklch(79.302% 0.0666 306.08); /* 1 read, 1 file */
+    --colorPalettePurpleForeground2: oklch(28.524% 0.09721 302.39); /* 1 read, 1 file */
+    --colorPalettePurpleBorderActive: oklch(41.54% 0.15582 301.15); /* 1 read, 1 file */
+    --colorPaletteRoyalBlueBackground2: oklch(78.761% 0.05742 242.05); /* 1 read, 1 file */
+    --colorPaletteRoyalBlueForeground2: oklch(28.608% 0.07677 247.87); /* 1 read, 1 file */
+    --colorPaletteRoyalBlueBorderActive: oklch(41.939% 0.12172 250.93); /* 1 read, 1 file */
+    --colorPaletteSeafoamBackground2: oklch(89.807% 0.0866 162.96); /* 1 read, 1 file */
+    --colorPaletteSeafoamForeground2: oklch(48.408% 0.12417 153.18); /* 1 read, 1 file */
+    --colorPaletteSeafoamBorderActive: oklch(74.04% 0.19389 152.21); /* 1 read, 1 file */
+    --colorPaletteSteelBackground2: oklch(80.057% 0.05658 213.51); /* 1 read, 1 file */
+    --colorPaletteSteelForeground2: oklch(29.665% 0.0536 218.86); /* 1 read, 1 file */
+    --colorPaletteSteelBorderActive: oklch(43.612% 0.07975 220.61); /* 1 read, 1 file */
+    --colorPaletteTealBackground2: oklch(84.414% 0.06291 198.55); /* 1 read, 1 file */
+    --colorPaletteTealForeground2: oklch(36.872% 0.06187 199.59); /* 1 read, 1 file */
+    --colorPaletteTealBorderActive: oklch(55.408% 0.09368 198.59); /* 1 read, 1 file */
   }
 
   :where(.fluent-css-theme[data-fluent-theme='dark']) {
     /* Elevation: shadows and shadow colors */
-    --shadow2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
-    --shadow4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
-    --shadow8: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
-    --shadow16: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.28);
-    --shadow28: 0 0 8px rgba(0, 0, 0, 0.24), 0 14px 28px rgba(0, 0, 0, 0.28);
-    --shadow64: 0 0 8px rgba(0, 0, 0, 0.24), 0 32px 64px rgba(0, 0, 0, 0.28);
-    --colorNeutralShadowAmbientLighter: rgba(0, 0, 0, 0.12);
-    --colorNeutralShadowAmbient: rgba(0, 0, 0, 0.24);
-    --colorNeutralShadowAmbientDarker: rgba(0, 0, 0, 0.4);
-    --colorNeutralShadowKeyLighter: rgba(0, 0, 0, 0.14);
-    --colorNeutralShadowKey: rgba(0, 0, 0, 0.28);
-    --colorNeutralShadowKeyDarker: rgba(0, 0, 0, 0.48);
+    --colorNeutralShadowAmbientLighter: oklch(var(--shadowColorChannels) / 0.12);
+    --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.24);
+    --colorNeutralShadowAmbientDarker: oklch(var(--shadowColorChannels) / 0.4);
+    --colorNeutralShadowKeyLighter: oklch(var(--shadowColorChannels) / 0.14);
+    --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.28);
+    --colorNeutralShadowKeyDarker: oklch(var(--shadowColorChannels) / 0.48);
 
     /* Focus */
-    --colorStrokeFocus1: #000000;
-    --colorStrokeFocus2: #ffffff;
+    --colorStrokeFocus1: oklch(0% 0 0);
+    --colorStrokeFocus2: oklch(100% 0 0);
 
     /* Links */
-    --colorBrandForegroundLink: #479ef5;
-    --colorBrandForegroundLinkHover: #62abf5;
-    --colorBrandForegroundLinkPressed: #2886de;
-    --colorBrandForegroundLinkSelected: #479ef5;
-    --colorNeutralForeground2Link: #d6d6d6;
-    --colorNeutralForeground2LinkHover: #ffffff;
-    --colorNeutralForeground2LinkPressed: #ffffff;
-    --colorNeutralForeground2LinkSelected: #ffffff;
+    --colorBrandForegroundLink: var(--colorBrandRamp100);
+    --colorBrandForegroundLinkHover: var(--colorBrandRamp110);
+    --colorBrandForegroundLinkPressed: var(--colorBrandRamp90);
 
     /* Neutral: text and icons */
-    --colorNeutralForegroundDisabled: #5c5c5c;
-    --colorNeutralForeground1: #ffffff;
-    --colorNeutralForeground1Hover: #ffffff;
-    --colorNeutralForeground1Pressed: #ffffff;
-    --colorNeutralForeground1Selected: #ffffff;
-    --colorNeutralForeground2: #d6d6d6;
-    --colorNeutralForeground2Hover: #ffffff;
-    --colorNeutralForeground2Pressed: #ffffff;
-    --colorNeutralForeground2Selected: #ffffff;
-    --colorNeutralForeground2BrandHover: #479ef5;
-    --colorNeutralForeground2BrandPressed: #2886de;
-    --colorNeutralForeground2BrandSelected: #479ef5;
-    --colorNeutralForeground3: #adadad;
-    --colorNeutralForeground3Hover: #d6d6d6;
-    --colorNeutralForeground3Pressed: #d6d6d6;
-    --colorNeutralForeground3Selected: #d6d6d6;
-    --colorNeutralForeground3BrandHover: #479ef5;
-    --colorNeutralForeground3BrandPressed: #2886de;
-    --colorNeutralForeground3BrandSelected: #479ef5;
-    --colorNeutralForeground4: #999999;
-    --colorNeutralForeground5: #adadad;
-    --colorNeutralForeground5Hover: #ffffff;
-    --colorNeutralForeground5Pressed: #ffffff;
-    --colorNeutralForeground5Selected: #ffffff;
-    --colorNeutralForegroundInverted: #242424;
-    --colorNeutralForegroundInvertedHover: #242424;
-    --colorNeutralForegroundInvertedPressed: #242424;
-    --colorNeutralForegroundInvertedSelected: #242424;
-    --colorNeutralForegroundInverted2: #242424;
+    --colorNeutralForegroundDisabled: oklch(47.478% 0 0);
+    --colorNeutralForeground1: oklch(100% 0 0);
+    --colorNeutralForeground2: oklch(87.61% 0 0);
+    --colorNeutralForeground2BrandHover: var(--colorBrandRamp100);
+    --colorNeutralForeground2BrandPressed: var(--colorBrandRamp90);
+    --colorNeutralForeground3: oklch(74.763% 0 0);
+    --colorNeutralForeground4: oklch(68.295% 0 0);
+    --colorNeutralForegroundInverted: oklch(26.032% 0 0);
 
     /* Neutral: surfaces */
-    --colorNeutralBackgroundDisabled: #141414;
-    --colorNeutralBackground1: #292929;
-    --colorNeutralBackground1Hover: #3d3d3d;
-    --colorNeutralBackground1Pressed: #1f1f1f;
-    --colorNeutralBackground1Selected: #383838;
-    --colorNeutralBackground2: #1f1f1f;
-    --colorNeutralBackground2Hover: #333333;
-    --colorNeutralBackground2Pressed: #141414;
-    --colorNeutralBackground2Selected: #2e2e2e;
-    --colorNeutralBackground3: #141414;
-    --colorNeutralBackground3Hover: #292929;
-    --colorNeutralBackground3Pressed: #0a0a0a;
-    --colorNeutralBackground3Selected: #242424;
-    --colorNeutralBackground4: #0a0a0a;
-    --colorNeutralBackground4Hover: #1f1f1f;
-    --colorNeutralBackground4Pressed: #000000;
-    --colorNeutralBackground4Selected: #1a1a1a;
-    --colorNeutralBackground5: #000000;
-    --colorNeutralBackground5Hover: #141414;
-    --colorNeutralBackground5Pressed: #050505;
-    --colorNeutralBackground5Selected: #0f0f0f;
-    --colorNeutralBackground6: #333333;
-    --colorNeutralBackground7Hover: #1a1a1a;
-    --colorNeutralBackground7Pressed: #0a0a0a;
-    --colorNeutralBackground8: #292929;
-    --colorNeutralBackgroundAlpha: rgba(26, 26, 26, 0.5);
-    --colorNeutralBackgroundAlpha2: rgba(31, 31, 31, 0.7);
-    --colorNeutralBackgroundDisabled2: #292929;
-    --colorNeutralBackgroundInverted: #ffffff;
-    --colorNeutralBackgroundInvertedHover: #f5f5f5;
-    --colorNeutralBackgroundInvertedPressed: #e0e0e0;
-    --colorNeutralBackgroundInvertedSelected: #ebebeb;
-    --colorNeutralBackgroundStatic: #3d3d3d;
-    --colorNeutralCardBackground: #333333;
-    --colorNeutralCardBackgroundHover: #3d3d3d;
-    --colorNeutralCardBackgroundPressed: #2e2e2e;
-    --colorNeutralCardBackgroundSelected: #383838;
-    --colorNeutralCardBackgroundDisabled: #141414;
-    --colorSubtleBackgroundHover: #383838;
-    --colorSubtleBackgroundPressed: #2e2e2e;
-    --colorSubtleBackgroundSelected: #333333;
-    --colorSubtleBackgroundLightAlphaHover: rgba(36, 36, 36, 0.8);
-    --colorSubtleBackgroundLightAlphaPressed: rgba(36, 36, 36, 0.5);
+    --colorNeutralBackgroundDisabled: oklch(19.125% 0 0);
+    --colorNeutralBackground1: oklch(28.094% 0 0);
+    --colorNeutralBackground1Hover: oklch(36.494% 0 0);
+    --colorNeutralBackground1Pressed: oklch(23.594% 0 0);
+    --colorNeutralBackground1Selected: oklch(34.494% 0 0);
+    --colorNeutralBackground2: oklch(23.929% 0 0);
+    --colorNeutralBackground2Hover: oklch(32.329% 0 0);
+    --colorNeutralBackground2Pressed: oklch(19.429% 0 0);
+    --colorNeutralBackground2Selected: oklch(30.329% 0 0);
+    --colorNeutralBackground3: oklch(19.125% 0 0);
+    --colorNeutralBackground3Hover: oklch(27.525% 0 0);
+    --colorNeutralBackground3Pressed: oklch(14.625% 0 0);
+    --colorNeutralBackground3Selected: oklch(25.525% 0 0);
+    --colorNeutralBackground4: oklch(14.479% 0 0);
+    --colorNeutralBackground4Hover: oklch(23.929% 0 0);
+    --colorNeutralBackground4Pressed: oklch(0% 0 0);
+    --colorNeutralBackground4Selected: oklch(21.779% 0 0);
+    --colorNeutralBackground5: oklch(0% 0 0);
+    --colorNeutralBackground5Hover: oklch(19.125% 0 0);
+    --colorNeutralBackground5Pressed: oklch(11.492% 0 0);
+    --colorNeutralBackground5Selected: oklch(16.842% 0 0);
+    --colorNeutralBackground6: oklch(32.109% 0 0);
+    --colorNeutralBackground7Hover: oklch(21.779% 0 0);
+    --colorNeutralBackground7Pressed: oklch(14.479% 0 0);
+    --colorNeutralBackground8: oklch(28.094% 0 0);
+    --colorNeutralBackgroundAlpha: oklch(21.779% 0 0 / 0.5);
+    --colorNeutralBackgroundAlpha2: oklch(23.929% 0 0 / 0.7);
+    --colorNeutralBackgroundDisabled2: oklch(28.094% 0 0);
+    --colorNeutralBackgroundInverted: oklch(100% 0 0);
+    --colorNeutralBackgroundInvertedHover: oklch(97.015% 0 0);
+    --colorNeutralBackgroundInvertedPressed: oklch(90.67% 0 0);
+    --colorNeutralBackgroundInvertedSelected: oklch(94.007% 0 0);
+    --colorNeutralBackgroundStatic: oklch(36.002% 0 0);
+    --colorNeutralCardBackground: oklch(32.109% 0 0);
+    --colorNeutralCardBackgroundHover: oklch(36.002% 0 0);
+    --colorNeutralCardBackgroundPressed: oklch(30.118% 0 0);
+    --colorNeutralCardBackgroundSelected: oklch(34.07% 0 0);
+    --colorNeutralCardBackgroundDisabled: oklch(19.125% 0 0);
+    --colorSubtleBackgroundHover: oklch(34.07% 0 0);
+    --colorSubtleBackgroundPressed: oklch(30.118% 0 0);
+    --colorSubtleBackgroundSelected: oklch(32.109% 0 0);
+    --colorSubtleBackgroundLightAlphaHover: oklch(26.032% 0 0 / 0.8);
+    --colorSubtleBackgroundLightAlphaPressed: oklch(26.032% 0 0 / 0.5);
 
     /* Neutral: borders and separators */
-    --colorNeutralStrokeDisabled: #424242;
-    --colorNeutralStroke1: #666666;
-    --colorNeutralStroke1Hover: #757575;
-    --colorNeutralStroke1Pressed: #6b6b6b;
-    --colorNeutralStroke1Selected: #707070;
-    --colorNeutralStroke2: #525252;
-    --colorNeutralStroke3: #3d3d3d;
-    --colorNeutralStroke4: #3d3d3d;
-    --colorNeutralStroke4Hover: #2e2e2e;
-    --colorNeutralStroke4Pressed: #242424;
-    --colorNeutralStroke4Selected: #3d3d3d;
-    --colorNeutralStrokeAccessible: #adadad;
-    --colorNeutralStrokeAccessibleHover: #bdbdbd;
-    --colorNeutralStrokeAccessiblePressed: #b3b3b3;
-    --colorNeutralStrokeAccessibleSelected: #479ef5;
-    --colorNeutralStrokeAlpha: rgba(255, 255, 255, 0.1);
-    --colorNeutralStrokeDisabled2: #3d3d3d;
-    --colorNeutralStrokeOnBrand: #292929;
-    --colorNeutralStrokeSubtle: #0a0a0a;
+    --colorNeutralStrokeDisabled: oklch(37.909% 0 0);
+    --colorNeutralStroke1: oklch(51.028% 0 0);
+    --colorNeutralStroke1Hover: oklch(56.241% 0 0);
+    --colorNeutralStroke1Pressed: oklch(52.78% 0 0);
+    --colorNeutralStroke1Selected: oklch(54.517% 0 0);
+    --colorNeutralStroke2: oklch(43.86% 0 0);
+    --colorNeutralStroke3: oklch(36.002% 0 0);
+    --colorNeutralStroke4: oklch(36.002% 0 0);
+    --colorNeutralStroke4Hover: oklch(30.118% 0 0);
+    --colorNeutralStroke4Pressed: oklch(26.032% 0 0);
+    --colorNeutralStrokeAccessible: oklch(74.763% 0 0);
+    --colorNeutralStrokeAccessibleHover: oklch(79.837% 0 0);
+    --colorNeutralStrokeAccessiblePressed: oklch(76.676% 0 0);
+    --colorNeutralStrokeAccessibleSelected: var(--colorBrandRamp100);
+    --colorNeutralStrokeAlpha: oklch(100% 0 0 / 0.1);
+    --colorNeutralStrokeDisabled2: oklch(36.002% 0 0);
+    --colorNeutralStrokeOnBrand: oklch(28.094% 0 0);
+    --colorNeutralStrokeSubtle: oklch(14.479% 0 0);
 
     /* Brand: text and icons */
-    --colorBrandForeground1: #479ef5;
-    --colorBrandForeground2: #62abf5;
-    --colorBrandForeground2Hover: #96c6fa;
-    --colorBrandForeground2Pressed: #ebf3fc;
-    --colorBrandForegroundInverted: #0f6cbd;
-    --colorBrandForegroundInvertedHover: #115ea3;
-    --colorBrandForegroundInvertedPressed: #0f548c;
-    --colorCompoundBrandForeground1: #479ef5;
-    --colorCompoundBrandForeground1Hover: #62abf5;
-    --colorCompoundBrandForeground1Pressed: #2886de;
+    --colorBrandForeground1: var(--colorBrandRamp100);
+    --colorBrandForeground2: var(--colorBrandRamp110);
+    --colorBrandForeground2Hover: var(--colorBrandRamp130);
+    --colorBrandForeground2Pressed: var(--colorBrandRamp160);
+    --colorBrandForegroundInverted: var(--colorBrandRamp80);
+    --colorBrandForegroundInvertedHover: var(--colorBrandRamp70);
+    --colorBrandForegroundInvertedPressed: var(--colorBrandRamp60);
+    --colorCompoundBrandForeground1: var(--colorBrandRamp100);
+    --colorCompoundBrandForeground1Hover: var(--colorBrandRamp110);
+    --colorCompoundBrandForeground1Pressed: var(--colorBrandRamp90);
 
     /* Brand: surfaces */
-    --colorBrandBackground: #115ea3;
-    --colorBrandBackgroundHover: #0f6cbd;
-    --colorBrandBackground2: #082338;
-    --colorBrandBackground2Hover: #0c3b5e;
-    --colorBrandBackground2Pressed: #061724;
-    --colorCompoundBrandBackground: #479ef5;
-    --colorCompoundBrandBackgroundHover: #62abf5;
-    --colorCompoundBrandBackgroundPressed: #2886de;
+    --colorBrandBackground: var(--colorBrandRamp70);
+    --colorBrandBackgroundHover: var(--colorBrandRamp80);
+    --colorBrandBackground2: var(--colorBrandRamp20);
+    --colorBrandBackground2Hover: var(--colorBrandRamp40);
+    --colorBrandBackground2Pressed: var(--colorBrandRamp10);
+    --colorCompoundBrandBackground: var(--colorBrandRamp100);
+    --colorCompoundBrandBackgroundHover: var(--colorBrandRamp110);
+    --colorCompoundBrandBackgroundPressed: var(--colorBrandRamp90);
 
     /* Brand: borders */
-    --colorBrandStroke1: #479ef5;
-    --colorBrandStroke2: #0e4775;
-    --colorBrandStroke2Hover: #0e4775;
-    --colorBrandStroke2Pressed: #0a2e4a;
-    --colorBrandStroke2Contrast: #0e4775;
-    --colorCompoundBrandStroke: #479ef5;
-    --colorCompoundBrandStrokeHover: #62abf5;
-    --colorCompoundBrandStrokePressed: #2886de;
+    --colorBrandStroke1: var(--colorBrandRamp100);
+    --colorBrandStroke2: var(--colorBrandRamp50);
+    --colorBrandStroke2Hover: var(--colorBrandRamp50);
+    --colorBrandStroke2Pressed: var(--colorBrandRamp30);
+    --colorCompoundBrandStroke: var(--colorBrandRamp100);
+    --colorCompoundBrandStrokeHover: var(--colorBrandRamp110);
+    --colorCompoundBrandStrokePressed: var(--colorBrandRamp90);
 
     /* Overlays and browser chrome */
-    --colorBackgroundOverlay: rgba(0, 0, 0, 0.5);
-    --colorScrollbarOverlay: rgba(255, 255, 255, 0.6);
+    --colorBackgroundOverlay: oklch(0% 0 0 / 0.5);
+    --colorScrollbarOverlay: oklch(100% 0 0 / 0.6);
 
     /* Loading: stencil */
-    --colorNeutralStencil1: #575757;
-    --colorNeutralStencil1Alpha: rgba(255, 255, 255, 0.1);
-    --colorNeutralStencil2: #333333;
-    --colorNeutralStencil2Alpha: rgba(255, 255, 255, 0.05);
+    --colorNeutralStencil1: oklch(45.678% 0 0);
+    --colorNeutralStencil1Alpha: oklch(100% 0 0 / 0.1);
+    --colorNeutralStencil2: oklch(32.109% 0 0);
+    --colorNeutralStencil2Alpha: oklch(100% 0 0 / 0.05);
 
     /* Feedback: semantic status roles */
-    --colorStatusSuccessBackground1: #052505;
-    --colorStatusSuccessBackground2: #094509;
-    --colorStatusSuccessForeground1: #54b054;
-    --colorStatusSuccessForeground2: #9fd89f;
-    --colorStatusSuccessForeground3: #9fd89f;
-    --colorStatusSuccessForegroundInverted: #0e700e;
-    --colorStatusSuccessBorder1: #107c10;
-    --colorStatusSuccessBorder2: #9fd89f;
-    --colorStatusSuccessBorderActive: #54b054;
-    --colorStatusWarningBackground1: #4a1e04;
-    --colorStatusWarningBackground2: #8a3707;
-    --colorStatusWarningForeground1: #faa06b;
-    --colorStatusWarningForeground2: #fdcfb4;
-    --colorStatusWarningForeground3: #f98845;
-    --colorStatusWarningForegroundInverted: #bc4b09;
-    --colorStatusWarningBorder1: #f7630c;
-    --colorStatusWarningBorder2: #f98845;
-    --colorStatusWarningBorderActive: #faa06b;
-    --colorStatusDangerBackground1: #3b0509;
-    --colorStatusDangerBackground2: #6e0811;
-    --colorStatusDangerForeground1: #dc626d;
-    --colorStatusDangerForeground2: #eeacb2;
-    --colorStatusDangerForeground3: #eeacb2;
-    --colorStatusDangerForegroundInverted: #b10e1c;
-    --colorStatusDangerBorder1: #c50f1f;
-    --colorStatusDangerBorder2: #dc626d;
-    --colorStatusDangerBorderActive: #dc626d;
+    --colorStatusSuccessBackground1: oklch(23.249% 0.06772 143.01);
+    --colorStatusSuccessBackground2: oklch(34.105% 0.10638 142.8);
+    --colorStatusSuccessForeground1: oklch(67.935% 0.15637 143.61);
+    --colorStatusSuccessForeground2: oklch(82.824% 0.09815 144.63);
+    --colorStatusSuccessForeground3: var(--colorStatusSuccessForeground2);
+    --colorStatusSuccessForegroundInverted: oklch(47.465% 0.15342 142.68);
+    --colorStatusSuccessBorder1: var(--colorStatusSuccessBackground3);
+    --colorStatusSuccessBorderActive: var(--colorStatusSuccessForeground1);
+    --colorStatusWarningBackground1: oklch(29.537% 0.07604 47.13);
+    --colorStatusWarningBackground2: oklch(44.609% 0.12509 44.07);
+    --colorStatusWarningForeground1: oklch(78.546% 0.12745 50.54);
+    --colorStatusWarningForeground2: oklch(88.75% 0.06351 52.03);
+    --colorStatusWarningForeground3: oklch(73.965% 0.15919 48.88);
+    --colorStatusWarningForegroundInverted: oklch(55.615% 0.15982 43.37);
+    --colorStatusWarningBorder1: var(--colorStatusWarningBackground3);
+    --colorStatusWarningBorderActive: var(--colorStatusWarningForeground1);
+    --colorStatusDangerBackground1: oklch(22.97% 0.08256 22.65);
+    --colorStatusDangerBackground2: oklch(34.425% 0.13236 24.72);
+    --colorStatusDangerForeground1: oklch(64.927% 0.15297 16.87);
+    --colorStatusDangerForeground2: oklch(80.798% 0.07791 12.91);
+    --colorStatusDangerForeground3: var(--colorStatusDangerForeground2);
+    --colorStatusDangerForegroundInverted: oklch(48.341% 0.18982 25.69);
+    --colorStatusDangerBorder1: var(--colorStatusDangerBackground3);
+    --colorStatusDangerBorder2: var(--colorStatusDangerForeground1);
+    --colorStatusDangerBorderActive: var(--colorStatusDangerForeground1);
 
     /* Palette: hues with status roles */
-    --colorPaletteBerryBackground1: #3a1136;
-    --colorPaletteBerryBackground2: #6d2064;
-    --colorPaletteBerryForeground1: #da7ed0;
-    --colorPaletteBerryForeground2: #edbbe7;
-    --colorPaletteBerryForeground3: #d161c4;
-    --colorPaletteBerryBorder1: #c239b3;
-    --colorPaletteBerryBorder2: #d161c4;
-    --colorPaletteBerryBorderActive: #da7ed0;
-    --colorPaletteDarkOrangeBackground1: #411200;
-    --colorPaletteDarkOrangeBackground2: #7a2101;
-    --colorPaletteDarkOrangeForeground1: #e9835e;
-    --colorPaletteDarkOrangeForeground2: #f4bfab;
-    --colorPaletteDarkOrangeForeground3: #e9835e;
-    --colorPaletteDarkOrangeBorder1: #da3b01;
-    --colorPaletteDarkOrangeBorder2: #e9835e;
-    --colorPaletteDarkOrangeBorderActive: #e9835e;
-    --colorPaletteGreenBackground1: #052505;
-    --colorPaletteGreenBackground2: #094509;
-    --colorPaletteGreenForeground1: #54b054;
-    --colorPaletteGreenForeground2: #9fd89f;
-    --colorPaletteGreenForeground3: #9fd89f;
-    --colorPaletteGreenForegroundInverted: #107c10;
-    --colorPaletteGreenBorder1: #107c10;
-    --colorPaletteGreenBorder2: #9fd89f;
-    --colorPaletteGreenBorderActive: #54b054;
-    --colorPaletteLightGreenBackground1: #063004;
-    --colorPaletteLightGreenBackground2: #0b5a08;
-    --colorPaletteLightGreenForeground1: #5ec75a;
-    --colorPaletteLightGreenForeground2: #a7e3a5;
-    --colorPaletteLightGreenForeground3: #3db838;
-    --colorPaletteLightGreenBorder1: #13a10e;
-    --colorPaletteLightGreenBorder2: #3db838;
-    --colorPaletteLightGreenBorderActive: #5ec75a;
-    --colorPaletteMarigoldBackground1: #463100;
-    --colorPaletteMarigoldBackground2: #835b00;
-    --colorPaletteMarigoldForeground1: #f2c661;
-    --colorPaletteMarigoldForeground2: #f9e2ae;
-    --colorPaletteMarigoldForeground3: #efb839;
-    --colorPaletteMarigoldBorder1: #eaa300;
-    --colorPaletteMarigoldBorder2: #efb839;
-    --colorPaletteMarigoldBorderActive: #f2c661;
-    --colorPaletteRedBackground1: #3f1011;
-    --colorPaletteRedBackground2: #751d1f;
-    --colorPaletteRedForeground1: #e37d80;
-    --colorPaletteRedForeground2: #f1bbbc;
-    --colorPaletteRedForeground3: #e37d80;
-    --colorPaletteRedForegroundInverted: #d13438;
-    --colorPaletteRedBorder1: #d13438;
-    --colorPaletteRedBorder2: #e37d80;
-    --colorPaletteRedBorderActive: #e37d80;
-    --colorPaletteYellowBackground1: #4c4400;
-    --colorPaletteYellowBackground2: #817400;
-    --colorPaletteYellowForeground1: #feee66;
-    --colorPaletteYellowForeground2: #fef7b2;
-    --colorPaletteYellowForeground3: #fdea3d;
-    --colorPaletteYellowForegroundInverted: #817400;
-    --colorPaletteYellowBorder1: #fde300;
-    --colorPaletteYellowBorder2: #fdea3d;
-    --colorPaletteYellowBorderActive: #feee66;
+    --colorPaletteBerryBackground1: oklch(26.106% 0.08355 331.69);
+    --colorPaletteBerryBackground2: oklch(39.128% 0.13668 332.89);
+    --colorPaletteBerryForeground1: oklch(71.968% 0.15281 331.08);
+    --colorPaletteBerryForeground2: oklch(84.996% 0.08111 330.31);
+    --colorPaletteBerryForeground3: oklch(66.254% 0.18382 332.05);
+    --colorPaletteBerryBorder1: var(--colorPaletteBerryBackground3);
+    --colorPaletteBerryBorderActive: var(--colorPaletteBerryForeground1);
+    --colorPaletteDarkOrangeBackground1: oklch(25.791% 0.0787 41.42);
+    --colorPaletteDarkOrangeBackground2: oklch(38.812% 0.12851 37.14);
+    --colorPaletteDarkOrangeForeground1: oklch(71.392% 0.13568 40.45);
+    --colorPaletteDarkOrangeForeground2: oklch(84.691% 0.06723 41.65);
+    --colorPaletteDarkOrangeForeground3: var(--colorPaletteDarkOrangeForeground1);
+    --colorPaletteDarkOrangeBorder1: var(--colorPaletteDarkOrangeBackground3);
+    --colorPaletteDarkOrangeBorderActive: var(--colorPaletteDarkOrangeForeground1);
+    --colorPaletteGreenBackground1: oklch(23.249% 0.06772 143.01);
+    --colorPaletteGreenBackground2: oklch(34.105% 0.10638 142.8);
+    --colorPaletteGreenForeground1: oklch(67.935% 0.15637 143.61);
+    --colorPaletteGreenForeground2: oklch(82.824% 0.09815 144.63);
+    --colorPaletteGreenForeground3: var(--colorPaletteGreenForeground2);
+    --colorPaletteGreenForegroundInverted: var(--colorPaletteGreenBackground3);
+    --colorPaletteGreenBorder1: var(--colorPaletteGreenBackground3);
+    --colorPaletteGreenBorderActive: var(--colorPaletteGreenForeground1);
+    --colorPaletteLightGreenBackground1: oklch(27.058% 0.08398 142.13);
+    --colorPaletteLightGreenBackground2: oklch(40.736% 0.13169 142.38);
+    --colorPaletteLightGreenForeground1: oklch(74.284% 0.1774 142.89);
+    --colorPaletteLightGreenForeground2: oklch(85.913% 0.10443 143.82);
+    --colorPaletteLightGreenForeground3: oklch(68.931% 0.19852 142.53);
+    --colorPaletteLightGreenBorder1: var(--colorPaletteLightGreenBackground3);
+    --colorPaletteLightGreenBorderActive: var(--colorPaletteLightGreenForeground1);
+    --colorPaletteMarigoldBackground1: oklch(32.882% 0.06769 82.45);
+    --colorPaletteMarigoldBackground2: oklch(50.093% 0.10411 78.88);
+    --colorPaletteMarigoldForeground1: oklch(84.574% 0.12893 85.81);
+    --colorPaletteMarigoldForeground2: oklch(91.91% 0.07155 86.9);
+    --colorPaletteMarigoldForeground3: oklch(81.199% 0.14929 83.81);
+    --colorPaletteMarigoldBorder1: var(--colorPaletteMarigoldBackground3);
+    --colorPaletteMarigoldBorderActive: var(--colorPaletteMarigoldForeground1);
+    --colorPaletteRedBackground1: oklch(25.371% 0.07339 22.82);
+    --colorPaletteRedBackground2: oklch(37.716% 0.1219 24.09);
+    --colorPaletteRedForeground1: oklch(70.314% 0.1262 18.94);
+    --colorPaletteRedForeground2: oklch(84.08% 0.06249 17.24);
+    --colorPaletteRedForeground3: var(--colorPaletteRedForeground1);
+    --colorPaletteRedForegroundInverted: var(--colorPaletteRedBackground3);
+    --colorPaletteRedBorder1: var(--colorPaletteRedBackground3);
+    --colorPaletteRedBorderActive: var(--colorPaletteRedForeground1);
+    --colorPaletteYellowBackground1: oklch(38.279% 0.0801 101.82);
+    --colorPaletteYellowBackground2: oklch(55.371% 0.11577 101.61);
+    --colorPaletteYellowForeground1: oklch(93.683% 0.1553 102.63);
+    --colorPaletteYellowForeground2: oklch(96.561% 0.0875 103);
+    --colorPaletteYellowForeground3: oklch(92.48% 0.17863 102.77);
+    --colorPaletteYellowBorder1: var(--colorPaletteYellowBackground3);
+    --colorPaletteYellowBorderActive: var(--colorPaletteYellowForeground1);
 
     /* Palette: persona and shared hues */
-    --colorPaletteAnchorBackground2: #202427;
-    --colorPaletteAnchorForeground2: #bcc3c7;
-    --colorPaletteAnchorBorderActive: #808a90;
-    --colorPaletteBeigeBackground2: #444241;
-    --colorPaletteBeigeForeground2: #d7d4d4;
-    --colorPaletteBeigeBorderActive: #afabaa;
-    --colorPaletteBlueBackground2: #004377;
-    --colorPaletteBlueForeground2: #a9d3f2;
-    --colorPaletteBlueBorderActive: #5caae5;
-    --colorPaletteBrassBackground2: #553e06;
-    --colorPaletteBrassForeground2: #e0cea2;
-    --colorPaletteBrassBorderActive: #c1a256;
-    --colorPaletteBrownBackground2: #50301a;
-    --colorPaletteBrownForeground2: #ddc3b0;
-    --colorPaletteBrownBorderActive: #bb8f6f;
-    --colorPaletteCornflowerBackground2: #2c3c85;
-    --colorPaletteCornflowerForeground2: #c8d1fa;
-    --colorPaletteCornflowerBorderActive: #93a4f4;
-    --colorPaletteCranberryBackground2: #6e0811;
-    --colorPaletteCranberryForeground2: #eeacb2;
-    --colorPaletteCranberryBorderActive: #dc626d;
-    --colorPaletteDarkGreenBackground2: #063b06;
-    --colorPaletteDarkGreenForeground2: #9ad29a;
-    --colorPaletteDarkGreenBorderActive: #4da64d;
-    --colorPaletteDarkRedBackground2: #590815;
-    --colorPaletteDarkRedForeground2: #d69ca5;
-    --colorPaletteDarkRedBorderActive: #ac4f5e;
-    --colorPaletteForestBackground2: #294903;
-    --colorPaletteForestForeground2: #bdd99b;
-    --colorPaletteForestBorderActive: #85b44c;
-    --colorPaletteGoldBackground2: #6c5700;
-    --colorPaletteGoldForeground2: #ecdfa5;
-    --colorPaletteGoldBorderActive: #dac157;
-    --colorPaletteGrapeBackground2: #4c0d55;
-    --colorPaletteGrapeForeground2: #d9a7e0;
-    --colorPaletteGrapeBorderActive: #b55fc1;
-    --colorPaletteLavenderBackground2: #3f3682;
-    --colorPaletteLavenderForeground2: #d2ccf8;
-    --colorPaletteLavenderBorderActive: #a79cf1;
-    --colorPaletteLightTealBackground2: #00666d;
-    --colorPaletteLightTealForeground2: #a6e9ed;
-    --colorPaletteLightTealBorderActive: #58d3db;
-    --colorPaletteLilacBackground2: #63276d;
-    --colorPaletteLilacForeground2: #e6bfed;
-    --colorPaletteLilacBorderActive: #cf87da;
-    --colorPaletteMagentaBackground2: #6b0043;
-    --colorPaletteMagentaForeground2: #eca5d1;
-    --colorPaletteMagentaBorderActive: #d957a8;
-    --colorPaletteMinkBackground2: #343231;
-    --colorPaletteMinkForeground2: #cecccb;
-    --colorPaletteMinkBorderActive: #9e9b99;
-    --colorPaletteNavyBackground2: #001665;
-    --colorPaletteNavyForeground2: #a3b2e8;
-    --colorPaletteNavyBorderActive: #546fd2;
-    --colorPalettePeachBackground2: #8f4e00;
-    --colorPalettePeachForeground2: #ffddb3;
-    --colorPalettePeachBorderActive: #ffba66;
-    --colorPalettePinkBackground2: #80215d;
-    --colorPalettePinkForeground2: #f7c0e3;
-    --colorPalettePinkBorderActive: #ef85c8;
-    --colorPalettePlatinumBackground2: #3b4447;
-    --colorPalettePlatinumForeground2: #cdd6d8;
-    --colorPalettePlatinumBorderActive: #a0adb2;
-    --colorPalettePlumBackground2: #5a003b;
-    --colorPalettePlumForeground2: #d696c0;
-    --colorPalettePlumBorderActive: #ad4589;
-    --colorPalettePumpkinBackground2: #712d09;
-    --colorPalettePumpkinForeground2: #efc4ad;
-    --colorPalettePumpkinBorderActive: #df8e64;
-    --colorPalettePurpleBackground2: #341a51;
-    --colorPalettePurpleForeground2: #c6b1de;
-    --colorPalettePurpleBorderActive: #9470bd;
-    --colorPaletteRoyalBlueBackground2: #002c4e;
-    --colorPaletteRoyalBlueForeground2: #9abfdc;
-    --colorPaletteRoyalBlueBorderActive: #4a89ba;
-    --colorPaletteSeafoamBackground2: #00723b;
-    --colorPaletteSeafoamForeground2: #a8f0cd;
-    --colorPaletteSeafoamBorderActive: #5ae0a0;
-    --colorPaletteSteelBackground2: #00333f;
-    --colorPaletteSteelForeground2: #94c8d4;
-    --colorPaletteSteelBorderActive: #4496a9;
-    --colorPaletteTealBackground2: #02494c;
-    --colorPaletteTealForeground2: #9bd9db;
-    --colorPaletteTealBorderActive: #4cb4b7;
+    --colorPaletteAnchorBackground2: oklch(25.75% 0.00813 240.18);
+    --colorPaletteAnchorForeground2: oklch(81.291% 0.00959 232.4);
+    --colorPaletteAnchorBorderActive: oklch(62.718% 0.01481 233.89);
+    --colorPaletteBeigeBackground2: oklch(38.07% 0.00321 48.65);
+    --colorPaletteBeigeForeground2: oklch(87.231% 0.0033 17.22);
+    --colorPaletteBeigeBorderActive: oklch(74.423% 0.00482 34.31);
+    --colorPaletteBlueBackground2: oklch(37.689% 0.1064 249.9);
+    --colorPaletteBlueForeground2: oklch(84.733% 0.06199 240.42);
+    --colorPaletteBlueBorderActive: oklch(71.248% 0.11602 243.29);
+    --colorPaletteBrassBackground2: oklch(37.942% 0.07431 83.48);
+    --colorPaletteBrassForeground2: oklch(85.537% 0.06135 88.39);
+    --colorPaletteBrassBorderActive: oklch(72.419% 0.10213 87.56);
+    --colorPaletteBrownBackground2: oklch(34.345% 0.05793 54.04);
+    --colorPaletteBrownForeground2: oklch(83.41% 0.03938 58.34);
+    --colorPaletteBrownBorderActive: oklch(68.403% 0.06967 57.28);
+    --colorPaletteCornflowerBackground2: oklch(38.645% 0.12354 270.33);
+    --colorPaletteCornflowerForeground2: oklch(86.716% 0.0577 275.41);
+    --colorPaletteCornflowerBorderActive: oklch(73.73% 0.11757 274.03);
+    --colorPaletteCranberryBackground2: oklch(34.425% 0.13236 24.72);
+    --colorPaletteCranberryForeground2: oklch(80.798% 0.07791 12.91);
+    --colorPaletteCranberryBorderActive: oklch(64.927% 0.15297 16.87);
+    --colorPaletteDarkGreenBackground2: oklch(30.754% 0.09671 142.77);
+    --colorPaletteDarkGreenForeground2: oklch(81.051% 0.09691 144.62);
+    --colorPaletteDarkGreenBorderActive: oklch(64.958% 0.15236 143.57);
+    --colorPaletteDarkRedBackground2: oklch(30.04% 0.11117 19.83);
+    --colorPaletteDarkRedForeground2: oklch(75.041% 0.07017 8.59);
+    --colorPaletteDarkRedBorderActive: oklch(54.871% 0.12234 11.97);
+    --colorPaletteForestBackground2: oklch(36.634% 0.09997 132.5);
+    --colorPaletteForestForeground2: oklch(84.93% 0.0879 127.9);
+    --colorPaletteForestBorderActive: oklch(71.406% 0.14358 129.75);
+    --colorPaletteGoldBackground2: oklch(46.454% 0.09507 92.55);
+    --colorPaletteGoldForeground2: oklch(90.031% 0.07607 96.99);
+    --colorPaletteGoldBorderActive: oklch(81.178% 0.12844 96.12);
+    --colorPaletteGrapeBackground2: oklch(30.87% 0.129 322.26);
+    --colorPaletteGrapeForeground2: oklch(79.27% 0.09585 322.28);
+    --colorPaletteGrapeBorderActive: oklch(62.295% 0.16721 322.58);
+    --colorPaletteLavenderBackground2: oklch(38.627% 0.12321 284.41);
+    --colorPaletteLavenderForeground2: oklch(86.425% 0.06076 291.32);
+    --colorPaletteLavenderBorderActive: oklch(73.526% 0.12156 288.98);
+    --colorPaletteLightTealBackground2: oklch(46.488% 0.07917 203.05);
+    --colorPaletteLightTealForeground2: oklch(89.079% 0.06714 200.7);
+    --colorPaletteLightTealBorderActive: oklch(80.118% 0.10887 201.17);
+    --colorPaletteLilacBackground2: oklch(38.968% 0.1286 321.71);
+    --colorPaletteLilacForeground2: oklch(85.279% 0.07545 321.17);
+    --colorPaletteLilacBorderActive: oklch(72.563% 0.13979 322.08);
+    --colorPaletteMagentaBackground2: oklch(34.736% 0.1445 350.85);
+    --colorPaletteMagentaForeground2: oklch(80.302% 0.10046 341.9);
+    --colorPaletteMagentaBorderActive: oklch(64.908% 0.18469 345.12);
+    --colorPaletteMinkBackground2: oklch(31.882% 0.00335 48.62);
+    --colorPaletteMinkForeground2: oklch(84.652% 0.00262 48.71);
+    --colorPaletteMinkBorderActive: oklch(69.14% 0.00456 56.34);
+    --colorPaletteNavyBackground2: oklch(25.84% 0.13915 263.57);
+    --colorPaletteNavyForeground2: oklch(77.131% 0.0793 272.4);
+    --colorPaletteNavyBorderActive: oklch(57.106% 0.15486 269.52);
+    --colorPalettePeachBackground2: oklch(49.17% 0.11532 59.99);
+    --colorPalettePeachForeground2: oklch(91.57% 0.06642 72.72);
+    --colorPalettePeachBorderActive: oklch(83.683% 0.12852 69.87);
+    --colorPalettePinkBackground2: oklch(42.043% 0.1437 346.29);
+    --colorPalettePinkForeground2: oklch(86.707% 0.07714 340.38);
+    --colorPalettePinkBorderActive: oklch(75.202% 0.15136 342.78);
+    --colorPalettePlatinumBackground2: oklch(37.96% 0.01288 219.82);
+    --colorPalettePlatinumForeground2: oklch(86.977% 0.01018 212.52);
+    --colorPalettePlatinumBorderActive: oklch(73.896% 0.01631 222.75);
+    --colorPalettePlumBackground2: oklch(30.936% 0.12987 348.31);
+    --colorPalettePlumForeground2: oklch(74.819% 0.09399 340.13);
+    --colorPalettePlumBorderActive: oklch(55.121% 0.15646 343.38);
+    --colorPalettePumpkinBackground2: oklch(38.875% 0.10606 43.72);
+    --colorPalettePumpkinForeground2: oklch(85.192% 0.05839 49.68);
+    --colorPalettePumpkinBorderActive: oklch(72.1% 0.114 47.74);
+    --colorPalettePurpleBackground2: oklch(28.524% 0.09721 302.39);
+    --colorPalettePurpleForeground2: oklch(79.302% 0.0666 306.08);
+    --colorPalettePurpleBorderActive: oklch(61.154% 0.11919 304.65);
+    --colorPaletteRoyalBlueBackground2: oklch(28.608% 0.07677 247.87);
+    --colorPaletteRoyalBlueForeground2: oklch(78.761% 0.05742 242.05);
+    --colorPaletteRoyalBlueBorderActive: oklch(60.902% 0.0992 243.95);
+    --colorPaletteSeafoamBackground2: oklch(48.408% 0.12417 153.18);
+    --colorPaletteSeafoamForeground2: oklch(89.807% 0.0866 162.96);
+    --colorPaletteSeafoamBorderActive: oklch(81.615% 0.14963 159.45);
+    --colorPaletteSteelBackground2: oklch(29.665% 0.0536 218.86);
+    --colorPaletteSteelForeground2: oklch(80.057% 0.05658 213.51);
+    --colorPaletteSteelBorderActive: oklch(62.993% 0.08391 215.25);
+    --colorPaletteTealBackground2: oklch(36.872% 0.06187 199.59);
+    --colorPaletteTealForeground2: oklch(84.414% 0.06291 198.55);
+    --colorPaletteTealBorderActive: oklch(71.087% 0.09524 197.85);
   }
 
   /* Optional wrapper defaults if you skip the inline-theme FluentProvider. */

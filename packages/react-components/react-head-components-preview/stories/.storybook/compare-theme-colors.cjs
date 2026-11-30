@@ -1,0 +1,168 @@
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { chromium } = require('playwright');
+const postcss = require('postcss');
+const { normalizeComputedColors } = require('./computed-colors.cjs');
+
+const budget = 1; // 100 × Euclidean distance in OKLab, not a contrast threshold.
+const modes = ['light', 'dark'];
+const themePath = path.resolve(__dirname, '../../library/src/tokens.css');
+const neutral = (role, level, state) => `--colorNeutral${role}${level}${state}`;
+
+function measuredTokens(css) {
+  const tokens = new Set();
+  postcss.parse(css).walkDecls(/^(--color|--shadow\d+(?:Brand)?$)/, decl => tokens.add(decl.prop));
+  return [...tokens];
+}
+
+async function renderTheme(page, css, tokens) {
+  await page.setContent(modes.map(mode => `<div class="fluent-css-theme" data-fluent-theme="${mode}"></div>`).join(''));
+  await page.addStyleTag({ content: css });
+
+  const resolved = await page.locator('.fluent-css-theme').evaluateAll((scopes, names) => {
+    const doc = scopes[0].ownerDocument;
+    const browser = doc.defaultView;
+
+    return Object.fromEntries(
+      scopes.map(scope => {
+        const probe = doc.createElement('span');
+        scope.append(probe);
+        const styles = browser.getComputedStyle(probe);
+        const results = names.map(name => {
+          const value = styles.getPropertyValue(name).trim();
+          const property = name.startsWith('--color') ? 'background-color' : 'box-shadow';
+          if (!browser.CSS.supports(property, value)) {
+            throw new Error(`${scope.dataset.fluentTheme}: ${name} is missing or invalid for ${property}: ${value}`);
+          }
+          probe.style.setProperty(property, `var(${name})`);
+          return [name, styles.getPropertyValue(property)];
+        });
+        return [scope.dataset.fluentTheme, Object.fromEntries(results)];
+      }),
+    );
+  }, tokens);
+
+  const normalized = await normalizeComputedColors(page, resolved);
+  for (const [mode, values] of Object.entries(normalized)) {
+    for (const [name, value] of Object.entries(values)) {
+      if (name.startsWith('--color')) {
+        if (!/^#[\da-f]{8}$/.test(value)) {
+          throw new Error(`${mode}: could not convert ${name} to sRGB hex: ${value}`);
+        }
+        values[name] = value
+          .slice(1)
+          .match(/../g)
+          .map(pair => Number.parseInt(pair, 16));
+      }
+    }
+  }
+  return normalized;
+}
+
+function linear(value) {
+  const s = value / 255;
+  return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+function okLab(rgb) {
+  const [r, g, b] = rgb.map(linear);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ];
+}
+
+function hex(rgba) {
+  const channels = rgba[3] === 255 ? rgba.slice(0, 3) : rgba;
+  return `#${channels.map(channel => channel.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function contrast(foreground, background) {
+  const luminance = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+  const [dark, light] = [luminance(foreground), luminance(background)].sort((a, b) => a - b);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+async function main() {
+  const [revision, candidateFile = themePath] = process.argv.slice(2);
+  if (!revision) {
+    throw new Error('Usage: compare-theme-colors.cjs <baseline-git-revision> [candidate-css-path]');
+  }
+  const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+  const baseline = execFileSync('git', ['--no-pager', 'show', `${revision}:${path.relative(root, themePath)}`], {
+    encoding: 'utf8',
+  });
+  const candidate = fs.readFileSync(candidateFile, 'utf8');
+  const names = measuredTokens(baseline);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    const before = await renderTheme(page, baseline, names);
+    const after = await renderTheme(page, candidate, names);
+    const changes = [];
+    const failures = [];
+    let pairs = 0;
+    let greatestContrastDrop = 0;
+    for (const mode of modes) {
+      for (const name of names) {
+        const a = before[mode][name];
+        const b = after[mode][name];
+        if (typeof a === 'string') {
+          if (a !== b) {
+            failures.push(`${mode} ${name}: ${a} -> ${b}`);
+          }
+          continue;
+        }
+        if (hex(a) === hex(b)) {
+          continue;
+        }
+        const candidateLab = okLab(b);
+        const delta = Math.hypot(...okLab(a).map((value, i) => value - candidateLab[i])) * 100;
+        changes.push({ mode, token: name, before: hex(a), after: hex(b), delta });
+        if (delta > budget || a[3] !== 255 || b[3] !== 255) {
+          failures.push(`${mode} ${name}: outside the opaque color budget`);
+        }
+      }
+      for (const state of ['', 'Hover', 'Pressed', 'Selected']) {
+        for (const text of [1, 2, 3]) {
+          for (const surface of [1, 2, 3]) {
+            const fg = neutral('Foreground', text, state);
+            const bg = neutral('Background', surface, state);
+            const a = contrast(before[mode][fg], before[mode][bg]);
+            const b = contrast(after[mode][fg], after[mode][bg]);
+            greatestContrastDrop = Math.max(greatestContrastDrop, a - b);
+            if (a >= 4.5 && b < 4.5) {
+              failures.push(`${mode} ${fg} on ${bg}: contrast dropped from ${a.toFixed(2)} to ${b.toFixed(2)}:1`);
+            }
+            pairs++;
+          }
+        }
+      }
+    }
+
+    console.log(
+      `Chromium ${browser.version()} | light and dark | opaque color budget: ${budget} on the scaled OKLab distance`,
+    );
+    console.log('mode,token,before,after,deltaEok_times_100');
+    for (const { mode, token, before: a, after: b, delta } of changes.sort((a, b) => b.delta - a.delta)) {
+      console.log(`${mode},${token},${a},${b},${delta.toFixed(3)}`);
+    }
+    console.log(`${names.length * modes.length} color and shadow checks; ${changes.length} rendered color changes.`);
+    console.log(`${pairs} neutral contrast pairs; largest contrast loss ${greatestContrastDrop.toFixed(3)}.`);
+    if (failures.length) {
+      throw new Error(failures.join('\n'));
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
