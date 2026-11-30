@@ -22,7 +22,7 @@ import './src/Icon.css';
 
 export const Example = () => (
   <Provider dir="ltr">
-    <div className="fluent-css-theme" data-fluent-theme="web-light" dir="ltr">
+    <div className="fluent-css-theme" data-fluent-theme="light" dir="ltr">
       <Button appearance="primary">Save</Button>
     </div>
   </Provider>
@@ -69,11 +69,10 @@ module.exports = {
 Other bundlers can resolve these specifiers to TypeScript themselves. SSR builds
 must use matching server/client CSS Module identifiers.
 
-Edit [tokens.css](./src/tokens.css) to change the theme. It starts with the
-existing Fluent values: Web Light is the default and the other built-in themes
-set only the values that differ. To select one, set `data-fluent-theme` on a
-`.fluent-css-theme` wrapper. Use a plain descendant for a partial override; a
-second `.fluent-css-theme` starts a fresh theme. The headless `Provider` adds
+Edit [tokens.css](./src/tokens.css) to change the theme. Light is the default.
+Set `data-fluent-theme="dark"` on a `.fluent-css-theme` wrapper for dark mode.
+Use a plain descendant for a partial override; a second
+`.fluent-css-theme` starts a fresh theme. The headless `Provider` adds
 no DOM element; set `dir` on the wrapper as well as on the provider.
 
 The CSS files are also available at the `tokens.css` and `icons.css` package

@@ -24,7 +24,7 @@ export const decorators: Decorator[] = [
   ...rootPreview.decorators,
   (Story, context) => (
     <CssThemeScope
-      mode={context.globals.theme === 'dark' ? 'web-dark' : 'web-light'}
+      mode={context.globals.theme === 'dark' ? 'dark' : 'light'}
       dir={context.globals.direction === 'rtl' ? 'rtl' : 'ltr'}
       style={{ padding: tokens.spacingVerticalL }}
     >

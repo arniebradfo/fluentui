@@ -67,7 +67,7 @@ function Comparison({ dark = false, dir = 'ltr' }: { dark?: boolean; dir?: 'ltr'
           <StockTab value="other">Other tab</StockTab>
         </StockTabList>
       </StockProvider>
-      <CssThemeScope mode={dark ? 'web-dark' : 'web-light'} dir={dir} style={layout} data-testid="candidate">
+      <CssThemeScope mode={dark ? 'dark' : 'light'} dir={dir} style={layout} data-testid="candidate">
         <Button appearance="primary">Primary button</Button>
         <Button appearance="primary" disabled>
           Disabled primary

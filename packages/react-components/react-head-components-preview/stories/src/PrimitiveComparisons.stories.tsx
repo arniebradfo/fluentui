@@ -67,7 +67,7 @@ function Comparison({
                 {render(stock, 'stock')}
               </V9.FluentProvider>
               <CssThemeScope
-                mode={globals.theme === 'dark' ? 'web-dark' : 'web-light'}
+                mode={globals.theme === 'dark' ? 'dark' : 'light'}
                 dir={dir}
                 style={panel}
                 data-testid={`${id}-candidate`}

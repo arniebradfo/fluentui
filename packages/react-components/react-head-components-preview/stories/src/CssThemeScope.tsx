@@ -6,11 +6,11 @@ import '../../library/src/Icon.css';
 
 type CssThemeScopeProps = Omit<React.ComponentPropsWithoutRef<'div'>, 'dir'> & {
   dir?: 'ltr' | 'rtl';
-  mode?: 'web-light' | 'web-dark';
+  mode?: 'light' | 'dark';
 };
 
 export const CssThemeScope: ForwardRefComponent<CssThemeScopeProps> = React.forwardRef(
-  ({ dir, mode = 'web-light', className, ...props }, ref) => (
+  ({ dir, mode = 'light', className, ...props }, ref) => (
     <Provider dir={dir}>
       <div
         {...props}

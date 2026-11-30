@@ -40,7 +40,7 @@ for (const mode of ['light', 'dark']) {
     await expect(candidate).toBeVisible();
     const [before] = await stock.evaluateAll(readStyles, ['backgroundColor']);
     await expect(candidate).toHaveCSS('background-color', before.backgroundColor);
-    await expect(candidateRoot).toHaveAttribute('data-fluent-theme', `web-${mode}`);
+    await expect(candidateRoot).toHaveAttribute('data-fluent-theme', mode);
 
     const [{ color }] = await candidateRoot.evaluateAll(readStyles, ['color']);
     expect(color).not.toBe(before.backgroundColor);
