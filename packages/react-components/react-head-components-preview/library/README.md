@@ -77,6 +77,10 @@ Use a plain descendant for a partial override; a second
 `.fluent-css-theme` starts a fresh theme. The headless `Provider` adds
 no DOM element; set `dir` on the wrapper as well as on the provider.
 
+The status and named palette sets are available for app styles, even when no
+preview component reads a particular role. Dark mode uses the shared values
+unless it overrides them. When removing a token, remove its dark override too.
+
 Neutral background levels 1-3 have fixed OKLCH values for hover, pressed, and
 selected states in both modes. Other roles that share a color can point to
 the same token. For example, neutral foreground states reuse existing

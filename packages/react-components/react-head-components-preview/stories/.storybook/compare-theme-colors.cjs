@@ -133,6 +133,9 @@ async function main() {
           for (const surface of [1, 2, 3]) {
             const fg = neutral('Foreground', text, state);
             const bg = neutral('Background', surface, state);
+            if (!Object.hasOwn(before[mode], fg) || !Object.hasOwn(before[mode], bg)) {
+              continue;
+            }
             const a = contrast(before[mode][fg], before[mode][bg]);
             const b = contrast(after[mode][fg], after[mode][bg]);
             greatestContrastDrop = Math.max(greatestContrastDrop, a - b);
