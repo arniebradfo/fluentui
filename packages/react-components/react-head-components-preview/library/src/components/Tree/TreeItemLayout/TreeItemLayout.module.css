@@ -73,16 +73,6 @@
       }
     }
 
-    &[data-appearance='subtle-alpha'] {
-      &:hover {
-        background-color: var(--colorSubtleBackgroundLightAlphaHover);
-      }
-
-      &:active {
-        background-color: var(--colorSubtleBackgroundLightAlphaPressed);
-      }
-    }
-
     &[data-appearance='transparent'] {
       background-color: var(--colorTransparentBackground);
 

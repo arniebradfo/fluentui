@@ -256,7 +256,7 @@
     --colorNeutralForeground1Hover: var(--colorNeutralForeground1); /* 8 reads, 6 files */
     --colorNeutralForeground1Pressed: var(--colorNeutralForeground1); /* 5 reads, 5 files */
     --colorNeutralForeground1Selected: var(--colorNeutralForeground1); /* 5 reads, 3 files */
-    --colorNeutralForeground1Static: oklch(26.032% 0 0); /* 8 reads, 3 files */
+    --colorNeutralForeground1Static: oklch(26.032% 0 0); /* 2 reads, 2 files */
 
     /* Neutral foreground: secondary text and icons, such as a CompoundButton
        description. Its neutral states take Foreground1; the Brand states use
@@ -329,12 +329,6 @@
     --colorSubtleBackgroundPressed: oklch(90.67% 0 0); /* 10 reads, 8 files */
     --colorSubtleBackgroundSelected: oklch(94.007% 0 0); /* 4 reads, 3 files */
 
-    /* Subtle backgrounds: translucent states let the parent surface show
-       through (Tree's subtle-alpha appearance). Selected is clear by default. */
-    --colorSubtleBackgroundLightAlphaHover: oklch(100% 0 0 / 0.7); /* 1 read, 1 file */
-    --colorSubtleBackgroundLightAlphaPressed: oklch(100% 0 0 / 0.5); /* 1 read, 1 file */
-    --colorSubtleBackgroundLightAlphaSelected: oklch(0% 0 0 / 0); /* 0 reads, 0 files */
-
     /* Transparent backgrounds: no fill in any state by default, unlike Subtle. */
     --colorTransparentBackground: oklch(0% 0 0 / 0); /* 49 reads, 32 files */
     --colorTransparentBackgroundHover: var(--colorTransparentBackground); /* 9 reads, 7 files */
@@ -368,11 +362,8 @@
     --colorNeutralStrokeOnBrand: oklch(100% 0 0); /* 2 reads, 2 files */
     --colorNeutralStrokeOnBrand2: oklch(100% 0 0); /* 2 reads, 2 files */
 
-    /* Transparent strokes: keep the border or outline without a visible color.
-       Interactive and Disabled are separate roles even when both are clear. */
-    --colorTransparentStroke: oklch(0% 0 0 / 0); /* 38 reads, 27 files */
-    --colorTransparentStrokeDisabled: var(--colorTransparentStroke); /* 5 reads, 5 files */
-    --colorTransparentStrokeInteractive: var(--colorTransparentStroke); /* 7 reads, 5 files */
+    /* Transparent strokes: keep the border or outline without a visible color. */
+    --colorTransparentStroke: oklch(0% 0 0 / 0); /* 50 reads, 30 files */
 
     /* Brand ramp: shared inputs, 10 darkest to 160 lightest. These are explicit
        shades, not equal steps or a ramp calculated from one color. Light and
@@ -398,18 +389,12 @@
        colors text or icons on neutral surfaces. Foreground2 also pairs with
        BrandBackground2 (tinted Badge and Tag) and has hover and pressed roles. */
     --colorBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
-    --colorBrandForeground2: var(--colorBrandRamp70); /* 7 reads, 6 files */
-    --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 1 read, 1 file */
-    --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 1 read, 1 file */
+    --colorBrandForeground2: var(--colorBrandRamp70); /* 10 reads, 6 files */
+    --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 6 reads, 2 files */
+    --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 5 reads, 2 files */
 
-    /* Brand foreground: Inverted follows the mode for inverse surfaces (Link
-       and Toast). OnLight stays fixed for deliberately light fills in either
-       mode (Calendar), with separate interaction colors. */
+    /* Brand foreground: Inverted follows the mode for inverse surfaces (Link and Toast). */
     --colorBrandForegroundInverted: var(--colorBrandRamp100); /* 4 reads, 2 files */
-    --colorBrandForegroundOnLight: var(--colorBrandRamp80); /* 0 reads, 0 files */
-    --colorBrandForegroundOnLightHover: var(--colorBrandRamp70); /* 3 reads, 1 file */
-    --colorBrandForegroundOnLightPressed: var(--colorBrandRamp50); /* 3 reads, 1 file */
-    --colorBrandForegroundOnLightSelected: var(--colorBrandRamp60); /* 0 reads, 0 files */
 
     /* Compound brand foreground: interactive accent for a mark or label on a
        control (Radio's selected dot, Tab text). It follows the same steps as
@@ -427,20 +412,12 @@
 
     /* Brand backgrounds: Background2 is the softer tint, with hover and
        pressed fills but no selected fill. Pair it with BrandForeground2. */
-    --colorBrandBackground2: var(--colorBrandRamp160); /* 6 reads, 6 files */
-    --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 3 reads, 3 files */
-    --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 3 reads, 3 files */
+    --colorBrandBackground2: var(--colorBrandRamp160); /* 9 reads, 7 files */
+    --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 9 reads, 4 files */
+    --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 10 reads, 4 files */
 
     /* Brand backgrounds: Static keeps the same brand shade in both modes (Avatar). */
     --colorBrandBackgroundStatic: var(--colorBrandRamp80); /* 1 read, 1 file */
-
-    /* Brand backgrounds: Inverted is a fixed light fill family. Calendar reads
-       the state fills directly; an ordinary day button is transparent at rest,
-       so it does not read the white base token. */
-    --colorBrandBackgroundInverted: oklch(100% 0 0); /* 0 reads, 0 files */
-    --colorBrandBackgroundInvertedHover: var(--colorBrandRamp160); /* 6 reads, 1 file */
-    --colorBrandBackgroundInvertedPressed: var(--colorBrandRamp140); /* 7 reads, 1 file */
-    --colorBrandBackgroundInvertedSelected: var(--colorBrandRamp150); /* 3 reads, 1 file */
 
     /* Compound brand backgrounds: fill for interactive parts such as a checked
        Checkbox or Slider thumb, not the primary Button fill. */
@@ -752,9 +729,6 @@
     --colorSubtleBackgroundHover: oklch(34.07% 0 0);
     --colorSubtleBackgroundPressed: oklch(30.118% 0 0);
     --colorSubtleBackgroundSelected: oklch(32.109% 0 0);
-
-    --colorSubtleBackgroundLightAlphaHover: oklch(26.032% 0 0 / 0.8);
-    --colorSubtleBackgroundLightAlphaPressed: oklch(26.032% 0 0 / 0.5);
 
     /* Neutral strokes */
     --colorNeutralStrokeDisabled: oklch(37.909% 0 0);

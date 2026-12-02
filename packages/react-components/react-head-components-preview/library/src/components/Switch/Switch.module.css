@@ -207,12 +207,12 @@
 
       &:hover ~ .Switch__indicator {
         background-color: var(--colorCompoundBrandBackgroundHover);
-        border-color: var(--colorTransparentStrokeInteractive);
+        border-color: var(--colorTransparentStroke);
       }
 
       &:hover:active ~ .Switch__indicator {
         background-color: var(--colorCompoundBrandBackgroundPressed);
-        border-color: var(--colorTransparentStrokeInteractive);
+        border-color: var(--colorTransparentStroke);
       }
     }
 
@@ -226,7 +226,7 @@
     &:disabled:checked ~ .Switch__indicator,
     &[aria-disabled='true']:checked ~ .Switch__indicator {
       background-color: var(--colorNeutralBackgroundDisabled);
-      border-color: var(--colorTransparentStrokeDisabled);
+      border-color: var(--colorTransparentStroke);
     }
 
     @media (forced-colors: active) {

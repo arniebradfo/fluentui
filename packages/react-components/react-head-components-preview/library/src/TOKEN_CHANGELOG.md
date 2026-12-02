@@ -126,3 +126,12 @@ change only that role.
   hover, pressed, and selected values; changing a resting color does not
   recalculate those states. Ten of those state values differ by one sRGB step
   from the original defaults.
+
+## Calendar, Tree, and transparent strokes
+
+| Removed CSS roles                                                                                                                 | Use instead                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `--colorTransparentStrokeDisabled`, `--colorTransparentStrokeInteractive`                                                         | `--colorTransparentStroke`                                                                                                      |
+| `--colorBrandBackgroundInverted` and its states                                                                                   | `--colorBrandBackground2` and its Hover/Pressed variants. Calendar uses the resting tint for selection.                         |
+| `--colorBrandForegroundOnLight` and its states                                                                                    | `--colorBrandForeground2` and its Hover/Pressed variants. These follow the theme; they are not fixed colors on a light surface. |
+| `--colorSubtleBackgroundLightAlphaHover`, `--colorSubtleBackgroundLightAlphaPressed`, `--colorSubtleBackgroundLightAlphaSelected` | The matching `--colorSubtleBackground` states. Tree still accepts `subtle-alpha`, but now renders it like `subtle`.             |

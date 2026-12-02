@@ -115,7 +115,7 @@
       cursor: not-allowed;
       background-color: var(--colorNeutralBackgroundDisabled);
       color: var(--colorNeutralForegroundDisabled);
-      border-color: var(--colorTransparentStrokeDisabled);
+      border-color: var(--colorTransparentStroke);
 
       &[data-appearance='outline'] {
         background-color: var(--colorSubtleBackground);

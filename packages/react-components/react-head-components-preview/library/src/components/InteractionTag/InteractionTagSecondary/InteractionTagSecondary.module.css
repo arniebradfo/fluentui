@@ -121,7 +121,7 @@
       cursor: not-allowed;
       background-color: var(--colorNeutralBackgroundDisabled);
       color: var(--colorNeutralForegroundDisabled);
-      border-color: var(--colorTransparentStrokeDisabled);
+      border-color: var(--colorTransparentStroke);
       border-inline-start-color: var(--colorNeutralStrokeDisabled);
 
       &[data-appearance='outline'] {

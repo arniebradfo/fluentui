@@ -82,7 +82,7 @@
       &[data-appearance='filled-lighter'] {
         &:hover,
         &:focus-within {
-          border-color: var(--colorTransparentStrokeInteractive);
+          border-color: var(--colorTransparentStroke);
         }
       }
     }

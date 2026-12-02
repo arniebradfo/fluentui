@@ -55,13 +55,13 @@
     &:where(:hover) {
       color: var(--colorNeutralForegroundInverted);
       background-color: var(--colorCompoundBrandBackgroundHover);
-      border-color: var(--colorTransparentStrokeInteractive);
+      border-color: var(--colorTransparentStroke);
     }
 
     &:where(:hover:active) {
       color: var(--colorNeutralForegroundInverted);
       background-color: var(--colorCompoundBrandBackgroundPressed);
-      border-color: var(--colorTransparentStrokeInteractive);
+      border-color: var(--colorTransparentStroke);
     }
   }
 

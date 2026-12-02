@@ -144,7 +144,7 @@
         &:hover::before,
         &:focus-within::before {
           /* Also handles the pressed border color (:active). */
-          border-color: var(--colorTransparentStrokeInteractive);
+          border-color: var(--colorTransparentStroke);
         }
       }
 

@@ -162,14 +162,14 @@
       cursor: pointer;
 
       &:hover {
-        background-color: var(--colorBrandBackgroundInvertedHover);
-        color: var(--colorBrandForegroundOnLightHover);
+        background-color: var(--colorBrandBackground2Hover);
+        color: var(--colorBrandForeground2Hover);
         outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
       }
 
       &:hover:active {
-        background-color: var(--colorBrandBackgroundInvertedPressed);
-        color: var(--colorBrandForegroundOnLightPressed);
+        background-color: var(--colorBrandBackground2Pressed);
+        color: var(--colorBrandForeground2Pressed);
         outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
       }
 
@@ -211,8 +211,8 @@
     overflow: hidden;
 
     &:hover {
-      background-color: var(--colorBrandBackgroundInvertedHover);
-      color: var(--colorBrandForegroundOnLightHover);
+      background-color: var(--colorBrandBackground2Hover);
+      color: var(--colorBrandForeground2Hover);
     }
 
     &:hover:not(:focus-visible) {
@@ -220,8 +220,8 @@
     }
 
     &:hover:active {
-      background-color: var(--colorBrandBackgroundInvertedPressed);
-      color: var(--colorBrandForegroundOnLightPressed);
+      background-color: var(--colorBrandBackground2Pressed);
+      color: var(--colorBrandForeground2Pressed);
     }
 
     &:disabled,
@@ -319,11 +319,13 @@
       }
 
       &:hover > button {
-        background-color: var(--colorBrandBackgroundInvertedHover);
+        background-color: var(--colorBrandBackground2Hover);
+        color: var(--colorBrandForeground2Hover);
       }
 
       &:hover:active > button {
-        background-color: var(--colorBrandBackgroundInvertedPressed);
+        background-color: var(--colorBrandBackground2Pressed);
+        color: var(--colorBrandForeground2Pressed);
       }
 
       &[data-outside-month] {
@@ -331,19 +333,19 @@
       }
 
       &[data-range-hovered]:not([data-outside-bounds]) {
-        background-color: var(--colorBrandBackgroundInvertedHover);
-        color: var(--colorNeutralForeground1Static);
+        background-color: var(--colorBrandBackground2Hover);
+        color: var(--colorBrandForeground2Hover);
       }
 
       &[data-range-pressed]:not([data-outside-bounds]) {
-        background-color: var(--colorBrandBackgroundInvertedPressed);
-        color: var(--colorNeutralForeground1Static);
+        background-color: var(--colorBrandBackground2Pressed);
+        color: var(--colorBrandForeground2Pressed);
       }
 
       &[data-selected] > button {
-        background-color: var(--colorBrandBackgroundInvertedSelected);
+        background-color: var(--colorBrandBackground2);
         border-color: var(--colorBrandStroke1);
-        color: var(--colorNeutralForeground1Static);
+        color: var(--colorBrandForeground2);
       }
 
       &[data-today] {
@@ -454,8 +456,8 @@
   .CalendarDay__grid[aria-multiselectable='true'] .CalendarDay__body td[role='gridcell'] {
     &[data-selected] {
       border-radius: 0;
-      background-color: var(--colorBrandBackgroundInvertedSelected);
-      color: var(--colorNeutralForeground1Static);
+      background-color: var(--colorBrandBackground2);
+      color: var(--colorBrandForeground2);
 
       & > button {
         background-color: transparent;
@@ -530,14 +532,14 @@
       cursor: pointer;
 
       &:hover {
-        background-color: var(--colorBrandBackgroundInvertedHover);
-        color: var(--colorBrandForegroundOnLightHover);
+        background-color: var(--colorBrandBackground2Hover);
+        color: var(--colorBrandForeground2Hover);
         outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
       }
 
       &:hover:active {
-        background-color: var(--colorBrandBackgroundInvertedPressed);
-        color: var(--colorBrandForegroundOnLightPressed);
+        background-color: var(--colorBrandBackground2Pressed);
+        color: var(--colorBrandForeground2Pressed);
         outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
       }
 
@@ -595,8 +597,8 @@
       }
 
       &:hover > button {
-        background-color: var(--colorBrandBackgroundInvertedHover);
-        color: var(--colorNeutralForeground1Static);
+        background-color: var(--colorBrandBackground2Hover);
+        color: var(--colorBrandForeground2Hover);
         outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
 
         @media (forced-colors: active) {
@@ -608,7 +610,8 @@
       }
 
       &:hover:active > button {
-        background-color: var(--colorBrandBackgroundInvertedPressed);
+        background-color: var(--colorBrandBackground2Pressed);
+        color: var(--colorBrandForeground2Pressed);
 
         @media (forced-colors: active) {
           background-color: Window;
@@ -655,12 +658,13 @@
   }
 
   .CalendarPicker[data-highlight-selected] > .CalendarPicker__grid [data-selected]:not([data-outside-bounds]) > button {
-    background-color: var(--colorBrandBackgroundInvertedSelected);
-    color: var(--colorNeutralForeground1Static);
+    background-color: var(--colorBrandBackground2);
+    color: var(--colorBrandForeground2);
     font-weight: var(--fontWeightSemibold);
 
     &:hover:active {
-      background-color: var(--colorBrandBackgroundInvertedPressed);
+      background-color: var(--colorBrandBackground2Pressed);
+      color: var(--colorBrandForeground2Pressed);
     }
 
     @media (forced-colors: active) {
@@ -670,6 +674,7 @@
 
       &:hover:active {
         background-color: Highlight;
+        color: Window;
       }
     }
   }

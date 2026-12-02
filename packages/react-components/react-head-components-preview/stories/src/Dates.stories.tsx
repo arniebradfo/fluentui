@@ -3,7 +3,7 @@ import { CssThemeScope } from './CssThemeScope';
 import { Calendar as StockCalendar, DateRangeType } from '@fluentui/react-calendar-compat';
 import { DatePicker as StockDatePicker } from '@fluentui/react-datepicker-compat';
 import { FluentProvider as StockProvider } from '@fluentui/react-components';
-import { Calendar, DatePicker, Field, Text, tokens, webLightTheme } from '../../library/src';
+import { Calendar, DatePicker, Field, Text, tokens, webDarkTheme, webLightTheme } from '../../library/src';
 
 export default {
   title: 'CSS Modules/Calendar and date picker',
@@ -132,6 +132,50 @@ const calendarMinimum = new Date(2026, 6, 27);
 const calendarMaximum = new Date(2026, 7, 31);
 const dateKey = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+export const CalendarBrandTintComparison = () => {
+  const [dark, setDark] = React.useState(false);
+  const [week, setWeek] = React.useState(false);
+  const [stockValue, setStockValue] = React.useState(calendarValue);
+  return (
+    <div style={stack}>
+      <label>
+        <input type="checkbox" checked={dark} onChange={event => setDark(event.currentTarget.checked)} />
+        Dark theme
+      </label>
+      <label>
+        <input type="checkbox" checked={week} onChange={event => setWeek(event.currentTarget.checked)} />
+        Select a week
+      </label>
+      <div style={comparisonLayout}>
+        <StockProvider theme={dark ? webDarkTheme : webLightTheme} style={comparisonPanel}>
+          <Text weight="semibold">Stock v9: fixed light highlights</Text>
+          <StockCalendar
+            key={String(week)}
+            today={calendarToday}
+            value={stockValue}
+            onSelectDate={setStockValue}
+            dateRangeType={week ? DateRangeType.Week : DateRangeType.Day}
+            highlightCurrentMonth
+            highlightSelectedMonth
+          />
+        </StockProvider>
+        <CssThemeScope mode={dark ? 'dark' : 'light'} style={comparisonPanel}>
+          <Text weight="semibold">CSS Modules: theme-aware brand tint</Text>
+          <Calendar
+            key={String(week)}
+            today={calendarToday}
+            defaultValue={calendarValue}
+            dateRangeType={week ? 'week' : 'day'}
+            calendarMonthColumns={4}
+            highlightCurrentMonth
+            highlightSelectedMonth
+          />
+        </CssThemeScope>
+      </div>
+    </div>
+  );
+};
 
 export const CalendarStateComparison = () => {
   const [range, setRange] = React.useState(false);

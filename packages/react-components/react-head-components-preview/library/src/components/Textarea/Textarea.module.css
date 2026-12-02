@@ -38,7 +38,7 @@
       &:is([data-appearance='filled-darker'], [data-appearance='filled-lighter']) {
         &:hover,
         &:focus-within {
-          border-color: var(--colorTransparentStrokeInteractive);
+          border-color: var(--colorTransparentStroke);
         }
       }
 

@@ -93,7 +93,7 @@
       }
 
       &[data-appearance='underline'] .Select__select {
-        border-color: var(--colorTransparentStrokeDisabled);
+        border-color: var(--colorTransparentStroke);
         border-bottom-color: var(--colorNeutralStrokeDisabled);
       }
 
