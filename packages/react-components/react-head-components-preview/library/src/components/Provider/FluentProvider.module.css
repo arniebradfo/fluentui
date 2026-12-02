@@ -9,6 +9,9 @@
 
 @layer fluent-components {
   .FluentProvider {
+    /* Theme objects still supply the v9 easing name. */
+    --curveEasyEaseMin: var(--curveEasyEase);
+
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);

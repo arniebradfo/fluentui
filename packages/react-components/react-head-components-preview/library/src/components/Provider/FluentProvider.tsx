@@ -29,10 +29,7 @@ export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.fo
     const dir = dirProp ?? parentContext.dir;
     const resolvedTheme = React.useMemo(() => ({ ...(parentTheme ?? webLightTheme), ...theme }), [parentTheme, theme]);
     const variables = React.useMemo(
-      () => ({
-        ...Object.fromEntries(Object.entries(resolvedTheme).map(([name, value]) => [`--${name}`, value])),
-        '--curveEasyEaseMin': 'var(--curveEasyEase)',
-      }),
+      () => Object.fromEntries(Object.entries(resolvedTheme).map(([name, value]) => [`--${name}`, value])),
       [resolvedTheme],
     );
 
