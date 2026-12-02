@@ -25,23 +25,39 @@
  */
 
 /*
+ * .fluent-css-theme uses light defaults. Set data-fluent-theme="dark" on the
+ * wrapper to apply the dark overrides. Roles without overrides still use the
+ * default declarations, including references to tokens that change in dark mode.
+ *
+ * Use role tokens in component styles. To change several roles together, edit
+ * their shared inputs (spacing, brand ramp, shadow parts) on the theme wrapper.
+ * These inputs are preview additions, not stock v9 tokens. Changing an input
+ * only on a child does not recompute inherited aliases.
+ *
+ * For color roles, no state suffix means rest. Hover is when the pointer is
+ * over the control, Pressed is while it is held, and Selected can persist after
+ * release. Numbers are local to each family, not a shared shade scale. Check
+ * contrast on the actual surface in both modes and in each state you use.
+ *
  * Usage snapshot: direct var() reads and distinct files in the preview library CSS,
- * excluding this file, stories, and stock v9. Shared styles can reach more
- * components than the counts suggest. Mode blocks follow the default order;
- * counts appear only beside the defaults because they are the same in every mode.
- * Status and palette sets also include roles for app styles, even at zero reads.
+ * excluding this file, stories, and stock v9. Counts appear beside the defaults
+ * only. Zero reads does not rule out aliases, app styles, or story usage.
+ * See TOKEN_CHANGELOG.md for names that changed or were removed.
  */
 @layer fluent-token-defaults {
   :where(.fluent-css-theme) {
-    /* Typography: families */
+    /* Typography: font stacks. Base is the default UI face; Monospace is for
+       fixed-width text like code; Numeric prefers Bahnschrift for numbers. */
     --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto,
       'Helvetica Neue', sans-serif; /* 54 reads, 41 files */
     --fontFamilyMonospace: Consolas, 'Courier New', Courier, monospace; /* 1 read, 1 file */
     --fontFamilyNumeric: Bahnschrift, var(--fontFamilyBase); /* 1 read, 1 file */
 
-    /* Typography: sizes */
-    /* Naming cleanup for sizes and line heights: Base changes to Hero at 700.
-       Keep one numeric scale, e.g. --fontSize700 and --lineHeight700. */
+    /* Typography: size scale. 100-200 are caption sizes, 300 is Body1,
+       400-600 cover larger body text, subtitles, and smaller titles,
+       and 700-1000 are for large titles and display text.
+       Future naming cleanup: keep one numeric scale instead of switching
+       from Base to Hero at 700, e.g. --fontSize700 and --lineHeight700. */
     --fontSizeBase100: 10px; /* 11 reads, 7 files */
     --fontSizeBase200: 12px; /* 57 reads, 36 files */
     --fontSizeBase300: 14px; /* 42 reads, 36 files */
@@ -53,9 +69,10 @@
     --fontSizeHero900: 40px; /* 2 reads, 2 files */
     --fontSizeHero1000: 68px; /* 1 read, 1 file */
 
-    /* Typography: line heights */
-    /* Future cleanup: inherit a unitless line-height so it scales with each element's font size.
-       Keep explicit overrides only where a component needs a specific line height. */
+    /* Typography: line heights. Match the size suffix for the standard text
+       styles. These are fixed lengths, so they do not scale with a new font size.
+       Future cleanup: inherit a unitless line-height and keep explicit lengths
+       only where a component needs them. */
     --lineHeightBase100: 14px; /* 5 reads, 5 files */
     --lineHeightBase200: 16px; /* 34 reads, 26 files */
     --lineHeightBase300: 20px; /* 48 reads, 37 files */
@@ -67,16 +84,16 @@
     --lineHeightHero900: 52px; /* 1 read, 1 file */
     --lineHeightHero1000: 92px; /* 1 read, 1 file */
 
-    /* Typography: weights */
+    /* Typography: weights. Regular is the default. Medium adds light emphasis,
+       Semibold is common for labels, and Bold is the strongest step. */
     --fontWeightRegular: 400; /* 50 reads, 37 files */
     --fontWeightMedium: 500; /* 1 read, 1 file */
     --fontWeightSemibold: 600; /* 27 reads, 18 files */
     --fontWeightBold: 700; /* 1 read, 1 file */
 
-    /* Spacing */
-    /* Spacing uses S/M/L; radii use Small/Medium/Large. Nudge does not say
-       which direction it goes: SNudge (6px) and MNudge (10px) are both below their named steps. */
-    /* New shared spacing scale. Each axis can still override its own token. */
+    /* Spacing: shared inputs. None removes space; XXS through XXXL cover gaps,
+       padding, and margins from tight to wide. Nudge is an in-between step:
+       SNudge and MNudge are both smaller than the named S and M steps. */
     --spacingNone: 0;
     --spacingXXS: 2px;
     --spacingXS: 4px;
@@ -88,6 +105,9 @@
     --spacingXL: 20px;
     --spacingXXL: 24px;
     --spacingXXXL: 32px;
+
+    /* Spacing: horizontal roles. Override these for left/right space without
+       changing top/bottom space, for example to make a button wider. */
     --spacingHorizontalNone: var(--spacingNone); /* 2 reads, 2 files */
     --spacingHorizontalXXS: var(--spacingXXS); /* 36 reads, 20 files */
     --spacingHorizontalXS: var(--spacingXS); /* 51 reads, 36 files */
@@ -99,6 +119,9 @@
     --spacingHorizontalXL: var(--spacingXL); /* 5 reads, 4 files */
     --spacingHorizontalXXL: var(--spacingXXL); /* 8 reads, 6 files */
     --spacingHorizontalXXXL: var(--spacingXXXL); /* 0 reads, 0 files; read by Storybook */
+
+    /* Spacing: vertical roles. Override these independently for row padding
+       or vertical gaps. Edit the shared inputs above to change both axes. */
     --spacingVerticalNone: var(--spacingNone); /* 2 reads, 2 files */
     --spacingVerticalXXS: var(--spacingXXS); /* 34 reads, 18 files */
     --spacingVerticalXS: var(--spacingXS); /* 35 reads, 25 files */
@@ -111,9 +134,9 @@
     --spacingVerticalXXL: var(--spacingXXL); /* 6 reads, 4 files */
     --spacingVerticalXXXL: var(--spacingXXXL); /* 0 reads, 0 files; read by Storybook */
 
-    /* Shape: corner radii */
-    /* 2XLarge through 6XLarge have no direct preview CSS reads. */
-    /* Circular means fully rounded: it also makes pills on non-square boxes. */
+    /* Shape: corner radii. None gives square corners; Medium is the common
+       control and surface radius. Larger steps allow more rounding on bigger
+       shapes. Spacing abbreviates sizes (S/M/L); radii spell them out. */
     --borderRadiusNone: 0; /* 18 reads, 11 files */
     --borderRadiusSmall: 2px; /* 8 reads, 7 files */
     --borderRadiusMedium: 4px; /* 62 reads, 37 files */
@@ -124,15 +147,21 @@
     --borderRadius4XLarge: 24px; /* 0 reads, 0 files */
     --borderRadius5XLarge: 32px; /* 0 reads, 0 files */
     --borderRadius6XLarge: 40px; /* 0 reads, 0 files */
+
+    /* Fully rounded: a circle on a square box, a pill on a rectangular one. */
     --borderRadiusCircular: 10000px; /* 38 reads, 24 files */
 
-    /* Shape: border widths */
+    /* Shape: stroke widths. Thin is the usual border or separator. Thick is
+       common for focus outlines; Thicker and Thickest give marks more weight,
+       for example in SwatchPicker's selection and focus rings. */
     --strokeWidthThin: 1px; /* 140 reads, 56 files */
     --strokeWidthThick: 2px; /* 67 reads, 31 files */
     --strokeWidthThicker: 3px; /* 27 reads, 10 files */
     --strokeWidthThickest: 4px; /* 17 reads, 9 files */
 
-    /* Motion: durations */
+    /* Motion: durations. Use short steps for quick state changes, Normal for
+       transitions like rotating a disclosure chevron, and slower steps for
+       larger moves or as inputs to repeating animations. */
     --durationUltraFast: 50ms; /* 1 read, 1 file */
     --durationFaster: 100ms; /* 4 reads, 3 files */
     --durationFast: 150ms; /* 0 reads, 0 files */
@@ -141,19 +170,27 @@
     --durationSlower: 400ms; /* 2 reads, 2 files */
     --durationUltraSlow: 500ms; /* 7 reads, 4 files */
 
-    /* Motion: easing */
+    /* Motion: easing. Linear is constant speed. The other curves change speed
+       within the chosen duration; Min, Mid, and Max are curve variants. */
     --curveLinear: cubic-bezier(0, 0, 1, 1); /* 7 reads, 3 files */
+
+    /* Accelerate: build speed as something exits. */
     --curveAccelerateMin: cubic-bezier(0.8, 0, 0.78, 1); /* 0 reads, 0 files */
     --curveAccelerateMid: cubic-bezier(1, 0, 1, 1); /* 2 reads, 2 files */
     --curveAccelerateMax: cubic-bezier(0.9, 0.1, 1, 0.2); /* 0 reads, 0 files */
+
+    /* Decelerate: start quickly, then settle into place. */
     --curveDecelerateMin: cubic-bezier(0.33, 0, 0.1, 1); /* 2 reads, 1 file */
     --curveDecelerateMid: cubic-bezier(0, 0, 0, 1); /* 4 reads, 4 files */
     --curveDecelerateMax: cubic-bezier(0.1, 0.9, 0.2, 1); /* 1 read, 1 file */
+
+    /* EasyEase: start and end gently, for a change that stays on screen. */
     --curveEasyEaseMin: cubic-bezier(0.33, 0, 0.67, 1); /* 9 reads, 7 files */
     --curveEasyEaseMax: cubic-bezier(0.8, 0, 0.2, 1); /* 3 reads, 2 files */
 
-    /* Elevation: shadows and shadow colors */
-    /* Shadow levels share geometry and color channels. Ambient and key layers set their own opacity. */
+    /* Elevation: shared shadow inputs. The ambient layer is centered and soft;
+       the key layer is offset down. Geometry is x offset, y offset, then blur.
+       Both layers take the same OKLCH channels but have separate opacity. */
     --shadowColorChannels: 0% 0 0;
     --shadowAmbientNearGeometry: 0 0 2px;
     --shadowAmbientWideGeometry: 0 0 8px;
@@ -163,6 +200,14 @@
     --shadowKey16Geometry: 0 8px 16px;
     --shadowKey28Geometry: 0 14px 28px;
     --shadowKey64Geometry: 0 32px 64px;
+
+    /* Elevation: layer colors. Dark mode raises opacity, not the blur. */
+    --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.12); /* 1 read, 1 file */
+    --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
+
+    /* Elevation: complete box shadows. The number tracks the key blur, not
+       stacking order. Lower levels lift controls or cards; higher levels
+       separate raised surfaces, up to Dialog and NavDrawer at 64. */
     --shadow2: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
       var(--shadowKey2Geometry) var(--colorNeutralShadowKey); /* 4 reads, 2 files */
     --shadow4: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
@@ -175,39 +220,47 @@
       var(--shadowKey28Geometry) var(--colorNeutralShadowKey); /* 1 read, 1 file */
     --shadow64: var(--shadowAmbientWideGeometry) var(--colorNeutralShadowAmbient),
       var(--shadowKey64Geometry) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
-    --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.12); /* 1 read, 1 file */
-    --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
 
-    /* Focus */
-    /* Focus1/2 name colors, not drawing methods: Focus2 is used for borders,
-       outlines, and inset shadows. Prefer a focus-color role over a property name. */
+    /* Focus: keyboard focus colors. Focus2 is the usual visible mark.
+       Focus1 is its opposite-color companion for two-color rings (SwatchPicker).
+       These roles can color a border, outline, or inset shadow. */
     --colorStrokeFocus1: oklch(100% 0 0); /* 16 reads, 2 files */
     --colorStrokeFocus2: oklch(0% 0 0); /* 30 reads, 17 files */
 
-    /* Links */
-    /* All three families define Selected, but preview CSS reads only the base, Hover, and Pressed colors. */
+    /* Links: BrandForegroundLink is the standard accent. NeutralForeground2Link
+       is the subtle option. NeutralForegroundInvertedLink is the fixed light
+       color Link uses on brand fills. Selected is not a visited-link color;
+       preview Link only uses the rest, hover, and pressed colors from these sets. */
     --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
     --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
     --colorBrandForegroundLinkSelected: var(--colorBrandForegroundLink); /* 0 reads, 0 files */
+
     --colorNeutralForeground2Link: var(--colorNeutralForeground2); /* 1 read, 1 file */
     --colorNeutralForeground2LinkHover: var(--colorNeutralForeground2Hover); /* 1 read, 1 file */
     --colorNeutralForeground2LinkPressed: var(--colorNeutralForeground2Pressed); /* 1 read, 1 file */
     --colorNeutralForeground2LinkSelected: var(--colorNeutralForeground2Selected); /* 0 reads, 0 files */
+
     --colorNeutralForegroundInvertedLink: oklch(100% 0 0); /* 1 read, 1 file */
     --colorNeutralForegroundInvertedLinkHover: var(--colorNeutralForegroundInvertedLink); /* 1 read, 1 file */
     --colorNeutralForegroundInvertedLinkPressed: var(--colorNeutralForegroundInvertedLink); /* 1 read, 1 file */
     --colorNeutralForegroundInvertedLinkSelected: var(--colorNeutralForegroundInvertedLink); /* 0 reads, 0 files */
 
-    /* Neutral: text and icons */
-    /* The numbers are not a shade scale: Foreground5 repeats the resting
-       Foreground3 color in both modes. The Foreground5 family has no direct reads. */
+    /* Neutral foreground: text and icons on unavailable controls. */
     --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
+
+    /* Neutral foreground: primary text and icons. Foreground1 keeps the same
+       color across its states. Foreground1Static stays dark in both modes,
+       for example on Calendar's light selected-day fill. */
     --colorNeutralForeground1: oklch(26.032% 0 0); /* 42 reads, 27 files */
     --colorNeutralForeground1Hover: var(--colorNeutralForeground1); /* 8 reads, 6 files */
     --colorNeutralForeground1Pressed: var(--colorNeutralForeground1); /* 5 reads, 5 files */
     --colorNeutralForeground1Selected: var(--colorNeutralForeground1); /* 5 reads, 3 files */
     --colorNeutralForeground1Static: oklch(26.032% 0 0); /* 8 reads, 3 files */
+
+    /* Neutral foreground: secondary text and icons, such as a CompoundButton
+       description. Its neutral states take Foreground1; the Brand states use
+       the accent instead, for example on a selected toolbar toggle. */
     --colorNeutralForeground2: oklch(37.909% 0 0); /* 24 reads, 20 files */
     --colorNeutralForeground2Hover: var(--colorNeutralForeground1); /* 11 reads, 8 files */
     --colorNeutralForeground2Pressed: var(--colorNeutralForeground1); /* 10 reads, 7 files */
@@ -215,54 +268,82 @@
     --colorNeutralForeground2BrandHover: var(--colorBrandRamp80); /* 8 reads, 6 files */
     --colorNeutralForeground2BrandPressed: var(--colorBrandRamp70); /* 8 reads, 6 files */
     --colorNeutralForeground2BrandSelected: var(--colorNeutralForeground2BrandHover); /* 6 reads, 6 files */
+
+    /* Neutral foreground: low-emphasis content. Foreground3 is for supporting
+       text and icons (Field hints); its states take Foreground2. Foreground4
+       is quieter still (Input placeholders and Calendar days outside the month). */
     --colorNeutralForeground3: oklch(49.261% 0 0); /* 24 reads, 17 files */
     --colorNeutralForeground3Hover: var(--colorNeutralForeground2); /* 4 reads, 3 files */
     --colorNeutralForeground3Pressed: var(--colorNeutralForeground2); /* 4 reads, 3 files */
     --colorNeutralForeground3Selected: var(--colorNeutralForeground2); /* 0 reads, 0 files */
     --colorNeutralForeground4: oklch(54.517% 0 0); /* 7 reads, 6 files */
+
+    /* Neutral foreground: surface-specific text and icons. Inverted pairs with
+       NeutralBackgroundInverted and flips by mode. OnBrand goes on strong brand
+       fills. StaticInverted stays white for deliberately dark or fixed brand fills. */
     --colorNeutralForegroundInverted: oklch(100% 0 0); /* 13 reads, 8 files */
     --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 44 reads, 12 files */
     --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 8 reads, 5 files */
 
-    /* Neutral: surfaces */
-    /* Static does not consistently mean mode-independent: NeutralBackgroundStatic
-       changes in dark mode, while BrandBackgroundStatic does not. */
+    /* Neutral backgrounds: disabled and everyday surfaces. Disabled is the fill
+       for unavailable controls. Background1 is the theme canvas and default
+       control surface; 2 is an alternate surface (Card), 3 a filled control or
+       tag, and 4 a softer fill such as a Nav item. Their states are explicit
+       colors, not uniform lightness adjustments. */
     --colorNeutralBackgroundDisabled: oklch(95.514% 0 0); /* 11 reads, 9 files */
     --colorNeutralBackground1: oklch(100% 0 0); /* 25 reads, 16 files */
     --colorNeutralBackground1Hover: oklch(97% 0 0); /* 7 reads, 7 files */
     --colorNeutralBackground1Pressed: oklch(90.6% 0 0); /* 8 reads, 7 files */
     --colorNeutralBackground1Selected: oklch(93.8% 0 0); /* 4 reads, 3 files */
+
     --colorNeutralBackground2: oklch(98.51% 0 0); /* 2 reads, 2 files */
     --colorNeutralBackground2Hover: oklch(95.51% 0 0); /* 1 read, 1 file */
     --colorNeutralBackground2Pressed: oklch(89.11% 0 0); /* 2 reads, 1 file */
     --colorNeutralBackground2Selected: oklch(92.31% 0 0); /* 2 reads, 1 file */
+
     --colorNeutralBackground3: oklch(97.015% 0 0); /* 10 reads, 8 files */
     --colorNeutralBackground3Hover: oklch(94.015% 0 0); /* 4 reads, 4 files */
     --colorNeutralBackground3Pressed: oklch(87.615% 0 0); /* 4 reads, 4 files */
     --colorNeutralBackground3Selected: oklch(90.815% 0 0); /* 0 reads, 0 files */
+
     --colorNeutralBackground4: oklch(95.514% 0 0); /* 3 reads, 2 files */
     --colorNeutralBackground4Hover: oklch(98.51% 0 0); /* 1 read, 1 file */
     --colorNeutralBackground4Pressed: oklch(97.015% 0 0); /* 1 read, 1 file */
     --colorNeutralBackground4Selected: oklch(100% 0 0); /* 0 reads, 0 files */
+
+    /* Neutral backgrounds: extra resting fills. Background5 can tint a quiet
+       badge; Background6 fills tracks and neutral Avatars. 6 is lighter than
+       1 in dark mode, so these are not evenly ordered surface levels. */
     --colorNeutralBackground5: oklch(94.007% 0 0); /* 2 reads, 2 files */
     --colorNeutralBackground6: oklch(92.494% 0 0); /* 7 reads, 3 files */
+
+    /* Neutral backgrounds: inverse surfaces. Inverted flips with the mode
+       (inverted Toast). Static stays dark for use with StaticInverted text
+       (inverted Popover), but changes shade in dark mode despite its name. */
     --colorNeutralBackgroundInverted: oklch(28.094% 0 0); /* 1 read, 1 file */
     --colorNeutralBackgroundStatic: oklch(32.109% 0 0); /* 1 read, 1 file */
 
+    /* Subtle backgrounds: no resting fill; a visible fill on interaction. */
     --colorSubtleBackground: oklch(0% 0 0 / 0); /* 11 reads, 7 files */
     --colorSubtleBackgroundHover: oklch(97.015% 0 0); /* 9 reads, 8 files */
     --colorSubtleBackgroundPressed: oklch(90.67% 0 0); /* 10 reads, 8 files */
     --colorSubtleBackgroundSelected: oklch(94.007% 0 0); /* 4 reads, 3 files */
 
+    /* Subtle backgrounds: translucent states let the parent surface show
+       through (Tree's subtle-alpha appearance). Selected is clear by default. */
     --colorSubtleBackgroundLightAlphaHover: oklch(100% 0 0 / 0.7); /* 1 read, 1 file */
     --colorSubtleBackgroundLightAlphaPressed: oklch(100% 0 0 / 0.5); /* 1 read, 1 file */
     --colorSubtleBackgroundLightAlphaSelected: oklch(0% 0 0 / 0); /* 0 reads, 0 files */
+
+    /* Transparent backgrounds: no fill in any state by default, unlike Subtle. */
     --colorTransparentBackground: oklch(0% 0 0 / 0); /* 49 reads, 32 files */
     --colorTransparentBackgroundHover: var(--colorTransparentBackground); /* 9 reads, 7 files */
     --colorTransparentBackgroundPressed: var(--colorTransparentBackground); /* 10 reads, 7 files */
     --colorTransparentBackgroundSelected: var(--colorTransparentBackground); /* 5 reads, 3 files */
 
-    /* Neutral: borders and separators */
+    /* Neutral strokes: everyday borders and separators. Disabled is for
+       unavailable controls. Stroke1 is the usual control border, with state
+       colors. Stroke2 and Stroke3 are quieter separators, as in Divider. */
     --colorNeutralStrokeDisabled: oklch(90.67% 0 0); /* 22 reads, 18 files */
     --colorNeutralStroke1: oklch(86.069% 0 0); /* 23 reads, 18 files */
     --colorNeutralStroke1Hover: oklch(82.968% 0 0); /* 12 reads, 10 files */
@@ -270,19 +351,32 @@
     --colorNeutralStroke1Selected: oklch(79.837% 0 0); /* 3 reads, 3 files */
     --colorNeutralStroke2: oklch(90.67% 0 0); /* 7 reads, 4 files */
     --colorNeutralStroke3: oklch(95.514% 0 0); /* 1 read, 1 file */
+
+    /* Neutral strokes: stronger edges for controls that need to stand out,
+       e.g. the Input bottom border and unchecked Checkbox. Selected is brand
+       colored. Accessible is the role name, not a contrast guarantee. */
     --colorNeutralStrokeAccessible: oklch(49.261% 0 0); /* 13 reads, 11 files */
     --colorNeutralStrokeAccessibleHover: oklch(45.678% 0 0); /* 13 reads, 9 files */
     --colorNeutralStrokeAccessiblePressed: oklch(42.024% 0 0); /* 15 reads, 10 files */
     --colorNeutralStrokeAccessibleSelected: var(--colorBrandRamp80); /* 0 reads, 0 files */
+
+    /* Neutral strokes: translucent white over a fill, e.g. the inverted Spinner track. */
     --colorNeutralStrokeAlpha: oklch(100% 0 0 / 0.2); /* 1 read, 1 file */
+
+    /* Neutral strokes: marks on brand fills. OnBrand adapts by mode, for
+       example on SplitButton's seam. OnBrand2 stays white (InteractionTag seam). */
     --colorNeutralStrokeOnBrand: oklch(100% 0 0); /* 2 reads, 2 files */
-    /* OnBrand2 stays white in dark mode; OnBrand changes with the theme. */
     --colorNeutralStrokeOnBrand2: oklch(100% 0 0); /* 2 reads, 2 files */
+
+    /* Transparent strokes: keep the border or outline without a visible color.
+       Interactive and Disabled are separate roles even when both are clear. */
     --colorTransparentStroke: oklch(0% 0 0 / 0); /* 38 reads, 27 files */
     --colorTransparentStrokeDisabled: var(--colorTransparentStroke); /* 5 reads, 5 files */
     --colorTransparentStrokeInteractive: var(--colorTransparentStroke); /* 7 reads, 5 files */
 
-    /* New shared brand ramp. Light and dark select fixed steps for each role. */
+    /* Brand ramp: shared inputs, 10 darkest to 160 lightest. These are explicit
+       shades, not equal steps or a ramp calculated from one color. Light and
+       dark pick steps independently for each role and state. */
     --colorBrandRamp10: oklch(19.727% 0.03513 243.31);
     --colorBrandRamp20: oklch(24.78% 0.05148 245.6);
     --colorBrandRamp30: oklch(29.195% 0.0649 246.42);
@@ -300,63 +394,101 @@
     --colorBrandRamp150: oklch(91.014% 0.0376 249.48);
     --colorBrandRamp160: oklch(96.074% 0.01481 251.16);
 
-    /* Brand: text and icons */
-    /* Foreground1 has no Hover or Pressed token; Foreground2 and CompoundBrandForeground1 have both. */
+    /* Brand foreground: accents on ordinary or tinted surfaces. Foreground1
+       colors text or icons on neutral surfaces. Foreground2 also pairs with
+       BrandBackground2 (tinted Badge and Tag) and has hover and pressed roles. */
     --colorBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
     --colorBrandForeground2: var(--colorBrandRamp70); /* 7 reads, 6 files */
     --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 1 read, 1 file */
     --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 1 read, 1 file */
+
+    /* Brand foreground: Inverted follows the mode for inverse surfaces (Link
+       and Toast). OnLight stays fixed for deliberately light fills in either
+       mode (Calendar), with separate interaction colors. */
     --colorBrandForegroundInverted: var(--colorBrandRamp100); /* 4 reads, 2 files */
     --colorBrandForegroundOnLight: var(--colorBrandRamp80); /* 0 reads, 0 files */
     --colorBrandForegroundOnLightHover: var(--colorBrandRamp70); /* 3 reads, 1 file */
     --colorBrandForegroundOnLightPressed: var(--colorBrandRamp50); /* 3 reads, 1 file */
     --colorBrandForegroundOnLightSelected: var(--colorBrandRamp60); /* 0 reads, 0 files */
+
+    /* Compound brand foreground: interactive accent for a mark or label on a
+       control (Radio's selected dot, Tab text). It follows the same steps as
+       compound fills and strokes; do not use those as a text/background pair. */
     --colorCompoundBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
     --colorCompoundBrandForeground1Hover: var(--colorBrandRamp70); /* 9 reads, 9 files */
     --colorCompoundBrandForeground1Pressed: var(--colorBrandRamp60); /* 10 reads, 9 files */
 
-    /* Brand: surfaces */
-    /* The first background is unnumbered. Background2 has Hover and Pressed but no Selected. */
+    /* Brand backgrounds: the unnumbered role is the strong fill for primary
+       actions. Pair it with NeutralForegroundOnBrand, as in primary Button. */
     --colorBrandBackground: var(--colorBrandRamp80); /* 14 reads, 10 files */
     --colorBrandBackgroundHover: var(--colorBrandRamp70); /* 8 reads, 6 files */
     --colorBrandBackgroundPressed: var(--colorBrandRamp40); /* 8 reads, 6 files */
     --colorBrandBackgroundSelected: var(--colorBrandRamp60); /* 1 read, 1 file */
+
+    /* Brand backgrounds: Background2 is the softer tint, with hover and
+       pressed fills but no selected fill. Pair it with BrandForeground2. */
     --colorBrandBackground2: var(--colorBrandRamp160); /* 6 reads, 6 files */
     --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 3 reads, 3 files */
     --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 3 reads, 3 files */
+
+    /* Brand backgrounds: Static keeps the same brand shade in both modes (Avatar). */
     --colorBrandBackgroundStatic: var(--colorBrandRamp80); /* 1 read, 1 file */
-    --colorBrandBackgroundInverted: oklch(
-      100% 0 0
-    ); /* 0 reads, 0 files */ /*The interaction versions are used, but not this one. What is wrong here?*/
+
+    /* Brand backgrounds: Inverted is a fixed light fill family. Calendar reads
+       the state fills directly; an ordinary day button is transparent at rest,
+       so it does not read the white base token. */
+    --colorBrandBackgroundInverted: oklch(100% 0 0); /* 0 reads, 0 files */
     --colorBrandBackgroundInvertedHover: var(--colorBrandRamp160); /* 6 reads, 1 file */
     --colorBrandBackgroundInvertedPressed: var(--colorBrandRamp140); /* 7 reads, 1 file */
     --colorBrandBackgroundInvertedSelected: var(--colorBrandRamp150); /* 3 reads, 1 file */
+
+    /* Compound brand backgrounds: fill for interactive parts such as a checked
+       Checkbox or Slider thumb, not the primary Button fill. */
     --colorCompoundBrandBackground: var(--colorBrandRamp80); /* 8 reads, 6 files */
     --colorCompoundBrandBackgroundHover: var(--colorBrandRamp70); /* 7 reads, 5 files */
     --colorCompoundBrandBackgroundPressed: var(--colorBrandRamp60); /* 9 reads, 6 files */
 
-    /* Brand: borders */
+    /* Brand strokes: Stroke1 is a prominent accent (Avatar ring); Stroke2 is a
+       softer edge for tinted surfaces. These can also color non-border details
+       such as the two parts of a Spinner. */
     --colorBrandStroke1: var(--colorBrandRamp80); /* 11 reads, 9 files */
     --colorBrandStroke2: var(--colorBrandRamp140); /* 3 reads, 3 files */
     --colorBrandStroke2Hover: var(--colorBrandRamp120); /* 1 read, 1 file */
     --colorBrandStroke2Pressed: var(--colorBrandRamp80); /* 2 reads, 1 file */
+
+    /* Compound brand strokes: interactive control edges and accents, such as
+       Input's focus underline. These follow the compound brand state steps. */
     --colorCompoundBrandStroke: var(--colorBrandRamp80); /* 8 reads, 7 files */
     --colorCompoundBrandStrokeHover: var(--colorBrandRamp70); /* 8 reads, 7 files */
     --colorCompoundBrandStrokePressed: var(--colorBrandRamp60); /* 13 reads, 8 files */
 
-    /* Overlays and browser chrome */
+    /* Modal backdrop: dim the content behind Dialog or a modal Drawer. */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.4); /* 3 reads, 3 files */
+
+    /* Reserved tint for overlay scrollbars. This file does not style them. */
     --colorScrollbarOverlay: oklch(0% 0 0 / 0.5); /* 0 reads, 0 files */
 
-    /* Loading: stencil */
-    /* Stencil1/2 hide the roles: Skeleton uses them for the base and sweep highlight. */
+    /* Loading: Skeleton placeholder colors. Stencil1 is the base fill;
+       Stencil2 is the contrasting stripe in the wave. Alpha variants let
+       the underlying surface show through. */
     --colorNeutralStencil1: oklch(92.494% 0 0); /* 6 reads, 1 file */
     --colorNeutralStencil1Alpha: oklch(0% 0 0 / 0.1); /* 4 reads, 1 file */
     --colorNeutralStencil2: oklch(98.51% 0 0); /* 2 reads, 1 file */
     --colorNeutralStencil2Alpha: oklch(0% 0 0 / 0.05); /* 0 reads, 0 files */
 
-    /* Feedback: semantic status roles */
-    /* Only Danger has Background3 Hover and Pressed variants. Palette hues are a separate set of colors. */
+    /*
+     * Status: choose by meaning, not hue. Success is for a positive result,
+     * Warning for a condition that needs attention, Danger for an error or risk.
+     * These suffixes describe common roles, not mandatory pairings:
+     * - Background1, Foreground1, and Border1: quiet fill, accent text or icon,
+     *   and matching border. Background2 and Foreground2: a more tinted pair.
+     * - Background3: solid fill. Foreground3: alternate text or icon accent,
+     *   not necessarily a readable foreground on Background3.
+     * - ForegroundInverted: accent on an inverse surface (inverted Toast).
+     * - Border2: stronger standalone border. BorderActive: active indicator
+     *   such as a ring, not automatically a CSS :active color.
+     */
+    /* Success: MessageBar uses Background1 and Border1 with a Foreground1 icon. */
     --colorStatusSuccessBackground1: oklch(97.589% 0.01517 145.46); /* 1 read, 1 file */
     --colorStatusSuccessBackground2: oklch(82.824% 0.09815 144.63); /* 0 reads, 0 files; used by a live token */
     --colorStatusSuccessBackground3: oklch(51.035% 0.1654 142.67); /* 0 reads, 0 files; used by a live token */
@@ -367,6 +499,8 @@
     --colorStatusSuccessBorder1: var(--colorStatusSuccessBackground2); /* 1 read, 1 file */
     --colorStatusSuccessBorder2: var(--colorStatusSuccessForeground3); /* 0 reads, 0 files */
     --colorStatusSuccessBorderActive: var(--colorStatusSuccessBackground3); /* 0 reads, 0 files */
+
+    /* Warning: MessageBar uses Foreground3 for its warning icon. */
     --colorStatusWarningBackground1: oklch(98.563% 0.00835 56.32); /* 1 read, 1 file */
     --colorStatusWarningBackground2: oklch(88.75% 0.06351 52.03); /* 0 reads, 0 files; used by a live token */
     --colorStatusWarningBackground3: oklch(68.002% 0.19809 42.96); /* 0 reads, 0 files; used by a live token */
@@ -377,6 +511,8 @@
     --colorStatusWarningBorder1: var(--colorStatusWarningBackground2); /* 1 read, 1 file */
     --colorStatusWarningBorder2: var(--colorStatusWarningForeground3); /* 0 reads, 0 files */
     --colorStatusWarningBorderActive: var(--colorStatusWarningBackground3); /* 0 reads, 0 files */
+
+    /* Danger: the only status with hover and pressed colors for the solid fill. */
     --colorStatusDangerBackground1: oklch(97.221% 0.01083 10.33); /* 1 read, 1 file */
     --colorStatusDangerBackground2: oklch(80.798% 0.07791 12.91); /* 0 reads, 0 files; used by a live token */
     --colorStatusDangerBackground3: oklch(52.271% 0.20633 25.85); /* 0 reads, 0 files; used by a live token */
@@ -390,7 +526,9 @@
     --colorStatusDangerBorder2: var(--colorStatusDangerForeground3); /* 0 reads, 0 files */
     --colorStatusDangerBorderActive: var(--colorStatusDangerBackground3); /* 0 reads, 0 files */
 
-    /* Palette: hues with status roles */
+    /* Palette: named hues with expanded roles. The suffix guide above applies
+       here too. Use these when you need a specific hue, as in Badge. Do not
+       treat them as status aliases: for example, Danger is not named Red. */
     --colorPaletteBerryBackground1: oklch(97.831% 0.01251 329.56); /* 0 reads, 0 files */
     --colorPaletteBerryBackground2: oklch(84.996% 0.08111 330.31); /* 0 reads, 0 files */
     --colorPaletteBerryBackground3: oklch(58.946% 0.21636 332.77); /* 0 reads, 0 files; used by a live token */
@@ -400,6 +538,7 @@
     --colorPaletteBerryBorder1: var(--colorPaletteBerryBackground2); /* 0 reads, 0 files */
     --colorPaletteBerryBorder2: var(--colorPaletteBerryForeground3); /* 0 reads, 0 files */
     --colorPaletteBerryBorderActive: var(--colorPaletteBerryBackground3); /* 0 reads, 0 files */
+
     --colorPaletteDarkOrangeBackground1: oklch(97.772% 0.00853 44.89); /* 1 read, 1 file */
     --colorPaletteDarkOrangeBackground2: oklch(84.691% 0.06723 41.65); /* 0 reads, 0 files; used by a live token */
     --colorPaletteDarkOrangeBackground3: oklch(58.784% 0.20264 35.63); /* 2 reads, 2 files */
@@ -409,6 +548,7 @@
     --colorPaletteDarkOrangeBorder1: var(--colorPaletteDarkOrangeBackground2); /* 1 read, 1 file */
     --colorPaletteDarkOrangeBorder2: var(--colorPaletteDarkOrangeForeground3); /* 0 reads, 0 files */
     --colorPaletteDarkOrangeBorderActive: var(--colorPaletteDarkOrangeBackground3); /* 0 reads, 0 files */
+
     --colorPaletteGreenBackground1: oklch(97.589% 0.01517 145.46); /* 1 read, 1 file */
     --colorPaletteGreenBackground2: oklch(
       82.824% 0.09815 144.63
@@ -421,6 +561,7 @@
     --colorPaletteGreenBorder1: var(--colorPaletteGreenBackground2); /* 1 read, 1 file */
     --colorPaletteGreenBorder2: var(--colorPaletteGreenForeground3); /* 1 read, 1 file */
     --colorPaletteGreenBorderActive: var(--colorPaletteGreenBackground3); /* 0 reads, 0 files */
+
     --colorPaletteLightGreenBackground1: oklch(97.888% 0.01516 145.46); /* 0 reads, 0 files */
     --colorPaletteLightGreenBackground2: oklch(85.913% 0.10443 143.82); /* 0 reads, 0 files */
     --colorPaletteLightGreenBackground3: oklch(61.615% 0.20398 142.4); /* 0 reads, 0 files; used by a live token */
@@ -430,6 +571,7 @@
     --colorPaletteLightGreenBorder1: var(--colorPaletteLightGreenBackground2); /* 0 reads, 0 files */
     --colorPaletteLightGreenBorder2: var(--colorPaletteLightGreenForeground3); /* 0 reads, 0 files */
     --colorPaletteLightGreenBorderActive: var(--colorPaletteLightGreenBackground3); /* 0 reads, 0 files */
+
     --colorPaletteMarigoldBackground1: oklch(98.847% 0.00977 87.47); /* 0 reads, 0 files */
     --colorPaletteMarigoldBackground2: oklch(91.91% 0.07155 86.9); /* 2 reads, 2 files */
     --colorPaletteMarigoldBackground3: oklch(76.468% 0.15973 77.42); /* 1 read, 1 file */
@@ -439,6 +581,7 @@
     --colorPaletteMarigoldBorder1: var(--colorPaletteMarigoldBackground2); /* 0 reads, 0 files */
     --colorPaletteMarigoldBorder2: var(--colorPaletteMarigoldForeground3); /* 0 reads, 0 files */
     --colorPaletteMarigoldBorderActive: var(--colorPaletteMarigoldBackground3); /* 2 reads, 2 files */
+
     --colorPaletteRedBackground1: oklch(97.855% 0.0075 17.28); /* 1 read, 1 file */
     --colorPaletteRedBackground2: oklch(84.08% 0.06249 17.24); /* 1 read, 1 file */
     --colorPaletteRedBackground3: oklch(56.967% 0.19344 24.68); /* 4 reads, 3 files */
@@ -449,6 +592,7 @@
     --colorPaletteRedBorder1: var(--colorPaletteRedBackground2); /* 1 read, 1 file */
     --colorPaletteRedBorder2: var(--colorPaletteRedForeground3); /* 11 reads, 8 files */
     --colorPaletteRedBorderActive: var(--colorPaletteRedBackground3); /* 1 read, 1 file */
+
     --colorPaletteYellowBackground1: oklch(99.534% 0.01186 101.47); /* 1 read, 1 file */
     --colorPaletteYellowBackground2: oklch(96.561% 0.0875 103); /* 0 reads, 0 files; used by a live token */
     --colorPaletteYellowBackground3: oklch(90.891% 0.18958 100.95); /* 1 read, 1 file */
@@ -460,9 +604,10 @@
     --colorPaletteYellowBorder2: var(--colorPaletteYellowForeground3); /* 0 reads, 0 files */
     --colorPaletteYellowBorderActive: var(--colorPaletteYellowBackground3); /* 0 reads, 0 files */
 
-    /* Palette: persona and shared hues */
-    /* Each of these tokens is read once by Avatar. One read here still represents a named color option. */
-    /* BorderActive supplies the Avatar activity ring, not a CSS :active color. */
+    /* Palette: persona hues. Each triplet is one Avatar color option: Background2
+       fills the circle, Foreground2 colors the initials or icon, and BorderActive
+       colors the activity ring. The same groups can label people or categories
+       in app styles. Those uses are not included in the one-read counts. */
     --colorPaletteAnchorBackground2: oklch(81.291% 0.00959 232.4); /* 1 read, 1 file */
     --colorPaletteAnchorForeground2: oklch(25.75% 0.00813 240.18); /* 1 read, 1 file */
     --colorPaletteAnchorBorderActive: oklch(36.986% 0.01366 235.22); /* 1 read, 1 file */
@@ -549,8 +694,9 @@
     --colorPaletteTealBorderActive: oklch(55.408% 0.09368 198.59); /* 1 read, 1 file */
   }
 
+  /* Dark overrides. Role descriptions are next to the default declarations. */
   :where(.fluent-css-theme[data-fluent-theme='dark']) {
-    /* Elevation: shadows and shadow colors */
+    /* Elevation: layer colors */
     --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.24);
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.28);
 
@@ -563,45 +709,54 @@
     --colorBrandForegroundLinkHover: var(--colorBrandRamp110);
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp90);
 
-    /* Neutral: text and icons */
+    /* Neutral foreground */
     --colorNeutralForegroundDisabled: oklch(47.478% 0 0);
     --colorNeutralForeground1: oklch(100% 0 0);
+
     --colorNeutralForeground2: oklch(87.61% 0 0);
     --colorNeutralForeground2BrandHover: var(--colorBrandRamp100);
     --colorNeutralForeground2BrandPressed: var(--colorBrandRamp90);
+
     --colorNeutralForeground3: oklch(74.763% 0 0);
     --colorNeutralForeground4: oklch(68.295% 0 0);
     --colorNeutralForegroundInverted: oklch(26.032% 0 0);
 
-    /* Neutral: surfaces */
+    /* Neutral backgrounds */
     --colorNeutralBackgroundDisabled: oklch(19.125% 0 0);
     --colorNeutralBackground1: oklch(28.094% 0 0);
     --colorNeutralBackground1Hover: oklch(36.494% 0 0);
     --colorNeutralBackground1Pressed: oklch(23.594% 0 0);
     --colorNeutralBackground1Selected: oklch(34.494% 0 0);
+
     --colorNeutralBackground2: oklch(23.929% 0 0);
     --colorNeutralBackground2Hover: oklch(32.329% 0 0);
     --colorNeutralBackground2Pressed: oklch(19.429% 0 0);
     --colorNeutralBackground2Selected: oklch(30.329% 0 0);
+
     --colorNeutralBackground3: oklch(19.125% 0 0);
     --colorNeutralBackground3Hover: oklch(27.525% 0 0);
     --colorNeutralBackground3Pressed: oklch(14.625% 0 0);
     --colorNeutralBackground3Selected: oklch(25.525% 0 0);
+
     --colorNeutralBackground4: oklch(14.479% 0 0);
     --colorNeutralBackground4Hover: oklch(23.929% 0 0);
     --colorNeutralBackground4Pressed: oklch(0% 0 0);
     --colorNeutralBackground4Selected: oklch(21.779% 0 0);
+
     --colorNeutralBackground5: oklch(0% 0 0);
     --colorNeutralBackground6: oklch(32.109% 0 0);
     --colorNeutralBackgroundInverted: oklch(100% 0 0);
     --colorNeutralBackgroundStatic: oklch(36.002% 0 0);
+
+    /* Subtle backgrounds */
     --colorSubtleBackgroundHover: oklch(34.07% 0 0);
     --colorSubtleBackgroundPressed: oklch(30.118% 0 0);
     --colorSubtleBackgroundSelected: oklch(32.109% 0 0);
+
     --colorSubtleBackgroundLightAlphaHover: oklch(26.032% 0 0 / 0.8);
     --colorSubtleBackgroundLightAlphaPressed: oklch(26.032% 0 0 / 0.5);
 
-    /* Neutral: borders and separators */
+    /* Neutral strokes */
     --colorNeutralStrokeDisabled: oklch(37.909% 0 0);
     --colorNeutralStroke1: oklch(51.028% 0 0);
     --colorNeutralStroke1Hover: oklch(56.241% 0 0);
@@ -609,52 +764,61 @@
     --colorNeutralStroke1Selected: oklch(54.517% 0 0);
     --colorNeutralStroke2: oklch(43.86% 0 0);
     --colorNeutralStroke3: oklch(36.002% 0 0);
+
     --colorNeutralStrokeAccessible: oklch(74.763% 0 0);
     --colorNeutralStrokeAccessibleHover: oklch(79.837% 0 0);
     --colorNeutralStrokeAccessiblePressed: oklch(76.676% 0 0);
     --colorNeutralStrokeAccessibleSelected: var(--colorBrandRamp100);
+
     --colorNeutralStrokeOnBrand: oklch(28.094% 0 0);
 
-    /* Brand: text and icons */
+    /* Brand foreground */
     --colorBrandForeground1: var(--colorBrandRamp100);
     --colorBrandForeground2: var(--colorBrandRamp110);
     --colorBrandForeground2Hover: var(--colorBrandRamp130);
     --colorBrandForeground2Pressed: var(--colorBrandRamp160);
     --colorBrandForegroundInverted: var(--colorBrandRamp80);
+
+    /* Compound brand foreground */
     --colorCompoundBrandForeground1: var(--colorBrandRamp100);
     --colorCompoundBrandForeground1Hover: var(--colorBrandRamp110);
     --colorCompoundBrandForeground1Pressed: var(--colorBrandRamp90);
 
-    /* Brand: surfaces */
+    /* Brand backgrounds */
     --colorBrandBackground: var(--colorBrandRamp70);
     --colorBrandBackgroundHover: var(--colorBrandRamp80);
+
     --colorBrandBackground2: var(--colorBrandRamp20);
     --colorBrandBackground2Hover: var(--colorBrandRamp40);
     --colorBrandBackground2Pressed: var(--colorBrandRamp10);
+
+    /* Compound brand backgrounds */
     --colorCompoundBrandBackground: var(--colorBrandRamp100);
     --colorCompoundBrandBackgroundHover: var(--colorBrandRamp110);
     --colorCompoundBrandBackgroundPressed: var(--colorBrandRamp90);
 
-    /* Brand: borders */
+    /* Brand strokes */
     --colorBrandStroke1: var(--colorBrandRamp100);
     --colorBrandStroke2: var(--colorBrandRamp50);
     --colorBrandStroke2Hover: var(--colorBrandRamp50);
     --colorBrandStroke2Pressed: var(--colorBrandRamp30);
+
+    /* Compound brand strokes */
     --colorCompoundBrandStroke: var(--colorBrandRamp100);
     --colorCompoundBrandStrokeHover: var(--colorBrandRamp110);
     --colorCompoundBrandStrokePressed: var(--colorBrandRamp90);
 
-    /* Overlays and browser chrome */
+    /* Modal backdrop and overlay scrollbar tint */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.5);
     --colorScrollbarOverlay: oklch(100% 0 0 / 0.6);
 
-    /* Loading: stencil */
+    /* Loading: Skeleton placeholder colors */
     --colorNeutralStencil1: oklch(45.678% 0 0);
     --colorNeutralStencil1Alpha: oklch(100% 0 0 / 0.1);
     --colorNeutralStencil2: oklch(32.109% 0 0);
     --colorNeutralStencil2Alpha: oklch(100% 0 0 / 0.05);
 
-    /* Feedback: semantic status roles */
+    /* Status */
     --colorStatusSuccessBackground1: oklch(23.249% 0.06772 143.01);
     --colorStatusSuccessBackground2: oklch(34.105% 0.10638 142.8);
     --colorStatusSuccessForeground1: oklch(67.935% 0.15637 143.61);
@@ -663,6 +827,7 @@
     --colorStatusSuccessForegroundInverted: oklch(47.465% 0.15342 142.68);
     --colorStatusSuccessBorder1: var(--colorStatusSuccessBackground3);
     --colorStatusSuccessBorderActive: var(--colorStatusSuccessForeground1);
+
     --colorStatusWarningBackground1: oklch(29.537% 0.07604 47.13);
     --colorStatusWarningBackground2: oklch(44.609% 0.12509 44.07);
     --colorStatusWarningForeground1: oklch(78.546% 0.12745 50.54);
@@ -671,6 +836,7 @@
     --colorStatusWarningForegroundInverted: oklch(55.615% 0.15982 43.37);
     --colorStatusWarningBorder1: var(--colorStatusWarningBackground3);
     --colorStatusWarningBorderActive: var(--colorStatusWarningForeground1);
+
     --colorStatusDangerBackground1: oklch(22.97% 0.08256 22.65);
     --colorStatusDangerBackground2: oklch(34.425% 0.13236 24.72);
     --colorStatusDangerForeground1: oklch(64.927% 0.15297 16.87);
@@ -681,7 +847,7 @@
     --colorStatusDangerBorder2: var(--colorStatusDangerForeground1);
     --colorStatusDangerBorderActive: var(--colorStatusDangerForeground1);
 
-    /* Palette: hues with status roles */
+    /* Palette: named hues with expanded roles */
     --colorPaletteBerryBackground1: oklch(26.106% 0.08355 331.69);
     --colorPaletteBerryBackground2: oklch(39.128% 0.13668 332.89);
     --colorPaletteBerryForeground1: oklch(71.968% 0.15281 331.08);
@@ -689,6 +855,7 @@
     --colorPaletteBerryForeground3: oklch(66.254% 0.18382 332.05);
     --colorPaletteBerryBorder1: var(--colorPaletteBerryBackground3);
     --colorPaletteBerryBorderActive: var(--colorPaletteBerryForeground1);
+
     --colorPaletteDarkOrangeBackground1: oklch(25.791% 0.0787 41.42);
     --colorPaletteDarkOrangeBackground2: oklch(38.812% 0.12851 37.14);
     --colorPaletteDarkOrangeForeground1: oklch(71.392% 0.13568 40.45);
@@ -696,6 +863,7 @@
     --colorPaletteDarkOrangeForeground3: var(--colorPaletteDarkOrangeForeground1);
     --colorPaletteDarkOrangeBorder1: var(--colorPaletteDarkOrangeBackground3);
     --colorPaletteDarkOrangeBorderActive: var(--colorPaletteDarkOrangeForeground1);
+
     --colorPaletteGreenBackground1: oklch(23.249% 0.06772 143.01);
     --colorPaletteGreenBackground2: oklch(34.105% 0.10638 142.8);
     --colorPaletteGreenForeground1: oklch(67.935% 0.15637 143.61);
@@ -704,6 +872,7 @@
     --colorPaletteGreenForegroundInverted: var(--colorPaletteGreenBackground3);
     --colorPaletteGreenBorder1: var(--colorPaletteGreenBackground3);
     --colorPaletteGreenBorderActive: var(--colorPaletteGreenForeground1);
+
     --colorPaletteLightGreenBackground1: oklch(27.058% 0.08398 142.13);
     --colorPaletteLightGreenBackground2: oklch(40.736% 0.13169 142.38);
     --colorPaletteLightGreenForeground1: oklch(74.284% 0.1774 142.89);
@@ -711,6 +880,7 @@
     --colorPaletteLightGreenForeground3: oklch(68.931% 0.19852 142.53);
     --colorPaletteLightGreenBorder1: var(--colorPaletteLightGreenBackground3);
     --colorPaletteLightGreenBorderActive: var(--colorPaletteLightGreenForeground1);
+
     --colorPaletteMarigoldBackground1: oklch(32.882% 0.06769 82.45);
     --colorPaletteMarigoldBackground2: oklch(50.093% 0.10411 78.88);
     --colorPaletteMarigoldForeground1: oklch(84.574% 0.12893 85.81);
@@ -718,6 +888,7 @@
     --colorPaletteMarigoldForeground3: oklch(81.199% 0.14929 83.81);
     --colorPaletteMarigoldBorder1: var(--colorPaletteMarigoldBackground3);
     --colorPaletteMarigoldBorderActive: var(--colorPaletteMarigoldForeground1);
+
     --colorPaletteRedBackground1: oklch(25.371% 0.07339 22.82);
     --colorPaletteRedBackground2: oklch(37.716% 0.1219 24.09);
     --colorPaletteRedForeground1: oklch(70.314% 0.1262 18.94);
@@ -726,6 +897,7 @@
     --colorPaletteRedForegroundInverted: var(--colorPaletteRedBackground3);
     --colorPaletteRedBorder1: var(--colorPaletteRedBackground3);
     --colorPaletteRedBorderActive: var(--colorPaletteRedForeground1);
+
     --colorPaletteYellowBackground1: oklch(38.279% 0.0801 101.82);
     --colorPaletteYellowBackground2: oklch(55.371% 0.11577 101.61);
     --colorPaletteYellowForeground1: oklch(93.683% 0.1553 102.63);
@@ -734,7 +906,7 @@
     --colorPaletteYellowBorder1: var(--colorPaletteYellowBackground3);
     --colorPaletteYellowBorderActive: var(--colorPaletteYellowForeground1);
 
-    /* Palette: persona and shared hues */
+    /* Palette: persona hues */
     --colorPaletteAnchorBackground2: oklch(25.75% 0.00813 240.18);
     --colorPaletteAnchorForeground2: oklch(81.291% 0.00959 232.4);
     --colorPaletteAnchorBorderActive: oklch(62.718% 0.01481 233.89);
@@ -821,7 +993,7 @@
     --colorPaletteTealBorderActive: oklch(71.087% 0.09524 197.85);
   }
 
-  /* Optional wrapper defaults if you skip the inline-theme FluentProvider. */
+  /* CSS wrapper styles: the neutral canvas and inherited Body1 text defaults. */
   :where(.fluent-css-theme) {
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
