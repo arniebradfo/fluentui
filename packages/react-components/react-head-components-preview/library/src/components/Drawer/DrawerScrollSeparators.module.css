@@ -32,7 +32,7 @@
     background-color: var(--colorNeutralStroke1);
     transition-duration: var(--durationNormal);
     transition-property: opacity;
-    transition-timing-function: var(--curveEasyEase);
+    transition-timing-function: var(--curveEasyEaseMin);
     content: '';
   }
 

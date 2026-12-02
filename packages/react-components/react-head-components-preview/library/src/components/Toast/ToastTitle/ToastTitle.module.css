@@ -18,7 +18,7 @@
     word-break: break-word;
 
     &[data-appearance='inverted'] {
-      color: var(--colorNeutralForegroundInverted2);
+      color: var(--fui-toast-inverted-color, var(--colorNeutralForegroundInverted));
     }
   }
 
@@ -51,7 +51,7 @@
     }
 
     &[data-appearance='inverted'][data-intent='info'] {
-      color: var(--colorNeutralForegroundInverted2);
+      color: var(--fui-toast-inverted-color, var(--colorNeutralForegroundInverted));
     }
 
     &[data-appearance='inverted'][data-intent='success'] {

@@ -29,7 +29,14 @@ export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.fo
     const dir = dirProp ?? parentContext.dir;
     const resolvedTheme = React.useMemo(() => ({ ...(parentTheme ?? webLightTheme), ...theme }), [parentTheme, theme]);
     const variables = React.useMemo(
-      () => Object.fromEntries(Object.entries(resolvedTheme).map(([name, value]) => [`--${name}`, value])),
+      () => ({
+        ...Object.fromEntries(Object.entries(resolvedTheme).map(([name, value]) => [`--${name}`, value])),
+        '--curveEasyEaseMin': 'var(--curveEasyEase)',
+        // Inline v9 themes can give these component roles values distinct from the CSS theme defaults.
+        '--fui-spinner-track-color': 'var(--colorBrandStroke2Contrast)',
+        '--fui-spinner-inverted-track-color': 'var(--colorNeutralStrokeAlpha2)',
+        '--fui-toast-inverted-color': 'var(--colorNeutralForegroundInverted2)',
+      }),
       [resolvedTheme],
     );
 

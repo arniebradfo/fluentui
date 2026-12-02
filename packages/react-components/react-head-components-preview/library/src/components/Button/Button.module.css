@@ -38,7 +38,7 @@
     /* Transition styles */
     transition-duration: var(--durationFaster);
     transition-property: background, border, color;
-    transition-timing-function: var(--curveEasyEase);
+    transition-timing-function: var(--curveEasyEaseMin);
 
     &:not([data-disabled], [data-disabled-focusable]) {
       &:hover {

@@ -29,7 +29,7 @@
     height: var(--fui-switch-track-height);
     width: var(--fui-switch-track-width);
     transition-duration: var(--durationNormal);
-    transition-timing-function: var(--curveEasyEase);
+    transition-timing-function: var(--curveEasyEaseMin);
     transition-property: background, border, color;
 
     &:dir(rtl) {
@@ -135,7 +135,7 @@
   .SwitchThumbMotion,
   .Switch__indicator > * {
     transition-duration: var(--durationNormal);
-    transition-timing-function: var(--curveEasyEase);
+    transition-timing-function: var(--curveEasyEaseMin);
     transition-property: transform;
 
     @media screen and (prefers-reduced-motion: reduce) {

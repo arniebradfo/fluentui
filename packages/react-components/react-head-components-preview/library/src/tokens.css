@@ -142,8 +142,6 @@
     --durationUltraSlow: 500ms; /* 7 reads, 4 files */
 
     /* Motion: easing */
-    /* EasyEase is the gentler counterpart to EasyEaseMax. EasyEaseMin would match
-       AccelerateMin and DecelerateMin without implying a missing Mid curve. */
     --curveLinear: cubic-bezier(0, 0, 1, 1); /* 7 reads, 3 files */
     --curveAccelerateMin: cubic-bezier(0.8, 0, 0.78, 1); /* 0 reads, 0 files */
     --curveAccelerateMid: cubic-bezier(1, 0, 1, 1); /* 2 reads, 2 files */
@@ -151,7 +149,7 @@
     --curveDecelerateMin: cubic-bezier(0.33, 0, 0.1, 1); /* 2 reads, 1 file */
     --curveDecelerateMid: cubic-bezier(0, 0, 0, 1); /* 4 reads, 4 files */
     --curveDecelerateMax: cubic-bezier(0.1, 0.9, 0.2, 1); /* 1 read, 1 file */
-    --curveEasyEase: cubic-bezier(0.33, 0, 0.67, 1); /* 9 reads, 7 files */ /*rename to curveEasyEaseMid or Min?*/
+    --curveEasyEaseMin: cubic-bezier(0.33, 0, 0.67, 1); /* 9 reads, 7 files */
     --curveEasyEaseMax: cubic-bezier(0.8, 0, 0.2, 1); /* 3 reads, 2 files */
 
     /* Elevation: shadows and shadow colors */
@@ -222,9 +220,7 @@
     --colorNeutralForeground3Pressed: var(--colorNeutralForeground2); /* 4 reads, 3 files */
     --colorNeutralForeground3Selected: var(--colorNeutralForeground2); /* 0 reads, 0 files */
     --colorNeutralForeground4: oklch(54.517% 0 0); /* 7 reads, 6 files */
-    --colorNeutralForegroundInverted: oklch(100% 0 0); /* 8 reads, 6 files */
-    /* TODO: Use --colorNeutralForegroundInverted in the preview Toast styles, then remove this alias. */
-    --colorNeutralForegroundInverted2: var(--colorNeutralForegroundInverted); /* 5 reads, 3 files */
+    --colorNeutralForegroundInverted: oklch(100% 0 0); /* 13 reads, 8 files */
     --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 44 reads, 12 files */
     --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 8 reads, 5 files */
 
@@ -278,9 +274,10 @@
     --colorNeutralStrokeAccessibleHover: oklch(45.678% 0 0); /* 13 reads, 9 files */
     --colorNeutralStrokeAccessiblePressed: oklch(42.024% 0 0); /* 15 reads, 10 files */
     --colorNeutralStrokeAccessibleSelected: var(--colorBrandRamp80); /* 0 reads, 0 files */
-    --colorNeutralStrokeAlpha2: oklch(100% 0 0 / 0.2); /* 1 read, 1 file */ /*rename to --colorNeutralStrokeAlpha*/
+    --colorNeutralStrokeAlpha: oklch(100% 0 0 / 0.2); /* 1 read, 1 file */
     --colorNeutralStrokeOnBrand: oklch(100% 0 0); /* 2 reads, 2 files */
-    --colorNeutralStrokeOnBrand2: oklch(100% 0 0); /* 2 reads, 2 files */ /*replace with --colorNeutralStrokeOnBrand*/
+    /* OnBrand2 stays white in dark mode; OnBrand changes with the theme. */
+    --colorNeutralStrokeOnBrand2: oklch(100% 0 0); /* 2 reads, 2 files */
     --colorTransparentStroke: oklch(0% 0 0 / 0); /* 38 reads, 27 files */
     --colorTransparentStrokeDisabled: var(--colorTransparentStroke); /* 5 reads, 5 files */
     --colorTransparentStrokeInteractive: var(--colorTransparentStroke); /* 7 reads, 5 files */
@@ -340,11 +337,9 @@
 
     /* Brand: borders */
     --colorBrandStroke1: var(--colorBrandRamp80); /* 11 reads, 9 files */
-    --colorBrandStroke2: var(--colorBrandRamp140); /* 2 reads, 2 files */
+    --colorBrandStroke2: var(--colorBrandRamp140); /* 3 reads, 3 files */
     --colorBrandStroke2Hover: var(--colorBrandRamp120); /* 1 read, 1 file */
     --colorBrandStroke2Pressed: var(--colorBrandRamp80); /* 2 reads, 1 file */
-    /* TODO: Use --colorBrandStroke2 for the preview Spinner track, then remove this alias. */
-    --colorBrandStroke2Contrast: var(--colorBrandStroke2); /* 1 read, 1 file */
     --colorCompoundBrandStroke: var(--colorBrandRamp80); /* 8 reads, 7 files */
     --colorCompoundBrandStrokeHover: var(--colorBrandRamp70); /* 8 reads, 7 files */
     --colorCompoundBrandStrokePressed: var(--colorBrandRamp60); /* 13 reads, 8 files */

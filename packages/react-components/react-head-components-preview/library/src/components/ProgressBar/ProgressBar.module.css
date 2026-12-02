@@ -49,7 +49,7 @@
     &[data-nonzero-determinate] .ProgressBar__bar {
       transition-property: width;
       transition-duration: calc(var(--durationNormal) * 1.5);
-      transition-timing-function: var(--curveEasyEase);
+      transition-timing-function: var(--curveEasyEaseMin);
 
       @media (prefers-reduced-motion: reduce) {
         transition-duration: 0s;

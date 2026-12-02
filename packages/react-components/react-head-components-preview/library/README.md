@@ -70,6 +70,8 @@ Other bundlers can resolve these specifiers to TypeScript themselves. SSR builds
 must use matching server/client CSS Module identifiers.
 
 Edit the OKLCH colors in [tokens.css](./src/tokens.css) to change the theme. Light is the default.
+See the [token changelog](./src/TOKEN_CHANGELOG.md) for renames, replacements,
+and removed names when moving Fluent v9 styles to this CSS theme.
 For literal colors, use up to three decimal places for lightness as a percentage,
 five for chroma, and two for hue. Keep alpha at its existing precision.
 Set `data-fluent-theme="dark"` on a `.fluent-css-theme` wrapper for dark mode.
@@ -94,7 +96,8 @@ to change just that role.
 
 The CSS files are also available at the `tokens.css` and `icons.css` package
 subpaths. The optional styled `FluentProvider` still supports theme objects,
-but writes tokens inline. Use the plain wrapper instead when CSS owns the theme.
+but writes tokens inline and preserves v9's separate inverted Toast and
+Spinner colors. Use the plain wrapper instead when CSS owns the theme.
 
 Component rules use the `fluent-components` layer. Unlayered consumer CSS
 overrides that layer; class-name string order is not CSS precedence.

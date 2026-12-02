@@ -157,7 +157,7 @@
   .NavCategoryItem__expandIcon {
     composes: DisclosureChevron from '../../styles/DisclosureChevron.module.css';
 
-    --fui-disclosure-chevron-easing: var(--curveEasyEase);
+    --fui-disclosure-chevron-easing: var(--curveEasyEaseMin);
 
     display: flex;
     flex-shrink: 0;
@@ -180,7 +180,7 @@
   .NavSubItemGroup {
     flex-shrink: 0;
     overflow: hidden;
-    animation: navGroupEnter var(--durationNormal) var(--curveEasyEase);
+    animation: navGroupEnter var(--durationNormal) var(--curveEasyEaseMin);
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;

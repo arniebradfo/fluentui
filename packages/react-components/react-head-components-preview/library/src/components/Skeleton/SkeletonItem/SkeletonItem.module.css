@@ -24,7 +24,7 @@
       inset: 0;
       animation-iteration-count: infinite;
       animation-duration: calc(var(--durationUltraSlow) * 6);
-      animation-timing-function: var(--curveEasyEase);
+      animation-timing-function: var(--curveEasyEaseMin);
     }
 
     &[data-as='span'] {
