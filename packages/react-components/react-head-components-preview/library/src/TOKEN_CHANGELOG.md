@@ -127,6 +127,12 @@ change only that role.
   recalculate those states. Ten of those state values differ by one sRGB step
   from the original defaults.
 
+## Brand Avatar color
+
+- Replace `--colorBrandBackgroundStatic` with `--colorBrandBackground` for a
+  theme-aware brand fill. Brand Avatar pairs it with `--colorNeutralForegroundOnBrand`.
+  The CSS light fill is unchanged; dark now uses ramp step 70 instead of 80.
+
 ## Skeleton fills
 
 Removed `--colorNeutralStencil1`, `--colorNeutralStencil2`,

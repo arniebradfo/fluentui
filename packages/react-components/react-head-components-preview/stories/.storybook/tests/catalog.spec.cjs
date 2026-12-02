@@ -59,6 +59,50 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
+async function sampleColor(locator, color) {
+  const computed = await locator.evaluate((element, value) => {
+    const doc = element.ownerDocument;
+    const probe = doc.createElement('span');
+    probe.hidden = true;
+    probe.style.color = value;
+    probe.style.forcedColorAdjust = 'none';
+    element.append(probe);
+    const result = doc.defaultView.getComputedStyle(probe).color;
+    probe.remove();
+    return result;
+  }, color);
+  return normalizeComputedColors(locator.page(), computed);
+}
+
+for (const mode of ['light', 'dark']) {
+  test(`token review: brand Avatar uses the ${mode} primary fill for initials and the fallback icon`, async ({
+    page,
+  }) => {
+    await page.goto(
+      `/iframe.html?id=css-modules-primitive-comparisons--brand-avatar&viewMode=story&globals=theme:${mode}`,
+    );
+    const candidate = page.getByTestId('brand-avatar-candidate');
+    const stock = page.getByTestId('brand-avatar-stock');
+    const slots = '.fui-Avatar__initials, .fui-Avatar__icon';
+    await expect(candidate).toHaveAttribute('data-fluent-theme', mode);
+    await expect(candidate.locator(slots)).toHaveCount(2);
+    const brand = {
+      backgroundColor: await sampleColor(candidate, 'var(--colorBrandBackground)'),
+      color: await sampleColor(candidate, 'var(--colorNeutralForegroundOnBrand)'),
+    };
+    const properties = ['backgroundColor', 'color'];
+    expect(await readStyles(candidate.locator(slots), properties)).toEqual([brand, brand]);
+
+    const stockColors = await readStyles(stock.locator(slots), properties);
+    if (mode === 'light') {
+      expect(stockColors).toEqual([brand, brand]);
+    } else {
+      expect(stockColors).toHaveLength(2);
+      expect(stockColors.every(({ backgroundColor }) => backgroundColor !== brand.backgroundColor)).toBe(true);
+    }
+  });
+}
+
 test('default rating glyphs fill their item boxes', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-style-primitives--focus-outlines&viewMode=story');
   const rating = page.getByRole('radiogroup', { name: 'Interactive rating' });

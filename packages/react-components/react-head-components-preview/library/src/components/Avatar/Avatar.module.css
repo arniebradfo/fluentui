@@ -304,8 +304,8 @@
     }
 
     &[data-color='brand'] {
-      --fui-Avatar-foreground: var(--colorNeutralForegroundStaticInverted);
-      --fui-Avatar-background: var(--colorBrandBackgroundStatic);
+      --fui-Avatar-foreground: var(--colorNeutralForegroundOnBrand);
+      --fui-Avatar-background: var(--colorBrandBackground);
     }
 
     &[data-color='dark-red'] {

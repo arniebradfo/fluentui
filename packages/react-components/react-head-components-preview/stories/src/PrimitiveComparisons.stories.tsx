@@ -846,6 +846,27 @@ function IntentToasts({ ui, side }: { ui: UI; side: 'stock' | 'candidate' }) {
   );
 }
 
+export const BrandAvatar: StoryObj = {
+  render: (_, { globals }) => (
+    <Comparison
+      globals={globals}
+      instructions="Switch the theme toolbar to dark. The preview uses the same fill as primary buttons, while stock v9 keeps its fixed shade. Compare the initials and fallback icon."
+      examples={[
+        {
+          id: 'brand-avatar',
+          label: 'Brand Avatar',
+          render: ui => (
+            <div style={row}>
+              <ui.Avatar name="Ada Lovelace" color="brand" size={48} />
+              <ui.Avatar aria-label="Fallback avatar" color="brand" size={48} />
+            </div>
+          ),
+        },
+      ]}
+    />
+  ),
+};
+
 export const FeedbackDetails: StoryObj = {
   render: (_, { globals }) => (
     <Comparison

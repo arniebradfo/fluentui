@@ -282,8 +282,8 @@
        NeutralBackgroundInverted and flips by mode. OnBrand goes on strong brand
        fills. StaticInverted stays white for deliberately dark or fixed brand fills. */
     --colorNeutralForegroundInverted: oklch(100% 0 0); /* 13 reads, 8 files */
-    --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 44 reads, 12 files */
-    --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 8 reads, 5 files */
+    --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 45 reads, 13 files */
+    --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 7 reads, 4 files */
 
     /* Neutral backgrounds: disabled and everyday surfaces. Disabled is the fill
        for unavailable controls. Background1 is the theme canvas and default
@@ -405,7 +405,7 @@
 
     /* Brand backgrounds: the unnumbered role is the strong fill for primary
        actions. Pair it with NeutralForegroundOnBrand, as in primary Button. */
-    --colorBrandBackground: var(--colorBrandRamp80); /* 14 reads, 10 files */
+    --colorBrandBackground: var(--colorBrandRamp80); /* 15 reads, 11 files */
     --colorBrandBackgroundHover: var(--colorBrandRamp70); /* 8 reads, 6 files */
     --colorBrandBackgroundPressed: var(--colorBrandRamp40); /* 8 reads, 6 files */
     --colorBrandBackgroundSelected: var(--colorBrandRamp60); /* 1 read, 1 file */
@@ -415,9 +415,6 @@
     --colorBrandBackground2: var(--colorBrandRamp160); /* 9 reads, 7 files */
     --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 9 reads, 4 files */
     --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 10 reads, 4 files */
-
-    /* Brand backgrounds: Static keeps the same brand shade in both modes (Avatar). */
-    --colorBrandBackgroundStatic: var(--colorBrandRamp80); /* 1 read, 1 file */
 
     /* Compound brand backgrounds: fill for interactive parts such as a checked
        Checkbox or Slider thumb, not the primary Button fill. */
