@@ -136,9 +136,13 @@ change only that role.
   an app-owned name. In stock v9, `Alpha` and `Alpha2` had different values.
 
 The optional inline theme provider still accepts v9 theme objects, but preview
-Avatar and Spinner no longer read the replaced color roles. If you apply
-`teamsHighContrastTheme` without OS forced colors, copy
-`colorBrandStroke2Contrast` to `colorBrandStroke2` to retain the old primary track color.
+Avatar, Spinner, and Toast no longer read the replaced color roles. Override
+the replacement roles in your theme or style the specific component instead.
+If you apply `teamsHighContrastTheme` without OS forced colors, its old Toast
+and primary Spinner colors may no longer contrast. To retain those pairs in
+that theme object, copy `colorNeutralForegroundInverted2` to
+`colorNeutralForegroundInverted` and `colorBrandStroke2Contrast` to
+`colorBrandStroke2`. OS forced colors work independently of the theme object.
 
 ## Skeleton fills
 

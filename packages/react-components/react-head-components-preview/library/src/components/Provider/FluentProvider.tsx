@@ -32,8 +32,6 @@ export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.fo
       () => ({
         ...Object.fromEntries(Object.entries(resolvedTheme).map(([name, value]) => [`--${name}`, value])),
         '--curveEasyEaseMin': 'var(--curveEasyEase)',
-        // Inline v9 themes can give these component roles values distinct from the CSS theme defaults.
-        '--fui-toast-inverted-color': 'var(--colorNeutralForegroundInverted2)',
       }),
       [resolvedTheme],
     );

@@ -19,7 +19,7 @@
     word-break: break-word;
 
     &[data-appearance='inverted'] {
-      color: var(--fui-toast-inverted-color, var(--colorNeutralForegroundInverted));
+      color: var(--colorNeutralForegroundInverted);
     }
   }
 
@@ -32,7 +32,7 @@
     color: var(--colorNeutralForeground2);
 
     &[data-appearance='inverted'] {
-      color: var(--fui-toast-inverted-color, var(--colorNeutralForegroundInverted));
+      color: var(--colorNeutralForegroundInverted);
     }
   }
 }

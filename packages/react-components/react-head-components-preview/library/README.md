@@ -96,7 +96,8 @@ to change just that role.
 
 The CSS files are also available at the `tokens.css` and `icons.css` package
 subpaths. The optional styled `FluentProvider` still supports theme objects,
-but writes tokens inline and preserves v9's separate inverted Toast color. Use the plain wrapper instead when CSS owns the theme.
+but writes the theme's values inline. Components use the same color roles
+with either provider setup. Use the plain wrapper when CSS owns the theme.
 
 Component rules use the `fluent-components` layer. Unlayered consumer CSS
 overrides that layer; class-name string order is not CSS precedence.

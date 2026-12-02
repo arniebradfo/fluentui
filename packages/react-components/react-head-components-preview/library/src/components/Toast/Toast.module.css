@@ -22,7 +22,7 @@
     line-height: var(--lineHeightBase300);
     font-weight: var(--fontWeightSemibold);
     &[data-appearance='inverted'] {
-      color: var(--fui-toast-inverted-color, var(--colorNeutralForegroundInverted));
+      color: var(--colorNeutralForegroundInverted);
       background-color: var(--colorNeutralBackgroundInverted);
     }
   }
