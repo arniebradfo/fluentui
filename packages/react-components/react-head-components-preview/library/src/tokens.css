@@ -354,9 +354,6 @@
     --colorNeutralStrokeAccessiblePressed: oklch(42.024% 0 0); /* 15 reads, 10 files */
     --colorNeutralStrokeAccessibleSelected: var(--colorBrandRamp80); /* 0 reads, 0 files */
 
-    /* Neutral strokes: translucent white over a fill, e.g. the inverted Spinner track. */
-    --colorNeutralStrokeAlpha: oklch(100% 0 0 / 0.2); /* 1 read, 1 file */
-
     /* Neutral strokes: marks on brand fills. OnBrand adapts by mode, for
        example on SplitButton's seam. OnBrand2 stays white (InteractionTag seam). */
     --colorNeutralStrokeOnBrand: oklch(100% 0 0); /* 2 reads, 2 files */

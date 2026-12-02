@@ -867,6 +867,32 @@ export const BrandAvatar: StoryObj = {
   ),
 };
 
+export const InvertedSpinner: StoryObj = {
+  render: (_, { globals }) => (
+    <Comparison
+      globals={globals}
+      instructions="Compare the dim track behind the bright arc in light and dark themes. The preview derives the track from the arc at 20% opacity, so the default track looks the same."
+      examples={[
+        {
+          id: 'inverted-spinner',
+          label: 'Inverted Spinner on a brand surface',
+          render: ui => (
+            <div
+              style={{
+                backgroundColor: tokens.colorBrandBackground,
+                borderRadius: tokens.borderRadiusMedium,
+                padding: tokens.spacingVerticalL,
+              }}
+            >
+              <ui.Spinner appearance="inverted" label="Loading content" size="huge" />
+            </div>
+          ),
+        },
+      ]}
+    />
+  ),
+};
+
 export const FeedbackDetails: StoryObj = {
   render: (_, { globals }) => (
     <Comparison

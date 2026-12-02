@@ -101,6 +101,28 @@ for (const mode of ['light', 'dark']) {
       expect(stockColors.every(({ backgroundColor }) => backgroundColor !== brand.backgroundColor)).toBe(true);
     }
   });
+
+  test(`token review: inverted Spinner matches stock and its track follows the arc in ${mode}`, async ({ page }) => {
+    await page.goto(
+      `/iframe.html?id=css-modules-primitive-comparisons--inverted-spinner&viewMode=story&globals=theme:${mode}`,
+    );
+    const panel = page.getByTestId('inverted-spinner-candidate');
+    const spinner = panel.locator('.fui-Spinner__spinner');
+    const stock = page.getByTestId('inverted-spinner-stock').locator('.fui-Spinner__spinner');
+    await expect(panel).toHaveAttribute('data-fluent-theme', mode);
+    await expect(spinner).toBeVisible();
+    const properties = ['backgroundColor', 'color'];
+    const original = await readStyles(stock, properties);
+    expect(await readStyles(spinner, properties)).toEqual(original);
+
+    await page.addStyleTag({
+      content: '[data-testid="inverted-spinner-candidate"] { --colorNeutralStrokeOnBrand2: var(--colorBrandStroke1); }',
+    });
+    const [{ backgroundColor, color }] = await readStyles(spinner, properties);
+    expect(color).not.toBe(original[0].color);
+    expect(backgroundColor).toBe(`${color.slice(0, 7)}33`);
+    expect(await readStyles(stock, properties)).toEqual(original);
+  });
 }
 
 test('default rating glyphs fill their item boxes', async ({ page }) => {

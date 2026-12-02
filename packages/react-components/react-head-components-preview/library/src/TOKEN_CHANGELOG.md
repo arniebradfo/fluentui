@@ -14,17 +14,11 @@ Update both `var()` reads and any declarations that override the old name in
 your CSS theme. If two old tokens had different values in your custom theme,
 keep a separate app token for the role you still want to style independently.
 
-| Old CSS token                       | Use instead                        | What changed                                             |
-| ----------------------------------- | ---------------------------------- | -------------------------------------------------------- |
-| `--curveEasyEase`                   | `--curveEasyEaseMin`               | Same curve, renamed to pair with `EasyEaseMax`.          |
-| `--colorNeutralForegroundInverted2` | `--colorNeutralForegroundInverted` | Toast now uses the shared inverted text color.           |
-| `--colorBrandStroke2Contrast`       | `--colorBrandStroke2`              | Spinner now uses the shared brand stroke color.          |
-| `--colorNeutralStrokeAlpha2`        | `--colorNeutralStrokeAlpha`        | The inverted Spinner track keeps the old `Alpha2` value. |
-
-**Check existing uses of `--colorNeutralStrokeAlpha`.** The name now means
-20% opaque white in both modes. The original v9 token meant 5% opaque black in
-light mode and 10% opaque white in dark mode. If you need that original
-behavior, give it an app-owned name and set its value for each mode.
+| Old CSS token                       | Use instead                        | What changed                                    |
+| ----------------------------------- | ---------------------------------- | ----------------------------------------------- |
+| `--curveEasyEase`                   | `--curveEasyEaseMin`               | Same curve, renamed to pair with `EasyEaseMax`. |
+| `--colorNeutralForegroundInverted2` | `--colorNeutralForegroundInverted` | Toast now uses the shared inverted text color.  |
+| `--colorBrandStroke2Contrast`       | `--colorBrandStroke2`              | Spinner now uses the shared brand stroke color. |
 
 For styles in the CSS theme scope, replace legacy `tokens.*` references to
 removed or renamed tokens with the corresponding CSS custom property reference.
@@ -127,11 +121,20 @@ change only that role.
   recalculate those states. Ten of those state values differ by one sRGB step
   from the original defaults.
 
-## Brand Avatar color
+## Avatar and Spinner colors
 
 - Replace `--colorBrandBackgroundStatic` with `--colorBrandBackground` for a
   theme-aware brand fill. Brand Avatar pairs it with `--colorNeutralForegroundOnBrand`.
   The CSS light fill is unchanged; dark now uses ramp step 70 instead of 80.
+- `--colorNeutralStrokeAlpha` and the earlier name `--colorNeutralStrokeAlpha2`
+  are no longer in the CSS theme. Inverted Spinner derives its track from its
+  arc color at 20% opacity. If your app needs an independent tint, keep it under
+  an app-owned name. In stock v9, `Alpha` and `Alpha2` had different values.
+
+The optional inline theme provider still accepts v9 theme objects, but preview
+Avatar and Spinner no longer read the replaced color roles. If you apply
+`teamsHighContrastTheme` without OS forced colors, copy
+`colorBrandStroke2Contrast` to `colorBrandStroke2` to retain the old primary track color.
 
 ## Skeleton fills
 

@@ -103,7 +103,7 @@
 
     &[data-appearance='inverted'] {
       .Spinner__spinner {
-        background-color: var(--fui-spinner-inverted-track-color, var(--colorNeutralStrokeAlpha));
+        background-color: color-mix(in oklch, currentcolor 20%, transparent);
         color: var(--colorNeutralStrokeOnBrand2);
       }
 
@@ -130,7 +130,7 @@
       CanvasText calc(100% - var(--fui-Spinner--strokeWidth)) calc(100% - var(--strokeWidthThin)),
       transparent 100%
     );
-    background-color: var(--fui-spinner-track-color, var(--colorBrandStroke2));
+    background-color: var(--colorBrandStroke2);
     color: var(--colorBrandStroke1);
     animation-duration: calc(var(--durationUltraSlow) * 3);
     animation-iteration-count: infinite;
