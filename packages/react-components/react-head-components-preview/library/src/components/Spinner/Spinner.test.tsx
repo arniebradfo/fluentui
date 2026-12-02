@@ -46,7 +46,7 @@ describe('styled status composition', () => {
     const skeletonRef = React.createRef<HTMLSpanElement>();
     const itemRef = React.createRef<HTMLSpanElement>();
     const { getByTestId } = render(
-      <Skeleton ref={skeletonRef} as="span" animation="pulse" appearance="translucent" size={24} shape="circle">
+      <Skeleton ref={skeletonRef} as="span" animation="pulse" size={24} shape="circle">
         <SkeletonItem ref={itemRef} as="span" data-testid="inherited" />
         <SkeletonItem data-testid="override" size={16} shape="rectangle" animation="wave" />
       </Skeleton>,
@@ -57,7 +57,7 @@ describe('styled status composition', () => {
     expect(itemRef.current?.tagName).toBe('SPAN');
     expect(getByTestId('inherited')).toHaveClass('SkeletonItem');
     expect(getByTestId('inherited')).toHaveAttribute('data-animation', 'pulse');
-    expect(getByTestId('inherited')).toHaveAttribute('data-appearance', 'translucent');
+    expect(getByTestId('inherited')).not.toHaveAttribute('data-appearance');
     expect(getByTestId('inherited')).toHaveAttribute('data-size', '24');
     expect(getByTestId('inherited')).toHaveAttribute('data-shape', 'circle');
     expect(getByTestId('override')).toHaveAttribute('data-animation', 'wave');

@@ -24,11 +24,13 @@ export type SkeletonItemSize =
   | 120
   | 128;
 
+/**
+ * The v9 `appearance` prop was removed from preview Skeleton and SkeletonItem.
+ * Both are always translucent; omit `appearance` when migrating.
+ */
 export interface SkeletonVisualOptions {
   /** Animation for this item or group. Inherits from the group, otherwise 'wave'. */
   animation?: 'wave' | 'pulse';
-  /** Appearance for this item or group. Inherits from the group, otherwise 'opaque'. */
-  appearance?: 'opaque' | 'translucent';
   /** Item height in pixels; circles and squares also use it as their width. Defaults to 16. */
   size?: SkeletonItemSize;
   /** Item shape. Inherits from the group, otherwise 'rectangle'. */

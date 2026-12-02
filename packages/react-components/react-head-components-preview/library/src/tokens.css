@@ -445,14 +445,6 @@
     /* Reserved tint for overlay scrollbars. This file does not style them. */
     --colorScrollbarOverlay: oklch(0% 0 0 / 0.5); /* 0 reads, 0 files */
 
-    /* Loading: Skeleton placeholder colors. Stencil1 is the base fill;
-       Stencil2 is the contrasting stripe in the wave. Alpha variants let
-       the underlying surface show through. */
-    --colorNeutralStencil1: oklch(92.494% 0 0); /* 6 reads, 1 file */
-    --colorNeutralStencil1Alpha: oklch(0% 0 0 / 0.1); /* 4 reads, 1 file */
-    --colorNeutralStencil2: oklch(98.51% 0 0); /* 2 reads, 1 file */
-    --colorNeutralStencil2Alpha: oklch(0% 0 0 / 0.05); /* 0 reads, 0 files */
-
     /*
      * Status: choose by meaning, not hue. Success is for a positive result,
      * Warning for a condition that needs attention, Danger for an error or risk.
@@ -785,12 +777,6 @@
     /* Modal backdrop and overlay scrollbar tint */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.5);
     --colorScrollbarOverlay: oklch(100% 0 0 / 0.6);
-
-    /* Loading: Skeleton placeholder colors */
-    --colorNeutralStencil1: oklch(45.678% 0 0);
-    --colorNeutralStencil1Alpha: oklch(100% 0 0 / 0.1);
-    --colorNeutralStencil2: oklch(32.109% 0 0);
-    --colorNeutralStencil2Alpha: oklch(100% 0 0 / 0.05);
 
     /* Status */
     --colorStatusSuccessBackground1: oklch(23.249% 0.06772 143.01);

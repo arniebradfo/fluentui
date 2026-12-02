@@ -13,6 +13,9 @@
 @layer fluent-components {
   /* Styles for the root slot. */
   .SkeletonItem {
+    --fui-skeleton-fill: color-mix(in oklch, var(--colorNeutralForeground1) 25%, var(--fui-skeleton-fill-alpha));
+    --fui-skeleton-fill-alpha: transparent;
+
     position: relative;
     overflow: hidden;
     height: var(--fui-SkeletonItem--size);
@@ -32,15 +35,15 @@
     }
 
     &[data-animation='wave'] {
-      background-color: var(--colorNeutralStencil1);
+      background-color: var(--fui-skeleton-fill);
 
       &::after {
         animation-name: skeletonWave;
         background-image: linear-gradient(
           to right,
-          var(--colorNeutralStencil1) 0%,
-          var(--colorNeutralStencil2) 50%,
-          var(--colorNeutralStencil1) 100%
+          var(--fui-skeleton-fill-alpha) 0%,
+          var(--fui-skeleton-fill) 50%,
+          var(--fui-skeleton-fill-alpha) 100%
         );
         transform: translate(-100%);
 
@@ -53,9 +56,9 @@
         animation-name: skeletonWaveRtl;
         background-image: linear-gradient(
           to left,
-          var(--colorNeutralStencil1) 0%,
-          var(--colorNeutralStencil2) 50%,
-          var(--colorNeutralStencil1) 100%
+          var(--fui-skeleton-fill-alpha) 0%,
+          var(--fui-skeleton-fill) 50%,
+          var(--fui-skeleton-fill-alpha) 100%
         );
         transform: translate(100%);
       }
@@ -64,38 +67,7 @@
     &[data-animation='pulse']::after {
       animation-name: skeletonPulse;
       animation-duration: calc(var(--durationUltraSlow) * 2);
-      background-color: var(--colorNeutralStencil1);
-    }
-
-    &[data-appearance='translucent'] {
-      background-color: var(--colorNeutralStencil1Alpha);
-
-      &::after {
-        background-image: linear-gradient(
-          to right,
-          var(--colorTransparentBackground) 0%,
-          var(--colorNeutralStencil1Alpha) 50%,
-          var(--colorTransparentBackground) 100%
-        );
-      }
-
-      &:dir(rtl)::after {
-        background-image: linear-gradient(
-          to left,
-          var(--colorTransparentBackground) 0%,
-          var(--colorNeutralStencil1Alpha) 50%,
-          var(--colorTransparentBackground) 100%
-        );
-      }
-    }
-
-    &[data-animation='pulse'][data-appearance='translucent'] {
-      /* Upstream's invalid `none` replaces the translucent Griffel class, leaving a transparent root. */
-      background-color: var(--colorTransparentBackground);
-
-      &::after {
-        background-color: var(--colorNeutralStencil1Alpha);
-      }
+      background-color: var(--fui-skeleton-fill);
     }
 
     &[data-shape='rectangle'] {

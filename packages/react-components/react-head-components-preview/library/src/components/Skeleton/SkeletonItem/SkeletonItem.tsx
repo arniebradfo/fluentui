@@ -22,10 +22,9 @@ export type SkeletonItemProps = HeadlessSkeletonItemProps & SkeletonVisualOption
 export const SkeletonItem: ForwardRefComponent<SkeletonItemProps> = React.forwardRef<
   InferredElementRefType<SkeletonItemProps>,
   SkeletonItemProps
->(({ animation: animationProp, appearance: appearanceProp, size: sizeProp, shape: shapeProp, ...props }, ref) => {
+>(({ animation: animationProp, size: sizeProp, shape: shapeProp, ...props }, ref) => {
   const inherited = React.useContext(SkeletonVisualContext);
   const animation = animationProp ?? inherited?.animation ?? 'wave';
-  const appearance = appearanceProp ?? inherited?.appearance ?? 'opaque';
   const size = sizeProp ?? inherited?.size ?? 16;
   const shape = shapeProp ?? inherited?.shape ?? 'rectangle';
   // A callback bridges the facade's div ref signature to both supported native roots.
@@ -35,7 +34,6 @@ export const SkeletonItem: ForwardRefComponent<SkeletonItemProps> = React.forwar
   // Apply styling to the SkeletonItem slots based on the state.
   Object.assign(state.root, {
     'data-animation': animation,
-    'data-appearance': appearance,
     'data-size': size,
     'data-shape': shape,
     'data-as': state.root.as,

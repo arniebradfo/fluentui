@@ -23,18 +23,16 @@ export type SkeletonProps = Omit<HeadlessSkeletonProps, 'size' | 'shape' | 'widt
 export const Skeleton: ForwardRefComponent<SkeletonProps> = React.forwardRef<
   InferredElementRefType<SkeletonProps>,
   SkeletonProps
->(({ animation: animationProp, appearance: appearanceProp, size, shape, ...props }, ref) => {
+>(({ animation: animationProp, size, shape, ...props }, ref) => {
   const inherited = React.useContext(SkeletonVisualContext);
   const animation = animationProp ?? inherited?.animation ?? 'wave';
-  const appearance = appearanceProp ?? inherited?.appearance ?? 'opaque';
   // A callback bridges the facade's div ref signature to both supported native roots.
   const rootRef = useMergedRefs(ref);
-  const state = { ...useSkeleton(props, rootRef), animation, appearance, size, shape };
+  const state = { ...useSkeleton(props, rootRef), animation, size, shape };
   const contextValues = useSkeletonContextValues(state);
 
   Object.assign(state.root, {
     'data-animation': animation,
-    'data-appearance': appearance,
     'data-size': size,
     'data-shape': shape,
     'data-as': state.root.as,

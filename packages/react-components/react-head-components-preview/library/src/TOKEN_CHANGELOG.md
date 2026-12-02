@@ -127,6 +127,15 @@ change only that role.
   recalculate those states. Ten of those state values differ by one sRGB step
   from the original defaults.
 
+## Skeleton fills
+
+Removed `--colorNeutralStencil1`, `--colorNeutralStencil2`,
+`--colorNeutralStencil1Alpha`, and the unused `--colorNeutralStencil2Alpha`
+from the CSS theme. Skeleton now uses a single local fill: 25%
+`--colorNeutralForeground1` mixed with `transparent`. Remove the `appearance`
+prop from preview `Skeleton` and `SkeletonItem`: both are always translucent.
+The `wave` and `pulse` animations are still available.
+
 ## Calendar, Tree, and transparent strokes
 
 | Removed CSS roles                                                                                                                 | Use instead                                                                                                                     |
