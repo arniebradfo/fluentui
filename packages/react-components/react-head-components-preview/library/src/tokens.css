@@ -154,10 +154,10 @@
     /* Shape: stroke widths. Thin is the usual border or separator. Thick is
        common for focus outlines; Thicker and Thickest give marks more weight,
        for example in SwatchPicker's selection and focus rings. */
-    --strokeWidthThin: 1px; /* 140 reads, 56 files */
-    --strokeWidthThick: 2px; /* 67 reads, 31 files */
-    --strokeWidthThicker: 3px; /* 27 reads, 10 files */
-    --strokeWidthThickest: 4px; /* 17 reads, 9 files */
+    --strokeWidthThin: 1px; /* 143 reads, 56 files */
+    --strokeWidthThick: 2px; /* 63 reads, 31 files */
+    --strokeWidthThicker: 3px; /* 21 reads, 10 files */
+    --strokeWidthThickest: 4px; /* 15 reads, 9 files */
 
     /* Motion: durations. Use short steps for quick state changes, Normal for
        transitions like rotating a disclosure chevron, and slower steps for
@@ -224,8 +224,8 @@
     /* Focus: keyboard focus colors. Focus2 is the usual visible mark.
        Focus1 is its opposite-color companion for two-color rings (SwatchPicker).
        These roles can color a border, outline, or inset shadow. */
-    --colorStrokeFocus1: oklch(100% 0 0); /* 16 reads, 2 files */
-    --colorStrokeFocus2: oklch(0% 0 0); /* 30 reads, 17 files */
+    --colorStrokeFocus1: oklch(100% 0 0); /* 1 read, 1 file */
+    --colorStrokeFocus2: oklch(0% 0 0); /* 29 reads, 17 files */
 
     /* Links: BrandForegroundLink is the standard accent. NeutralForeground2Link
        is the subtle option. NeutralForegroundInvertedLink is the fixed light
@@ -422,16 +422,14 @@
     /* Brand strokes: Stroke1 is a prominent accent (Avatar ring); Stroke2 is a
        softer edge for tinted surfaces. These can also color non-border details
        such as the two parts of a Spinner. */
-    --colorBrandStroke1: var(--colorBrandRamp80); /* 11 reads, 9 files */
+    --colorBrandStroke1: var(--colorBrandRamp80); /* 12 reads, 8 files */
     --colorBrandStroke2: var(--colorBrandRamp140); /* 3 reads, 3 files */
-    --colorBrandStroke2Hover: var(--colorBrandRamp120); /* 1 read, 1 file */
-    --colorBrandStroke2Pressed: var(--colorBrandRamp80); /* 2 reads, 1 file */
 
     /* Compound brand strokes: interactive control edges and accents, such as
        Input's focus underline. These follow the compound brand state steps. */
     --colorCompoundBrandStroke: var(--colorBrandRamp80); /* 8 reads, 7 files */
-    --colorCompoundBrandStrokeHover: var(--colorBrandRamp70); /* 8 reads, 7 files */
-    --colorCompoundBrandStrokePressed: var(--colorBrandRamp60); /* 13 reads, 8 files */
+    --colorCompoundBrandStrokeHover: var(--colorBrandRamp70); /* 7 reads, 6 files */
+    --colorCompoundBrandStrokePressed: var(--colorBrandRamp60); /* 9 reads, 7 files */
 
     /* Modal backdrop: dim the content behind Dialog or a modal Drawer. */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.4); /* 3 reads, 3 files */
@@ -760,8 +758,6 @@
     /* Brand strokes */
     --colorBrandStroke1: var(--colorBrandRamp100);
     --colorBrandStroke2: var(--colorBrandRamp50);
-    --colorBrandStroke2Hover: var(--colorBrandRamp50);
-    --colorBrandStroke2Pressed: var(--colorBrandRamp30);
 
     /* Compound brand strokes */
     --colorCompoundBrandStroke: var(--colorBrandRamp100);

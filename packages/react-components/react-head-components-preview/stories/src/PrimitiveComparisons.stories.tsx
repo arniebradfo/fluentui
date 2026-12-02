@@ -289,27 +289,34 @@ const swatchVariants = [
   { size: 'large', shape: 'rounded' },
 ] as const;
 
+const swatchExample = ({ size, shape }: (typeof swatchVariants)[number]): Example => ({
+  id: `swatches-${size}`,
+  label: `${size}, ${shape}`,
+  render: ui => (
+    <ui.SwatchPicker aria-label={`${size} ${shape} swatches`} defaultSelectedValue="color" size={size} shape={shape}>
+      <ui.ColorSwatch aria-label="Brand color" color={V9.webLightTheme.colorBrandBackground} value="color" />
+      <ui.ImageSwatch aria-label="Checker image" src={swatchImage} value="image" />
+      <ui.EmptySwatch aria-label="Empty swatch" disabled />
+    </ui.SwatchPicker>
+  ),
+});
+
 export const Swatches: StoryObj = {
   render: (_, { globals }) => (
     <Comparison
       globals={globals}
       instructions="Select a color or image swatch. Use Tab and the arrow keys to compare focus and selection rings. The empty swatch is disabled in this fixture."
-      examples={swatchVariants.map(({ size, shape }) => ({
-        id: `swatches-${size}`,
-        label: `${size}, ${shape}`,
-        render: ui => (
-          <ui.SwatchPicker
-            aria-label={`${size} ${shape} swatches`}
-            defaultSelectedValue="color"
-            size={size}
-            shape={shape}
-          >
-            <ui.ColorSwatch aria-label="Brand color" color={V9.webLightTheme.colorBrandBackground} value="color" />
-            <ui.ImageSwatch aria-label="Checker image" src={swatchImage} value="image" />
-            <ui.EmptySwatch aria-label="Empty swatch" disabled />
-          </ui.SwatchPicker>
-        ),
-      }))}
+      examples={swatchVariants.map(swatchExample)}
+    />
+  ),
+};
+
+export const SwatchForcedColors: StoryObj = {
+  render: (_, { globals }) => (
+    <Comparison
+      globals={globals}
+      instructions="Enable a system contrast theme or emulate forced-colors: active in your browser's rendering tools. Hover, hold, and select each swatch. The preview uses the system Highlight color for these rings. Use Tab and the arrow keys to check keyboard focus separately."
+      examples={[swatchExample(swatchVariants[0]), swatchExample(swatchVariants[1])]}
     />
   ),
 };

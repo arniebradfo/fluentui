@@ -125,6 +125,49 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
+test('token review: filled swatches use the system highlight in forced colors and keep keyboard focus distinct', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto('/iframe.html?id=css-modules-primitive-comparisons--swatch-forced-colors&viewMode=story');
+
+  for (const size of ['medium', 'extra-small']) {
+    const panel = page.getByTestId(`swatches-${size}-candidate`);
+    const color = panel.getByRole('radio', { name: 'Brand color' });
+    const image = panel.getByRole('radio', { name: 'Checker image' });
+    await expect(color).toHaveAttribute('aria-checked', 'true');
+    const highlight = await sampleColor(panel, 'Highlight');
+    const readRing = async swatch => {
+      const [{ boxShadow }] = await readStyles(swatch, ['boxShadow']);
+      return boxShadow;
+    };
+    const selectedRing = await readRing(color);
+    expect(selectedRing).toMatch(new RegExp(`^${highlight}.*#[a-f0-9]{8}`));
+
+    for (const swatch of [color, image]) {
+      await swatch.hover();
+      expect(await readRing(swatch)).toContain(highlight);
+      await page.mouse.down();
+      try {
+        expect(await readRing(swatch)).toContain(highlight);
+      } finally {
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+      }
+    }
+
+    await image.click();
+    await expect(image).toHaveAttribute('aria-checked', 'true');
+    await page.mouse.move(0, 0);
+    await page.keyboard.press('Tab');
+    await color.focus();
+    expect(await color.evaluate(element => element.matches(':focus-visible'))).toBe(true);
+    const focus = await sampleColor(panel, 'var(--colorStrokeFocus2)');
+    expect(await readRing(color)).toContain(focus);
+    expect(await readRing(color)).not.toContain(highlight);
+  }
+});
+
 test('default rating glyphs fill their item boxes', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-style-primitives--focus-outlines&viewMode=story');
   const rating = page.getByRole('radiogroup', { name: 'Interactive rating' });

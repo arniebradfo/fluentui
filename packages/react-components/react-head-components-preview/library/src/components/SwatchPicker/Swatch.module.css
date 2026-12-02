@@ -29,17 +29,20 @@
 
   /* Filled swatches draw state with inset shadows. EmptySwatch keeps its dashed border and native outline. */
   .SwatchInsetShadows {
+    --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorBrandStroke1));
+    --fui-swatch-ring-width: var(--strokeWidthThick);
+    --fui-swatch-ring-companion-width: var(--strokeWidthThicker);
+    --fui-swatch-ring-shadow: inset 0 0 0 var(--fui-swatch-ring-width) var(--fui-swatch-ring-color),
+      inset 0 0 0 var(--fui-swatch-ring-companion-width) var(--colorStrokeFocus1);
+
     &:hover {
       cursor: pointer;
-      border: none;
-      box-shadow: inset 0 0 0 var(--strokeWidthThick) var(--colorBrandStroke1),
-        inset 0 0 0 var(--strokeWidthThicker) var(--colorStrokeFocus1);
     }
 
-    &:hover:active {
+    &:is(:hover, [data-selected]),
+    &[data-size]:focus-visible:not([data-selected]:hover) {
       border: none;
-      box-shadow: inset 0 0 0 var(--strokeWidthThicker) var(--colorCompoundBrandStrokePressed),
-        inset 0 0 0 var(--strokeWidthThickest) var(--colorStrokeFocus1);
+      box-shadow: var(--fui-swatch-ring-shadow);
     }
 
     &:focus,
@@ -48,50 +51,43 @@
     }
 
     &[data-selected] {
-      border: none;
-      box-shadow: inset 0 0 0 var(--strokeWidthThicker) var(--colorBrandStroke1),
-        inset 0 0 0 calc(var(--strokeWidthThickest) + var(--strokeWidthThin)) var(--colorStrokeFocus1);
+      --fui-swatch-ring-width: var(--strokeWidthThicker);
+      --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThin));
 
       &:hover {
-        box-shadow: inset 0 0 0 var(--strokeWidthThickest) var(--colorCompoundBrandStrokeHover),
-          inset 0 0 0 calc(var(--strokeWidthThickest) + var(--strokeWidthThick)) var(--colorStrokeFocus1);
+        --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorCompoundBrandStrokeHover));
+        --fui-swatch-ring-width: var(--strokeWidthThickest);
+        --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThick));
       }
+    }
 
-      &:hover:active {
-        box-shadow: inset 0 0 0 var(--strokeWidthThickest) var(--colorCompoundBrandStrokePressed),
-          inset 0 0 0 calc(var(--strokeWidthThickest) + var(--strokeWidthThicker)) var(--colorStrokeFocus1);
+    &:hover:active {
+      --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorCompoundBrandStrokePressed));
+      --fui-swatch-ring-width: var(--strokeWidthThicker);
+      --fui-swatch-ring-companion-width: var(--strokeWidthThickest);
+
+      &[data-selected] {
+        --fui-swatch-ring-width: var(--strokeWidthThickest);
+        --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThicker));
       }
     }
 
     /* A selected, hovered swatch keeps its hover shadow even with keyboard focus. */
     &[data-size]:focus-visible:not([data-selected]:hover) {
-      border: none;
-      box-shadow: inset 0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2),
-        inset 0 0 0 var(--strokeWidthThicker) var(--colorStrokeFocus1);
+      --fui-swatch-ring-color: var(--colorStrokeFocus2);
+      --fui-swatch-ring-width: var(--strokeWidthThick);
+      --fui-swatch-ring-companion-width: var(--strokeWidthThicker);
 
       &[data-selected] {
-        box-shadow: inset 0 0 0 var(--strokeWidthThicker) var(--colorStrokeFocus2),
-          inset 0 0 0 calc(var(--strokeWidthThickest) + var(--strokeWidthThin)) var(--colorStrokeFocus1);
+        --fui-swatch-ring-width: var(--strokeWidthThicker);
+        --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThin));
       }
     }
 
     @media (forced-colors: active) {
+      --fui-swatch-system-ring-color: Highlight;
+
       forced-color-adjust: none;
-
-      &:hover {
-        box-shadow: inset 0 0 0 var(--strokeWidthThick) var(--colorBrandStroke2Hover),
-          inset 0 0 0 var(--strokeWidthThicker) var(--colorStrokeFocus1);
-      }
-
-      &:hover:active {
-        box-shadow: inset 0 0 0 var(--strokeWidthThicker) var(--colorBrandStroke2Pressed),
-          inset 0 0 0 var(--strokeWidthThickest) var(--colorStrokeFocus1);
-      }
-
-      &[data-selected] {
-        box-shadow: inset 0 0 0 var(--strokeWidthThicker) var(--colorBrandStroke2Pressed),
-          inset 0 0 0 calc(var(--strokeWidthThickest) + var(--strokeWidthThin)) var(--colorStrokeFocus1);
-      }
     }
   }
 }

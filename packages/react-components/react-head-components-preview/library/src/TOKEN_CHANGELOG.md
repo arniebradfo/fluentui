@@ -121,11 +121,15 @@ change only that role.
   recalculate those states. Ten of those state values differ by one sRGB step
   from the original defaults.
 
-## Avatar and Spinner colors
+## Avatar, SwatchPicker, and Spinner colors
 
 - Replace `--colorBrandBackgroundStatic` with `--colorBrandBackground` for a
   theme-aware brand fill. Brand Avatar pairs it with `--colorNeutralForegroundOnBrand`.
   The CSS light fill is unchanged; dark now uses ramp step 70 instead of 80.
+- `--colorBrandStroke2Hover` and `--colorBrandStroke2Pressed` are removed.
+  SwatchPicker uses the system `Highlight` for hover, press, and selection rings
+  in forced colors. For ordinary app styles, use an existing brand stroke or
+  keep a separate app color if you need the exact old shade.
 - `--colorNeutralStrokeAlpha` and the earlier name `--colorNeutralStrokeAlpha2`
   are no longer in the CSS theme. Inverted Spinner derives its track from its
   arc color at 20% opacity. If your app needs an independent tint, keep it under
