@@ -23,7 +23,8 @@ export type SkeletonProps = Omit<HeadlessSkeletonProps, 'size' | 'shape' | 'widt
 export const Skeleton: ForwardRefComponent<SkeletonProps> = React.forwardRef<
   InferredElementRefType<SkeletonProps>,
   SkeletonProps
->(({ animation: animationProp, size, shape, ...props }, ref) => {
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Drop legacy appearance props before forwarding.
+>(({ animation: animationProp, appearance: _appearance, size, shape, ...props }, ref) => {
   const inherited = React.useContext(SkeletonVisualContext);
   const animation = animationProp ?? inherited?.animation ?? 'wave';
   // A callback bridges the facade's div ref signature to both supported native roots.

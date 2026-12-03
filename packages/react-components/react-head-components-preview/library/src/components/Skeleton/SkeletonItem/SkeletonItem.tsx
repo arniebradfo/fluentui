@@ -22,7 +22,8 @@ export type SkeletonItemProps = HeadlessSkeletonItemProps & SkeletonVisualOption
 export const SkeletonItem: ForwardRefComponent<SkeletonItemProps> = React.forwardRef<
   InferredElementRefType<SkeletonItemProps>,
   SkeletonItemProps
->(({ animation: animationProp, size: sizeProp, shape: shapeProp, ...props }, ref) => {
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Drop legacy appearance props before forwarding.
+>(({ animation: animationProp, appearance: _appearance, size: sizeProp, shape: shapeProp, ...props }, ref) => {
   const inherited = React.useContext(SkeletonVisualContext);
   const animation = animationProp ?? inherited?.animation ?? 'wave';
   const size = sizeProp ?? inherited?.size ?? 16;

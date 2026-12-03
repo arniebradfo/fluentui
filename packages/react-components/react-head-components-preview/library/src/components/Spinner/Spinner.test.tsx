@@ -65,6 +65,26 @@ describe('styled status composition', () => {
     expect(getByTestId('override')).toHaveAttribute('data-shape', 'rectangle');
   });
 
+  it('does not forward the removed Skeleton appearance prop from legacy callers', () => {
+    const item = (
+      // @ts-expect-error SkeletonItem is always translucent.
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- Exercise a legacy caller.
+      <SkeletonItem appearance="opaque" data-testid="item" />
+    );
+    const { getByTestId } = render(
+      // @ts-expect-error Skeleton is always translucent.
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- Exercise a legacy caller.
+      <Skeleton appearance="opaque" data-testid="group">
+        {item}
+      </Skeleton>,
+    );
+
+    for (const id of ['group', 'item']) {
+      expect(getByTestId(id)).not.toHaveAttribute('appearance');
+      expect(getByTestId(id)).not.toHaveAttribute('data-appearance');
+    }
+  });
+
   it('keeps headless ProgressBar width precedence and explicit numeric-zero CounterBadge content', () => {
     const { getByRole, getByText } = render(
       <>

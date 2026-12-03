@@ -29,6 +29,8 @@ export type SkeletonItemSize =
  * Both are always translucent; omit `appearance` when migrating.
  */
 export interface SkeletonVisualOptions {
+  /** @deprecated Omit this prop. Skeleton and SkeletonItem are always translucent. */
+  appearance?: never;
   /** Animation for this item or group. Inherits from the group, otherwise 'wave'. */
   animation?: 'wave' | 'pulse';
   /** Item height in pixels; circles and squares also use it as their width. Defaults to 16. */
@@ -38,4 +40,6 @@ export interface SkeletonVisualOptions {
 }
 
 // The public headless context facade publishes these choices but has no visual-context reader.
-export const SkeletonVisualContext = React.createContext<SkeletonVisualOptions | undefined>(undefined);
+export const SkeletonVisualContext = React.createContext<Omit<SkeletonVisualOptions, 'appearance'> | undefined>(
+  undefined,
+);
