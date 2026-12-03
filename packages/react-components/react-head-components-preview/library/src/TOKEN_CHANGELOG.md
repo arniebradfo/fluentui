@@ -136,6 +136,13 @@ change only that role.
 Override the replacement roles in CSS or style the specific component instead.
 OS forced colors work independently of the selected theme mode.
 
+## Inverted overlays
+
+Inverted Popover, TeachingPopover, and Tooltip use the opposite of the
+provider's mode on their existing surfaces. The trigger keeps its theme, and
+the overlay does not start a new React theme scope.
+`--colorNeutralBackgroundStatic` is removed; use a local theme scope instead.
+
 ## Skeleton fills
 
 Removed `--colorNeutralStencil1`, `--colorNeutralStencil2`,

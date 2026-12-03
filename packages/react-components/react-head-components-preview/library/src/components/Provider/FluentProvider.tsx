@@ -4,14 +4,12 @@ import * as React from 'react';
 import { Provider, type ProviderProps } from '@fluentui/react-headless-components-preview/provider';
 import { useFluent_unstable } from '@fluentui/react-shared-contexts';
 import type { ForwardRefComponent } from '@fluentui/react-utilities';
+import { FluentThemeContext, useFluentThemeMode, type ResolvedMode } from './FluentThemeContext.js';
 import styles from './FluentProvider.module.css';
 import '../../tokens.css';
 import '../../Icon.css';
 
-type ResolvedMode = 'light' | 'dark';
 export type FluentThemeMode = ResolvedMode | 'system';
-const ThemeContext = React.createContext<ResolvedMode | undefined>(undefined);
-export const useFluentThemeMode = (): ResolvedMode | undefined => React.useContext(ThemeContext);
 
 export type FluentProviderProps = Omit<React.ComponentPropsWithoutRef<'div'>, 'dir'> &
   Pick<ProviderProps, 'dir' | 'targetDocument'> & {
@@ -62,7 +60,7 @@ export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.fo
 
     return (
       <Provider dir={dir} targetDocument={targetDocument}>
-        <ThemeContext.Provider value={resolvedMode}>
+        <FluentThemeContext.Provider value={resolvedMode}>
           <div
             {...props}
             ref={ref}
@@ -79,7 +77,7 @@ export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.fo
           >
             {children}
           </div>
-        </ThemeContext.Provider>
+        </FluentThemeContext.Provider>
       </Provider>
     );
   },

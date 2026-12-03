@@ -1,7 +1,7 @@
 export {
   FluentProvider,
   fluentProviderClassNames,
-  useFluentThemeMode,
   type FluentProviderProps,
   type FluentThemeMode,
 } from './FluentProvider.js';
+export { useFluentThemeMode } from './FluentThemeContext.js';

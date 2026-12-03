@@ -55,10 +55,6 @@
     &[data-appearance='brand'] {
       color: var(--colorNeutralForegroundOnBrand);
     }
-
-    &[data-appearance='inverted'] {
-      color: var(--colorNeutralForegroundStaticInverted);
-    }
   }
 
   .TeachingPopoverHeader__dismissButton,
@@ -87,10 +83,6 @@
 
     &[data-appearance='brand'] {
       color: var(--colorNeutralForegroundOnBrand);
-    }
-
-    &[data-appearance='inverted'] {
-      color: var(--colorNeutralForegroundStaticInverted);
     }
 
     &:disabled {
@@ -123,10 +115,6 @@
     &[data-appearance='brand'] {
       color: var(--colorNeutralForegroundOnBrand);
     }
-
-    &[data-appearance='inverted'] {
-      color: var(--colorNeutralForegroundStaticInverted);
-    }
   }
 
   .TeachingPopoverTitle {
@@ -143,10 +131,6 @@
 
     &[data-appearance='brand'] {
       color: var(--colorNeutralForegroundOnBrand);
-    }
-
-    &[data-appearance='inverted'] {
-      color: var(--colorNeutralForegroundStaticInverted);
     }
   }
 

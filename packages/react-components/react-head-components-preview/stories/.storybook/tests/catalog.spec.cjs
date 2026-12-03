@@ -74,6 +74,55 @@ async function sampleColor(locator, color) {
   return normalizeComputedColors(locator.page(), computed);
 }
 
+test('inverted overlays switch surface themes without changing their triggers', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story');
+  for (const dark of [false, true]) {
+    await page.getByLabel('Dark page theme').setChecked(dark);
+    const mode = dark ? 'light' : 'dark';
+    const popover = page.getByRole('group', { name: 'Locally themed popover' });
+    const teaching = page.getByRole('group', { name: 'Locally themed teaching popover' });
+    const tip = page.getByRole('tooltip', { name: 'Locally themed tooltip' });
+    const popoverTrigger = page.getByRole('button', { name: `Open ${mode} popover` });
+    const teachingTrigger = page.getByRole('button', { name: 'Open teaching tip' });
+    const tipTrigger = page.getByRole('button', { name: 'Hover for tip' });
+
+    for (const [trigger, surface] of [
+      [popoverTrigger, popover],
+      [teachingTrigger, teaching],
+      [tipTrigger, tip],
+    ]) {
+      if (surface === tip) {
+        await trigger.hover();
+      } else {
+        await trigger.click();
+      }
+
+      await expect(surface).toBeVisible();
+      await expect(surface).toHaveAttribute('data-fluent-theme', mode);
+      expect(await trigger.evaluate(node => node.closest('.fluent-css-theme')?.getAttribute('data-fluent-theme'))).toBe(
+        dark ? 'dark' : 'light',
+      );
+      const [surfaceColors] = await readStyles(surface, ['backgroundColor', 'color']);
+      expect(surfaceColors.backgroundColor).toBe(await sampleColor(surface, 'var(--colorNeutralBackground1)'));
+      expect(surfaceColors.color).toBe(await sampleColor(surface, 'var(--colorNeutralForeground1)'));
+      expect(await readStyles(surface.locator('[data-arrow]'), ['backgroundColor'])).toEqual([
+        { backgroundColor: surfaceColors.backgroundColor },
+      ]);
+      if (surface === popover) {
+        expect(await readStyles(surface.getByRole('textbox'), ['color'])).toEqual([{ color: surfaceColors.color }]);
+      }
+      if (surface === tip) {
+        const fontSize = await surface.evaluate(node => getComputedStyle(node).getPropertyValue('--fontSizeBase200'));
+        await expect(surface).toHaveCSS('font-size', fontSize.trim());
+        await page.mouse.move(0, 0);
+      } else {
+        await page.keyboard.press('Escape');
+        await expect(surface).toBeHidden();
+      }
+    }
+  }
+});
+
 for (const mode of ['light', 'dark']) {
   test(`token review: brand Avatar uses the ${mode} primary fill for initials and the fallback icon`, async ({
     page,

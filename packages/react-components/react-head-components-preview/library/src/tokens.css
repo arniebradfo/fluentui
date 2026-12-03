@@ -283,7 +283,7 @@
        fills. StaticInverted stays white for deliberately dark or fixed brand fills. */
     --colorNeutralForegroundInverted: oklch(100% 0 0); /* 13 reads, 8 files */
     --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 45 reads, 13 files */
-    --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 7 reads, 4 files */
+    --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 2 reads, 2 files */
 
     /* Neutral backgrounds: disabled and everyday surfaces. Disabled is the fill
        for unavailable controls. Background1 is the theme canvas and default
@@ -317,11 +317,8 @@
     --colorNeutralBackground5: oklch(94.007% 0 0); /* 2 reads, 2 files */
     --colorNeutralBackground6: oklch(92.494% 0 0); /* 7 reads, 3 files */
 
-    /* Neutral backgrounds: inverse surfaces. Inverted flips with the mode
-       (inverted Toast). Static stays dark for use with StaticInverted text
-       (inverted Popover), but changes shade in dark mode despite its name. */
+    /* Neutral backgrounds: inverse surfaces such as inverted Toast. */
     --colorNeutralBackgroundInverted: oklch(28.094% 0 0); /* 1 read, 1 file */
-    --colorNeutralBackgroundStatic: oklch(32.109% 0 0); /* 1 read, 1 file */
 
     /* Subtle backgrounds: no resting fill; a visible fill on interaction. */
     --colorSubtleBackground: oklch(0% 0 0 / 0); /* 11 reads, 7 files */
@@ -707,7 +704,6 @@
     --colorNeutralBackground5: oklch(0% 0 0);
     --colorNeutralBackground6: oklch(32.109% 0 0);
     --colorNeutralBackgroundInverted: oklch(100% 0 0);
-    --colorNeutralBackgroundStatic: oklch(36.002% 0 0);
 
     /* Subtle backgrounds */
     --colorSubtleBackgroundHover: oklch(34.07% 0 0);
@@ -943,8 +939,8 @@
     --colorPaletteTealBorderActive: oklch(71.087% 0.09524 197.85);
   }
 
-  /* CSS wrapper styles: the neutral canvas and inherited Body1 text defaults. */
-  :where(.fluent-css-theme) {
+  /* The wrapper sets canvas and text defaults. Themed overlays keep their own surface styles. */
+  :where(.fluent-css-theme:not([data-popover-surface], [data-tooltip-content])) {
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
