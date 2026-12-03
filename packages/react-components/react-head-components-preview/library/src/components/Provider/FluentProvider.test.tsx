@@ -1,21 +1,58 @@
 import * as React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { useFluent_unstable } from '@fluentui/react-shared-contexts';
-import { webDarkTheme, webLightTheme } from '@fluentui/react-theme';
+import { webLightTheme } from '@fluentui/react-theme';
 import { renderToString } from 'react-dom/server';
 import { FluentProvider } from './FluentProvider';
 
 describe('FluentProvider', () => {
-  it('merges nested themes without resetting the parent palette', () => {
+  it('follows system changes without changing an explicitly scoped mode', () => {
+    let matches = true;
+    const preference = new EventTarget();
+    const { container } = render(<div />);
+    const view = container.ownerDocument.defaultView;
+    if (!view) {
+      throw new Error('Expected a browser view');
+    }
+    const original = Object.getOwnPropertyDescriptor(view, 'matchMedia');
+    Object.defineProperty(view, 'matchMedia', {
+      configurable: true,
+      value: () => Object.defineProperty(preference, 'matches', { configurable: true, get: () => matches }),
+    });
+    const onResolvedModeChange = jest.fn();
+    try {
+      const { unmount } = render(
+        <FluentProvider data-testid="system" onResolvedModeChange={onResolvedModeChange}>
+          <FluentProvider mode="light" data-testid="explicit" />
+        </FluentProvider>,
+      );
+      expect(screen.getByTestId('system')).toHaveAttribute('data-fluent-theme', 'dark');
+      act(() => {
+        matches = false;
+        preference.dispatchEvent(new Event('change'));
+      });
+      expect(screen.getByTestId('system')).toHaveAttribute('data-fluent-theme', 'light');
+      expect(screen.getByTestId('explicit')).toHaveAttribute('data-fluent-theme', 'light');
+      expect(onResolvedModeChange.mock.calls).toEqual([['dark'], ['light']]);
+      unmount();
+    } finally {
+      if (original) {
+        Object.defineProperty(view, 'matchMedia', original);
+      } else {
+        Reflect.deleteProperty(view, 'matchMedia');
+      }
+    }
+  });
+  it('inherits the parent mode without starting a new CSS theme scope', () => {
     render(
-      <FluentProvider theme={webDarkTheme}>
-        <FluentProvider theme={{ fontFamilyBase: 'consumer-font' }} data-testid="nested" />
+      <FluentProvider mode="dark">
+        <FluentProvider data-testid="nested" />
       </FluentProvider>,
     );
 
     const root = screen.getByTestId('nested');
-    expect(root.style.getPropertyValue('--colorNeutralBackground1')).toBe(webDarkTheme.colorNeutralBackground1);
-    expect(root.style.getPropertyValue('--fontFamilyBase')).toBe('consumer-font');
+    expect(root).toHaveAttribute('data-fluent-theme', 'dark');
+    expect(root).not.toHaveClass('fluent-css-theme');
   });
 
   it('preserves the root ref and caller class and style overrides', () => {
@@ -55,9 +92,10 @@ describe('FluentProvider', () => {
     expect(screen.getByTestId('nested')).toHaveAttribute('dir', 'rtl');
   });
 
-  it('emits theme variables during server rendering', () => {
-    const html = renderToString(<FluentProvider theme={webDarkTheme}>Server content</FluentProvider>);
-    expect(html).toContain(`--colorNeutralBackground1:${webDarkTheme.colorNeutralBackground1}`);
+  it('renders a deterministic light scope for system mode on the server', () => {
+    const html = renderToString(<FluentProvider>Server content</FluentProvider>);
+    expect(html).toContain('data-fluent-theme="light"');
+    expect(html).not.toContain('--colorNeutralBackground1:');
     expect(html).toContain('Server content');
   });
 });

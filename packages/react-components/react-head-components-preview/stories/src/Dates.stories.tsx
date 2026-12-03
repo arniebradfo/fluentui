@@ -1,9 +1,10 @@
 import * as React from 'react';
-import { CssThemeScope } from './CssThemeScope';
+import { webDarkTheme, webLightTheme } from '@fluentui/react-theme';
+import { FluentProvider } from '../../library/src/provider';
 import { Calendar as StockCalendar, DateRangeType } from '@fluentui/react-calendar-compat';
 import { DatePicker as StockDatePicker } from '@fluentui/react-datepicker-compat';
 import { FluentProvider as StockProvider } from '@fluentui/react-components';
-import { Calendar, DatePicker, Field, Text, tokens, webDarkTheme, webLightTheme } from '../../library/src';
+import { Calendar, DatePicker, Field, Text, tokens } from '../../library/src';
 
 export default {
   title: 'CSS Modules/Calendar and date picker',
@@ -111,7 +112,7 @@ export const DatePickerGapComparison = () => (
         </div>
       ))}
     </StockProvider>
-    <CssThemeScope dir="ltr" style={comparisonPanel} data-testid="candidate-date-gaps">
+    <FluentProvider dir="ltr" style={comparisonPanel} data-testid="candidate-date-gaps">
       {datePickerGapCases.map(({ id, size, editable }) => {
         const props = { 'aria-label': id, today: referenceDate, value: referenceDate, open: false, size };
         return (
@@ -120,7 +121,7 @@ export const DatePickerGapComparison = () => (
           </div>
         );
       })}
-    </CssThemeScope>
+    </FluentProvider>
   </div>
 );
 
@@ -160,7 +161,7 @@ export const CalendarBrandTintComparison = () => {
             highlightSelectedMonth
           />
         </StockProvider>
-        <CssThemeScope mode={dark ? 'dark' : 'light'} style={comparisonPanel}>
+        <FluentProvider mode={dark ? 'dark' : 'light'} style={comparisonPanel}>
           <Text weight="semibold">CSS Modules: theme-aware brand tint</Text>
           <Calendar
             key={String(week)}
@@ -171,7 +172,7 @@ export const CalendarBrandTintComparison = () => {
             highlightCurrentMonth
             highlightSelectedMonth
           />
-        </CssThemeScope>
+        </FluentProvider>
       </div>
     </div>
   );
@@ -219,7 +220,7 @@ export const CalendarStateComparison = () => {
             }}
           />
         </StockProvider>
-        <CssThemeScope dir="ltr" style={comparisonPanel} data-testid="candidate-calendar-states">
+        <FluentProvider dir="ltr" style={comparisonPanel} data-testid="candidate-calendar-states">
           <Calendar
             key={String(range)}
             today={calendarToday}
@@ -243,7 +244,7 @@ export const CalendarStateComparison = () => {
               }),
             }}
           />
-        </CssThemeScope>
+        </FluentProvider>
       </div>
     </div>
   );
@@ -285,7 +286,7 @@ export const CalendarGeometryComparison = () => {
             showGoToToday
           />
         </StockProvider>
-        <CssThemeScope dir="ltr" style={comparisonPanel} data-testid="candidate-calendar-geometry">
+        <FluentProvider dir="ltr" style={comparisonPanel} data-testid="candidate-calendar-geometry">
           <Calendar
             key={fixture}
             today={referenceDate}
@@ -294,7 +295,7 @@ export const CalendarGeometryComparison = () => {
             calendarMonthColumns={4}
             calendarYearColumns={4}
           />
-        </CssThemeScope>
+        </FluentProvider>
       </div>
     </div>
   );

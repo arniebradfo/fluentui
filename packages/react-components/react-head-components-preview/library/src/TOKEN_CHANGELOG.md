@@ -2,9 +2,7 @@
 
 Use this guide to move Fluent v9 styles to the preview's [CSS theme](./tokens.css).
 It covers changes since the first CSS export (`2a0190a90a`), which used the
-stock token names and values. It does not change `@fluentui/react-theme` or
-the `theme` object accepted by the optional
-[inline theme provider](./components/Provider/FluentProvider.tsx).
+stock token names and values. It does not change stock v9.
 
 ## Current preview
 
@@ -135,14 +133,8 @@ change only that role.
   arc color at 20% opacity. If your app needs an independent tint, keep it under
   an app-owned name. In stock v9, `Alpha` and `Alpha2` had different values.
 
-The optional inline theme provider still accepts v9 theme objects, but preview
-Avatar, Spinner, and Toast no longer read the replaced color roles. Override
-the replacement roles in your theme or style the specific component instead.
-If you apply `teamsHighContrastTheme` without OS forced colors, its old Toast
-and primary Spinner colors may no longer contrast. To retain those pairs in
-that theme object, copy `colorNeutralForegroundInverted2` to
-`colorNeutralForegroundInverted` and `colorBrandStroke2Contrast` to
-`colorBrandStroke2`. OS forced colors work independently of the theme object.
+Override the replacement roles in CSS or style the specific component instead.
+OS forced colors work independently of the selected theme mode.
 
 ## Skeleton fills
 

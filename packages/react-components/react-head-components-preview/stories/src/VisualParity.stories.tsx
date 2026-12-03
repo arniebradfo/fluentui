@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { CssThemeScope } from './CssThemeScope';
+import { webDarkTheme, webLightTheme } from '@fluentui/react-theme';
+import { FluentProvider } from '../../library/src/provider';
 import {
   Avatar as StockAvatar,
   Button as StockButton,
@@ -26,8 +27,6 @@ import {
   Toaster,
   ToastTitle,
   tokens,
-  webDarkTheme,
-  webLightTheme,
   useToastController,
 } from '../../library/src';
 import type { ToasterProps, ToastPosition } from '../../library/src';
@@ -67,7 +66,7 @@ function Comparison({ dark = false, dir = 'ltr' }: { dark?: boolean; dir?: 'ltr'
           <StockTab value="other">Other tab</StockTab>
         </StockTabList>
       </StockProvider>
-      <CssThemeScope mode={dark ? 'dark' : 'light'} dir={dir} style={layout} data-testid="candidate">
+      <FluentProvider mode={dark ? 'dark' : 'light'} dir={dir} style={layout} data-testid="candidate">
         <Button appearance="primary">Primary button</Button>
         <Button appearance="primary" disabled>
           Disabled primary
@@ -89,7 +88,7 @@ function Comparison({ dark = false, dir = 'ltr' }: { dark?: boolean; dir?: 'ltr'
           </Tab>
           <Tab value="other">Other tab</Tab>
         </TabList>
-      </CssThemeScope>
+      </FluentProvider>
     </div>
   );
 }
@@ -163,7 +162,7 @@ export const ToastPositionOffsets = () => {
             data-testid="stock-toast-stack"
           />
         </StockProvider>
-        <CssThemeScope dir={rtl ? 'rtl' : 'ltr'}>
+        <FluentProvider dir={rtl ? 'rtl' : 'ltr'}>
           <Button onClick={() => showToasts('candidate')}>Show candidate toasts</Button>
           <Button onClick={() => candidate.dismissAllToasts()}>Dismiss candidate toasts</Button>
           <Toaster
@@ -178,7 +177,7 @@ export const ToastPositionOffsets = () => {
             }
             data-testid="candidate-toast-stack"
           />
-        </CssThemeScope>
+        </FluentProvider>
       </div>
     </div>
   );

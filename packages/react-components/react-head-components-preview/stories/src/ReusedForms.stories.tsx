@@ -1,11 +1,12 @@
 import * as React from 'react';
-import { CssThemeScope } from './CssThemeScope';
+import { webLightTheme } from '@fluentui/react-theme';
+import { FluentProvider } from '../../library/src/provider';
 import {
   Combobox as StockCombobox,
   Dropdown as StockDropdown,
   FluentProvider as StockProvider,
 } from '@fluentui/react-components';
-import { Combobox as CandidateCombobox, Dropdown as CandidateDropdown, tokens, webLightTheme } from '../../library/src';
+import { Combobox as CandidateCombobox, Dropdown as CandidateDropdown, tokens } from '../../library/src';
 import { Default as TextareaDefault } from '../../../react-textarea/stories/src/Textarea/TextareaDefault.stories';
 import { Default as SwitchDefault } from '../../../react-switch/stories/src/Switch/SwitchDefault.stories';
 import { Default as RadioGroupDefault } from '../../../react-radio/stories/src/RadioGroup/RadioGroupDefault.stories';
@@ -58,14 +59,14 @@ export const PickerStateComparison = () => {
           <StockDropdown aria-label="Outline dropdown" appearance="outline" open={false} />
         </div>
       </StockProvider>
-      <CssThemeScope dir="ltr" style={layout} data-testid="candidate-pickers">
+      <FluentProvider dir="ltr" style={layout} data-testid="candidate-pickers">
         <div data-testid="outline-combobox">
           <CandidateCombobox aria-label="Outline combobox" appearance="outline" open={false} />
         </div>
         <div data-testid="outline-dropdown">
           <CandidateDropdown aria-label="Outline dropdown" appearance="outline" open={false} />
         </div>
-      </CssThemeScope>
+      </FluentProvider>
     </div>
   );
 };

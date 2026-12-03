@@ -43,8 +43,6 @@ const {
   TreeItem,
   TreeItemLayout,
   tokens,
-  webDarkTheme,
-  webLightTheme,
 } = Catalog;
 
 polyfillBodyAndObserve();
@@ -60,7 +58,7 @@ function App() {
   };
 
   return (
-    <FluentProvider theme={webLightTheme} style={layout} data-testid="light">
+    <FluentProvider mode="light" style={layout} data-testid="light">
       <Text as="h1" size={600} weight="semibold">
         Fluent CSS Modules draft
       </Text>
@@ -161,7 +159,7 @@ function App() {
           </NavSubItemGroup>
         </NavCategory>
       </Nav>
-      <FluentProvider theme={webDarkTheme} dir="rtl" data-testid="dark" style={layout}>
+      <FluentProvider mode="dark" dir="rtl" data-testid="dark" style={layout}>
         <Button appearance="primary">Dark RTL button</Button>
         <Field label="Dark input">
           <Input />

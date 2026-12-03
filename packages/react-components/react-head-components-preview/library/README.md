@@ -16,16 +16,12 @@ permission notice, when copying or adapting the source.
 
 ```tsx
 import { Button } from './src/button';
-import { Provider } from '@fluentui/react-headless-components-preview/provider';
-import './src/tokens.css';
-import './src/Icon.css';
+import { FluentProvider } from './src/provider';
 
 export const Example = () => (
-  <Provider dir="ltr">
-    <div className="fluent-css-theme" data-fluent-theme="light" dir="ltr">
-      <Button appearance="primary">Save</Button>
-    </div>
-  </Provider>
+  <FluentProvider mode="light" dir="ltr">
+    <Button appearance="primary">Save</Button>
+  </FluentProvider>
 );
 ```
 
@@ -95,9 +91,12 @@ recompute an alias inherited from an ancestor. Override the role token directly
 to change just that role.
 
 The CSS files are also available at the `tokens.css` and `icons.css` package
-subpaths. The optional styled `FluentProvider` still supports theme objects,
-but writes the theme's values inline. Components use the same color roles
-with either provider setup. Use the plain wrapper when CSS owns the theme.
+subpaths. `FluentProvider` imports both and uses CSS rather than a v9 theme
+object. Set `mode` to `light`, `dark`, or `system`. Omit it to inherit the
+nearest provider's mode or follow the system at the root. System mode
+renders light on the server and resolves the browser preference after hydration.
+`onResolvedModeChange` reports the effective mode; the app owns persistence
+and controls direction through `dir`.
 
 Component rules use the `fluent-components` layer. Unlayered consumer CSS
 overrides that layer; class-name string order is not CSS precedence.

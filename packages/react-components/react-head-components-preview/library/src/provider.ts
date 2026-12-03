@@ -2,6 +2,6 @@ export {
   FluentProvider,
   fluentProviderClassNames,
   type FluentProviderProps,
-  Provider,
-  type ProviderProps,
+  useFluentThemeMode,
+  type FluentThemeMode,
 } from './components/Provider/index.js';

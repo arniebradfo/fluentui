@@ -1,2 +1,7 @@
-export { FluentProvider, fluentProviderClassNames, type FluentProviderProps } from './FluentProvider.js';
-export { Provider, type ProviderProps } from '@fluentui/react-headless-components-preview/provider';
+export {
+  FluentProvider,
+  fluentProviderClassNames,
+  useFluentThemeMode,
+  type FluentProviderProps,
+  type FluentThemeMode,
+} from './FluentProvider.js';

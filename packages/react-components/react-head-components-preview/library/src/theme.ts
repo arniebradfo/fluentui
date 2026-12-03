@@ -1,18 +1,1 @@
-export {
-  createDarkTheme,
-  createHighContrastTheme,
-  createLightTheme,
-  createTeamsDarkTheme,
-  teamsDarkTheme,
-  teamsDarkV21Theme,
-  teamsHighContrastTheme,
-  teamsLightTheme,
-  teamsLightV21Theme,
-  tokens,
-  typographyStyles,
-  webDarkTheme,
-  webLightTheme,
-  type BrandVariants,
-  type PartialTheme,
-  type Theme,
-} from '@fluentui/react-theme';
+export { tokens, typographyStyles } from '@fluentui/react-theme';

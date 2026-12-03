@@ -8,7 +8,7 @@ import {
   webLightTheme,
 } from '@fluentui/react-components';
 import { Skeleton, SkeletonItem } from '../../library/src';
-import { CssThemeScope } from './CssThemeScope';
+import { FluentProvider } from '../../library/src/provider';
 
 export default { title: 'CSS Modules/Skeleton' };
 
@@ -43,7 +43,7 @@ export const ForegroundTintComparison = () => {
             </section>
           ))}
         </StockProvider>
-        <CssThemeScope mode={dark ? 'dark' : 'light'} style={{ ...panel, ...surface }}>
+        <FluentProvider mode={dark ? 'dark' : 'light'} style={{ ...panel, ...surface }}>
           <strong>CSS Modules (Foreground1)</strong>
           {animations.map(animation => (
             <section key={animation}>
@@ -53,7 +53,7 @@ export const ForegroundTintComparison = () => {
               </Skeleton>
             </section>
           ))}
-        </CssThemeScope>
+        </FluentProvider>
       </div>
     </>
   );

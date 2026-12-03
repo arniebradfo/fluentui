@@ -2,8 +2,8 @@ export {
   FluentProvider,
   fluentProviderClassNames,
   type FluentProviderProps,
-  Provider,
-  type ProviderProps,
+  useFluentThemeMode,
+  type FluentThemeMode,
 } from './provider.js';
 export { Text, textClassNames, type TextProps, type TextSlots } from './text.js';
 export {
@@ -24,24 +24,7 @@ export {
   type DatePickerState,
   type DatePickerValidationResultData,
 } from './date-picker.js';
-export {
-  createDarkTheme,
-  createHighContrastTheme,
-  createLightTheme,
-  createTeamsDarkTheme,
-  teamsDarkTheme,
-  teamsDarkV21Theme,
-  teamsHighContrastTheme,
-  teamsLightTheme,
-  teamsLightV21Theme,
-  tokens,
-  typographyStyles,
-  webDarkTheme,
-  webLightTheme,
-  type BrandVariants,
-  type PartialTheme,
-  type Theme,
-} from './theme.js';
+export { tokens, typographyStyles } from './theme.js';
 export {
   Accordion,
   accordionClassNames,

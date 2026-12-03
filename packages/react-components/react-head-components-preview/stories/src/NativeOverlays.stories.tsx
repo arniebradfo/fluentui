@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { CssThemeScope } from './CssThemeScope';
+import { webLightTheme } from '@fluentui/react-theme';
+import { FluentProvider } from '../../library/src/provider';
 import { useId } from '@fluentui/react-utilities';
 import {
   FluentProvider as StockProvider,
@@ -36,7 +37,6 @@ import {
   Text,
   Tooltip,
   tokens,
-  webLightTheme,
 } from '../../library/src';
 import type { DialogModalType } from '../../library/src';
 
@@ -203,7 +203,7 @@ export const SplitSeparatorComparison = () => (
         </StockMenuSplitGroup>
       </StockMenuList>
     </StockProvider>
-    <CssThemeScope dir="rtl" data-testid="candidate-split">
+    <FluentProvider dir="rtl" data-testid="candidate-split">
       <MenuList>
         <MenuSplitGroup data-testid="plain-split">
           <MenuItem>Save</MenuItem>
@@ -214,6 +214,6 @@ export const SplitSeparatorComparison = () => (
           <MenuItem aria-label="More detailed save options" hasSubmenu />
         </MenuSplitGroup>
       </MenuList>
-    </CssThemeScope>
+    </FluentProvider>
   </div>
 );
