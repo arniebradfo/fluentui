@@ -7,7 +7,7 @@ import {
   type FluentProviderProps,
 } from '../../../library/src/components/Provider/FluentProvider';
 
-type VisualProviderProps = FluentProviderProps & { applyStylesToPortals?: boolean; theme?: unknown };
+type VisualProviderProps = Omit<FluentProviderProps, 'theme'> & { applyStylesToPortals?: boolean; theme?: unknown };
 
 // The shared v9 theme decorator disables legacy portal styling. Native top-layer surfaces inherit their theme.
 export const FluentProvider: ForwardRefComponent<VisualProviderProps> = React.forwardRef(

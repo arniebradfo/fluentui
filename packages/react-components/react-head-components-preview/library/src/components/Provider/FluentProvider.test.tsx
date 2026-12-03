@@ -98,4 +98,16 @@ describe('FluentProvider', () => {
     expect(html).not.toContain('--colorNeutralBackground1:');
     expect(html).toContain('Server content');
   });
+
+  it('ignores a legacy theme object without forwarding it to the wrapper', () => {
+    render(
+      // @ts-expect-error Theme objects are no longer accepted by the preview.
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- Exercise a legacy caller.
+      <FluentProvider mode="light" theme={webLightTheme} data-testid="root" />,
+    );
+
+    const root = screen.getByTestId('root');
+    expect(root).toHaveAttribute('data-fluent-theme', 'light');
+    expect(root).not.toHaveAttribute('theme');
+  });
 });

@@ -11,20 +11,25 @@ import '../../Icon.css';
 type ResolvedMode = 'light' | 'dark';
 export type FluentThemeMode = ResolvedMode | 'system';
 const ThemeContext = React.createContext<ResolvedMode | undefined>(undefined);
-export const useFluentThemeMode = () => React.useContext(ThemeContext);
+export const useFluentThemeMode = (): ResolvedMode | undefined => React.useContext(ThemeContext);
 
 export type FluentProviderProps = Omit<React.ComponentPropsWithoutRef<'div'>, 'dir'> &
   Pick<ProviderProps, 'dir' | 'targetDocument'> & {
+    /** @deprecated Theme objects are not supported. Use `mode` and `tokens.css` instead. */
+    theme?: never;
     /** Inherits the nearest provider's mode; defaults to system at the root. */
     mode?: FluentThemeMode;
     /** Notifies after mount and whenever the effective mode changes. */
+    // eslint-disable-next-line @nx/workspace-consistent-callback-type -- Initial resolution has no event.
     onResolvedModeChange?: (mode: ResolvedMode) => void;
   };
 
 export const fluentProviderClassNames = { root: 'fui-FluentProvider' } as const;
 
+/** Unlike stock v9, this provider selects a mode from `tokens.css` instead of accepting a `theme` object. */
 export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.forwardRef(
-  ({ children, className, dir: dirProp, targetDocument, mode, onResolvedModeChange, ...props }, ref) => {
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Drop legacy theme props before forwarding to the DOM.
+  ({ children, className, dir: dirProp, targetDocument, theme: _theme, mode, onResolvedModeChange, ...props }, ref) => {
     const parentMode = useFluentThemeMode();
     const parentContext = useFluent_unstable();
     const dir = dirProp ?? parentContext.dir;
