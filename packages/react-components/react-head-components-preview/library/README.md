@@ -94,8 +94,9 @@ Focus indicators use native `:focus-visible`, not v9's Tabster visibility marker
 Programmatically focused native overlays can therefore show an indicator in
 states where stock v9 does not. Do not remove visible keyboard focus to force
 identical screenshots.
-Table/DataGrid and FlatTree are not available in the catalog. Carousel is newer
-than the public headless release used here. No styled fallback is supplied for
-these families. Text preset exports and full motion/arrow
-parity are not included. Complete browser, accessibility and design-system
-review is still required.
+Table/DataGrid and FlatTree are not available in the catalog. The workspace's
+`/carousel` entry requires unreleased headless code, so `dist/source` omits it.
+If you copy manually, skip `src/carousel.ts` and `src/components/Carousel/`.
+No styled fallback is supplied for these families. Text preset exports and
+full motion/arrow parity are not included. Complete browser, accessibility
+and design-system review is still required.

@@ -81,11 +81,22 @@ export const Example = () => (
 );
 ```
 
-There are 60 public family/utility subpaths. The root barrel retains the existing
-API. Selective imports rely on both these entrypoints and the package's CSS
+The root barrel retains the existing API. Selective imports rely on family
+and utility entrypoints and the package's CSS
 `sideEffects` metadata, not on folders alone.
 Use family subpaths for CSS isolation: the compatibility root barrel can retain
 the catalog's stylesheets even when only one component is used.
+
+Carousel is available in this workspace from
+`@fluentui/react-head-components-preview/carousel`. It is not in the root barrel
+or the copied source because the public headless `0.5.0` pin has no `/carousel`
+entry. The [Carousel stories](./stories/src/Carousel.stories.tsx) show how to
+compose the viewport, cards, previous/next buttons, navigation dots and
+optional autoplay. The controls use the v9 inline layout. The headless API
+uses fixed groups and does not have the old slider, navigation container or
+dragging. At non-circular boundaries, arrows hide without moving the controls.
+Page motion respects `prefers-reduced-motion`. Autoplay is opt-in and starts
+only when the user presses Play.
 
 `FluentProvider` is an optional DOM theme root. It supplies Fluent CSS variables,
 direction and target-document context. Partial nested themes merge with their
@@ -100,7 +111,8 @@ that stylesheet explicitly when using default headless icons.
 
 ## Copy into another design system
 
-1. Copy [library/src](./library/src), excluding tests, into your application.
+1. Copy [library/src](./library/src), excluding tests and the workspace-only
+   `carousel.ts` entry and `components/Carousel/` folder, into your application.
    Retain the repository MIT license. The build command below creates a filtered
    copy with its own [source-consumer guide](./library/README.md) and license.
 2. Install the public runtime dependencies listed in
@@ -178,8 +190,7 @@ passes through the useful style-free Overflow APIs.
 
 There are no old styled fallbacks for unavailable headless components:
 
-- Table/DataGrid (the headless PR is not merged) and Carousel (on master, but
-  not yet in the public npm release).
+- Table/DataGrid (the headless PR is not merged).
 - FlatTree, FlatTreeItem, TreeItemPersonaLayout and TreeRootReset.
 - ToastTrigger and MessageBarGroup.
 - Specialized Nav Hamburger, AppItem, AppItemStatic and SplitNavItem.

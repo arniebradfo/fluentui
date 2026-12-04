@@ -3,6 +3,13 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist/source');
+const manifest = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
+// The published headless pin lacks /carousel. Keep the workspace-only entry and family out of the copy-out.
+const workspaceOnly = new Set([
+  path.resolve(root, manifest.exports['./carousel']),
+  path.join(root, 'src/components/Carousel'),
+]);
+delete manifest.exports['./carousel'];
 mkdirSync(output, { recursive: true });
 
 // Remove only previous build entries, never the source or a caller-provided path.
@@ -12,9 +19,9 @@ for (const entry of readdirSync(output)) {
 
 cpSync(path.join(root, 'src'), path.join(output, 'src'), {
   recursive: true,
-  filter: source => !/\.(test|cy)\.[jt]sx?$/.test(source) && path.basename(source) !== 'testing',
+  filter: source =>
+    !workspaceOnly.has(source) && !/\.(test|cy)\.[jt]sx?$/.test(source) && path.basename(source) !== 'testing',
 });
-const manifest = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'));
 writeFileSync(path.join(output, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 cpSync(path.join(root, 'README.md'), path.join(output, 'README.md'));
 cpSync(path.resolve(root, '../../../../LICENSE'), path.join(output, 'LICENSE'));

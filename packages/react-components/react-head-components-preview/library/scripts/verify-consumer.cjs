@@ -12,6 +12,13 @@ async function main() {
   for (const file of manifest.files) {
     assert(fs.existsSync(path.join(source, file)), `Source artifact is missing ${file}`);
   }
+  assert(
+    !Object.hasOwn(manifest.exports, './carousel'),
+    'Workspace-only Carousel subpath leaked into the source export',
+  );
+  for (const file of ['src/carousel.ts', 'src/components/Carousel']) {
+    assert(!fs.existsSync(path.join(source, file)), `Workspace-only file leaked into the source export: ${file}`);
+  }
   fs.mkdirSync(consumer, { recursive: true });
   fs.rmSync(path.join(consumer, 'components'), { recursive: true, force: true });
   fs.rmSync(path.join(consumer, 'node_modules/@fluentui/react-head-components-preview'), {

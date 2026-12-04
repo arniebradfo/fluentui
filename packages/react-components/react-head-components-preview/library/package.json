@@ -26,6 +26,7 @@
     "./button": "./src/button.ts",
     "./calendar": "./src/calendar.ts",
     "./card": "./src/card.ts",
+    "./carousel": "./src/carousel.ts",
     "./checkbox": "./src/checkbox.ts",
     "./color-picker": "./src/color-picker.ts",
     "./combobox": "./src/combobox.ts",

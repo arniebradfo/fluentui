@@ -1,0 +1,191 @@
+/*
+ * Fluent style sources:
+ * - [useCarouselStyles.styles.ts](../../../../../react-carousel/library/src/components/Carousel/useCarouselStyles.styles.ts)
+ * - [useCarouselViewportStyles.styles.ts](../../../../../react-carousel/library/src/components/CarouselViewport/useCarouselViewportStyles.styles.ts)
+ * - [useCarouselSliderStyles.styles.ts](../../../../../react-carousel/library/src/components/CarouselSlider/useCarouselSliderStyles.styles.ts)
+ * - [useCarouselCardStyles.styles.ts](../../../../../react-carousel/library/src/components/CarouselCard/useCarouselCardStyles.styles.ts)
+ * - [useCarouselNavContainerStyles.styles.ts](../../../../../react-carousel/library/src/components/CarouselNavContainer/useCarouselNavContainerStyles.styles.ts)
+ * - [useCarouselNavStyles.styles.ts](../../../../../react-carousel/library/src/components/CarouselNav/useCarouselNavStyles.styles.ts)
+ * Headless state and render: [Carousel family](../../../../../react-headless-components-preview/library/src/components/Carousel/index.ts)
+ * Headless story styles: [carousel.module.css](../../../../../react-headless-components-preview/stories/src/Carousel/carousel.module.css)
+ *
+ * The inline control row lays out headless parts without a Slider or NavContainer.
+ */
+
+@layer fluent-components;
+
+@layer fluent-components {
+  .Carousel {
+    --fui-carousel-slide-gap: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content max-content minmax(0, max-content) max-content minmax(0, 1fr);
+    align-items: center;
+    position: relative;
+    overflow-anchor: none;
+
+    &[data-paged] {
+      row-gap: var(--spacingVerticalM);
+    }
+
+    &[data-appearance='elevated'] {
+      --fui-carousel-slide-gap: var(--spacingHorizontalXXL);
+
+      margin: var(--spacingVerticalL);
+      padding: var(--spacingVerticalL);
+    }
+
+    /* Leave reading and tab order to the composition; place direct children in the v9 inline row. */
+    & > .CarouselViewport {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+
+    & > [data-carousel-action='autoplay'] {
+      grid-area: 2 / 2;
+    }
+
+    & > [data-carousel-button='previous'] {
+      grid-area: 2 / 3;
+    }
+
+    & > .CarouselNav {
+      grid-area: 2 / 4;
+    }
+
+    & > [data-carousel-button='next'] {
+      grid-area: 2 / 5;
+    }
+  }
+
+  .CarouselViewport {
+    --fui-carousel-group-size: 1;
+    --fui-carousel-inline-direction: 1;
+
+    min-inline-size: 0;
+    max-inline-size: 100%;
+
+    &[data-paged] {
+      display: grid;
+      overflow: clip;
+
+      & > [data-carousel-page] {
+        grid-area: 1 / 1;
+        min-inline-size: 0;
+      }
+
+      /* Inactive pages still set intrinsic height. Headless also makes them inert and aria-hidden. */
+      & > [data-carousel-page][hidden] {
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+      }
+    }
+
+    & > [data-carousel-page] > [data-carousel-slides] {
+      display: grid;
+      grid-template-columns: repeat(var(--fui-carousel-group-size, 1), minmax(0, 1fr));
+      gap: var(--fui-carousel-slide-gap, 0);
+      block-size: 100%;
+    }
+
+    &[data-group-size='2'] {
+      --fui-carousel-group-size: 2;
+    }
+
+    &[data-group-size='3'] {
+      --fui-carousel-group-size: 3;
+    }
+
+    &[data-group-size='4'] {
+      --fui-carousel-group-size: 4;
+    }
+
+    &:not([data-paged]) > [data-carousel-page] + [data-carousel-page] {
+      margin-block-start: var(--spacingVerticalM);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &[data-direction='next'] {
+        --fui-carousel-travel: 1;
+      }
+
+      &[data-direction='previous'] {
+        --fui-carousel-travel: -1;
+      }
+
+      &:dir(rtl) {
+        --fui-carousel-inline-direction: -1;
+      }
+
+      &[data-direction] {
+        --fui-carousel-shift: calc(var(--fui-carousel-travel) * var(--fui-carousel-inline-direction) * 100%);
+
+        & > [data-carousel-page][data-incoming] {
+          animation: CarouselEnter var(--durationSlow) var(--curveEasyEase) both;
+        }
+
+        & > [data-carousel-page][data-outgoing] {
+          visibility: visible;
+          opacity: 1;
+          animation: CarouselExit var(--durationSlow) var(--curveEasyEase) both;
+        }
+      }
+    }
+  }
+
+  .CarouselCard {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+
+    &:focus-visible {
+      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+      outline-offset: calc(-1 * var(--strokeWidthThick));
+    }
+  }
+
+  .Carousel[data-appearance='elevated'] > .CarouselViewport {
+    overflow-clip-margin: var(--spacingVerticalL);
+
+    & > [data-carousel-page] > [data-carousel-slides] > .CarouselCard {
+      border-radius: var(--borderRadiusXLarge);
+      box-shadow: var(--shadow16);
+      overflow: hidden;
+    }
+  }
+
+  .CarouselNav:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin-inline: var(--spacingHorizontalS);
+    border-radius: var(--borderRadiusXLarge);
+    background-color: var(--colorNeutralBackgroundAlpha);
+  }
+
+  .CarouselNav[data-appearance='brand'] {
+    --fui-carousel-nav-selected: var(--colorCompoundBrandBackground);
+    --fui-carousel-nav-hover: var(--colorCompoundBrandBackgroundHover);
+    --fui-carousel-nav-pressed: var(--colorCompoundBrandBackgroundPressed);
+    --fui-carousel-nav-interactive-opacity: 1;
+  }
+
+  @keyframes CarouselEnter {
+    from {
+      transform: translateX(var(--fui-carousel-shift));
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes CarouselExit {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-1 * var(--fui-carousel-shift)));
+    }
+  }
+}
