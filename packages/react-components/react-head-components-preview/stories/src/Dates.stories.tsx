@@ -188,15 +188,20 @@ export const CalendarStateComparison = () => {
             calendarYearColumns={4}
             highlightCurrentMonth
             highlightSelectedMonth
-            dayPicker={{
-              getMarkedDays: () => markedDays,
-              getCellProps: day => ({
-                root: {
-                  'aria-label': day.originalDate ? dateKey(day.originalDate) : day.date,
-                  'data-calendar-date': day.originalDate ? dateKey(day.originalDate) : undefined,
-                },
-              }),
-            }}
+            getMarkedDays={() => markedDays}
+            renderCell={(props, cell, defaultRender) =>
+              defaultRender(
+                cell.type === 'day'
+                  ? {
+                      ...props,
+                      root: {
+                        ...props.root,
+                        ...{ 'data-calendar-date': cell.originalDate ? dateKey(cell.originalDate) : cell.date },
+                      },
+                    }
+                  : props,
+              )
+            }
           />
         </FluentProvider>
       </div>

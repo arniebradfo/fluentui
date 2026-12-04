@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { polyfillBodyAndObserve } from '@microsoft/focusgroup-polyfill/shadowless';
 import { canUseDOM } from '@fluentui/react-utilities';
 import * as Catalog from '@fluentui/react-head-components-preview';
+import { TimePicker } from '@fluentui/react-head-components-preview/time-picker';
 
 const {
   Avatar,
@@ -71,6 +72,7 @@ function App() {
           Consumer override
         </Button>
         <Avatar name="Ada Lovelace" size={16} data-testid="avatar16" />
+        <Avatar name="Inactive account" active="inactive" activeAppearance="ring" data-testid="inactive-avatar" />
       </div>
       <form
         onSubmit={event => {
@@ -144,8 +146,12 @@ function App() {
       <Field label="Invalid date" validationState="error" validationMessage="Choose a valid date">
         <DatePicker />
       </Field>
+      <Field label="Start time">
+        <TimePicker dateAnchor={new Date(2026, 6, 1)} startHour={9} endHour={11} locale="en-GB" hourCycle="h23" />
+      </Field>
       <Calendar />
       <Slider aria-label="Amount" defaultValue={30} />
+      <Slider vertical aria-label="Vertical amount" defaultValue={30} />
       <Rating aria-label="Rating" defaultValue={3} />
       <Tree aria-label="Files" selectionMode="multiselect">
         <TreeItem itemType="leaf" value="readme">

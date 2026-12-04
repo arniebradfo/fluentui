@@ -82,14 +82,13 @@ describe('styled Nav', () => {
     expect(categoryRef.current).toBe(category);
     expect(category).toHaveClass('NavCategoryItem');
     expect(category).toHaveAttribute('data-selected');
-    expect(category).not.toHaveAttribute('data-expanded');
+    expect(category).toHaveAttribute('aria-expanded', 'false');
     expect(category.querySelector('.NavCategoryItem__expandIcon')).toHaveAttribute('aria-hidden', 'true');
     expect(category.querySelector('svg')).toHaveClass('NavCategoryItem__glyph');
     expect(queryByRole('group')).toBeNull();
 
     fireEvent.click(category);
     expect(category).toHaveAttribute('aria-expanded', 'true');
-    expect(category).toHaveAttribute('data-expanded');
     expect(category).not.toHaveAttribute('data-selected');
     expect(onNavCategoryItemToggle).toHaveBeenCalledTimes(1);
     expect(onNavCategoryItemToggle.mock.calls[0][1]).toEqual(expect.objectContaining({ categoryValue: 'projects' }));

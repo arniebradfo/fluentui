@@ -43,8 +43,8 @@ type DatePickerVisualProps = {
   size?: 'small' | 'medium' | 'large';
 };
 
-export type DatePickerCalendarProps = Omit<HeadlessDatePickerCalendarProps, 'monthPicker'> &
-  Pick<CalendarProps, 'monthPicker' | 'highlightCurrentMonth' | 'highlightSelectedMonth'>;
+export type DatePickerCalendarProps = HeadlessDatePickerCalendarProps &
+  Pick<CalendarProps, 'highlightCurrentMonth' | 'highlightSelectedMonth'>;
 
 type DatePickerStyledCalendar = { calendar?: NonNullable<Slot<DatePickerCalendarProps>> };
 export type DatePickerButtonProps = Omit<HeadlessDatePickerButtonProps, 'calendar'> &

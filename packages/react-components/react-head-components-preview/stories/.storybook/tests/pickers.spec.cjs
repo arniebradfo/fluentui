@@ -93,7 +93,7 @@ test('DatePicker button gap matches stock size with medium and editable controls
     const stock = page.getByTestId('stock-date-gaps').getByTestId(fixture).locator('.fui-DatePicker');
     const candidate = page.getByTestId('candidate-date-gaps').getByTestId(fixture);
     const editable = fixture === 'large-editable';
-    const row = candidate.locator(editable ? '.fui-DatePicker' : '.fui-DatePicker__trigger');
+    const row = candidate.locator('.fui-DatePicker');
     const expected = await readStyles(stock, ['columnGap']);
     expect(await readStyles(row, ['columnGap']), fixture).toEqual(expected);
     const measured = await row.evaluate((node, isEditable) => {
@@ -113,6 +113,47 @@ test('DatePicker button gap matches stock size with medium and editable controls
   }
   expect(gaps['large-button']).toBeGreaterThan(gaps['medium-button']);
   expect(gaps['large-editable']).toBe(gaps['large-button']);
+});
+
+test('TimePicker matches stock control and option styles and selects a generated time', async ({ page }) => {
+  await openStory(page, 'css-modules-time-picker--stock-comparison', 'candidate-time-picker');
+  const styles = {};
+  for (const implementation of ['stock', 'candidate']) {
+    const wrapper = page.getByTestId(`${implementation}-time-picker`);
+    const control = wrapper.getByRole('combobox');
+    await expect(control).toHaveValue('');
+    styles[implementation] = {
+      input: await readStyles(control, ['fontSize', 'lineHeight', 'color']),
+      root: await readStyles(wrapper.locator('.fui-TimePicker'), ['borderTopColor', 'borderTopWidth', 'borderRadius']),
+    };
+    await control.click();
+    await settle(page);
+    const listbox = page.getByRole('listbox');
+    const option = listbox.getByRole('option', { name: '10:30', exact: true });
+    styles[implementation].option = await readStyles(option, ['padding', 'borderRadius', 'fontSize', 'lineHeight']);
+    styles[implementation].listbox = await listbox.evaluate(node => ({
+      borderRadius: getComputedStyle(node).borderRadius,
+      height: node.getBoundingClientRect().height,
+    }));
+    const next = listbox.getByRole('option', { name: '11:00', exact: true });
+    await next.click();
+    await expect(control).toHaveValue('11:00');
+    await expect(page.getByRole('listbox')).toBeHidden();
+  }
+  expect(styles.candidate).toEqual(styles.stock);
+});
+
+test('TimePicker makes only the currently available icon visible', async ({ page }) => {
+  await openStory(page, 'css-modules-time-picker--clearable', 'clearable-time-picker');
+  const root = page.locator('.fui-TimePicker');
+  const clear = root.locator('.fui-TimePicker__clearIcon');
+  const expand = root.locator('.fui-TimePicker__expandIcon');
+  await expect(clear).toBeVisible();
+  await expect(expand).toBeHidden();
+  await clear.click();
+  await expect(root.getByRole('combobox')).toHaveValue('');
+  await expect(clear).toBeHidden();
+  await expect(expand).toBeVisible();
 });
 
 const calendarCell = (root, date) => root.locator(`tr:not([aria-hidden="true"]) > td[data-calendar-date="${date}"]`);
@@ -196,8 +237,9 @@ test('Calendar forced-colors markers, borders and month states match stock', asy
     }, implementation === 'candidate');
     const monthRoot = root.locator(implementation === 'stock' ? '.fui-CalendarPicker' : '.fui-CalendarMonth');
     const monthButton = name => {
-      const cell = monthRoot.getByRole('gridcell', { name, exact: true });
-      return implementation === 'stock' ? cell : cell.locator('button');
+      return implementation === 'stock'
+        ? monthRoot.getByRole('gridcell', { name, exact: true })
+        : monthRoot.getByRole('gridcell', { name: `${name} 2026`, exact: true }).locator('button');
     };
     const monthProperties = ['backgroundColor', 'color', 'forcedColorAdjust'];
     const july = monthButton('July');
@@ -223,7 +265,10 @@ test('Calendar forced-colors markers, borders and month states match stock', asy
   for (const implementation of ['stock', 'candidate']) {
     const root = page.getByTestId(`${implementation}-calendar-states`);
     const month = root.locator(implementation === 'stock' ? '.fui-CalendarPicker' : '.fui-CalendarMonth');
-    const cell = month.getByRole('gridcell', { name: 'September', exact: true });
+    const cell = month.getByRole('gridcell', {
+      name: implementation === 'stock' ? 'September' : 'September 2026',
+      exact: true,
+    });
     const button = implementation === 'stock' ? cell : cell.locator('button');
     if (implementation === 'candidate') {
       await expect(cell).toHaveAttribute('aria-disabled', 'true');

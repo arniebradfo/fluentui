@@ -73,6 +73,7 @@
     "./text": "./src/text.ts",
     "./textarea": "./src/textarea.ts",
     "./theme": "./src/theme.ts",
+    "./time-picker": "./src/time-picker.ts",
     "./toast": "./src/toast.ts",
     "./toggle-button": "./src/toggle-button.ts",
     "./toolbar": "./src/toolbar.ts",
@@ -80,7 +81,7 @@
     "./tree": "./src/tree.ts"
   },
   "dependencies": {
-    "@fluentui/react-headless-components-preview": "0.4.1",
+    "@fluentui/react-headless-components-preview": "0.5.0",
     "@fluentui/react-icons": "2.0.341",
     "@fluentui/react-jsx-runtime": "^9.4.7",
     "@fluentui/react-shared-contexts": "^9.26.4",

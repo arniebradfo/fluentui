@@ -227,6 +227,10 @@
       color: var(--colorNeutralForegroundDisabled);
       cursor: not-allowed;
     }
+
+    &[hidden] {
+      display: none;
+    }
   }
 
   .Combobox__expandIcon[data-clearable] {

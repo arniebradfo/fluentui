@@ -218,8 +218,7 @@
       }
     }
 
-    &[data-active='active'],
-    &[data-active='inactive'] {
+    &:is([data-active], [data-inactive]) {
       transform: perspective(1px);
       transition-property: transform, opacity;
       transition-duration: var(--durationUltraSlow), var(--durationFaster);
@@ -292,7 +291,8 @@
     }
 
     /* Inactive overrides the active-appearance rules and must follow them. */
-    &[data-active='inactive'] {
+    /* The published 0.5.0 package still uses the valued data-active attribute. */
+    &:is([data-inactive], [data-active='inactive']) {
       opacity: 0.8;
       transform: scale(0.875);
       transition-timing-function: var(--curveDecelerateMin), var(--curveLinear);

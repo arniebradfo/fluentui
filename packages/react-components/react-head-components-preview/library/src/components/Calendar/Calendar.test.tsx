@@ -1,28 +1,17 @@
 import * as React from 'react';
-import { act, fireEvent, render, within } from '@testing-library/react';
-import type { SlotRenderFunction } from '@fluentui/react-utilities';
-import {
-  Calendar,
-  CalendarDay,
-  CalendarMonth,
-  CalendarProvider,
-  calendarFormatters,
-  type CalendarDayHandle,
-  type CalendarDayProps,
-  type CalendarMonthHandle,
-} from './index';
+import { fireEvent, render, within } from '@testing-library/react';
+import type { ExtractSlotProps, SlotRenderFunction } from '@fluentui/react-utilities';
+import { Calendar, type CalendarSlots } from './index';
 
 const today = new Date(2026, 7, 12);
 
 describe('styled Calendar', () => {
-  it('preserves picker render functions and separate DOM and imperative refs', () => {
+  it('styles the native panel slot and preserves its ref and render function', () => {
     const rootRef = React.createRef<HTMLDivElement>();
     const dayRef = React.createRef<HTMLDivElement>();
-    const dayHandle = React.createRef<CalendarDayHandle>();
-    const renderDay: SlotRenderFunction<CalendarDayProps> = (Component, props) => {
-      expect(Component).toBe(CalendarDay);
-      return <Component {...props} />;
-    };
+    const renderDay: SlotRenderFunction<ExtractSlotProps<CalendarSlots['dayPicker']>> = (Component, props) => (
+      <Component {...props} data-testid="custom-day" />
+    );
     const { container, getByRole } = render(
       <Calendar
         ref={rootRef}
@@ -30,38 +19,49 @@ describe('styled Calendar', () => {
         value={today}
         dayPicker={{
           ref: dayRef,
-          imperativeRef: dayHandle,
           className: 'consumer-day',
           children: renderDay,
         }}
+        previousButton={{ children: null }}
+        nextButton={{ children: 'Next' }}
       />,
     );
 
     expect(rootRef.current).toBe(container.firstElementChild);
+    expect(dayRef.current).toHaveAttribute('data-testid', 'custom-day');
     expect(dayRef.current).toHaveClass('fui-CalendarDay', 'CalendarDay', 'consumer-day');
     expect(dayRef.current?.className.endsWith('consumer-day')).toBe(true);
-    act(() => dayHandle.current?.focus());
     const selected = getByRole('button', { name: 'August 12, 2026' }).closest('td');
-    expect(selected).toHaveFocus();
+    expect(selected).toHaveAttribute('tabindex', '0');
     expect(selected).toHaveAttribute('data-selected', '');
     expect(selected).toHaveAttribute('data-today', '');
+    const day = within(dayRef.current!);
+    expect(day.getByRole('button', { name: /previous month/i })).toBeEmptyDOMElement();
+    expect(day.getByRole('button', { name: /next month/i })).toHaveTextContent('Next');
   });
 
-  it('keeps multi-day day-mode selection, hover and press state on the native day grid', () => {
+  it('preserves range interaction when a caller extends an individual cell', () => {
     const onSelectDate = jest.fn();
-    const { container, getByRole } = render(
+    const { container, getByRole, getByTestId } = render(
       <Calendar
         today={today}
         value={today}
         monthPicker={null}
-        dayPicker={{ daysToSelectInDayView: 3 }}
+        daysToSelectInDayView={3}
         onSelectDate={onSelectDate}
+        renderCell={(props, cell, defaultRender) =>
+          defaultRender(
+            cell.type === 'day' && cell.originalDate?.getDate() === 17
+              ? { ...props, button: { ...props.button, ...{ 'data-testid': 'target-day' } } }
+              : props,
+          )
+        }
       />,
     );
     expect(getByRole('grid')).toHaveAttribute('aria-multiselectable', 'true');
     expect(container.querySelectorAll('td[data-selected]')).toHaveLength(3);
 
-    const day = getByRole('button', { name: 'August 17, 2026' });
+    const day = getByTestId('target-day');
     fireEvent.mouseOver(day);
     fireEvent.mouseDown(day);
     expect(container.querySelectorAll('td[data-range-hovered]')).toHaveLength(3);
@@ -75,80 +75,19 @@ describe('styled Calendar', () => {
     ]);
   });
 
-  it('exposes range selection on a standalone styled CalendarDay', () => {
-    const { container, getByRole } = render(
-      <CalendarProvider
-        value={{
-          allFocusable: false,
-          calendarMonthColumns: 4,
-          calendarYearColumns: 4,
-          dateRangeType: 'week',
-          firstDayOfWeek: 'sunday',
-          firstWeekOfYear: 'firstDay',
-          formatters: calendarFormatters,
-          showWeekNumbers: false,
-          today,
-          value: today,
-        }}
-      >
-        <CalendarDay navigatedDate={today} />
-      </CalendarProvider>,
-    );
-    expect(getByRole('grid')).toHaveAttribute('aria-multiselectable', 'true');
-    expect(container.querySelectorAll('td[data-selected]')).toHaveLength(7);
-    expect(container.querySelector('.CalendarDay__body')).not.toBeNull();
-  });
-
-  it('keeps month and year highlights opt-in while preserving semantic selection', () => {
-    const handle = React.createRef<CalendarMonthHandle>();
-    const { container, rerender } = render(
-      <Calendar today={today} value={today} monthPicker={{ imperativeRef: handle }} />,
-    );
+  it('preserves semantic selection and opt-in highlights when the month panel switches to years', () => {
+    const { container, rerender } = render(<Calendar today={today} value={today} />);
     const month = () => container.querySelector('.fui-CalendarMonth');
     expect(month()?.querySelector('[data-current][data-selected]')).not.toBeNull();
-    expect(month()).not.toHaveAttribute('data-highlight-current');
     expect(month()).not.toHaveAttribute('data-highlight-selected');
 
-    rerender(
-      <Calendar
-        today={today}
-        value={today}
-        highlightCurrentMonth
-        highlightSelectedMonth
-        monthPicker={{ imperativeRef: handle }}
-      />,
-    );
+    rerender(<Calendar today={today} value={today} highlightCurrentMonth highlightSelectedMonth />);
     expect(month()).toHaveAttribute('data-highlight-current', '');
     expect(month()).toHaveAttribute('data-highlight-selected', '');
-    act(() => handle.current?.showYearPicker());
+    fireEvent.click(month()!.querySelector('button.fui-CalendarMonth__heading')!);
     const year = container.querySelector('.fui-CalendarYear');
     expect(year).toHaveAttribute('data-highlight-current', '');
     expect(year).toHaveAttribute('data-highlight-selected', '');
     expect(year?.querySelector('[data-current][data-selected]')).not.toBeNull();
-  });
-
-  it('respects nested visual overrides and caller navigation content', () => {
-    const handle = React.createRef<CalendarMonthHandle>();
-    const rootRef = React.createRef<HTMLDivElement>();
-    const { container, getByRole } = render(
-      <CalendarMonth
-        ref={rootRef}
-        imperativeRef={handle}
-        navigatedDate={today}
-        highlightCurrentMonth
-        highlightSelectedMonth
-        previousYearButton={{ children: null }}
-        nextYearButton={{ children: 'Next year' }}
-        yearPicker={{ highlightCurrentYear: false, highlightSelectedYear: false }}
-      />,
-    );
-    expect(getByRole('button', { name: 'Previous year 2025' })).toBeEmptyDOMElement();
-    expect(getByRole('button', { name: 'Next year 2027' })).toHaveTextContent('Next year');
-    act(() => handle.current?.showYearPicker());
-    expect(rootRef.current).toBe(container.firstElementChild);
-    const year = within(rootRef.current!).getByRole('grid').parentElement;
-    expect(year).toHaveClass('fui-CalendarYear', 'CalendarYear');
-    expect(year).not.toHaveAttribute('data-highlight-current');
-    expect(year).not.toHaveAttribute('data-highlight-selected');
   });
 });

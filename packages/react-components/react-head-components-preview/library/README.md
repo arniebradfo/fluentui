@@ -1,7 +1,7 @@
 # Fluent CSS Modules source recipes
 
 Experimental Fluent visuals on public
-`@fluentui/react-headless-components-preview@0.4.1` behavior. This package is
+`@fluentui/react-headless-components-preview@0.5.0` behavior. This package is
 private and is not a production-ready v9 replacement.
 
 The goals are a stock-v9 appearance that looks the same to a person and simple,
@@ -84,13 +84,18 @@ The library does not install global polyfills.
 
 DatePicker's `size` selects its Fluent visual size, including editable mode.
 Use numeric `input.size` for the editable input's native character-width hint.
+Calendar's day, month and year views are managed by `Calendar`; customize them
+through its slots and `renderCell`/`renderRow`/`renderWeekdayCell` callbacks.
+Import TimePicker from `src/time-picker` and use the headless `value`,
+`defaultValue` and `onChange` API.
 
 Use the current headless contracts, not assumptions about legacy v9 DOM.
 Focus indicators use native `:focus-visible`, not v9's Tabster visibility marker.
 Programmatically focused native overlays can therefore show an indicator in
 states where stock v9 does not. Do not remove visible keyboard focus to force
 identical screenshots.
-Unsupported Table/DataGrid, Carousel, FlatTree and other unpublished headless
-families have no old styled fallback. Text preset exports and full motion/arrow
+Table/DataGrid and FlatTree are not available in the catalog. Carousel is newer
+than the public headless release used here. No styled fallback is supplied for
+these families. Text preset exports and full motion/arrow
 parity are not included. Complete browser, accessibility and design-system
 review is still required.

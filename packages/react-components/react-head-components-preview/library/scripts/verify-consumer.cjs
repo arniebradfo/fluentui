@@ -58,7 +58,11 @@ async function main() {
     fs.realpathSync(installed).startsWith(`${consumer}${path.sep}`),
     'Headless must resolve outside workspace links',
   );
-  assert.equal(JSON.parse(fs.readFileSync(installed, 'utf8')).version, '0.4.1');
+  assert.equal(
+    JSON.parse(fs.readFileSync(installed, 'utf8')).version,
+    manifest.dependencies['@fluentui/react-headless-components-preview'],
+    'The source consumer must use the exact published headless version in the exported manifest',
+  );
 
   execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--project', 'tsconfig.json'], {
     cwd: consumer,

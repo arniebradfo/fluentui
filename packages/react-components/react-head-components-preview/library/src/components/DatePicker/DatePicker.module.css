@@ -27,6 +27,7 @@
     align-items: center;
     flex-wrap: nowrap;
     gap: var(--spacingHorizontalXXS);
+    padding-inline-end: var(--fui-input-root-padding);
     border-radius: var(--borderRadiusMedium);
     position: relative;
     box-sizing: border-box;
@@ -96,9 +97,7 @@
       gap: var(--spacingHorizontalSNudge);
     }
 
-    /* The editable field keeps the icon outside the input, like Input contentAfter. */
     &[data-editable] {
-      padding-inline-end: var(--fui-input-root-padding);
       cursor: text;
     }
 
@@ -242,8 +241,7 @@
   .DatePicker__trigger {
     display: flex;
     align-items: center;
-    gap: var(--fui-input-slot-padding);
-    padding-inline: var(--fui-input-combined-padding) var(--fui-input-root-padding);
+    padding-inline: var(--fui-input-combined-padding) 0;
     cursor: inherit;
     text-align: start;
   }
@@ -261,13 +259,16 @@
     display: flex;
     flex-shrink: 0;
     color: var(--colorNeutralForeground3);
+    padding: 0;
+    border: 0;
+    background-color: transparent;
 
     & > svg {
       width: var(--fui-input-icon-size);
       height: var(--fui-input-icon-size);
     }
 
-    &[role='button'] {
+    &:is(button, [role='button']) {
       cursor: pointer;
     }
   }

@@ -3566,7 +3566,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fluentui/react-button@npm:*, @fluentui/react-button@npm:^9.11.4, @fluentui/react-button@workspace:packages/react-components/react-button/library":
+"@fluentui/react-button@npm:*, @fluentui/react-button@npm:^9.11.3, @fluentui/react-button@npm:^9.11.4, @fluentui/react-button@workspace:packages/react-components/react-button/library":
   version: 0.0.0-use.local
   resolution: "@fluentui/react-button@workspace:packages/react-components/react-button/library"
   dependencies:
@@ -4377,7 +4377,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fluentui/react-field@npm:*, @fluentui/react-field@npm:^9.5.7, @fluentui/react-field@workspace:packages/react-components/react-field/library":
+"@fluentui/react-field@npm:*, @fluentui/react-field@npm:^9.5.6, @fluentui/react-field@npm:^9.5.7, @fluentui/react-field@workspace:packages/react-components/react-field/library":
   version: 0.0.0-use.local
   resolution: "@fluentui/react-field@workspace:packages/react-components/react-field/library"
   dependencies:
@@ -4442,7 +4442,7 @@ __metadata:
   dependencies:
     "@fluentui/react-button": "npm:^9.11.3"
     "@fluentui/react-field": "npm:^9.5.6"
-    "@fluentui/react-headless-components-preview": "npm:0.4.1"
+    "@fluentui/react-headless-components-preview": "npm:0.5.0"
     "@fluentui/react-icons": "npm:2.0.341"
     "@fluentui/react-input": "npm:^9.8.9"
     "@fluentui/react-jsx-runtime": "npm:^9.4.7"
@@ -4461,7 +4461,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fluentui/react-headless-components-preview@npm:*, @fluentui/react-headless-components-preview@npm:0.4.1, @fluentui/react-headless-components-preview@workspace:packages/react-components/react-headless-components-preview/library":
+"@fluentui/react-headless-components-preview@npm:*, @fluentui/react-headless-components-preview@npm:0.5.0, @fluentui/react-headless-components-preview@workspace:packages/react-components/react-headless-components-preview/library":
   version: 0.0.0-use.local
   resolution: "@fluentui/react-headless-components-preview@workspace:packages/react-components/react-headless-components-preview/library"
   dependencies:
@@ -4752,7 +4752,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fluentui/react-input@npm:*, @fluentui/react-input@npm:^9.8.10, @fluentui/react-input@workspace:packages/react-components/react-input/library":
+"@fluentui/react-input@npm:*, @fluentui/react-input@npm:^9.8.10, @fluentui/react-input@npm:^9.8.9, @fluentui/react-input@workspace:packages/react-components/react-input/library":
   version: 0.0.0-use.local
   resolution: "@fluentui/react-input@workspace:packages/react-components/react-input/library"
   dependencies:
@@ -4784,7 +4784,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fluentui/react-jsx-runtime@npm:^9.4.8, @fluentui/react-jsx-runtime@workspace:packages/react-components/react-jsx-runtime":
+"@fluentui/react-jsx-runtime@npm:^9.4.7, @fluentui/react-jsx-runtime@npm:^9.4.8, @fluentui/react-jsx-runtime@workspace:packages/react-components/react-jsx-runtime":
   version: 0.0.0-use.local
   resolution: "@fluentui/react-jsx-runtime@workspace:packages/react-components/react-jsx-runtime"
   dependencies:
@@ -5584,7 +5584,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fluentui/react-shared-contexts@npm:*, @fluentui/react-shared-contexts@npm:^9.26.5, @fluentui/react-shared-contexts@workspace:packages/react-components/react-shared-contexts/library":
+"@fluentui/react-shared-contexts@npm:*, @fluentui/react-shared-contexts@npm:^9.26.4, @fluentui/react-shared-contexts@npm:^9.26.5, @fluentui/react-shared-contexts@workspace:packages/react-components/react-shared-contexts/library":
   version: 0.0.0-use.local
   resolution: "@fluentui/react-shared-contexts@workspace:packages/react-components/react-shared-contexts/library"
   dependencies:
@@ -6081,7 +6081,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fluentui/react-theme@npm:*, @fluentui/react-theme@npm:^9.2.3, @fluentui/react-theme@workspace:packages/react-components/react-theme/library":
+"@fluentui/react-theme@npm:*, @fluentui/react-theme@npm:^9.2.2, @fluentui/react-theme@npm:^9.2.3, @fluentui/react-theme@workspace:packages/react-components/react-theme/library":
   version: 0.0.0-use.local
   resolution: "@fluentui/react-theme@workspace:packages/react-components/react-theme/library"
   dependencies:
@@ -6291,7 +6291,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@fluentui/react-utilities@npm:*, @fluentui/react-utilities@npm:^9.27.1, @fluentui/react-utilities@workspace:packages/react-components/react-utilities":
+"@fluentui/react-utilities@npm:*, @fluentui/react-utilities@npm:^9.27.0, @fluentui/react-utilities@npm:^9.27.1, @fluentui/react-utilities@workspace:packages/react-components/react-utilities":
   version: 0.0.0-use.local
   resolution: "@fluentui/react-utilities@workspace:packages/react-components/react-utilities"
   dependencies:

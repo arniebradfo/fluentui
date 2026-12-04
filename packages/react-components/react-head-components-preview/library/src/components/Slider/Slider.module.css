@@ -48,7 +48,7 @@
       min-height: 24px;
     }
 
-    &:not([data-vertical]) {
+    &:not([data-orientation='vertical'], [data-vertical]) {
       min-width: 120px;
       /* 3x3 grid with the rail and thumb in the center cell [2,2]
          and the hidden input stretching across all cells. */
@@ -56,7 +56,7 @@
       grid-template-columns: 1fr calc(100% - var(--fui-Slider__thumb--size)) 1fr;
     }
 
-    &[data-vertical] {
+    &:is([data-orientation='vertical'], [data-vertical]) {
       min-height: 120px;
       /* 3x3 grid with the rail and thumb in the center cell [2,2]
          and the hidden input stretching across all cells. */
@@ -123,7 +123,7 @@
         inset-inline: var(--spacingHorizontalXXS);
       }
 
-      &[data-vertical]::after {
+      &:is([data-orientation='vertical'], [data-vertical])::after {
         inset-inline: calc(-1 * var(--spacingHorizontalSNudge));
       }
 
@@ -134,7 +134,7 @@
       }
     }
 
-    &:not([data-vertical]):dir(rtl) > .Slider__thumb {
+    &:not([data-orientation='vertical'], [data-vertical]):dir(rtl) > .Slider__thumb {
       transform: translateX(50%);
     }
   }
@@ -179,7 +179,7 @@
       }
     }
 
-    .Slider:not([data-vertical]) > & {
+    .Slider:not([data-orientation='vertical'], [data-vertical]) > & {
       width: 100%;
       height: var(--fui-Slider__rail--size);
 
@@ -189,7 +189,7 @@
       }
     }
 
-    .Slider[data-vertical] > & {
+    .Slider:is([data-orientation='vertical'], [data-vertical]) > & {
       width: var(--fui-Slider__rail--size);
       height: 100%;
 
@@ -231,12 +231,12 @@
       border: calc(var(--fui-Slider__thumb--size) * 0.05) solid var(--colorNeutralStroke1);
     }
 
-    .Slider:not([data-vertical]) > & {
+    .Slider:not([data-orientation='vertical'], [data-vertical]) > & {
       transform: translateX(-50%);
       inset-inline-start: var(--fui-Slider__thumb--position);
     }
 
-    .Slider[data-vertical] > & {
+    .Slider:is([data-orientation='vertical'], [data-vertical]) > & {
       transform: translateY(50%);
       bottom: var(--fui-Slider__thumb--position);
     }
@@ -254,12 +254,12 @@
       cursor: default;
     }
 
-    .Slider:not([data-vertical]) > & {
+    .Slider:not([data-orientation='vertical'], [data-vertical]) > & {
       height: var(--fui-Slider__thumb--size);
       width: 100%;
     }
 
-    .Slider[data-vertical] > & {
+    .Slider:is([data-orientation='vertical'], [data-vertical]) > & {
       height: 100%;
       width: var(--fui-Slider__thumb--size);
       writing-mode: vertical-lr;

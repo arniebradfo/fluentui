@@ -1,0 +1,18 @@
+/*
+ * Fluent style sources:
+ * - [useTimePickerStyles.styles.ts](../../../../../react-timepicker-compat/library/src/components/TimePicker/useTimePickerStyles.styles.ts)
+ * - [Combobox.module.css](../Combobox/Combobox.module.css)
+ * Headless story styles:
+ * - [timepicker.module.css](../../../../../react-headless-components-preview/stories/src/TimePicker/timepicker.module.css)
+ * Headless component: [TimePicker.tsx](../../../../../react-headless-components-preview/library/src/components/TimePicker/TimePicker.tsx).
+ * Headless state: [useTimePicker.tsx](../../../../../react-headless-components-preview/library/src/components/TimePicker/useTimePicker.tsx).
+ * Headless render: [renderTimePicker.ts](../../../../../react-headless-components-preview/library/src/components/TimePicker/renderTimePicker.ts).
+ */
+
+@layer fluent-components;
+
+@layer fluent-components {
+  .TimePicker__listbox[data-empty] {
+    display: none;
+  }
+}

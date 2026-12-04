@@ -8,6 +8,19 @@ import { Field } from '../Field/Field';
 const today = new Date(2026, 7, 12);
 
 describe('styled DatePicker', () => {
+  it('lets the headless combobox close its open calendar with Escape', () => {
+    const onOpenChange = jest.fn();
+    const { getByRole, queryByRole } = render(
+      <DatePicker aria-label="Due date" defaultOpen today={today} onOpenChange={onOpenChange} />,
+    );
+    const trigger = getByRole('combobox');
+    expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(getByRole('dialog')).toBeVisible();
+    fireEvent.keyDown(trigger, { key: 'Escape' });
+    expect(onOpenChange).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ reason: 'escape' }));
+    expect(queryByRole('dialog')).toBeNull();
+  });
+
   it('styles resolved Field invalidity without changing the reserved internal-error attribute', () => {
     const { container, getByRole } = render(
       <Field label="Due date" size="large" validationState="error">
@@ -15,7 +28,7 @@ describe('styled DatePicker', () => {
       </Field>,
     );
     const root = container.querySelector('.fui-DatePicker');
-    expect(getByRole('button', { name: 'Due date Select a date' })).toHaveAttribute('aria-invalid', 'true');
+    expect(getByRole('combobox', { name: 'Due date Select a date' })).toHaveAttribute('aria-invalid', 'true');
     expect(root).toHaveAttribute('data-visual-invalid', '');
     expect(root).not.toHaveAttribute('data-invalid');
     expect(root).toHaveAttribute('data-size', 'large');
@@ -34,7 +47,7 @@ describe('styled DatePicker', () => {
       <DatePicker allowTextInput aria-label="Due date" today={today} input={{ 'aria-invalid': invalid }} />,
     );
     const root = container.querySelector('.fui-DatePicker');
-    expect(getByRole('textbox')).toHaveAttribute('aria-invalid', String(invalid));
+    expect(getByRole('combobox')).toHaveAttribute('aria-invalid', String(invalid));
     expect(root?.hasAttribute('data-visual-invalid')).toBe(visualInvalid);
     expect(root).not.toHaveAttribute('data-invalid');
   });
@@ -45,7 +58,7 @@ describe('styled DatePicker', () => {
         <DatePicker allowTextInput today={today} input={{ 'aria-invalid': 'spelling' }} />
       </Field>,
     );
-    expect(getByRole('textbox')).toHaveAttribute('aria-invalid', 'spelling');
+    expect(getByRole('combobox')).toHaveAttribute('aria-invalid', 'spelling');
     expect(container.querySelector('.fui-DatePicker')).not.toHaveAttribute('data-visual-invalid');
   });
 
@@ -54,7 +67,7 @@ describe('styled DatePicker', () => {
     const { getByRole } = render(
       <DatePicker allowTextInput ref={ref} aria-label="Due date" size="large" input={{ size: 17 }} today={today} />,
     );
-    const input = getByRole('textbox');
+    const input = getByRole('combobox');
     expect(ref.current).toBe(input);
     expect(input).toHaveAttribute('size', '17');
     expect(input.closest('.fui-DatePicker')).toHaveAttribute('data-size', 'large');
@@ -72,7 +85,7 @@ describe('styled DatePicker', () => {
         onValidationResult={onValidationResult}
       />,
     );
-    const input = getByRole('textbox');
+    const input = getByRole('combobox');
     expect(ref.current).toBe(input);
     fireEvent.change(input, { target: { value: 'not a date' } });
     fireEvent.blur(input);
@@ -101,7 +114,7 @@ describe('styled DatePicker', () => {
         icon={null}
       />,
     );
-    const trigger = getByRole('button', { name: 'Due date Select a date' });
+    const trigger = getByRole('combobox', { name: 'Due date Select a date' });
     expect(ref.current).toBe(trigger);
     expect(container.querySelector('.fui-DatePicker__icon')).toBeNull();
     fireEvent.click(trigger);

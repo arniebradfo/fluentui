@@ -18,12 +18,12 @@
   .ToolbarButton {
     composes: Button from '../../Button/Button.module.css';
 
-    &[data-vertical] {
+    &:is([data-orientation='vertical'], [data-vertical]) {
       flex-direction: column;
     }
 
     /* Retain the resolved-state priority over later composed Button sheets. */
-    &[data-vertical][data-has-icon][data-icon-position] .ToolbarButton__icon {
+    &:is([data-orientation='vertical'], [data-vertical])[data-has-icon][data-icon-position] .ToolbarButton__icon {
       font-size: var(--fontSizeBase600);
       margin: 0;
     }

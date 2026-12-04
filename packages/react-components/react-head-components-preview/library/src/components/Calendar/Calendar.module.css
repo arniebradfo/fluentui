@@ -62,11 +62,6 @@
     border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
   }
 
-  .Calendar__monthPickerWrapper {
-    display: flex;
-    flex-direction: column;
-  }
-
   .Calendar__goToTodayButton {
     display: inline-flex;
     align-items: center;
@@ -495,11 +490,6 @@
     font-size: var(--fontSizeBase200);
     font-weight: var(--fontWeightRegular);
     line-height: var(--lineHeightBase200);
-
-    /* CalendarMonth renders CalendarYear inside its own padded root. */
-    & .CalendarYear {
-      padding: 0;
-    }
   }
 
   .CalendarPicker__header {
@@ -524,8 +514,12 @@
     line-height: var(--lineHeightBase500);
     text-align: start;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+
+    & > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     &:is(button) {
       cursor: pointer;
