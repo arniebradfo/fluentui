@@ -1,12 +1,12 @@
 # Fluent CSS Modules on headless components
 
 An experimental, private styled layer on the public
-`@fluentui/react-headless-components-preview@0.4.1` APIs. This is a first draft, not
+`@fluentui/react-headless-components-preview@0.5.0` APIs. This is a first draft, not
 a production release or a claim of complete v9 parity.
 
-The existing v9 components remain unchanged. The new wrappers add Fluent visual
-defaults, CSS Modules and default icons to current headless behavior. They do
-not restore Griffel, Tabster, legacy portals or the old positioning engine.
+The existing v9 components remain unchanged by the catalog. The wrappers add
+Fluent visual defaults, CSS Modules and default icons to headless behavior.
+They do not add Griffel, Tabster, legacy portals or a positioning engine.
 
 The priorities are human-visible similarity to stock v9 and simple, editable
 source. Exact pixels, DOM structure and old APIs are not goals when matching
@@ -81,11 +81,22 @@ export const Example = () => (
 );
 ```
 
-There are 60 public family/utility subpaths. The root barrel retains the existing
-API. Selective imports rely on both these entrypoints and the package's CSS
+The root barrel retains the existing API. Selective imports rely on family
+and utility entrypoints and the package's CSS
 `sideEffects` metadata, not on folders alone.
 Use family subpaths for CSS isolation: the compatibility root barrel can retain
 the catalog's stylesheets even when only one component is used.
+
+Carousel is available in this workspace from
+`@fluentui/react-head-components-preview/carousel`. It is not in the root barrel
+or the copied source because the public headless `0.5.0` pin has no `/carousel`
+entry. The [Carousel stories](./stories/src/Carousel.stories.tsx) show how to
+compose the viewport, cards, previous/next buttons, navigation dots and
+optional autoplay. The controls use the v9 inline layout. The headless API
+uses fixed groups and does not have the old slider, navigation container or
+dragging. At non-circular boundaries, arrows hide without moving the controls.
+Page motion respects `prefers-reduced-motion`. Autoplay is opt-in and starts
+only when the user presses Play.
 
 `FluentProvider` is an optional DOM theme root. It supplies Fluent CSS variables,
 direction and target-document context. Partial nested themes merge with their
@@ -100,7 +111,8 @@ that stylesheet explicitly when using default headless icons.
 
 ## Copy into another design system
 
-1. Copy [library/src](./library/src), excluding tests, into your application.
+1. Copy [library/src](./library/src), excluding tests and the workspace-only
+   `carousel.ts` entry and `components/Carousel/` folder, into your application.
    Retain the repository MIT license. The build command below creates a filtered
    copy with its own [source-consumer guide](./library/README.md) and license.
 2. Install the public runtime dependencies listed in
@@ -262,7 +274,10 @@ bundler output order; keep consumer overrides unlayered.
 ## Browser and API contract
 
 Headless uses native dialog/popover, CSS anchor positioning and native form
-controls. Follow its current
+controls. In the workspace, the headless positioning hook now falls back to
+`@fluentui/react-positioning` for unsupported browsers or placement options that
+CSS anchors cannot express. That fallback is not in the published `0.5.0` pin.
+Follow the current
 [browser-support](https://storybooks.fluentui.dev/headless/llms/overview-browser-support.txt)
 and [polyfill](https://storybooks.fluentui.dev/headless/llms/overview-polyfills-fallbacks.txt)
 guidance. The documented native-overlay floor is Chrome/Edge 129, Firefox 147
@@ -277,7 +292,17 @@ Keep the current public headless APIs where they differ from v9. In particular:
 
 - `DialogBody` contains the dialog content; do not assume the old v9 grid or a
   `DialogContent` alias.
-- Calendar native-element refs and imperative handles remain separate.
+- Calendar uses one grid engine for day, month and year views. Pass panel slots
+  such as `dayPicker` and `monthPicker` to `Calendar`; use `renderCell`,
+  `renderRow`, or `renderWeekdayCell` to extend repeated markup. The former
+  standalone pickers, provider and imperative handles are no longer exported.
+- DatePicker uses the same styled Calendar and exposes a `combobox` control
+  with a dialog popup in both button and editable mode.
+- TimePicker uses headless `value`, `defaultValue` and `onChange` rather than
+  the old v9 selected-time props. It reuses the Combobox and Option CSS.
+- Vertical Slider, RangeSlider and Toolbar styles read the new
+  `data-orientation` attribute and the `0.5.0` `data-vertical` attribute.
+  Inactive Avatar also supports both versions during this release gap.
 - Tree does not calculate hierarchical checked state or offer
   `defaultCheckedItems`. Mixed state is supported when supplied by the consumer.
 - Card's nested-control selection restriction remains consumer-owned through
@@ -286,13 +311,13 @@ Keep the current public headless APIs where they differ from v9. In particular:
 ## Scope and known differences
 
 The draft includes the supported button, form, picker, identity, status, color,
-rating, calendar/date, overlay, notification, collection, tag, tree and toolbar
+rating, calendar/date/time, overlay, notification, collection, tag, tree and toolbar
 families. It also adds the twelve currently supported standard Nav members and
 passes through the useful style-free Overflow APIs.
 
 There are no old styled fallbacks for unavailable headless components:
 
-- Table/DataGrid and the standard Carousel family.
+- Table/DataGrid (the headless PR is not merged).
 - FlatTree, FlatTreeItem, TreeItemPersonaLayout and TreeRootReset.
 - ToastTrigger and MessageBarGroup.
 - Specialized Nav Hamburger, AppItem, AppItemStatic and SplitNavItem.
@@ -306,9 +331,9 @@ support remains, including its content.
 
 Remaining differences include approximate overlay arrows, local rather than
 cross-tab indicator transitions, and incomplete surface/calendar motion parity.
-Some behavior gaps are inherited from headless: teaching-carousel arrow
-navigation, virtual pointer-target positioning, and browser-dependent native
-close behavior cannot be fixed by CSS.
+Some behavior gaps are inherited from headless, such as teaching-carousel
+arrow navigation and browser-dependent native close behavior. The published
+dependency also predates the virtual-target positioning fallback.
 
 Preview dependencies can retain old styling/focus code in development, including
 Tree's development-only styled-hook name reference. The isolation check measures

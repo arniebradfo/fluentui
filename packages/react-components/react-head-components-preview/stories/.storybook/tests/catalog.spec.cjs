@@ -1,7 +1,7 @@
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
 const { test, expect } = require('@playwright/test');
-const { normalizeComputedColors } = require('../computed-colors.cjs');
+const { normalizeComputedColors } = require('../../../library/scripts/browser/computed-colors.cjs');
 
 const index = JSON.parse(readFileSync(path.resolve(__dirname, '../../dist/storybook/index.json'), 'utf8'));
 const stories = Object.values(index.entries).filter(entry => entry.type === 'story');

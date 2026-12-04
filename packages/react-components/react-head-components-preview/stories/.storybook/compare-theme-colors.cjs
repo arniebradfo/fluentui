@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const postcss = require('postcss');
-const { normalizeComputedColors } = require('./computed-colors.cjs');
+const { normalizeComputedColors } = require('../../library/scripts/browser/computed-colors.cjs');
 
 const budget = 1; // 100 × Euclidean distance in OKLab, not a contrast threshold.
 const modes = ['light', 'dark'];

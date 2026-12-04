@@ -167,7 +167,7 @@
     transform: none;
   }
 
-  .NavCategoryItem[data-expanded] > .NavCategoryItem__expandIcon {
+  .NavCategoryItem[aria-expanded='true'] > .NavCategoryItem__expandIcon {
     transform: rotate(90deg);
   }
 

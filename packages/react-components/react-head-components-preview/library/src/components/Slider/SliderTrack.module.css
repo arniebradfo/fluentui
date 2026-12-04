@@ -22,13 +22,13 @@
     }
 
     /* Rail and thumb occupy the center cell; the space outside fits the thumb. */
-    &:not([data-vertical]) {
+    &:not([data-orientation='vertical'], [data-vertical]) {
       min-width: 120px;
       grid-template-rows: 1fr var(--fui-slider-thumb-size) 1fr;
       grid-template-columns: 1fr calc(100% - var(--fui-slider-thumb-size)) 1fr;
     }
 
-    &[data-vertical] {
+    &:is([data-orientation='vertical'], [data-vertical]) {
       min-height: 120px;
       grid-template-rows: 1fr calc(100% - var(--fui-slider-thumb-size)) 1fr;
       grid-template-columns: 1fr var(--fui-slider-thumb-size) 1fr;
@@ -100,7 +100,7 @@
       }
     }
 
-    .SliderLayout:not([data-vertical]) > & {
+    .SliderLayout:not([data-orientation='vertical'], [data-vertical]) > & {
       width: 100%;
       height: var(--fui-slider-rail-size);
 
@@ -110,7 +110,7 @@
       }
     }
 
-    .SliderLayout[data-vertical] > & {
+    .SliderLayout:is([data-orientation='vertical'], [data-vertical]) > & {
       width: var(--fui-slider-rail-size);
       height: 100%;
 
@@ -141,16 +141,16 @@
       border: calc(var(--fui-slider-thumb-size) * 0.05) solid var(--colorNeutralStroke1);
     }
 
-    .SliderLayout:not([data-vertical]) > & {
+    .SliderLayout:not([data-orientation='vertical'], [data-vertical]) > & {
       transform: translateX(-50%);
       inset-inline-start: var(--fui-slider-thumb-position);
     }
 
-    .SliderLayout:not([data-vertical]):dir(rtl) > & {
+    .SliderLayout:not([data-orientation='vertical'], [data-vertical]):dir(rtl) > & {
       transform: translateX(50%);
     }
 
-    .SliderLayout[data-vertical] > & {
+    .SliderLayout:is([data-orientation='vertical'], [data-vertical]) > & {
       transform: translateY(50%);
       bottom: var(--fui-slider-thumb-position);
     }

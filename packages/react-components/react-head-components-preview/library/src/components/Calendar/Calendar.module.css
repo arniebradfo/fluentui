@@ -57,11 +57,6 @@
     border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
   }
 
-  .Calendar__monthPickerWrapper {
-    display: flex;
-    flex-direction: column;
-  }
-
   .Calendar__goToTodayButton {
     composes: FocusOutline from '../../styles/FocusOutlines.module.css';
 
@@ -518,11 +513,6 @@
     font-size: var(--fontSizeBase200);
     font-weight: var(--fontWeightRegular);
     line-height: var(--lineHeightBase200);
-
-    /* CalendarMonth renders CalendarYear inside its own padded root. */
-    & .CalendarYear {
-      padding: 0;
-    }
   }
 
   .CalendarPicker__header {
@@ -531,8 +521,6 @@
   }
 
   .CalendarPicker__heading {
-    composes: SingleLineEllipsis from '../../styles/SingleLineEllipsis.module.css';
-
     display: flex;
     align-items: center;
     flex-grow: 1;
@@ -568,6 +556,10 @@
         outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
       }
     }
+  }
+
+  .CalendarPicker__headingLabel {
+    composes: SingleLineEllipsis from '../../styles/SingleLineEllipsis.module.css';
   }
 
   .CalendarPicker__navigation {

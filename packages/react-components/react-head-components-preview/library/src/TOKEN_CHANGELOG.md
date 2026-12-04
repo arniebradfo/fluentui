@@ -82,6 +82,10 @@ for the role, or define the old behavior in your app if you still need it.
   `--colorNeutralStrokeDisabled2`, `--colorNeutralStrokeInvertedDisabled`,
   `--colorNeutralStrokeSubtle`.
 
+Carousel replaces `--colorNeutralBackgroundAlpha` with a local mix of 50%
+`--colorNeutralBackground1` and `transparent` for its navigation and resting
+autoplay button.
+
 ### Shared inputs for names that stayed
 
 Keep using the role names in component CSS. Set a shared input on the theme

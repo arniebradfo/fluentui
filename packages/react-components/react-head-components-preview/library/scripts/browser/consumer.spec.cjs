@@ -1,4 +1,13 @@
 const { test, expect } = require('@playwright/test');
+const { normalizeComputedColors } = require('./computed-colors.cjs');
+
+async function readButtonColors(button) {
+  const colors = await button.evaluate(node => {
+    const { backgroundColor, color } = node.ownerDocument.defaultView.getComputedStyle(node);
+    return { backgroundColor, color };
+  });
+  return normalizeComputedColors(button.page(), colors);
+}
 
 for (const route of ['/', '/reverse.html']) {
   test(`real CSS defaults, overrides and disabled/open precedence: ${route}`, async ({ page }) => {
@@ -8,15 +17,15 @@ for (const route of ['/', '/reverse.html']) {
     await expect(regular).toHaveCSS('border-radius', '4px');
     // Stock MenuButton keeps its selected background while expanded, even when disabled.
     for (const [id, background] of [
-      ['disabled-closed', 'rgb(240, 240, 240)'],
-      ['disabled-open', 'rgb(15, 84, 140)'],
+      ['disabled-closed', '#f0f0f0ff'],
+      ['disabled-open', '#0f548cff'],
     ]) {
       const button = page.getByTestId(id);
       await expect(button).toBeDisabled();
-      await expect(button).toHaveCSS('background-color', background);
-      await expect(button).toHaveCSS('color', 'rgb(189, 189, 189)');
+      expect(await readButtonColors(button)).toEqual({ backgroundColor: background, color: '#bdbdbdff' });
     }
-    await expect(page.getByTestId('override-button')).not.toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    const override = await readButtonColors(page.getByTestId('override-button'));
+    expect(override.backgroundColor).not.toBe((await readButtonColors(regular)).backgroundColor);
     await expect(page.getByTestId('avatar16')).toHaveText('A');
     await expect(page.getByTestId('dark')).toHaveAttribute('dir', 'rtl');
   });
@@ -88,7 +97,7 @@ test('Nav categories expose styled selectable subitems', async ({ page }) => {
 
 test('Field invalidity reaches DatePicker control styling', async ({ page }) => {
   await page.goto('/');
-  const control = page.getByRole('button', { name: 'Invalid date Select a date', exact: true });
+  const control = page.getByRole('combobox', { name: 'Invalid date Select a date', exact: true });
   await expect(control).toHaveAttribute('aria-invalid', 'true');
   const colors = await control.evaluate(node => {
     const frame = node.closest('.fui-DatePicker');
@@ -103,6 +112,27 @@ test('Field invalidity reaches DatePicker control styling', async ({ page }) => 
     return { actual: getComputedStyle(frame).borderBottomColor, expected };
   });
   expect(colors.actual).toBe(colors.expected);
+});
+
+test('published headless state attributes still produce the vertical slider and inactive avatar styles', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('slider', { name: 'Vertical amount' })).toHaveCSS('writing-mode', 'vertical-lr');
+  const avatarRing = await page
+    .getByTestId('inactive-avatar')
+    .evaluate(node => getComputedStyle(node, '::before').content);
+  expect(avatarRing).toBe('""');
+});
+
+test('the copied TimePicker renders and selects public-npm options', async ({ page }) => {
+  await page.goto('/');
+  const time = page.getByRole('combobox', { name: 'Start time' });
+  await time.click();
+  const option = page.getByRole('option', { name: '10:30' });
+  await expect(option).toHaveCSS('cursor', 'pointer');
+  await option.click();
+  await expect(time).toHaveValue('10:30');
 });
 
 test('native Tree selectors retain a visible keyboard focus indicator', async ({ page }) => {

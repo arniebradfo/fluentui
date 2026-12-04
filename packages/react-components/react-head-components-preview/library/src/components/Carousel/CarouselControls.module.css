@@ -1,0 +1,41 @@
+/*
+ * Fluent style sources:
+ * - [useCarouselButtonStyles.styles.ts](../../../../../react-carousel/library/src/components/CarouselButton/useCarouselButtonStyles.styles.ts)
+ * - [useCarouselAutoplayButtonStyles.styles.ts](../../../../../react-carousel/library/src/components/CarouselAutoplayButton/useCarouselAutoplayButtonStyles.styles.ts)
+ * - [Button.module.css](../Button/Button.module.css)
+ * Headless state: [useCarouselDirectionButton.ts](../../../../../react-headless-components-preview/library/src/components/Carousel/CarouselDirectionButton/useCarouselDirectionButton.ts)
+ * Headless state: [useCarouselAutoplayButton.ts](../../../../../react-headless-components-preview/library/src/components/Carousel/CarouselAutoplayButton/useCarouselAutoplayButton.ts)
+ * Headless story styles: [carousel.module.css](../../../../../react-headless-components-preview/stories/src/Carousel/carousel.module.css)
+ */
+
+@layer fluent-components;
+
+@layer fluent-components {
+  .CarouselDirectionButton {
+    /* Match the medium icon-only Button geometry while an arrow's button is unmounted. */
+    min-inline-size: 32px;
+    min-block-size: 32px;
+
+    &[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+  }
+
+  .CarouselControl[data-carousel-action='autoplay']:not([data-disabled], [data-disabled-focusable], :hover, :active) {
+    background-color: var(--fui-carousel-control-background);
+    color: var(--colorNeutralForeground2);
+
+    &:not(:focus-visible) {
+      border-color: var(--colorTransparentStroke);
+    }
+  }
+
+  .CarouselControl[hidden] {
+    display: none;
+  }
+
+  .CarouselControl__chevron:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}

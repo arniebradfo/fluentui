@@ -17,16 +17,16 @@
     align-items: center;
     padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
 
-    &[data-vertical] {
+    &:is([data-orientation='vertical'], [data-vertical]) {
       flex-direction: column;
       width: fit-content;
     }
 
-    &[data-size='small']:not([data-vertical]) {
+    &[data-size='small']:not([data-orientation='vertical'], [data-vertical]) {
       padding: 0 var(--spacingHorizontalXS);
     }
 
-    &[data-size='large']:not([data-vertical]) {
+    &[data-size='large']:not([data-orientation='vertical'], [data-vertical]) {
       padding: var(--spacingVerticalXS) var(--spacingHorizontalXL);
     }
   }

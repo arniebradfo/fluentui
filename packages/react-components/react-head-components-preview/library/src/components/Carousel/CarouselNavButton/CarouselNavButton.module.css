@@ -1,0 +1,89 @@
+/*
+ * Fluent style source: [useCarouselNavButtonStyles.styles.ts](../../../../../../react-carousel/library/src/components/CarouselNavButton/useCarouselNavButtonStyles.styles.ts)
+ * Headless state: [useCarouselNavButton.ts](../../../../../../react-headless-components-preview/library/src/components/Carousel/CarouselNavButton/useCarouselNavButton.ts)
+ * Headless render: [renderCarouselNavButton.tsx](../../../../../../react-headless-components-preview/library/src/components/Carousel/CarouselNavButton/renderCarouselNavButton.tsx)
+ * Headless story styles: [carousel.module.css](../../../../../../react-headless-components-preview/stories/src/Carousel/carousel.module.css)
+ *
+ * The indicator is a headless slot rather than v9's ::after.
+ */
+
+@layer fluent-components;
+
+@layer fluent-components {
+  .CarouselNavButton {
+    inline-size: var(--spacingHorizontalS);
+    block-size: var(--spacingVerticalS);
+    padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+    box-sizing: content-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background-color: var(--colorTransparentBackground);
+    cursor: pointer;
+    outline: var(--strokeWidthThin) solid transparent;
+
+    &:focus-visible {
+      border-radius: var(--borderRadiusMedium);
+      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    }
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:hover > .CarouselNavButton__indicator {
+      opacity: 0.75;
+    }
+
+    &:active > .CarouselNavButton__indicator {
+      opacity: 1;
+    }
+
+    &[data-selected] {
+      inline-size: var(--spacingHorizontalL);
+      padding-inline: var(--spacingHorizontalXS);
+
+      & > .CarouselNavButton__indicator {
+        inline-size: var(--spacingHorizontalL);
+        border-radius: var(--borderRadiusMedium);
+        background-color: var(--fui-carousel-nav-selected, var(--colorNeutralForeground1));
+        opacity: 1;
+      }
+
+      &:hover > .CarouselNavButton__indicator {
+        background-color: var(--fui-carousel-nav-hover, var(--colorNeutralForeground1));
+        opacity: var(--fui-carousel-nav-interactive-opacity, 0.75);
+      }
+
+      &:active > .CarouselNavButton__indicator {
+        background-color: var(--fui-carousel-nav-pressed, var(--colorNeutralForeground1));
+        opacity: var(--fui-carousel-nav-interactive-opacity, 0.65);
+      }
+    }
+
+    @media (forced-colors: active) {
+      --fui-carousel-nav-selected: Highlight;
+      --fui-carousel-nav-hover: Highlight;
+      --fui-carousel-nav-pressed: Highlight;
+
+      &:focus-visible {
+        outline-color: Highlight;
+      }
+    }
+  }
+
+  .CarouselNavButton__indicator {
+    display: block;
+    inline-size: var(--spacingHorizontalS);
+    block-size: var(--spacingVerticalS);
+    border-radius: var(--borderRadiusCircular);
+    background-color: var(--colorNeutralForeground1);
+    opacity: 0.6;
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

@@ -85,6 +85,10 @@
     &[data-disabled] {
       cursor: not-allowed;
     }
+
+    &[hidden] {
+      display: none;
+    }
   }
 
   .Combobox__expandIcon:not([data-clearable]),

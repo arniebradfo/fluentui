@@ -46,7 +46,7 @@
         inset-inline: var(--spacingHorizontalXXS);
       }
 
-      &[data-vertical]::after {
+      &:is([data-orientation='vertical'], [data-vertical])::after {
         inset-inline: calc(-1 * var(--spacingHorizontalSNudge));
       }
     }

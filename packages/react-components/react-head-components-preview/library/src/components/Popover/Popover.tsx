@@ -18,10 +18,7 @@ export type {
 } from '@fluentui/react-headless-components-preview/popover';
 export type { PopoverAppearance, PopoverSize } from './PopoverVisualContext.js';
 
-/**
- * Native anchored popover with Fluent visuals.
- * Pointer-relative context-menu placement remains limited by the public headless positioning hook.
- */
+/** Native popover with Fluent visuals. Positioning follows the installed headless version. */
 export type PopoverProps = HeadlessPopoverProps & PopoverVisualOptions;
 
 export const Popover = (props: PopoverProps): React.ReactElement => {

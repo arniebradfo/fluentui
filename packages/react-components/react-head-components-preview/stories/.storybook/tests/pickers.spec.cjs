@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { normalizeComputedColors } = require('../computed-colors.cjs');
+const { normalizeComputedColors } = require('../../../library/scripts/browser/computed-colors.cjs');
 
 test.use({ viewport: { width: 1280, height: 900 } });
 
@@ -170,7 +170,7 @@ test('DatePicker button gap matches stock size with medium and editable controls
     const stock = page.getByTestId('stock-date-gaps').getByTestId(fixture).locator('.fui-DatePicker');
     const candidate = page.getByTestId('candidate-date-gaps').getByTestId(fixture);
     const editable = fixture === 'large-editable';
-    const row = candidate.locator(editable ? '.fui-DatePicker' : '.fui-DatePicker__trigger');
+    const row = candidate.locator('.fui-DatePicker');
     const expected = await readStyles(stock, ['columnGap']);
     expect(await readStyles(row, ['columnGap']), fixture).toEqual(expected);
     const measured = await row.evaluate((node, isEditable) => {
@@ -192,15 +192,67 @@ test('DatePicker button gap matches stock size with medium and editable controls
   expect(gaps['large-editable']).toBe(gaps['large-button']);
 });
 
+test('TimePicker matches stock control and option styles and selects a generated time', async ({ page }) => {
+  await openStory(page, 'css-modules-time-picker--stock-comparison', 'candidate-time-picker');
+  const styles = {};
+  for (const implementation of ['stock', 'candidate']) {
+    const wrapper = page.getByTestId(`${implementation}-time-picker`);
+    const control = wrapper.getByRole('combobox');
+    await expect(control).toHaveValue('');
+    styles[implementation] = {
+      input: await readStyles(control, ['fontSize', 'lineHeight', 'color']),
+      root: await readStyles(wrapper.locator('.fui-TimePicker'), ['borderTopColor', 'borderTopWidth', 'borderRadius']),
+    };
+    await control.click();
+    await settle(page);
+    const listbox = page.getByRole('listbox');
+    const option = listbox.getByRole('option', { name: '10:30', exact: true });
+    styles[implementation].option = await readStyles(option, ['padding', 'borderRadius', 'fontSize', 'lineHeight']);
+    styles[implementation].listbox = await listbox.evaluate(node => ({
+      borderRadius: getComputedStyle(node).borderRadius,
+      height: node.getBoundingClientRect().height,
+    }));
+    const next = listbox.getByRole('option', { name: '11:00', exact: true });
+    await next.click();
+    await expect(control).toHaveValue('11:00');
+    await expect(page.getByRole('listbox')).toBeHidden();
+  }
+  expect(styles.candidate).toEqual(styles.stock);
+});
+
+test('TimePicker makes only the currently available icon visible', async ({ page }) => {
+  await openStory(page, 'css-modules-time-picker--clearable', 'clearable-time-picker');
+  const root = page.locator('.fui-TimePicker');
+  const clear = root.locator('.fui-TimePicker__clearIcon');
+  const expand = root.locator('.fui-TimePicker__expandIcon');
+  await expect(clear).toBeVisible();
+  await expect(expand).toBeHidden();
+  await clear.click();
+  await expect(root.getByRole('combobox')).toHaveValue('');
+  await expect(clear).toBeHidden();
+  await expect(expand).toBeVisible();
+});
+
 const calendarCell = (root, date) => root.locator(`tr:not([aria-hidden="true"]) > td[data-calendar-date="${date}"]`);
 const cellProperties = ['backgroundColor', 'color'];
 
-test('Calendar day, navigation and restricted-range states match stock', async ({ page }) => {
+test('Calendar uses theme tints and preserves stock navigation outlines and range boundaries', async ({ page }) => {
   await openStory(page, 'css-modules-calendar-and-date-picker--calendar-state-comparison', 'candidate-calendar-states');
   const roots = {
     stock: page.getByTestId('stock-calendar-states'),
     candidate: page.getByTestId('candidate-calendar-states'),
   };
+  const tints = await normalizeComputedColors(
+    page,
+    await roots.candidate.evaluate(node => {
+      const style = node.ownerDocument.defaultView.getComputedStyle(node);
+      const readTint = state => ({
+        backgroundColor: style.getPropertyValue(`--colorBrandBackground2${state}`),
+        color: style.getPropertyValue(`--colorBrandForeground2${state}`),
+      });
+      return { hover: readTint('Hover'), active: readTint('Pressed'), selected: readTint('') };
+    }),
+  );
   const day = {};
   const navigation = {};
   for (const implementation of ['stock', 'candidate']) {
@@ -215,9 +267,11 @@ test('Calendar day, navigation and restricted-range states match stock', async (
       readStyles(previous, ['backgroundColor', 'color', 'outlineColor', 'outlineStyle', 'outlineWidth']),
     );
   }
-  expect(day.candidate).toEqual(day.stock);
+  expect(day.candidate).toEqual({ hover: tints.hover, active: tints.active });
   expect(day.stock.active.backgroundColor).not.toBe(day.stock.hover.backgroundColor);
-  expect(navigation.candidate).toEqual(navigation.stock);
+  for (const state of ['hover', 'active']) {
+    expect(navigation.candidate[state]).toEqual({ ...navigation.stock[state], ...tints[state] });
+  }
   expect(navigation.stock.active.color).not.toBe(navigation.stock.hover.color);
 
   await page.getByRole('checkbox', { name: 'Select a week' }).check();
@@ -235,9 +289,15 @@ test('Calendar day, navigation and restricted-range states match stock', async (
     };
     ranges[implementation] = await hoverAndPress(page, calendarCell(root, '2026-07-27').locator('button'), readRange);
   }
-  expect(ranges.candidate).toEqual(ranges.stock);
+  // The range's eligible and selected cells use the new tints; restricted cells still match stock.
+  for (const state of ['hover', 'active']) {
+    expect(ranges.candidate[state]).toEqual({
+      ...ranges.stock[state],
+      '2026-07-28': tints[state],
+      '2026-08-14': tints.selected,
+    });
+  }
   expect(ranges.stock.hover['2026-07-28'].backgroundColor).not.toBe(ranges.stock.hover['2026-07-29'].backgroundColor);
-  expect(ranges.candidate.active['2026-08-14']).toEqual(ranges.candidate.hover['2026-08-14']);
 });
 
 test('Calendar forced-colors markers, borders and month states match stock', async ({ page }) => {
@@ -273,8 +333,9 @@ test('Calendar forced-colors markers, borders and month states match stock', asy
     }, implementation === 'candidate');
     const monthRoot = root.locator(implementation === 'stock' ? '.fui-CalendarPicker' : '.fui-CalendarMonth');
     const monthButton = name => {
-      const cell = monthRoot.getByRole('gridcell', { name, exact: true });
-      return implementation === 'stock' ? cell : cell.locator('button');
+      return implementation === 'stock'
+        ? monthRoot.getByRole('gridcell', { name, exact: true })
+        : monthRoot.getByRole('gridcell', { name: `${name} 2026`, exact: true }).locator('button');
     };
     const monthProperties = ['backgroundColor', 'color', 'forcedColorAdjust'];
     const july = monthButton('July');
@@ -300,7 +361,10 @@ test('Calendar forced-colors markers, borders and month states match stock', asy
   for (const implementation of ['stock', 'candidate']) {
     const root = page.getByTestId(`${implementation}-calendar-states`);
     const month = root.locator(implementation === 'stock' ? '.fui-CalendarPicker' : '.fui-CalendarMonth');
-    const cell = month.getByRole('gridcell', { name: 'September', exact: true });
+    const cell = month.getByRole('gridcell', {
+      name: implementation === 'stock' ? 'September' : 'September 2026',
+      exact: true,
+    });
     const button = implementation === 'stock' ? cell : cell.locator('button');
     if (implementation === 'candidate') {
       await expect(cell).toHaveAttribute('aria-disabled', 'true');

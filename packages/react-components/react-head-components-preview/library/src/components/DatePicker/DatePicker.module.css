@@ -21,6 +21,7 @@
 
     --fui-input-icon-size: 20px;
 
+    padding-inline-end: var(--fui-input-root-padding);
     cursor: pointer;
 
     /* DatePicker uses its own easing for the shared InputFocus underline. */
@@ -41,12 +42,8 @@
       --fui-input-icon-size: 24px;
     }
 
-    /* The editable field keeps the icon outside the input, like Input contentAfter. */
-    &[data-editable] {
-      padding-inline-end: var(--fui-input-root-padding);
-      &:not([data-disabled]) {
-        cursor: text;
-      }
+    &[data-editable]:not([data-disabled]) {
+      cursor: text;
     }
 
     &:not([data-disabled]) {
@@ -98,8 +95,7 @@
 
     display: flex;
     align-items: center;
-    gap: var(--fui-input-slot-padding);
-    padding-inline: var(--fui-input-combined-padding) var(--fui-input-root-padding);
+    padding-inline: var(--fui-input-combined-padding) 0;
     cursor: inherit;
     text-align: start;
   }
@@ -116,13 +112,16 @@
     display: flex;
     flex-shrink: 0;
     color: var(--colorNeutralForeground3);
+    padding: 0;
+    border: 0;
+    background-color: transparent;
 
     & > svg {
       width: var(--fui-input-icon-size);
       height: var(--fui-input-icon-size);
     }
 
-    &[role='button'] {
+    &:is(button, [role='button']) {
       cursor: pointer;
     }
   }

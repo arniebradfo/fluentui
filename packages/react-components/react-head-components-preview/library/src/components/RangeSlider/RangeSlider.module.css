@@ -122,7 +122,7 @@
       cursor: default;
     }
 
-    .RangeSlider[data-vertical] & {
+    .RangeSlider:is([data-orientation='vertical'], [data-vertical]) & {
       writing-mode: vertical-lr;
       direction: rtl;
     }

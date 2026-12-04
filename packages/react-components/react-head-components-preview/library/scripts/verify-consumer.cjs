@@ -12,6 +12,13 @@ async function main() {
   for (const file of manifest.files) {
     assert(fs.existsSync(path.join(source, file)), `Source artifact is missing ${file}`);
   }
+  assert(
+    !Object.hasOwn(manifest.exports, './carousel'),
+    'Workspace-only Carousel subpath leaked into the source export',
+  );
+  for (const file of ['src/carousel.ts', 'src/components/Carousel']) {
+    assert(!fs.existsSync(path.join(source, file)), `Workspace-only file leaked into the source export: ${file}`);
+  }
   fs.mkdirSync(consumer, { recursive: true });
   fs.rmSync(path.join(consumer, 'components'), { recursive: true, force: true });
   fs.rmSync(path.join(consumer, 'node_modules/@fluentui/react-head-components-preview'), {
@@ -58,7 +65,11 @@ async function main() {
     fs.realpathSync(installed).startsWith(`${consumer}${path.sep}`),
     'Headless must resolve outside workspace links',
   );
-  assert.equal(JSON.parse(fs.readFileSync(installed, 'utf8')).version, '0.4.1');
+  assert.equal(
+    JSON.parse(fs.readFileSync(installed, 'utf8')).version,
+    manifest.dependencies['@fluentui/react-headless-components-preview'],
+    'The source consumer must use the exact published headless version in the exported manifest',
+  );
 
   execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '--project', 'tsconfig.json'], {
     cwd: consumer,
@@ -107,15 +118,33 @@ async function main() {
     name => !path.resolve(consumer, name).startsWith(`${consumer}${path.sep}`),
   );
   assert.deepEqual(outsideInputs, [], 'The source consumer must not resolve workspace modules');
-  const packageSource = 'node_modules/@fluentui/react-head-components-preview/src/components/';
+  const styledSource = 'node_modules/@fluentui/react-head-components-preview/src/';
+  const packageSource = `${styledSource}components/`;
   for (const [entry, family, expectedModules] of [
-    ['LeafButton', 'Button', ['Button.module.css']],
+    ['LeafButton', 'Button', ['components/Button/Button.module.css']],
     [
       'LeafTree',
       'Tree',
-      ['Tree.module.css', 'TreeItem/TreeItem.module.css', 'TreeItemLayout/TreeItemLayout.module.css'],
+      [
+        'components/Tree/Tree.module.css',
+        'components/Tree/TreeItem/TreeItem.module.css',
+        'components/Tree/TreeItemLayout/TreeItemLayout.module.css',
+        'components/List/ListItem/CheckedListItem.module.css',
+        'styles/DisclosureChevron.module.css',
+      ],
     ],
-    ['LeafNavItem', 'Nav', ['Nav.module.css']],
+    [
+      'LeafNavItem',
+      'Nav',
+      [
+        'components/Nav/Nav.module.css',
+        'components/Drawer/DrawerScrollSeparators.module.css',
+        'styles/BundledIconVariants.module.css',
+        'styles/DisclosureChevron.module.css',
+        'styles/FocusOutlines.module.css',
+        'styles/OverlaySurface.module.css',
+      ],
+    ],
   ]) {
     const output = metafile.outputs[`public/${entry}.js`];
     assert(output.cssBundle, `${entry} did not emit component CSS`);
@@ -126,7 +155,7 @@ async function main() {
       .sort();
     assert.deepEqual(
       included,
-      expectedModules.map(name => `${packageSource}${family}/${name}`).sort(),
+      expectedModules.map(name => `${styledSource}${name}`).sort(),
       `${entry} retained unrelated component CSS`,
     );
     const unrelated = Object.entries(output.inputs)
@@ -150,7 +179,7 @@ async function main() {
       assert.deepEqual(siblings, [], 'NavItem retained unused sibling implementations');
     }
     console.log(
-      `Selective ${entry} import retained only ${family} implementations and ${included.length} CSS Module(s).`,
+      `Selective ${entry} import retained only ${family} implementations and their ${included.length} CSS Module(s).`,
     );
   }
   const rootOutput = metafile.outputs['public/LeafRootButton.js'];

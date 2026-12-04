@@ -44,7 +44,7 @@ const validationIcons = {
 export const Field: ForwardRefComponent<FieldProps> = React.forwardRef<HTMLDivElement, FieldProps>(
   ({ orientation = 'vertical', size = 'medium', ...props }, ref) => {
     const state = { ...useField(props, ref), orientation, size };
-    state.label = resolveLabelSlot(props.label, { size, ...state.label });
+    state.label = resolveLabelSlot(props.label, { ...state.label, size, required: state.required });
     const defaultIcon = validationIcons[state.validationState];
     state.validationMessageIcon = slot.optional(props.validationMessageIcon, {
       defaultProps: { children: defaultIcon },
