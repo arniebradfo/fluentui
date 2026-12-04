@@ -135,14 +135,11 @@
   }
 
   .CarouselCard {
+    composes: InsetFocusOutline from '../../styles/FocusOutlines.module.css';
+
     box-sizing: border-box;
     min-inline-size: 0;
     max-inline-size: 100%;
-
-    &:focus-visible {
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-      outline-offset: calc(-1 * var(--strokeWidthThick));
-    }
   }
 
   .Carousel[data-appearance='elevated'] > .CarouselViewport {

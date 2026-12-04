@@ -11,6 +11,8 @@
 
 @layer fluent-components {
   .CarouselNavButton {
+    composes: FocusOutline from '../../../styles/FocusOutlines.module.css';
+
     inline-size: var(--spacingHorizontalS);
     block-size: var(--spacingVerticalS);
     padding: var(--spacingVerticalS) var(--spacingHorizontalS);
@@ -21,11 +23,13 @@
     border: 0;
     background-color: var(--colorTransparentBackground);
     cursor: pointer;
-    outline: var(--strokeWidthThin) solid transparent;
+
+    &:not(:focus-visible) {
+      outline: var(--strokeWidthThin) solid transparent;
+    }
 
     &:focus-visible {
       border-radius: var(--borderRadiusMedium);
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
     }
 
     &[hidden] {
@@ -66,10 +70,6 @@
       --fui-carousel-nav-selected: Highlight;
       --fui-carousel-nav-hover: Highlight;
       --fui-carousel-nav-pressed: Highlight;
-
-      &:focus-visible {
-        outline-color: Highlight;
-      }
     }
   }
 
