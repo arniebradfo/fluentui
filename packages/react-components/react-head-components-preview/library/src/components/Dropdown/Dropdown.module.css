@@ -86,7 +86,7 @@
   }
 
   .Dropdown__clearButton {
-    composes: FocusOutline from '../../styles/FocusOutlines.module.css';
+    composes: InsetFocusOutline from '../../styles/FocusOutlines.module.css';
     composes: InputTrailingIcon from '../Input/InputTrailingIcon.module.css';
 
     align-self: center;
@@ -100,7 +100,6 @@
     position: relative;
 
     &:focus-visible {
-      outline-offset: calc(-1 * var(--strokeWidthThick));
       border-radius: var(--borderRadiusMedium);
       z-index: 1;
     }
