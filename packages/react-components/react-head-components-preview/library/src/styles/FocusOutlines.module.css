@@ -47,6 +47,10 @@
 
   :where(.FocusOutline):focus-visible {
     outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
   }
 
   .InsetFocusOutline {
@@ -59,9 +63,5 @@
 
   :where(.InsetFocusOutline):focus-visible {
     outline-offset: calc(-1 * var(--strokeWidthThick));
-
-    @media (forced-colors: active) {
-      outline-color: Highlight;
-    }
   }
 }
