@@ -33,15 +33,15 @@
   }
 
   .NavItem {
-    composes: FocusOutline from '../../styles/FocusOutlines.module.css';
+    composes: InsetFocusOutline from '../../styles/FocusOutlines.module.css';
   }
 
   .NavSubItem {
-    composes: FocusOutline from '../../styles/FocusOutlines.module.css';
+    composes: InsetFocusOutline from '../../styles/FocusOutlines.module.css';
   }
 
   .NavCategoryItem {
-    composes: FocusOutline from '../../styles/FocusOutlines.module.css';
+    composes: InsetFocusOutline from '../../styles/FocusOutlines.module.css';
   }
 
   .NavItem,
@@ -76,10 +76,6 @@
 
     &:not([data-disabled]):active {
       background-color: var(--colorNeutralBackground4Pressed);
-    }
-
-    &:focus-visible {
-      outline-offset: calc(-1 * var(--strokeWidthThick));
     }
 
     &[data-selected] {
