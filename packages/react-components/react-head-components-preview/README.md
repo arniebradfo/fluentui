@@ -185,6 +185,9 @@ their CSS Module identifiers.
   Radio, and RatingItem show the border when they or a descendant receive
   visible focus. AccordionHeader and MenuItem use self-focus; Switch,
   sliders, and Option keep their own input or active-option selectors.
+  Carousel cards, Nav rows, and the Dropdown clear button use `InsetFocusOutline`.
+  Carousel navigation buttons use `FocusOutline`. Both recipes use `Highlight`
+  in forced colors.
 - [TagLayout](./library/src/components/Tag/TagLayout.module.css) shares tag
   spacing, text and media slots, and the extra-small hit target. This lets
   InteractionTag reuse those styles without importing Tag's root styles.
