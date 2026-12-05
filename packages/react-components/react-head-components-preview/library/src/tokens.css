@@ -653,6 +653,10 @@
     /* Links */
     --colorBrandForegroundLink: var(--colorBrandRamp100);
     --colorBrandForegroundLinkHover: var(--colorBrandRamp110);
+    /*
+     * TODO: Pressed links measure 3.85:1 on --colorNeutralBackground1, below 4.5:1 for normal text.
+     * Fix this shared dark token and check contrast on common dark surfaces.
+     */
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp90);
 
     /* Neutral foreground */
