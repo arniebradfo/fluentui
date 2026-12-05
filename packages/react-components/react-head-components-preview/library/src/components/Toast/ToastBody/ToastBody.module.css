@@ -17,10 +17,6 @@
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground1);
     word-break: break-word;
-
-    &[data-appearance='inverted'] {
-      color: var(--colorNeutralForegroundInverted);
-    }
   }
 
   .ToastBody__subtitle {
@@ -30,9 +26,5 @@
     line-height: var(--fontSizeBase200);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground2);
-
-    &[data-appearance='inverted'] {
-      color: var(--colorNeutralForegroundInverted);
-    }
   }
 }

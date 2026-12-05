@@ -21,9 +21,5 @@
     font-size: var(--fontSizeBase300);
     line-height: var(--lineHeightBase300);
     font-weight: var(--fontWeightSemibold);
-    &[data-appearance='inverted'] {
-      color: var(--colorNeutralForegroundInverted);
-      background-color: var(--colorNeutralBackgroundInverted);
-    }
   }
 }

@@ -6,7 +6,6 @@ import {
   useToastTitle,
   type ToastTitleProps,
 } from '@fluentui/react-headless-components-preview/toast';
-import { useBackgroundAppearance } from '@fluentui/react-shared-contexts';
 import { slot, type ForwardRefComponent } from '@fluentui/react-utilities';
 import { intentIcons } from '../../MessageBar/intentIcons.js';
 import styles from './ToastTitle.module.css';
@@ -26,7 +25,6 @@ export const toastTitleClassNames = {
 export const ToastTitle: ForwardRefComponent<ToastTitleProps> = React.forwardRef<HTMLDivElement, ToastTitleProps>(
   (props, ref) => {
     const state = useToastTitle(props, ref);
-    const appearance = useBackgroundAppearance();
     const IntentIcon = state.intent ? intentIcons[state.intent] : undefined;
 
     state.media = slot.optional(props.media, {
@@ -34,21 +32,16 @@ export const ToastTitle: ForwardRefComponent<ToastTitleProps> = React.forwardRef
       renderByDefault: !!state.intent,
       elementType: 'div',
     });
-    Object.assign(state.root, { 'data-appearance': appearance });
     state.root.className = [toastTitleClassNames.root, styles.ToastTitle, state.root.className]
       .filter(Boolean)
       .join(' ');
     if (state.media) {
-      Object.assign(state.media, {
-        'data-appearance': appearance,
-        'data-intent': state.intent,
-      });
+      Object.assign(state.media, { 'data-intent': state.intent });
       state.media.className = [toastTitleClassNames.media, styles.ToastTitle__media, state.media.className]
         .filter(Boolean)
         .join(' ');
     }
     if (state.action) {
-      Object.assign(state.action, { 'data-appearance': appearance });
       state.action.className = [toastTitleClassNames.action, styles.ToastTitle__action, state.action.className]
         .filter(Boolean)
         .join(' ');

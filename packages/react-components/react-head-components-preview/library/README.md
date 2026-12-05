@@ -98,6 +98,9 @@ renders light on the server and resolves the browser preference after hydration.
 `onResolvedModeChange` reports the effective mode; the app owns persistence
 and controls direction through `dir`.
 
+`Toast appearance="inverted"` applies the opposite CSS theme to the toast and
+its contents without changing the rest of the toast stack.
+
 Component rules use the `fluent-components` layer. Unlayered consumer CSS
 overrides that layer; class-name string order is not CSS precedence.
 Bundled-icon visibility rules are unlayered to override the icon package's

@@ -940,7 +940,7 @@
   }
 
   /* The wrapper sets canvas and text defaults. Themed overlays keep their own surface styles. */
-  :where(.fluent-css-theme:not([data-popover-surface], [data-tooltip-content])) {
+  :where(.fluent-css-theme:not([data-popover-surface], [data-tooltip-content], .fui-Toast)) {
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);

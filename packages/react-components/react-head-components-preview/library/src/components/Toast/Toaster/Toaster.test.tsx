@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { act, fireEvent, render } from '@testing-library/react';
 import { Provider } from '@fluentui/react-headless-components-preview/provider';
+import { Link } from '../../Link/Link';
 import { Toaster, useToastController } from './Toaster';
 import { Toast, type ToastImperativeRef } from '../Toast';
 import { ToastTitle } from '../ToastTitle/ToastTitle';
@@ -31,8 +32,8 @@ describe('styled headless Toaster', () => {
     const { getByRole, getByText, queryByText } = render(<Test />);
     act(() => {
       controller.dispatchToast(
-        <Toast appearance="inverted">
-          <ToastTitle>Saved</ToastTitle>
+        <Toast appearance="inverted" data-testid="saved-toast">
+          <ToastTitle action={<Link href="#details">Details</Link>}>Saved</ToastTitle>
           <ToastBody subtitle="Just now">Changes are synced.</ToastBody>
         </Toast>,
         {
@@ -47,6 +48,7 @@ describe('styled headless Toaster', () => {
 
     const stack = getByRole('list');
     const container = getByRole('group');
+    const toast = container.querySelector('[data-testid="saved-toast"]');
     expect(stack).toHaveAttribute('popover', 'manual');
     expect(stack).toHaveAttribute('focusgroup', 'toolbar block itemcontrols');
     expect(stack).toHaveAttribute('data-toaster-position', 'top-start');
@@ -62,20 +64,25 @@ describe('styled headless Toaster', () => {
     expect(container).toHaveAttribute('aria-labelledby', getByText('Saved').id);
     expect(container.querySelector('.fui-ToastTitle__media')).toHaveAttribute('data-intent', 'success');
     expect(container.querySelector('.fui-ToastTitle__media svg')).not.toBeNull();
-    expect(container.querySelector('.fui-ToastBody__subtitle')).toHaveAttribute('data-appearance', 'inverted');
+    expect(container).not.toHaveAttribute('data-fluent-theme');
+    expect(toast).toHaveClass('fluent-css-theme');
+    expect(toast).toHaveAttribute('data-fluent-theme', 'dark');
+    expect(getByRole('link', { name: 'Details' })).not.toHaveAttribute('data-background-appearance');
     expect(onStatusChange).toHaveBeenCalledWith(null, expect.objectContaining({ status: 'visible' }));
 
     act(() => {
       controller.updateToast({
         toastId: 'saved',
         content: (
-          <Toast>
-            <ToastTitle>Updated</ToastTitle>
+          <Toast appearance="brand">
+            <ToastTitle action={<Link href="#details">Details</Link>}>Updated</ToastTitle>
           </Toast>
         ),
       });
     });
     expect(getByText('Updated')).toBeInTheDocument();
+    expect(container.querySelector('.fui-Toast')).not.toHaveClass('fluent-css-theme');
+    expect(getByRole('link', { name: 'Details' })).toHaveAttribute('data-background-appearance', 'brand');
     act(() => {
       controller.dismissToast('saved');
     });
