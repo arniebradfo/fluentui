@@ -278,10 +278,10 @@
     --colorNeutralForeground3Selected: var(--colorNeutralForeground2); /* 0 reads, 0 files */
     --colorNeutralForeground4: oklch(54.517% 0 0); /* 7 reads, 6 files */
 
-    /* Neutral foreground: surface-specific text and icons. Inverted pairs with
-       NeutralBackgroundInverted and flips by mode. OnBrand goes on strong brand
-       fills. StaticInverted stays white for deliberately dark or fixed brand fills. */
-    --colorNeutralForegroundInverted: oklch(100% 0 0); /* 13 reads, 8 files */
+    /* Neutral foreground: surface-specific text and icons. Inverted flips by
+       mode (Checkbox and Switch marks). OnBrand goes on strong brand fills.
+       StaticInverted stays white for deliberately dark or fixed brand fills. */
+    --colorNeutralForegroundInverted: oklch(100% 0 0); /* 7 reads, 5 files */
     --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 45 reads, 13 files */
     --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 2 reads, 2 files */
 
@@ -316,9 +316,6 @@
        1 in dark mode, so these are not evenly ordered surface levels. */
     --colorNeutralBackground5: oklch(94.007% 0 0); /* 2 reads, 2 files */
     --colorNeutralBackground6: oklch(92.494% 0 0); /* 7 reads, 3 files */
-
-    /* Neutral backgrounds: inverse surfaces such as inverted Toast. */
-    --colorNeutralBackgroundInverted: oklch(28.094% 0 0); /* 1 read, 1 file */
 
     /* Subtle backgrounds: no resting fill; a visible fill on interaction. */
     --colorSubtleBackground: oklch(0% 0 0 / 0); /* 11 reads, 7 files */
@@ -387,8 +384,8 @@
     --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 6 reads, 2 files */
     --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 5 reads, 2 files */
 
-    /* Brand foreground: Inverted follows the mode for inverse surfaces (Link and Toast). */
-    --colorBrandForegroundInverted: var(--colorBrandRamp100); /* 4 reads, 2 files */
+    /* Brand foreground: Inverted follows the mode for links on inverse surfaces without a local theme. */
+    --colorBrandForegroundInverted: var(--colorBrandRamp100); /* 3 reads, 1 file */
 
     /* Compound brand foreground: interactive accent for a mark or label on a
        control (Radio's selected dot, Tab text). It follows the same steps as
@@ -442,7 +439,6 @@
      *   and matching border. Background2 and Foreground2: a more tinted pair.
      * - Background3: solid fill. Foreground3: alternate text or icon accent,
      *   not necessarily a readable foreground on Background3.
-     * - ForegroundInverted: accent on an inverse surface (inverted Toast).
      * - Border2: stronger standalone border. BorderActive: active indicator
      *   such as a ring, not automatically a CSS :active color.
      */
@@ -453,7 +449,6 @@
     --colorStatusSuccessForeground1: oklch(47.465% 0.15342 142.68); /* 2 reads, 2 files */
     --colorStatusSuccessForeground2: oklch(34.105% 0.10638 142.8); /* 0 reads, 0 files */
     --colorStatusSuccessForeground3: var(--colorStatusSuccessBackground3); /* 0 reads, 0 files */
-    --colorStatusSuccessForegroundInverted: oklch(67.935% 0.15637 143.61); /* 1 read, 1 file */
     --colorStatusSuccessBorder1: var(--colorStatusSuccessBackground2); /* 1 read, 1 file */
     --colorStatusSuccessBorder2: var(--colorStatusSuccessForeground3); /* 0 reads, 0 files */
     --colorStatusSuccessBorderActive: var(--colorStatusSuccessBackground3); /* 0 reads, 0 files */
@@ -465,7 +460,6 @@
     --colorStatusWarningForeground1: oklch(55.615% 0.15982 43.37); /* 1 read, 1 file */
     --colorStatusWarningForeground2: oklch(44.609% 0.12509 44.07); /* 0 reads, 0 files */
     --colorStatusWarningForeground3: var(--colorStatusWarningForeground1); /* 1 read, 1 file */
-    --colorStatusWarningForegroundInverted: oklch(78.546% 0.12745 50.54); /* 1 read, 1 file */
     --colorStatusWarningBorder1: var(--colorStatusWarningBackground2); /* 1 read, 1 file */
     --colorStatusWarningBorder2: var(--colorStatusWarningForeground3); /* 0 reads, 0 files */
     --colorStatusWarningBorderActive: var(--colorStatusWarningBackground3); /* 0 reads, 0 files */
@@ -479,7 +473,6 @@
     --colorStatusDangerForeground1: oklch(48.341% 0.18982 25.69); /* 2 reads, 2 files */
     --colorStatusDangerForeground2: oklch(34.425% 0.13236 24.72); /* 0 reads, 0 files */
     --colorStatusDangerForeground3: var(--colorStatusDangerBackground3); /* 0 reads, 0 files */
-    --colorStatusDangerForegroundInverted: oklch(64.927% 0.15297 16.87); /* 1 read, 1 file */
     --colorStatusDangerBorder1: var(--colorStatusDangerBackground2); /* 1 read, 1 file */
     --colorStatusDangerBorder2: var(--colorStatusDangerForeground3); /* 0 reads, 0 files */
     --colorStatusDangerBorderActive: var(--colorStatusDangerBackground3); /* 0 reads, 0 files */
@@ -508,14 +501,11 @@
     --colorPaletteDarkOrangeBorderActive: var(--colorPaletteDarkOrangeBackground3); /* 0 reads, 0 files */
 
     --colorPaletteGreenBackground1: oklch(97.589% 0.01517 145.46); /* 1 read, 1 file */
-    --colorPaletteGreenBackground2: oklch(
-      82.824% 0.09815 144.63
-    ); /* 0 reads, 0 files; also read outside library CSS and by a live token */
+    --colorPaletteGreenBackground2: oklch(82.824% 0.09815 144.63); /* 0 reads, 0 files; used by a live token */
     --colorPaletteGreenBackground3: oklch(51.035% 0.1654 142.67); /* 2 reads, 2 files */
     --colorPaletteGreenForeground1: oklch(47.465% 0.15342 142.68); /* 2 reads, 2 files */
     --colorPaletteGreenForeground2: oklch(34.105% 0.10638 142.8); /* 0 reads, 0 files; used by a live token */
     --colorPaletteGreenForeground3: var(--colorPaletteGreenBackground3); /* 1 read, 1 file */
-    --colorPaletteGreenForegroundInverted: oklch(60.886% 0.1686 143.16); /* 0 reads, 0 files */
     --colorPaletteGreenBorder1: var(--colorPaletteGreenBackground2); /* 1 read, 1 file */
     --colorPaletteGreenBorder2: var(--colorPaletteGreenForeground3); /* 1 read, 1 file */
     --colorPaletteGreenBorderActive: var(--colorPaletteGreenBackground3); /* 0 reads, 0 files */
@@ -546,7 +536,6 @@
     --colorPaletteRedForeground1: oklch(52.75% 0.17764 24.76); /* 4 reads, 3 files */
     --colorPaletteRedForeground2: oklch(37.716% 0.1219 24.09); /* 1 read, 1 file */
     --colorPaletteRedForeground3: var(--colorPaletteRedBackground3); /* 2 reads, 2 files */
-    --colorPaletteRedForegroundInverted: oklch(64.149% 0.15829 20.76); /* 0 reads, 0 files */
     --colorPaletteRedBorder1: var(--colorPaletteRedBackground2); /* 1 read, 1 file */
     --colorPaletteRedBorder2: var(--colorPaletteRedForeground3); /* 11 reads, 8 files */
     --colorPaletteRedBorderActive: var(--colorPaletteRedBackground3); /* 1 read, 1 file */
@@ -557,7 +546,6 @@
     --colorPaletteYellowForeground1: var(--colorPaletteYellowForeground2); /* 1 read, 1 file */
     --colorPaletteYellowForeground2: oklch(55.371% 0.11577 101.61); /* 1 read, 1 file */
     --colorPaletteYellowForeground3: var(--colorPaletteYellowBackground3); /* 0 reads, 0 files */
-    --colorPaletteYellowForegroundInverted: var(--colorPaletteYellowBackground2); /* 0 reads, 0 files */
     --colorPaletteYellowBorder1: var(--colorPaletteYellowBackground2); /* 1 read, 1 file */
     --colorPaletteYellowBorder2: var(--colorPaletteYellowForeground3); /* 0 reads, 0 files */
     --colorPaletteYellowBorderActive: var(--colorPaletteYellowBackground3); /* 0 reads, 0 files */
@@ -703,7 +691,6 @@
 
     --colorNeutralBackground5: oklch(0% 0 0);
     --colorNeutralBackground6: oklch(32.109% 0 0);
-    --colorNeutralBackgroundInverted: oklch(100% 0 0);
 
     /* Subtle backgrounds */
     --colorSubtleBackgroundHover: oklch(34.07% 0 0);
@@ -770,7 +757,6 @@
     --colorStatusSuccessForeground1: oklch(67.935% 0.15637 143.61);
     --colorStatusSuccessForeground2: oklch(82.824% 0.09815 144.63);
     --colorStatusSuccessForeground3: var(--colorStatusSuccessForeground2);
-    --colorStatusSuccessForegroundInverted: oklch(47.465% 0.15342 142.68);
     --colorStatusSuccessBorder1: var(--colorStatusSuccessBackground3);
     --colorStatusSuccessBorderActive: var(--colorStatusSuccessForeground1);
 
@@ -779,7 +765,6 @@
     --colorStatusWarningForeground1: oklch(78.546% 0.12745 50.54);
     --colorStatusWarningForeground2: oklch(88.75% 0.06351 52.03);
     --colorStatusWarningForeground3: oklch(73.965% 0.15919 48.88);
-    --colorStatusWarningForegroundInverted: oklch(55.615% 0.15982 43.37);
     --colorStatusWarningBorder1: var(--colorStatusWarningBackground3);
     --colorStatusWarningBorderActive: var(--colorStatusWarningForeground1);
 
@@ -788,7 +773,6 @@
     --colorStatusDangerForeground1: oklch(64.927% 0.15297 16.87);
     --colorStatusDangerForeground2: oklch(80.798% 0.07791 12.91);
     --colorStatusDangerForeground3: var(--colorStatusDangerForeground2);
-    --colorStatusDangerForegroundInverted: oklch(48.341% 0.18982 25.69);
     --colorStatusDangerBorder1: var(--colorStatusDangerBackground3);
     --colorStatusDangerBorder2: var(--colorStatusDangerForeground1);
     --colorStatusDangerBorderActive: var(--colorStatusDangerForeground1);
@@ -815,7 +799,6 @@
     --colorPaletteGreenForeground1: oklch(67.935% 0.15637 143.61);
     --colorPaletteGreenForeground2: oklch(82.824% 0.09815 144.63);
     --colorPaletteGreenForeground3: var(--colorPaletteGreenForeground2);
-    --colorPaletteGreenForegroundInverted: var(--colorPaletteGreenBackground3);
     --colorPaletteGreenBorder1: var(--colorPaletteGreenBackground3);
     --colorPaletteGreenBorderActive: var(--colorPaletteGreenForeground1);
 
@@ -840,7 +823,6 @@
     --colorPaletteRedForeground1: oklch(70.314% 0.1262 18.94);
     --colorPaletteRedForeground2: oklch(84.08% 0.06249 17.24);
     --colorPaletteRedForeground3: var(--colorPaletteRedForeground1);
-    --colorPaletteRedForegroundInverted: var(--colorPaletteRedBackground3);
     --colorPaletteRedBorder1: var(--colorPaletteRedBackground3);
     --colorPaletteRedBorderActive: var(--colorPaletteRedForeground1);
 

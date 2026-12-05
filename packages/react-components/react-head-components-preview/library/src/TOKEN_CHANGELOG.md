@@ -12,11 +12,11 @@ Update both `var()` reads and any declarations that override the old name in
 your CSS theme. If two old tokens had different values in your custom theme,
 keep a separate app token for the role you still want to style independently.
 
-| Old CSS token                       | Use instead                        | What changed                                    |
-| ----------------------------------- | ---------------------------------- | ----------------------------------------------- |
-| `--curveEasyEase`                   | `--curveEasyEaseMin`               | Same curve, renamed to pair with `EasyEaseMax`. |
-| `--colorNeutralForegroundInverted2` | `--colorNeutralForegroundInverted` | Toast now uses the shared inverted text color.  |
-| `--colorBrandStroke2Contrast`       | `--colorBrandStroke2`              | Spinner now uses the shared brand stroke color. |
+| Old CSS token                       | Use instead                        | What changed                                       |
+| ----------------------------------- | ---------------------------------- | -------------------------------------------------- |
+| `--curveEasyEase`                   | `--curveEasyEaseMin`               | Same curve, renamed to pair with `EasyEaseMax`.    |
+| `--colorNeutralForegroundInverted2` | `--colorNeutralForegroundInverted` | Use for inverted text outside a local theme scope. |
+| `--colorBrandStroke2Contrast`       | `--colorBrandStroke2`              | Spinner now uses the shared brand stroke color.    |
 
 For styles in the CSS theme scope, replace legacy `tokens.*` references to
 removed or renamed tokens with the corresponding CSS custom property reference.
@@ -102,8 +102,8 @@ change only that role.
 - **Foreground states:** Neutral foreground 1 uses its resting color for hover,
   pressed, and selected states. Those states on foreground 2 read foreground 1;
   those on foreground 3 read foreground 2.
-- **Status and named palettes:** All existing roles remain available. Some
-  share a value through `var()`. For example, `--colorStatusDangerBorder1` reads
+- **Status and named palettes:** Related roles can share a value through `var()`.
+  For example, `--colorStatusDangerBorder1` reads
   `--colorStatusDangerBackground2` in light mode and
   `--colorStatusDangerBackground3` in dark mode.
 - **Shadows:** Keep using `--shadow2`, `--shadow4`, `--shadow8`, `--shadow16`,
@@ -142,10 +142,26 @@ OS forced colors work independently of the selected theme mode.
 
 ## Inverted overlays
 
-Inverted Popover, TeachingPopover, and Tooltip use the opposite of the
-provider's mode on their existing surfaces. The trigger keeps its theme, and
-the overlay does not start a new React theme scope.
-`--colorNeutralBackgroundStatic` is removed; use a local theme scope instead.
+Inverted Popover, TeachingPopover, Tooltip, and Toast use the opposite of the
+provider's mode on their existing surfaces. Only the surface and its DOM
+contents change theme. The overlay does not start a new React theme scope.
+`--colorNeutralBackgroundStatic` and `--colorNeutralBackgroundInverted` are
+removed. In an inverted scope, use `--colorNeutralBackground1` for the surface.
+
+Toast titles, body text, intent icons, and actions now use the normal roles
+from the local theme. The subtitle and info icon use the secondary text color.
+
+These status tokens were removed from both modes. Use the corresponding
+`Foreground1` role in the opposite theme scope for the same default color:
+
+- `--colorStatusSuccessForegroundInverted` → `--colorStatusSuccessForeground1`
+- `--colorStatusWarningForegroundInverted` → `--colorStatusWarningForeground1`
+- `--colorStatusDangerForegroundInverted` → `--colorStatusDangerForeground1`
+
+The named palette tokens `--colorPaletteGreenForegroundInverted`,
+`--colorPaletteRedForegroundInverted`, and `--colorPaletteYellowForegroundInverted`
+were also removed. They have no exact replacement across both modes. If your
+app needs those exact colors, keep them as app-owned tokens.
 
 ## Skeleton fills
 
