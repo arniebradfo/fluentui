@@ -828,19 +828,34 @@ export const FocusAndClippedContent: StoryObj = {
 
 const intents = ['info', 'success', 'warning', 'error'] as const;
 
-function IntentToasts({ ui, side }: { ui: UI; side: 'stock' | 'candidate' }) {
-  const toasterId = `intent-toasts-${side}`;
-  const { dispatchToast, dismissAllToasts } = V9.useToastController(toasterId);
+function IntentToasts({ ui, side, inverted = false }: { ui: UI; side: 'stock' | 'candidate'; inverted?: boolean }) {
+  const toasterId = `${inverted ? 'inverted-toasts' : 'intent-toasts'}-${side}`;
+  const { dispatchToast, dismissToast, dismissAllToasts } = V9.useToastController(toasterId);
   return (
     <>
       <ui.Button
         onClick={() => {
           for (const intent of intents) {
+            const toastId = `${toasterId}-${intent}`;
             dispatchToast(
-              <ui.Toast>
-                <ui.ToastTitle>{intent}</ui.ToastTitle>
+              <ui.Toast appearance={inverted ? 'inverted' : undefined}>
+                <ui.ToastTitle
+                  action={inverted ? <ui.Link href="#inverted-toast-details">Details</ui.Link> : undefined}
+                >
+                  {intent}
+                </ui.ToastTitle>
+                {inverted && (
+                  <>
+                    <ui.ToastBody subtitle="Just now">Changes are synced.</ui.ToastBody>
+                    <ui.ToastFooter>
+                      <ui.Button appearance="primary" size="small" onClick={() => dismissToast(toastId)}>
+                        Dismiss
+                      </ui.Button>
+                    </ui.ToastFooter>
+                  </>
+                )}
               </ui.Toast>,
-              { intent, toastId: `${toasterId}-${intent}`, timeout: -1 },
+              { intent, toastId, timeout: -1 },
             );
           }
         }}
@@ -897,6 +912,26 @@ export const InvertedSpinner: StoryObj = {
         },
       ]}
     />
+  ),
+};
+
+export const InvertedToast: StoryObj = {
+  render: (_, { globals }) => (
+    <Comparison
+      globals={globals}
+      instructions="Show the toasts in both columns, then switch the page theme. The preview gives the toast its own light or dark palette without changing the controls outside it."
+      examples={[
+        {
+          id: 'inverted-toast',
+          label: 'Inverted toast',
+          render: (ui, side) => <IntentToasts ui={ui} side={side} inverted />,
+        },
+      ]}
+    >
+      <p id="inverted-toast-details">
+        Compare the subtitle, intent icons, and action colors. Tab to the Details link to see its focus indicator.
+      </p>
+    </Comparison>
   ),
 };
 

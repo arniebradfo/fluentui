@@ -59,18 +59,25 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
-async function sampleColor(locator, color) {
-  const computed = await locator.evaluate((element, value) => {
-    const doc = element.ownerDocument;
-    const probe = doc.createElement('span');
-    probe.hidden = true;
-    probe.style.color = value;
-    probe.style.forcedColorAdjust = 'none';
-    element.append(probe);
-    const result = doc.defaultView.getComputedStyle(probe).color;
-    probe.remove();
-    return result;
-  }, color);
+async function sampleColor(locator, color, mode) {
+  const computed = await locator.evaluate(
+    (element, { color, mode }) => {
+      const doc = element.ownerDocument;
+      const probe = doc.createElement('span');
+      probe.hidden = true;
+      if (mode) {
+        probe.className = 'fluent-css-theme';
+        probe.dataset.fluentTheme = mode;
+      }
+      probe.style.color = color;
+      probe.style.forcedColorAdjust = 'none';
+      element.append(probe);
+      const result = doc.defaultView.getComputedStyle(probe).color;
+      probe.remove();
+      return result;
+    },
+    { color, mode },
+  );
   return normalizeComputedColors(locator.page(), computed);
 }
 
@@ -122,6 +129,77 @@ test('inverted overlays switch surface themes without changing their triggers', 
     }
   }
 });
+
+for (const mode of ['light', 'dark']) {
+  test(`inverted toasts give their contents the opposite palette on a ${mode} page`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: mode, forcedColors: 'none', reducedMotion: 'reduce' });
+    await page.goto(
+      `/iframe.html?id=css-modules-primitive-comparisons--inverted-toast&viewMode=story&globals=theme:${mode}`,
+    );
+    const stock = page.getByTestId('inverted-toast-stock');
+    const preview = page.getByTestId('inverted-toast-candidate');
+    for (const panel of [stock, preview]) {
+      await panel.getByRole('button', { name: 'Show four toasts' }).click();
+      await expect(panel.locator('.fui-Toast')).toHaveCount(4);
+    }
+
+    await expect(preview).toHaveAttribute('data-fluent-theme', mode);
+    const surfaceMode = mode === 'light' ? 'dark' : 'light';
+    const toast = intent => preview.locator(`.fui-Toast[data-intent="${intent}"]`);
+    const stockToast = intent => stock.locator('.fui-Toast').filter({ has: page.getByText(intent, { exact: true }) });
+    for (const intent of ['info', 'success', 'warning', 'error']) {
+      const current = toast(intent);
+      await expect(current).toHaveAttribute('data-fluent-theme', surfaceMode);
+      const surfaceStyles = ['backgroundColor', 'color', 'fontWeight'];
+      expect(await readStyles(current, surfaceStyles)).toEqual(await readStyles(stockToast(intent), surfaceStyles));
+      if (intent !== 'info') {
+        expect(await readStyles(current.locator('.fui-ToastTitle__media'), ['color'])).toEqual(
+          await readStyles(stockToast(intent).locator('.fui-ToastTitle__media'), ['color']),
+        );
+      }
+    }
+
+    const info = toast('info');
+    const secondary = await sampleColor(info, 'var(--colorNeutralForeground2)');
+    for (const selector of ['.fui-ToastTitle__media', '.fui-ToastBody__subtitle']) {
+      expect(await readStyles(info.locator(selector), ['color'])).toEqual([{ color: secondary }]);
+    }
+    const button = info.getByRole('button', { name: 'Dismiss' });
+    const localFill = await sampleColor(info, 'var(--colorBrandBackground)');
+    expect(await readStyles(button, ['backgroundColor'])).toEqual([{ backgroundColor: localFill }]);
+    expect(localFill).not.toBe(await sampleColor(preview, 'var(--colorBrandBackground)'));
+
+    const link = info.getByRole('link', { name: 'Details' });
+    await expect(link).not.toHaveAttribute('data-background-appearance');
+    expect(await readStyles(link, ['color'])).toEqual([
+      { color: await sampleColor(info, 'var(--colorBrandForegroundLink)') },
+    ]);
+    await link.hover();
+    expect(await readStyles(link, ['color'])).toEqual([
+      { color: await sampleColor(info, 'var(--colorBrandForegroundLinkHover)') },
+    ]);
+    const pressedColor = await sampleColor(preview, 'var(--colorBrandForegroundLinkPressed)', surfaceMode);
+    await page.mouse.down();
+    try {
+      expect(await readStyles(link, ['color'])).toEqual([{ color: pressedColor }]);
+    } finally {
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+    await page.keyboard.press('Tab');
+    await link.focus();
+    await expect(link).toHaveCSS('text-decoration-style', 'double');
+    expect(await readStyles(link, ['textDecorationColor'])).toEqual([
+      { textDecorationColor: await sampleColor(info, 'var(--colorStrokeFocus2)') },
+    ]);
+
+    await page.emulateMedia({ forcedColors: 'active' });
+    await expect(link).toHaveCSS('text-decoration-style', 'double');
+    expect(await readStyles(link, ['textDecorationColor'])).toEqual([
+      { textDecorationColor: await sampleColor(info, 'CanvasText') },
+    ]);
+  });
+}
 
 for (const mode of ['light', 'dark']) {
   test(`token review: brand Avatar uses the ${mode} primary fill for initials and the fallback icon`, async ({
