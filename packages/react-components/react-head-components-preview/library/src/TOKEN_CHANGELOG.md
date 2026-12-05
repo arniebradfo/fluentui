@@ -122,6 +122,10 @@ change only that role.
   hover, pressed, and selected values; changing a resting color does not
   recalculate those states. Ten of those state values differ by one sRGB step
   from the original defaults.
+- In dark mode, `--colorBrandForegroundLinkPressed` uses `--colorBrandRamp100`
+  to meet 4.5:1 contrast for normal text on `--colorNeutralBackground1`.
+- In light mode, `--colorPaletteYellowForeground2` is darker for better
+  contrast. `--colorPaletteYellowForeground1` keeps its previous color.
 
 ## Avatar, SwatchPicker, and Spinner colors
 

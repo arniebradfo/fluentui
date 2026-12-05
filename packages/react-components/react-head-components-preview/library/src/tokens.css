@@ -543,8 +543,8 @@
     --colorPaletteYellowBackground1: oklch(99.534% 0.01186 101.47); /* 1 read, 1 file */
     --colorPaletteYellowBackground2: oklch(96.561% 0.0875 103); /* 0 reads, 0 files; used by a live token */
     --colorPaletteYellowBackground3: oklch(90.891% 0.18958 100.95); /* 1 read, 1 file */
-    --colorPaletteYellowForeground1: var(--colorPaletteYellowForeground2); /* 1 read, 1 file */
-    --colorPaletteYellowForeground2: oklch(55.371% 0.11577 101.61); /* 1 read, 1 file */
+    --colorPaletteYellowForeground1: oklch(55.371% 0.11577 101.61); /* 1 read, 1 file */
+    --colorPaletteYellowForeground2: oklch(48.445% 0.10125 101.61); /* 1 read, 1 file */
     --colorPaletteYellowForeground3: var(--colorPaletteYellowBackground3); /* 0 reads, 0 files */
     --colorPaletteYellowBorder1: var(--colorPaletteYellowBackground2); /* 1 read, 1 file */
     --colorPaletteYellowBorder2: var(--colorPaletteYellowForeground3); /* 0 reads, 0 files */
@@ -653,11 +653,7 @@
     /* Links */
     --colorBrandForegroundLink: var(--colorBrandRamp100);
     --colorBrandForegroundLinkHover: var(--colorBrandRamp110);
-    /*
-     * TODO: Pressed links measure 3.85:1 on --colorNeutralBackground1, below 4.5:1 for normal text.
-     * Fix this shared dark token and check contrast on common dark surfaces.
-     */
-    --colorBrandForegroundLinkPressed: var(--colorBrandRamp90);
+    --colorBrandForegroundLinkPressed: var(--colorBrandRamp100);
 
     /* Neutral foreground */
     --colorNeutralForegroundDisabled: oklch(47.478% 0 0);
