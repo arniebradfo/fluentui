@@ -911,6 +911,10 @@
     --colorPaletteTealBorderActive: oklch(71.087% 0.09524 197.85);
   }
 
+  :where(.fluent-css-theme) {
+    scrollbar-color: var(--colorNeutralForeground3) transparent;
+  }
+
   /* The wrapper sets canvas and text defaults. Themed overlays keep their own surface styles. */
   :where(.fluent-css-theme:not([data-popover-surface], [data-tooltip-content], .fui-Toast)) {
     background-color: var(--colorNeutralBackground1);

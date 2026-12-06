@@ -75,6 +75,10 @@ Use a plain descendant for a partial override; a second
 `.fluent-css-theme` starts a fresh theme. The headless `Provider` adds
 no DOM element; set `dir` on the wrapper as well as on the provider.
 
+Scrollable elements in a theme scope use `--colorNeutralForeground3` for the
+scrollbar thumb and a transparent track. The page scrollbar stays unchanged
+unless the theme scope is on `html`. Forced colors use the browser's defaults.
+
 The status and named palette sets are available for app styles, even when no
 preview component reads a particular role. Dark mode uses the shared values
 unless it overrides them. When removing a token, remove its dark override too.
@@ -93,8 +97,10 @@ to change just that role.
 The CSS files are also available at the `tokens.css` and `icons.css` package
 subpaths. `FluentProvider` imports both and uses CSS rather than a v9 theme
 object. Set `mode` to `light`, `dark`, or `system`. Omit it to inherit the
-nearest provider's mode or follow the system at the root. System mode
-renders light on the server and resolves the browser preference after hydration.
+nearest provider's mode or follow the system at the root. A nested provider
+without a `mode` also inherits text styles instead of resetting them.
+System mode renders light on the server and resolves the browser preference
+after hydration.
 `onResolvedModeChange` reports the effective mode; the app owns persistence
 and controls direction through `dir`.
 
