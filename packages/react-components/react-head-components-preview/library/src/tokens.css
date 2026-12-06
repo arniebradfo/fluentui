@@ -828,84 +828,111 @@
     --colorPaletteAnchorBackground2: oklch(25.75% 0.00813 240.18);
     --colorPaletteAnchorForeground2: oklch(81.291% 0.00959 232.4);
     --colorPaletteAnchorBorderActive: oklch(62.718% 0.01481 233.89);
+
     --colorPaletteBeigeBackground2: oklch(38.07% 0.00321 48.65);
     --colorPaletteBeigeForeground2: oklch(87.231% 0.0033 17.22);
     --colorPaletteBeigeBorderActive: oklch(74.423% 0.00482 34.31);
+
     --colorPaletteBlueBackground2: oklch(37.689% 0.1064 249.9);
     --colorPaletteBlueForeground2: oklch(84.733% 0.06199 240.42);
     --colorPaletteBlueBorderActive: oklch(71.248% 0.11602 243.29);
+
     --colorPaletteBrassBackground2: oklch(37.942% 0.07431 83.48);
     --colorPaletteBrassForeground2: oklch(85.537% 0.06135 88.39);
     --colorPaletteBrassBorderActive: oklch(72.419% 0.10213 87.56);
+
     --colorPaletteBrownBackground2: oklch(34.345% 0.05793 54.04);
     --colorPaletteBrownForeground2: oklch(83.41% 0.03938 58.34);
     --colorPaletteBrownBorderActive: oklch(68.403% 0.06967 57.28);
+
     --colorPaletteCornflowerBackground2: oklch(38.645% 0.12354 270.33);
     --colorPaletteCornflowerForeground2: oklch(86.716% 0.0577 275.41);
     --colorPaletteCornflowerBorderActive: oklch(73.73% 0.11757 274.03);
+
     --colorPaletteCranberryBackground2: oklch(34.425% 0.13236 24.72);
     --colorPaletteCranberryForeground2: oklch(80.798% 0.07791 12.91);
     --colorPaletteCranberryBorderActive: oklch(64.927% 0.15297 16.87);
+
     --colorPaletteDarkGreenBackground2: oklch(30.754% 0.09671 142.77);
     --colorPaletteDarkGreenForeground2: oklch(81.051% 0.09691 144.62);
     --colorPaletteDarkGreenBorderActive: oklch(64.958% 0.15236 143.57);
+
     --colorPaletteDarkRedBackground2: oklch(30.04% 0.11117 19.83);
     --colorPaletteDarkRedForeground2: oklch(75.041% 0.07017 8.59);
     --colorPaletteDarkRedBorderActive: oklch(54.871% 0.12234 11.97);
+
     --colorPaletteForestBackground2: oklch(36.634% 0.09997 132.5);
     --colorPaletteForestForeground2: oklch(84.93% 0.0879 127.9);
     --colorPaletteForestBorderActive: oklch(71.406% 0.14358 129.75);
+
     --colorPaletteGoldBackground2: oklch(46.454% 0.09507 92.55);
     --colorPaletteGoldForeground2: oklch(90.031% 0.07607 96.99);
     --colorPaletteGoldBorderActive: oklch(81.178% 0.12844 96.12);
+
     --colorPaletteGrapeBackground2: oklch(30.87% 0.129 322.26);
     --colorPaletteGrapeForeground2: oklch(79.27% 0.09585 322.28);
     --colorPaletteGrapeBorderActive: oklch(62.295% 0.16721 322.58);
+
     --colorPaletteLavenderBackground2: oklch(38.627% 0.12321 284.41);
     --colorPaletteLavenderForeground2: oklch(86.425% 0.06076 291.32);
     --colorPaletteLavenderBorderActive: oklch(73.526% 0.12156 288.98);
+
     --colorPaletteLightTealBackground2: oklch(46.488% 0.07917 203.05);
     --colorPaletteLightTealForeground2: oklch(89.079% 0.06714 200.7);
     --colorPaletteLightTealBorderActive: oklch(80.118% 0.10887 201.17);
+
     --colorPaletteLilacBackground2: oklch(38.968% 0.1286 321.71);
     --colorPaletteLilacForeground2: oklch(85.279% 0.07545 321.17);
     --colorPaletteLilacBorderActive: oklch(72.563% 0.13979 322.08);
+
     --colorPaletteMagentaBackground2: oklch(34.736% 0.1445 350.85);
     --colorPaletteMagentaForeground2: oklch(80.302% 0.10046 341.9);
     --colorPaletteMagentaBorderActive: oklch(64.908% 0.18469 345.12);
+
     --colorPaletteMinkBackground2: oklch(31.882% 0.00335 48.62);
     --colorPaletteMinkForeground2: oklch(84.652% 0.00262 48.71);
     --colorPaletteMinkBorderActive: oklch(69.14% 0.00456 56.34);
+
     --colorPaletteNavyBackground2: oklch(25.84% 0.13915 263.57);
     --colorPaletteNavyForeground2: oklch(77.131% 0.0793 272.4);
     --colorPaletteNavyBorderActive: oklch(57.106% 0.15486 269.52);
+
     --colorPalettePeachBackground2: oklch(49.17% 0.11532 59.99);
     --colorPalettePeachForeground2: oklch(91.57% 0.06642 72.72);
     --colorPalettePeachBorderActive: oklch(83.683% 0.12852 69.87);
+
     --colorPalettePinkBackground2: oklch(42.043% 0.1437 346.29);
     --colorPalettePinkForeground2: oklch(86.707% 0.07714 340.38);
     --colorPalettePinkBorderActive: oklch(75.202% 0.15136 342.78);
+
     --colorPalettePlatinumBackground2: oklch(37.96% 0.01288 219.82);
     --colorPalettePlatinumForeground2: oklch(86.977% 0.01018 212.52);
     --colorPalettePlatinumBorderActive: oklch(73.896% 0.01631 222.75);
+
     --colorPalettePlumBackground2: oklch(30.936% 0.12987 348.31);
     --colorPalettePlumForeground2: oklch(74.819% 0.09399 340.13);
     --colorPalettePlumBorderActive: oklch(55.121% 0.15646 343.38);
+
     --colorPalettePumpkinBackground2: oklch(38.875% 0.10606 43.72);
     --colorPalettePumpkinForeground2: oklch(85.192% 0.05839 49.68);
     --colorPalettePumpkinBorderActive: oklch(72.1% 0.114 47.74);
+
     --colorPalettePurpleBackground2: oklch(28.524% 0.09721 302.39);
     --colorPalettePurpleForeground2: oklch(79.302% 0.0666 306.08);
     --colorPalettePurpleBorderActive: oklch(61.154% 0.11919 304.65);
+
     --colorPaletteRoyalBlueBackground2: oklch(28.608% 0.07677 247.87);
     --colorPaletteRoyalBlueForeground2: oklch(78.761% 0.05742 242.05);
     --colorPaletteRoyalBlueBorderActive: oklch(60.902% 0.0992 243.95);
+
     --colorPaletteSeafoamBackground2: oklch(48.408% 0.12417 153.18);
     --colorPaletteSeafoamForeground2: oklch(89.807% 0.0866 162.96);
     --colorPaletteSeafoamBorderActive: oklch(81.615% 0.14963 159.45);
+
     --colorPaletteSteelBackground2: oklch(29.665% 0.0536 218.86);
     --colorPaletteSteelForeground2: oklch(80.057% 0.05658 213.51);
     --colorPaletteSteelBorderActive: oklch(62.993% 0.08391 215.25);
+
     --colorPaletteTealBackground2: oklch(36.872% 0.06187 199.59);
     --colorPaletteTealForeground2: oklch(84.414% 0.06291 198.55);
     --colorPaletteTealBorderActive: oklch(71.087% 0.09524 197.85);
