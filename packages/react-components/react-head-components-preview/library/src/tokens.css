@@ -455,12 +455,10 @@
     --colorStatusWarningBorder2: var(--colorStatusWarningForeground3); /* 0 reads, 0 files */
     --colorStatusWarningBorderActive: var(--colorStatusWarningBackground3); /* 0 reads, 0 files */
 
-    /* Danger: the only status with hover and pressed colors for the solid fill. */
+    /* Danger */
     --colorStatusDangerBackground1: oklch(97.221% 0.01083 10.33); /* 1 read, 1 file */
     --colorStatusDangerBackground2: oklch(80.798% 0.07791 12.91); /* 0 reads, 0 files; used by a live token */
     --colorStatusDangerBackground3: oklch(52.271% 0.20633 25.85); /* 0 reads, 0 files; used by a live token */
-    --colorStatusDangerBackground3Hover: oklch(48.341% 0.18982 25.69); /* 0 reads, 0 files */
-    --colorStatusDangerBackground3Pressed: oklch(42.849% 0.1675 25.21); /* 0 reads, 0 files */
     --colorStatusDangerForeground1: oklch(48.341% 0.18982 25.69); /* 2 reads, 2 files */
     --colorStatusDangerForeground2: oklch(34.425% 0.13236 24.72); /* 0 reads, 0 files */
     --colorStatusDangerForeground3: var(--colorStatusDangerBackground3); /* 0 reads, 0 files */

@@ -81,6 +81,9 @@ for the role, or define the old behavior in your app if you still need it.
   `--colorNeutralStroke4Pressed`, `--colorNeutralStroke4Selected`,
   `--colorNeutralStrokeDisabled2`, `--colorNeutralStrokeInvertedDisabled`,
   `--colorNeutralStrokeSubtle`.
+- **Danger fill states:** `--colorStatusDangerBackground3Hover`,
+  `--colorStatusDangerBackground3Pressed`. The resting fill
+  `--colorStatusDangerBackground3` remains.
 
 Carousel replaces `--colorNeutralBackgroundAlpha` with a local mix of 50%
 `--colorNeutralBackground1` and `transparent` for its navigation and resting
