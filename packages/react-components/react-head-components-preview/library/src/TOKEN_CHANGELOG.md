@@ -81,6 +81,7 @@ for the role, or define the old behavior in your app if you still need it.
   `--colorNeutralStroke4Pressed`, `--colorNeutralStroke4Selected`,
   `--colorNeutralStrokeDisabled2`, `--colorNeutralStrokeInvertedDisabled`,
   `--colorNeutralStrokeSubtle`.
+- **Scrollbars:** `--colorScrollbarOverlay`.
 - **Danger fill states:** `--colorStatusDangerBackground3Hover`,
   `--colorStatusDangerBackground3Pressed`. The resting fill
   `--colorStatusDangerBackground3` remains.

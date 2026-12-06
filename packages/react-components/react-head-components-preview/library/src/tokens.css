@@ -425,9 +425,6 @@
     /* Modal backdrop: dim the content behind Dialog or a modal Drawer. */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.4); /* 3 reads, 3 files */
 
-    /* Reserved tint for overlay scrollbars. This file does not style them. */
-    --colorScrollbarOverlay: oklch(0% 0 0 / 0.5); /* 0 reads, 0 files */
-
     /*
      * Status: choose by meaning, not hue. Success is for a positive result,
      * Warning for a condition that needs attention, Danger for an error or risk.
@@ -741,9 +738,8 @@
     --colorCompoundBrandStrokeHover: var(--colorBrandRamp110);
     --colorCompoundBrandStrokePressed: var(--colorBrandRamp90);
 
-    /* Modal backdrop and overlay scrollbar tint */
+    /* Modal backdrop */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.5);
-    --colorScrollbarOverlay: oklch(100% 0 0 / 0.6);
 
     /* Status */
     --colorStatusSuccessBackground1: oklch(23.249% 0.06772 143.01);
