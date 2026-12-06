@@ -100,24 +100,6 @@
       font-weight: var(--fontWeightSemibold);
       line-height: var(--lineHeightBase500);
     }
-
-    &[data-appearance='inverted'] {
-      .Spinner__spinner {
-        background-color: color-mix(in oklch, currentcolor 20%, transparent);
-        color: var(--colorNeutralStrokeOnBrand2);
-      }
-
-      .Spinner__label {
-        color: var(--colorNeutralForegroundStaticInverted);
-
-        /* Disabled Label's forced-colors rule survives the upstream class merge. */
-        @media (forced-colors: active) {
-          &[data-disabled] {
-            color: GrayText;
-          }
-        }
-      }
-    }
   }
 
   .Spinner__spinner {
@@ -142,12 +124,9 @@
     }
 
     @media screen and (forced-colors: active) {
-      &,
-      .Spinner[data-appearance='inverted'] & {
-        background-color: HighlightText;
-        color: Highlight;
-        forced-color-adjust: none;
-      }
+      background-color: HighlightText;
+      color: Highlight;
+      forced-color-adjust: none;
     }
 
     @media screen and (prefers-reduced-motion: reduce) {

@@ -6,7 +6,6 @@ import {
   useToast,
   type ToastProps as HeadlessToastProps,
 } from '@fluentui/react-headless-components-preview/toast';
-import { BackgroundAppearanceProvider, type BackgroundAppearanceContextValue } from '@fluentui/react-shared-contexts';
 import type { ForwardRefComponent } from '@fluentui/react-utilities';
 import { useFluentThemeModeInverted } from '../Provider/FluentThemeContext.js';
 import styles from './Toast.module.css';
@@ -27,8 +26,8 @@ export type {
 export const toastClassNames = { root: 'fui-Toast' } as const;
 
 export type ToastProps = HeadlessToastProps & {
-  /** Visual appearance of the toast. `inverted` uses the opposite CSS theme. */
-  appearance?: BackgroundAppearanceContextValue;
+  /** Uses the opposite CSS theme. Omit to use the surrounding theme. */
+  appearance?: 'inverted';
 };
 
 export const Toast: ForwardRefComponent<ToastProps> = React.forwardRef<HTMLDivElement, ToastProps>(
@@ -36,19 +35,14 @@ export const Toast: ForwardRefComponent<ToastProps> = React.forwardRef<HTMLDivEl
     const mode = useFluentThemeModeInverted(appearance === 'inverted');
     const state = useToast(props, ref);
     Object.assign(state.root, {
-      'data-appearance': appearance,
+      'data-appearance': mode ? 'inverted' : undefined,
       ...(mode && { 'data-fluent-theme': mode }),
     });
     state.root.className = [toastClassNames.root, styles.Toast, mode && 'fluent-css-theme', state.root.className]
       .filter(Boolean)
       .join(' ');
 
-    // The local CSS palette already accounts for inversion. Don't invert child styles again.
-    return (
-      <BackgroundAppearanceProvider value={mode ? undefined : appearance}>
-        {renderToast(state)}
-      </BackgroundAppearanceProvider>
-    );
+    return renderToast(state);
   },
 );
 

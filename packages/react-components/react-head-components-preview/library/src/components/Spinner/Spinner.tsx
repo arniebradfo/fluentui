@@ -20,21 +20,21 @@ export const spinnerClassNames = {
 } as const;
 
 export type SpinnerProps = HeadlessSpinnerProps & {
-  /** Visual appearance. @default 'primary' */
-  appearance?: 'primary' | 'inverted';
+  /** @deprecated Spinner uses the surrounding CSS theme. Remove `appearance`. */
+  appearance?: never;
   /** Visual size. @default 'medium' */
   size?: 'extra-tiny' | 'tiny' | 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | 'huge';
 };
 
 export const Spinner: ForwardRefComponent<SpinnerProps> = React.forwardRef<HTMLElement, SpinnerProps>(
-  ({ appearance = 'primary', size = 'medium', ...props }, ref) => {
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Drop legacy appearance props before forwarding.
+  ({ appearance: _appearance, size = 'medium', ...props }, ref) => {
     const state = useSpinner(props, ref);
 
     state.label = resolveLabelSlot(props.label, state.label ?? {});
 
     // Apply styling to the Spinner slots based on the state
     Object.assign(state.root, {
-      'data-appearance': appearance,
       'data-size': size,
       'data-has-label': state.label ? '' : undefined,
       'data-has-spinner': state.spinner ? '' : undefined,

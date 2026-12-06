@@ -170,7 +170,6 @@ for (const mode of ['light', 'dark']) {
     expect(localFill).not.toBe(await sampleColor(preview, 'var(--colorBrandBackground)'));
 
     const link = info.getByRole('link', { name: 'Details' });
-    await expect(link).not.toHaveAttribute('data-background-appearance');
     expect(await readStyles(link, ['color'])).toEqual([
       { color: await sampleColor(info, 'var(--colorBrandForegroundLink)') },
     ]);
@@ -229,26 +228,29 @@ for (const mode of ['light', 'dark']) {
     }
   });
 
-  test(`token review: inverted Spinner matches stock and its track follows the arc in ${mode}`, async ({ page }) => {
+  test(`Spinner uses the local palette on a ${mode} page`, async ({ page }) => {
     await page.goto(
-      `/iframe.html?id=css-modules-primitive-comparisons--inverted-spinner&viewMode=story&globals=theme:${mode}`,
+      `/iframe.html?id=css-modules-primitive-comparisons--themed-spinner&viewMode=story&globals=theme:${mode}`,
     );
-    const panel = page.getByTestId('inverted-spinner-candidate');
+    const panel = page.getByTestId('themed-spinner-candidate');
     const spinner = panel.locator('.fui-Spinner__spinner');
-    const stock = page.getByTestId('inverted-spinner-stock').locator('.fui-Spinner__spinner');
-    await expect(panel).toHaveAttribute('data-fluent-theme', mode);
+    const stock = page.getByTestId('themed-spinner-stock').locator('.fui-Spinner__spinner');
+    await expect(panel).toHaveAttribute('data-fluent-theme', mode === 'light' ? 'dark' : 'light');
     await expect(spinner).toBeVisible();
+    await expect(panel.getByRole('progressbar')).not.toHaveAttribute('data-appearance');
     const properties = ['backgroundColor', 'color'];
-    const original = await readStyles(stock, properties);
-    expect(await readStyles(spinner, properties)).toEqual(original);
+    expect(await readStyles(spinner, properties)).toEqual(await readStyles(stock, properties));
+    expect(await readStyles(panel.getByText('Loading content'), ['color'])).toEqual([
+      { color: await sampleColor(panel, 'var(--colorNeutralForeground1)') },
+    ]);
 
-    await page.addStyleTag({
-      content: '[data-testid="inverted-spinner-candidate"] { --colorNeutralStrokeOnBrand2: var(--colorBrandStroke1); }',
-    });
-    const [{ backgroundColor, color }] = await readStyles(spinner, properties);
-    expect(color).not.toBe(original[0].color);
-    expect(backgroundColor).toBe(`${color.slice(0, 7)}33`);
-    expect(await readStyles(stock, properties)).toEqual(original);
+    await page.emulateMedia({ forcedColors: 'active' });
+    expect(await readStyles(spinner, properties)).toEqual([
+      {
+        backgroundColor: await sampleColor(panel, 'HighlightText'),
+        color: await sampleColor(panel, 'Highlight'),
+      },
+    ]);
   });
 }
 

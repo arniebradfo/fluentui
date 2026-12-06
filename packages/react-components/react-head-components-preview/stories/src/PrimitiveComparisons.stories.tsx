@@ -889,26 +889,16 @@ export const BrandAvatar: StoryObj = {
   ),
 };
 
-export const InvertedSpinner: StoryObj = {
+export const ThemedSpinner: StoryObj = {
   render: (_, { globals }) => (
     <Comparison
-      globals={globals}
-      instructions="Compare the dim track behind the bright arc in light and dark themes. The preview derives the track from the arc at 20% opacity, so the default track looks the same."
+      globals={{ ...globals, theme: globals.theme === 'dark' ? 'light' : 'dark' }}
+      instructions="Both panels use the opposite of the page theme. Switch the theme toolbar to compare the spinner colors without an appearance prop."
       examples={[
         {
-          id: 'inverted-spinner',
-          label: 'Inverted Spinner on a brand surface',
-          render: ui => (
-            <div
-              style={{
-                backgroundColor: tokens.colorBrandBackground,
-                borderRadius: tokens.borderRadiusMedium,
-                padding: tokens.spacingVerticalL,
-              }}
-            >
-              <ui.Spinner appearance="inverted" label="Loading content" size="huge" />
-            </div>
-          ),
+          id: 'themed-spinner',
+          label: 'Spinner in the opposite theme',
+          render: ui => <ui.Spinner label="Loading content" size="huge" />,
         },
       ]}
     />

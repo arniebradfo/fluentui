@@ -228,9 +228,8 @@
     --colorStrokeFocus2: oklch(0% 0 0); /* 29 reads, 17 files */
 
     /* Links: BrandForegroundLink is the standard accent. NeutralForeground2Link
-       is the subtle option. NeutralForegroundInvertedLink is the fixed light
-       color Link uses on brand fills. Selected is not a visited-link color;
-       preview Link only uses the rest, hover, and pressed colors from these sets. */
+       is the subtle option. Selected is not a visited-link color; preview Link
+       only uses the rest, hover, and pressed colors from these sets. */
     --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
     --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
@@ -240,11 +239,6 @@
     --colorNeutralForeground2LinkHover: var(--colorNeutralForeground2Hover); /* 1 read, 1 file */
     --colorNeutralForeground2LinkPressed: var(--colorNeutralForeground2Pressed); /* 1 read, 1 file */
     --colorNeutralForeground2LinkSelected: var(--colorNeutralForeground2Selected); /* 0 reads, 0 files */
-
-    --colorNeutralForegroundInvertedLink: oklch(100% 0 0); /* 1 read, 1 file */
-    --colorNeutralForegroundInvertedLinkHover: var(--colorNeutralForegroundInvertedLink); /* 1 read, 1 file */
-    --colorNeutralForegroundInvertedLinkPressed: var(--colorNeutralForegroundInvertedLink); /* 1 read, 1 file */
-    --colorNeutralForegroundInvertedLinkSelected: var(--colorNeutralForegroundInvertedLink); /* 0 reads, 0 files */
 
     /* Neutral foreground: text and icons on unavailable controls. */
     --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
@@ -283,7 +277,7 @@
        StaticInverted stays white for deliberately dark or fixed brand fills. */
     --colorNeutralForegroundInverted: oklch(100% 0 0); /* 7 reads, 5 files */
     --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 45 reads, 13 files */
-    --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 2 reads, 2 files */
+    --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 1 read, 1 file */
 
     /* Neutral backgrounds: disabled and everyday surfaces. Disabled is the fill
        for unavailable controls. Background1 is the theme canvas and default
@@ -351,7 +345,7 @@
     /* Neutral strokes: marks on brand fills. OnBrand adapts by mode, for
        example on SplitButton's seam. OnBrand2 stays white (InteractionTag seam). */
     --colorNeutralStrokeOnBrand: oklch(100% 0 0); /* 2 reads, 2 files */
-    --colorNeutralStrokeOnBrand2: oklch(100% 0 0); /* 2 reads, 2 files */
+    --colorNeutralStrokeOnBrand2: oklch(100% 0 0); /* 1 read, 1 file */
 
     /* Transparent strokes: keep the border or outline without a visible color. */
     --colorTransparentStroke: oklch(0% 0 0 / 0); /* 50 reads, 30 files */
@@ -383,9 +377,6 @@
     --colorBrandForeground2: var(--colorBrandRamp70); /* 10 reads, 6 files */
     --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 6 reads, 2 files */
     --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 5 reads, 2 files */
-
-    /* Brand foreground: Inverted follows the mode for links on inverse surfaces without a local theme. */
-    --colorBrandForegroundInverted: var(--colorBrandRamp100); /* 3 reads, 1 file */
 
     /* Compound brand foreground: interactive accent for a mark or label on a
        control (Radio's selected dot, Tab text). It follows the same steps as
@@ -718,7 +709,6 @@
     --colorBrandForeground2: var(--colorBrandRamp110);
     --colorBrandForeground2Hover: var(--colorBrandRamp130);
     --colorBrandForeground2Pressed: var(--colorBrandRamp160);
-    --colorBrandForegroundInverted: var(--colorBrandRamp80);
 
     /* Compound brand foreground */
     --colorCompoundBrandForeground1: var(--colorBrandRamp100);

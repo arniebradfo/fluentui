@@ -100,6 +100,8 @@ and controls direction through `dir`.
 
 `Toast appearance="inverted"` applies the opposite CSS theme to the toast and
 its contents without changing the rest of the toast stack.
+Link and Spinner read the surrounding CSS theme. Set the link color tokens on
+a custom brand surface if it needs different link colors.
 
 Component rules use the `fluent-components` layer. Unlayered consumer CSS
 overrides that layer; class-name string order is not CSS precedence.

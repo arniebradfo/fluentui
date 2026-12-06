@@ -42,6 +42,16 @@ describe('styled status composition', () => {
     expect(getByRole('progressbar')).not.toHaveAttribute('data-has-label');
   });
 
+  it('does not forward the removed Spinner appearance prop from legacy callers', () => {
+    const { getByRole } = render(
+      // @ts-expect-error Spinner now uses the surrounding CSS theme.
+      // eslint-disable-next-line @typescript-eslint/no-deprecated -- Exercise a legacy caller.
+      <Spinner appearance="inverted" label="Loading" />,
+    );
+    expect(getByRole('progressbar')).not.toHaveAttribute('appearance');
+    expect(getByRole('progressbar')).not.toHaveAttribute('data-appearance');
+  });
+
   it('inherits Skeleton visual options while preserving native root refs and item overrides', () => {
     const skeletonRef = React.createRef<HTMLSpanElement>();
     const itemRef = React.createRef<HTMLSpanElement>();

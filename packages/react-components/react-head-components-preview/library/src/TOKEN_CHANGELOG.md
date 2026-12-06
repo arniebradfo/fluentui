@@ -137,9 +137,8 @@ change only that role.
   in forced colors. For ordinary app styles, use an existing brand stroke or
   keep a separate app color if you need the exact old shade.
 - `--colorNeutralStrokeAlpha` and the earlier name `--colorNeutralStrokeAlpha2`
-  are no longer in the CSS theme. Inverted Spinner derives its track from its
-  arc color at 20% opacity. If your app needs an independent tint, keep it under
-  an app-owned name. In stock v9, `Alpha` and `Alpha2` had different values.
+  are no longer in the CSS theme. Keep an app-owned token if you need an
+  independent tint. In stock v9, `Alpha` and `Alpha2` had different values.
 
 Override the replacement roles in CSS or style the specific component instead.
 OS forced colors work independently of the selected theme mode.
@@ -166,6 +165,20 @@ The named palette tokens `--colorPaletteGreenForegroundInverted`,
 `--colorPaletteRedForegroundInverted`, and `--colorPaletteYellowForegroundInverted`
 were also removed. They have no exact replacement across both modes. If your
 app needs those exact colors, keep them as app-owned tokens.
+
+## Link backgrounds and Spinner appearance
+
+- Link uses the surrounding CSS theme instead of a background appearance
+  context. Removed `--colorBrandForegroundInverted` and the four brand-surface
+  link tokens: `--colorNeutralForegroundInvertedLink`,
+  `--colorNeutralForegroundInvertedLinkHover`,
+  `--colorNeutralForegroundInvertedLinkPressed`, and
+  `--colorNeutralForegroundInvertedLinkSelected`.
+- Remove `appearance="brand"` from Toast. For links on a custom brand surface,
+  set the normal link color roles in that surface's CSS. Inverted Toast still
+  switches the local theme.
+- Remove `appearance` from Spinner. Its arc and track read
+  `--colorBrandStroke1` and `--colorBrandStroke2` from the surrounding theme.
 
 ## Skeleton fills
 

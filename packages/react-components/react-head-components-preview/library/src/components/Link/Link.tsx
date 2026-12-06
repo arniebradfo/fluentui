@@ -7,7 +7,6 @@ import {
   useLinkContext,
   type LinkProps as HeadlessLinkProps,
 } from '@fluentui/react-headless-components-preview/link';
-import { useBackgroundAppearance } from '@fluentui/react-shared-contexts';
 import type { ForwardRefComponent } from '@fluentui/react-utilities';
 import styles from './Link.module.css';
 
@@ -28,12 +27,10 @@ export const Link: ForwardRefComponent<LinkProps> = React.forwardRef<HTMLSpanEle
   ({ appearance = 'default', inline: inlineProp, ...props }, ref) => {
     const { inline: inlineContext } = useLinkContext();
     const inline = inlineProp ?? !!inlineContext;
-    const backgroundAppearance = useBackgroundAppearance();
     const state = useLink(props, ref);
 
     Object.assign(state.root, {
       'data-appearance': appearance,
-      'data-background-appearance': backgroundAppearance,
       'data-inline': inline ? '' : undefined,
     });
     state.root.className = [linkClassNames.root, styles.Link, state.root.className].filter(Boolean).join(' ');

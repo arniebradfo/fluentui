@@ -51,18 +51,6 @@
       --fui-Link-color-pressed: var(--colorNeutralForeground2LinkPressed);
     }
 
-    &[data-background-appearance='inverted'] {
-      --fui-Link-color: var(--colorBrandForegroundInverted);
-      --fui-Link-color-hover: var(--colorBrandForegroundInverted);
-      --fui-Link-color-pressed: var(--colorBrandForegroundInverted);
-    }
-
-    &[data-background-appearance='brand'] {
-      --fui-Link-color: var(--colorNeutralForegroundInvertedLink);
-      --fui-Link-color-hover: var(--colorNeutralForegroundInvertedLinkHover);
-      --fui-Link-color-pressed: var(--colorNeutralForegroundInvertedLinkPressed);
-    }
-
     /* Overrides when the Link is rendered inline within text. */
     &[data-inline] {
       text-decoration-line: underline;

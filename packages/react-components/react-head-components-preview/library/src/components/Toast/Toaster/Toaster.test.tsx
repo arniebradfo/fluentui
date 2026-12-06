@@ -67,13 +67,14 @@ describe('styled headless Toaster', () => {
     expect(container).not.toHaveAttribute('data-fluent-theme');
     expect(toast).toHaveClass('fluent-css-theme');
     expect(toast).toHaveAttribute('data-fluent-theme', 'dark');
-    expect(getByRole('link', { name: 'Details' })).not.toHaveAttribute('data-background-appearance');
+    expect(toast).toContainElement(getByRole('link', { name: 'Details' }));
     expect(onStatusChange).toHaveBeenCalledWith(null, expect.objectContaining({ status: 'visible' }));
 
     act(() => {
       controller.updateToast({
         toastId: 'saved',
         content: (
+          // @ts-expect-error Legacy JavaScript callers may still pass the removed brand value.
           <Toast appearance="brand">
             <ToastTitle action={<Link href="#details">Details</Link>}>Updated</ToastTitle>
           </Toast>
@@ -81,8 +82,10 @@ describe('styled headless Toaster', () => {
       });
     });
     expect(getByText('Updated')).toBeInTheDocument();
-    expect(container.querySelector('.fui-Toast')).not.toHaveClass('fluent-css-theme');
-    expect(getByRole('link', { name: 'Details' })).toHaveAttribute('data-background-appearance', 'brand');
+    const updatedToast = container.querySelector('.fui-Toast');
+    expect(updatedToast).not.toHaveClass('fluent-css-theme');
+    expect(updatedToast).not.toHaveAttribute('data-fluent-theme');
+    expect(updatedToast).not.toHaveAttribute('data-appearance');
     act(() => {
       controller.dismissToast('saved');
     });
