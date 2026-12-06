@@ -939,6 +939,7 @@
   }
 
   :where(.fluent-css-theme) {
+    scrollbar-width: thin;
     scrollbar-color: var(--colorNeutralForeground3) transparent;
   }
 
