@@ -227,14 +227,16 @@
     --colorStrokeFocus1: oklch(100% 0 0); /* 1 read, 1 file */
     --colorStrokeFocus2: oklch(0% 0 0); /* 29 reads, 17 files */
 
-    /* Links: BrandForegroundLink is the standard accent. NeutralForeground2Link
-       is the subtle option. Selected is not a visited-link color; preview Link
-       only uses the rest, hover, and pressed colors from these sets. */
+    /* Preview Link uses only resting, hover, and pressed colors.
+       Selected does not mean visited. */
+
+    /* Brand links: the default accent color. */
     --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
     --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
     --colorBrandForegroundLinkSelected: var(--colorBrandForegroundLink); /* 0 reads, 0 files */
 
+    /* Neutral links: the subtle appearance. */
     --colorNeutralForeground2Link: var(--colorNeutralForeground2); /* 1 read, 1 file */
     --colorNeutralForeground2LinkHover: var(--colorNeutralForeground2Hover); /* 1 read, 1 file */
     --colorNeutralForeground2LinkPressed: var(--colorNeutralForeground2Pressed); /* 1 read, 1 file */
@@ -279,31 +281,35 @@
     --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 45 reads, 13 files */
     --colorNeutralForegroundStaticInverted: oklch(100% 0 0); /* 1 read, 1 file */
 
-    /* Neutral backgrounds: disabled and everyday surfaces. Disabled is the fill
-       for unavailable controls. Background1 is the theme canvas and default
-       control surface; 2 is an alternate surface (Card), 3 a filled control or
-       tag, and 4 a softer fill such as a Nav item. Their states are explicit
-       colors, not uniform lightness adjustments. */
-    --colorNeutralBackgroundDisabled: oklch(95.514% 0 0); /* 11 reads, 9 files */
+    /* Neutral backgrounds 1-4 use explicit colors for each state, not
+       uniform lightness adjustments. */
+
+    /* Background1: theme canvas and default control surface. */
     --colorNeutralBackground1: oklch(100% 0 0); /* 25 reads, 16 files */
     --colorNeutralBackground1Hover: oklch(97% 0 0); /* 7 reads, 7 files */
     --colorNeutralBackground1Pressed: oklch(90.6% 0 0); /* 8 reads, 7 files */
     --colorNeutralBackground1Selected: oklch(93.8% 0 0); /* 4 reads, 3 files */
 
+    /* Background2: alternate surface, such as a Card. */
     --colorNeutralBackground2: oklch(98.51% 0 0); /* 2 reads, 2 files */
     --colorNeutralBackground2Hover: oklch(95.51% 0 0); /* 1 read, 1 file */
     --colorNeutralBackground2Pressed: oklch(89.11% 0 0); /* 2 reads, 1 file */
     --colorNeutralBackground2Selected: oklch(92.31% 0 0); /* 2 reads, 1 file */
 
+    /* Background3: fill for controls and tags. */
     --colorNeutralBackground3: oklch(97.015% 0 0); /* 10 reads, 8 files */
     --colorNeutralBackground3Hover: oklch(94.015% 0 0); /* 4 reads, 4 files */
     --colorNeutralBackground3Pressed: oklch(87.615% 0 0); /* 4 reads, 4 files */
     --colorNeutralBackground3Selected: oklch(90.815% 0 0); /* 0 reads, 0 files */
 
+    /* Background4: softer fill, such as for a Nav item. */
     --colorNeutralBackground4: oklch(95.514% 0 0); /* 3 reads, 2 files */
     --colorNeutralBackground4Hover: oklch(98.51% 0 0); /* 1 read, 1 file */
     --colorNeutralBackground4Pressed: oklch(97.015% 0 0); /* 1 read, 1 file */
     --colorNeutralBackground4Selected: oklch(100% 0 0); /* 0 reads, 0 files */
+
+    /* Disabled: fill for unavailable controls. */
+    --colorNeutralBackgroundDisabled: oklch(95.514% 0 0); /* 11 reads, 9 files */
 
     /* Neutral backgrounds: extra resting fills. Background5 can tint a quiet
        badge; Background6 fills tracks and neutral Avatars. 6 is lighter than
