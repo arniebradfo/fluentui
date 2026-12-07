@@ -9,6 +9,13 @@
   the source with the affected state and the expected result.
 - When changing a shared rule, verify the reported case and other
   representative consumers.
+- Change how nested themes inherit non-color tokens as a group. Do not make
+  one token family a special case for inverted overlays.
+
+## Browser support
+
+Prefer one modern CSS rule. Add a fallback only if a browser the preview
+intends to support needs it.
 
 ## Improve these instructions
 

@@ -45,6 +45,8 @@
  * See TOKEN_CHANGELOG.md for names that changed or were removed.
  */
 @layer fluent-token-defaults {
+  /* TODO: Let nested color scopes inherit all non-color settings instead of
+     reapplying their defaults. */
   :where(.fluent-css-theme) {
     /* Typography: font stacks. Base is the default UI face; Monospace is for
        fixed-width text like code; Numeric prefers Bahnschrift for numbers. */
