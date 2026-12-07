@@ -95,6 +95,58 @@ test('typography follows each font size without changing stock v9', async ({ pag
   await expect(button).toHaveCSS('letter-spacing', 'normal');
 });
 
+test('the typography comparison resizes both samples but only the preview adjusts line height', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-primitive-comparisons--responsive-typography&viewMode=story');
+  const stock = page.getByTestId('resized-typography-stock').locator('.fui-Text');
+  const candidate = page.getByTestId('resized-typography-candidate').locator('.fui-Text');
+  await expect(stock).toHaveCSS('line-height', '20px');
+  await expect(candidate).toHaveCSS('line-height', '32px');
+
+  const size = page.getByRole('slider', { name: 'Custom font size' });
+  await size.press('ArrowRight');
+  await expect(stock).toHaveCSS('font-size', '25px');
+  await expect(candidate).toHaveCSS('font-size', '25px');
+  await expect(stock).toHaveCSS('line-height', '20px');
+  await expect(candidate).toHaveCSS('line-height', '34px');
+});
+
+test('the typography controls adjust only the preview and can be reset', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-primitive-comparisons--responsive-typography&viewMode=story');
+  const stock = page.getByTestId('resized-typography-stock').locator('.fui-Text');
+  const scale = page.getByTestId('typography-scale-candidate');
+  const small = scale.locator('.fui-Text[data-size="300"]');
+  const large = scale.locator('.fui-Text[data-size="500"]');
+  const readSpacing = sample =>
+    sample.evaluate(node => parseFloat(node.ownerDocument.defaultView.getComputedStyle(node).letterSpacing));
+  const initialSmall = await readSpacing(small);
+  const initialLarge = await readSpacing(large);
+
+  await page.getByRole('slider', { name: 'Line height scale' }).press('ArrowRight');
+  await expect(small).toHaveCSS('line-height', '21px');
+  expect(await readSpacing(small)).toBe(initialSmall);
+
+  const spacingScale = page.getByRole('slider', { name: 'Letter spacing scale' });
+  await spacingScale.press('ArrowRight');
+  await expect.poll(() => readSpacing(small)).toBeCloseTo(initialSmall * 1.1, 3);
+  await expect.poll(() => readSpacing(large)).toBeCloseTo(initialLarge * 1.1, 3);
+
+  await page.getByRole('slider', { name: 'Small-text spacing ramp' }).press('Home');
+  await expect.poll(() => readSpacing(small)).toBeCloseTo(0.154, 3);
+  expect(await readSpacing(large)).toBeCloseTo(initialLarge * 1.1, 3);
+  await expect(small).toHaveCSS('line-height', '21px');
+  await expect(stock).toHaveCSS('line-height', '20px');
+  await expect(stock).toHaveCSS('letter-spacing', 'normal');
+
+  await spacingScale.press('Home');
+  await expect(small).toHaveCSS('letter-spacing', /^(?:0px|normal)$/);
+  await expect(large).toHaveCSS('letter-spacing', /^(?:0px|normal)$/);
+
+  await page.getByRole('button', { name: 'Reset spacing' }).click();
+  await expect(small).toHaveCSS('line-height', '20px');
+  await expect.poll(() => readSpacing(small)).toBe(initialSmall);
+  await expect.poll(() => readSpacing(large)).toBe(initialLarge);
+});
+
 async function sampleColor(locator, color, mode) {
   const computed = await locator.evaluate(
     (element, { color, mode }) => {

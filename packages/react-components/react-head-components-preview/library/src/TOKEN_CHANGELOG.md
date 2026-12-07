@@ -127,6 +127,11 @@ The line-height rule uses [`round()`](https://developer.mozilla.org/docs/Web/CSS
 (Chrome/Edge 140+, Firefox 158+, Safari 26+). The preview does not add
 fallbacks for these features.
 
+In Storybook, open **CSS Modules / Primitive comparisons / Responsive
+Typography** ([source](../../stories/src/PrimitiveComparisons.stories.tsx)) to
+compare the standard scale, resize the same sample in both implementations,
+and adjust the three preview settings.
+
 ### Shared inputs for names that stayed
 
 Keep using the role names in component CSS. Set a shared input on the theme

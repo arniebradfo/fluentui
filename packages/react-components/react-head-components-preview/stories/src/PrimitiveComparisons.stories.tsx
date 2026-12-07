@@ -45,8 +45,14 @@ function Comparison({
   globals,
   instructions,
   examples,
+  candidateStyle,
   children,
-}: React.PropsWithChildren<{ globals: Globals; instructions: string; examples: Example[] }>) {
+}: React.PropsWithChildren<{
+  globals: Globals;
+  instructions: string;
+  examples: Example[];
+  candidateStyle?: React.CSSProperties;
+}>) {
   const theme = globals.theme === 'dark' ? V9.webDarkTheme : V9.webLightTheme;
   const dir = globals.direction === 'rtl' ? 'rtl' : 'ltr';
 
@@ -69,7 +75,7 @@ function Comparison({
               <FluentProvider
                 mode={globals.theme === 'dark' ? 'dark' : 'light'}
                 dir={dir}
-                style={panel}
+                style={{ ...panel, ...candidateStyle }}
                 data-testid={`${id}-candidate`}
               >
                 {render(Preview, 'candidate')}
@@ -81,6 +87,106 @@ function Comparison({
     </>
   );
 }
+
+const typographySizes = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] as const;
+const typographyControls = [
+  { property: '--lineHeightScale', label: 'Line height scale', min: 0.8, max: 1.3, step: 0.05 },
+  { property: '--letterSpacingScale', label: 'Letter spacing scale', min: 0, max: 2, step: 0.1 },
+  { property: '--letterSpacingSmallRamp', label: 'Small-text spacing ramp', min: 0, max: 0.014, step: 0.001 },
+] as const;
+type TypographyProperty = (typeof typographyControls)[number]['property'];
+const defaultTypography: React.CSSProperties & Record<TypographyProperty, number> = {
+  '--lineHeightScale': 1,
+  '--letterSpacingScale': 1,
+  '--letterSpacingSmallRamp': 0.007,
+};
+
+function TypographyComparison({ globals }: { globals: Globals }) {
+  const [fontSize, setFontSize] = React.useState(() => Number.parseFloat(V9.webLightTheme.fontSizeBase600));
+  const [typography, setTypography] = React.useState(defaultTypography);
+
+  return (
+    <Comparison
+      globals={globals}
+      instructions="Resize the same Body text sample in both columns. Stock v9 keeps its original line height. Adjust the spacing controls to tune the preview only. With the default settings, all ten standard sizes match stock line heights."
+      candidateStyle={typography}
+      examples={[
+        {
+          id: 'resized-typography',
+          label: 'Resize Body text',
+          render: ui => (
+            <ui.Text block size={300} style={{ fontSize }}>
+              First line
+              <br />
+              Second line
+            </ui.Text>
+          ),
+        },
+        {
+          id: 'typography-scale',
+          label: 'Standard size scale',
+          render: ui =>
+            typographySizes.map(size => (
+              <div key={size} style={row}>
+                <ui.Text size={200} style={{ minInlineSize: tokens.spacingHorizontalXXXL }}>
+                  {size}
+                </ui.Text>
+                <ui.Text block size={size}>
+                  Fluent
+                  <br />
+                  design
+                </ui.Text>
+              </div>
+            )),
+        },
+      ]}
+    >
+      <label style={{ ...row, alignItems: 'center', flexWrap: 'wrap' }}>
+        Custom font size
+        <input
+          type="range"
+          min={Number.parseFloat(V9.webLightTheme.fontSizeBase100)}
+          max={Number.parseFloat(V9.webLightTheme.fontSizeHero900)}
+          value={fontSize}
+          aria-valuetext={`${fontSize}px`}
+          onChange={event => setFontSize(event.currentTarget.valueAsNumber)}
+        />
+        <span aria-hidden="true">{fontSize}px</span>
+      </label>
+      <fieldset style={{ minInlineSize: 0 }}>
+        <legend>Preview spacing</legend>
+        <div style={{ ...row, alignItems: 'end', flexWrap: 'wrap' }}>
+          {typographyControls.map(({ property, label, min, max, step }) => (
+            <label key={property} style={stack}>
+              {label}
+              <span style={{ ...row, alignItems: 'center' }}>
+                <input
+                  type="range"
+                  min={min}
+                  max={max}
+                  step={step}
+                  value={typography[property]}
+                  onChange={event => {
+                    const value = event.currentTarget.valueAsNumber;
+                    setTypography(current => ({ ...current, [property]: value }));
+                  }}
+                />
+                <span aria-hidden="true">{typography[property]}</span>
+              </span>
+            </label>
+          ))}
+          <Preview.Button type="button" onClick={() => setTypography(defaultTypography)}>
+            Reset spacing
+          </Preview.Button>
+        </div>
+      </fieldset>
+    </Comparison>
+  );
+}
+
+export const ResponsiveTypography: StoryObj = {
+  render: (_, { globals }) => <TypographyComparison globals={globals} />,
+};
 
 const sliderWidth = { inlineSize: `calc(${tokens.spacingHorizontalXXXL} * 5)` };
 const rangeInputs = { startInput: { 'aria-label': 'Minimum' }, endInput: { 'aria-label': 'Maximum' } };
