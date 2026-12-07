@@ -90,6 +90,43 @@ Carousel replaces `--colorNeutralBackgroundAlpha` with a local mix of 50%
 `--colorNeutralBackground1` and `transparent` for its navigation and resting
 autoplay button.
 
+### Responsive typography
+
+One [theme rule](./tokens.css) computes line height and letter spacing on
+each element inside `.fluent-css-theme`. For example, a body sample resized
+from 14px to 17px now uses a 24px line height instead of keeping 20px.
+The extra letter spacing can change where text wraps.
+
+The preview no longer defines `--lineHeightBase100` through `--lineHeightBase600`
+or `--lineHeightHero700` through `--lineHeightHero1000`. Keep the font-size
+token and remove the old `line-height` reference. The rule rounds line height
+to the nearest 2px, matching the old heights at all ten default font sizes.
+
+For layout that tracks the current element's line height, use `1lh`.
+For fixed control geometry, use a size specific to that control. The
+stock v9 `tokens` and `typographyStyles` exports are unchanged. Their
+line-height references are not supplied by the preview CSS theme.
+
+Three unitless theme settings preserve the current spacing at their defaults:
+
+- `--lineHeightScale` (default `1`) scales line height after rounding.
+  `1.05` changes a 20px line height to 21px.
+- `--letterSpacingScale` (default `1`) scales all added letter spacing.
+  `0` removes it.
+- `--letterSpacingSmallRamp` (default `0.007`) adds this much spacing in `em`
+  per pixel below 18px, before scaling. `0` keeps only the base spacing.
+
+Use a positive line-height scale and non-negative letter-spacing values. Set
+them on the theme wrapper or a subtree. A new theme scope, including an
+inverted overlay, applies these defaults again. Set `line-height` or
+`letter-spacing` directly to override either default on an element.
+
+The line-height rule uses [`round()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/round)
+(Chrome/Edge 125+, Firefox 118+, Safari 15.4+). The letter-spacing rule uses
+[CSS length division](https://developer.mozilla.org/docs/Web/CSS/Guides/Values_and_units/Using_typed_arithmetic)
+(Chrome/Edge 140+, Firefox 158+, Safari 26+). The preview does not add
+fallbacks for these features.
+
 ### Shared inputs for names that stayed
 
 Keep using the role names in component CSS. Set a shared input on the theme

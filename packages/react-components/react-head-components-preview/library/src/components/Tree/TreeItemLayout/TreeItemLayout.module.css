@@ -30,7 +30,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
 
     &:has(> .TreeItemLayout__selector:focus-visible) {
       border-radius: var(--borderRadiusMedium);
@@ -52,7 +51,6 @@
     &[data-size='small'] {
       min-height: 24px;
       font-size: var(--fontSizeBase200);
-      line-height: var(--lineHeightBase200);
     }
 
     &:hover {
@@ -135,7 +133,6 @@
     display: flex;
     align-items: center;
     color: var(--colorNeutralForeground2);
-    line-height: var(--lineHeightBase500);
     font-size: var(--fontSizeBase500);
   }
 

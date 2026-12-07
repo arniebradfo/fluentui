@@ -59,7 +59,6 @@
       &[data-size='small'] {
         padding: var(--spacingVerticalS) var(--spacingHorizontalS) var(--spacingVerticalMNudge);
         font-size: var(--fontSizeBase300);
-        line-height: var(--lineHeightBase300);
       }
 
       &[data-size='medium'] {

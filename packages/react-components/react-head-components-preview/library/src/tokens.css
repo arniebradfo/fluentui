@@ -57,7 +57,7 @@
        400-600 cover larger body text, subtitles, and smaller titles,
        and 700-1000 are for large titles and display text.
        Future naming cleanup: keep one numeric scale instead of switching
-       from Base to Hero at 700, e.g. --fontSize700 and --lineHeight700. */
+       from Base to Hero at 700, e.g. --fontSize700. */
     --fontSizeBase100: 10px; /* 11 reads, 7 files */
     --fontSizeBase200: 12px; /* 57 reads, 36 files */
     --fontSizeBase300: 14px; /* 42 reads, 36 files */
@@ -69,20 +69,12 @@
     --fontSizeHero900: 40px; /* 2 reads, 2 files */
     --fontSizeHero1000: 68px; /* 1 read, 1 file */
 
-    /* Typography: line heights. Match the size suffix for the standard text
-       styles. These are fixed lengths, so they do not scale with a new font size.
-       Future cleanup: inherit a unitless line-height and keep explicit lengths
-       only where a component needs them. */
-    --lineHeightBase100: 14px; /* 5 reads, 5 files */
-    --lineHeightBase200: 16px; /* 34 reads, 26 files */
-    --lineHeightBase300: 20px; /* 48 reads, 37 files */
-    --lineHeightBase400: 22px; /* 18 reads, 17 files */
-    --lineHeightBase500: 28px; /* 9 reads, 7 files */
-    --lineHeightBase600: 32px; /* 3 reads, 3 files */
-    --lineHeightHero700: 36px; /* 1 read, 1 file */
-    --lineHeightHero800: 40px; /* 1 read, 1 file */
-    --lineHeightHero900: 52px; /* 1 read, 1 file */
-    --lineHeightHero1000: 92px; /* 1 read, 1 file */
+    /* Typography: responsive spacing. Both scales are unitless; 1 keeps the
+       default spacing. Set the small-text ramp to 0 to remove the extra
+       letter spacing below 18px without removing the base spacing. */
+    --lineHeightScale: 1;
+    --letterSpacingScale: 1;
+    --letterSpacingSmallRamp: 0.007;
 
     /* Typography: weights. Regular is the default. Medium adds light emphasis,
        Semibold is common for labels, and Bold is the strongest step. */
@@ -977,7 +969,24 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
     text-align: start;
+  }
+}
+
+@layer fluent-components {
+  /* Compute from each element's font size. Zero specificity lets component
+     styles override these defaults regardless of stylesheet order. */
+  :where(.fluent-css-theme, .fluent-css-theme *) {
+    /* Aim for 8px above the font size, bounded by 1.4em - 4px and 1.4em.
+       Round to the nearest 2px to match the old scale, then multiply by the
+       line-height scale so small adjustments aren't rounded away. */
+    line-height: calc(round(clamp(1.4em - 4px, 1em + 8px, 1.4em), 2px) * var(--lineHeightScale));
+
+    /* Divide the difference from 18px by 1px to count pixels. Below 18px,
+       add the ramp per pixel to the base ratio of 0.01. Multiply by 1em
+       to get a length. Keep at least 0.01em before applying the scale. */
+    letter-spacing: calc(
+      max(0.01em, (0.01 + (18px - 1em) / 1px * var(--letterSpacingSmallRamp)) * 1em) * var(--letterSpacingScale)
+    );
   }
 }

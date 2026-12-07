@@ -19,7 +19,6 @@
     padding: var(--spacingVerticalM) var(--spacingHorizontalM);
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
-    line-height: var(--lineHeightBase300);
     font-weight: var(--fontWeightSemibold);
   }
 }

@@ -58,7 +58,6 @@
       font-size: var(--fontSizeBase400);
       height: 16px;
       width: 16px;
-      line-height: var(--lineHeightBase400);
     }
 
     /* High contrast styles */
@@ -78,7 +77,6 @@
     font-size: var(--fontSizeBase200);
     height: 12px;
     width: 12px;
-    line-height: var(--lineHeightBase200);
   }
 }
 

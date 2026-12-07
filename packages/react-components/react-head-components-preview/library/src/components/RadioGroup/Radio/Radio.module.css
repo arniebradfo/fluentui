@@ -39,7 +39,7 @@
        * and the label's line height. This prevents the label from expanding the height of
        * the Radio, but preserves line height if the label wraps.
        */
-      margin-block: calc((16px - var(--lineHeightBase300)) / 2);
+      margin-block: calc((16px - 1lh) / 2);
     }
 
     /* If the indicator has no children, use the ::after pseudo-element for the checked state. */

@@ -47,7 +47,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fui-input-font-size);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--fui-input-line-height);
     grid-template-columns: [content] 1fr [icon] auto [end];
     justify-content: space-between;
     text-align: left;

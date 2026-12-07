@@ -24,7 +24,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase200);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase200);
     text-align: center;
 
     &::before,

@@ -43,7 +43,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fui-input-font-size);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--fui-input-line-height);
     padding-block: 0;
     padding-inline: calc(var(--fui-input-inline-padding) + var(--fui-input-slot-gap)) 0;
 

@@ -82,7 +82,6 @@
       font-family: var(--fontFamilyBase);
       font-size: var(--fontSizeBase300);
       font-weight: var(--fontWeightRegular);
-      line-height: var(--lineHeightBase300);
     }
 
     &[data-size='medium'] .Spinner__label,
@@ -91,14 +90,12 @@
       font-family: var(--fontFamilyBase);
       font-size: var(--fontSizeBase400);
       font-weight: var(--fontWeightSemibold);
-      line-height: var(--lineHeightBase400);
     }
 
     &[data-size='huge'] .Spinner__label {
       font-family: var(--fontFamilyBase);
       font-size: var(--fontSizeBase500);
       font-weight: var(--fontWeightSemibold);
-      line-height: var(--lineHeightBase500);
     }
   }
 

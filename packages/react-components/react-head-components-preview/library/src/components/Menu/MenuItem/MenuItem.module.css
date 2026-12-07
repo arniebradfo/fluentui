@@ -144,7 +144,8 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase200);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
+    /* Keep the shortcut aligned with the main text. */
+    line-height: inherit;
     color: var(--colorNeutralForeground3);
 
     &:hover,
@@ -183,7 +184,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase100);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase100);
     color: var(--colorNeutralForeground3);
   }
 

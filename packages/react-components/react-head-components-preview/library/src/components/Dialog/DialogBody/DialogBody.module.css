@@ -17,7 +17,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
     overflow-y: auto;
     min-height: 32px;
     min-width: 0;

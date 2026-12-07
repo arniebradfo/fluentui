@@ -13,7 +13,6 @@
     grid-column: 2 / 3;
     padding-top: var(--spacingVerticalSNudge);
     font-size: var(--fontSizeBase300);
-    line-height: var(--lineHeightBase300);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground1);
     word-break: break-word;

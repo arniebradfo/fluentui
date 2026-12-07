@@ -65,7 +65,6 @@
       font-family: var(--fontFamilyBase);
       font-size: var(--fontSizeBase200);
       font-weight: var(--fontWeightRegular);
-      line-height: var(--lineHeightBase200);
       padding-inline-start: var(--spacingHorizontalS);
 
       /* Padding values do not match the design specs numerically, but align visually.

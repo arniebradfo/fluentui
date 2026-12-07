@@ -79,6 +79,15 @@ Scrollable elements in a theme scope use `--colorNeutralForeground3` for the
 scrollbar thumb and a transparent track. The page scrollbar stays unchanged
 unless the theme scope is on `html`. Forced colors use the browser's defaults.
 
+Line height and letter spacing follow each element's font size in the theme
+scope. Set `font-size` and let the theme handle both, or override `line-height`
+and `letter-spacing` in your CSS. The default line-height scale matches the
+previous values. Use `--lineHeightScale` and `--letterSpacingScale` to tighten
+or loosen spacing, and `--letterSpacingSmallRamp` to adjust the extra spacing
+below 18px. A new theme scope resets these settings to their defaults.
+See [Responsive typography](./src/TOKEN_CHANGELOG.md#responsive-typography)
+for defaults and examples.
+
 The status and named palette sets are available for app styles, even when no
 preview component reads a particular role. Dark mode uses the shared values
 unless it overrides them. When removing a token, remove its dark override too.

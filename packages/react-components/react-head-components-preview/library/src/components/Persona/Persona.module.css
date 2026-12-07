@@ -153,14 +153,12 @@
 
     &[data-presence-only][data-size='extra-small'][data-text-lines='1'] > .Persona__primaryText {
       font-size: var(--fontSizeBase200);
-      line-height: var(--lineHeightBase200);
     }
 
     &[data-size='extra-large'] > .Persona__primaryText,
     &[data-size='huge'] > .Persona__primaryText {
       font-size: var(--fontSizeBase400);
       font-weight: var(--fontWeightSemibold);
-      line-height: var(--lineHeightBase400);
     }
 
     &:not([data-presence-only])[data-size='huge'] {
@@ -168,7 +166,6 @@
       & > .Persona__tertiaryText,
       & > .Persona__quaternaryText {
         font-size: var(--fontSizeBase300);
-        line-height: var(--lineHeightBase300);
       }
     }
   }
@@ -179,7 +176,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
   }
 
   .Persona__secondaryText,
@@ -190,7 +186,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase200);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase200);
   }
 
   .Persona__secondaryText {

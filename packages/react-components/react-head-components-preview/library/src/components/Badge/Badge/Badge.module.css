@@ -25,7 +25,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase200);
     font-weight: var(--fontWeightSemibold);
-    line-height: var(--lineHeightBase200);
     height: 20px;
     min-width: 20px;
     padding-block: 0;
@@ -48,7 +47,6 @@
     &[data-size='extra-small'],
     &[data-size='small'] {
       font-size: var(--fontSizeBase100);
-      line-height: var(--lineHeightBase100);
     }
 
     &[data-size='tiny'] {

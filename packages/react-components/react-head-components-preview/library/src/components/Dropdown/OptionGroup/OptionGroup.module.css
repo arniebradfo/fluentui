@@ -31,7 +31,6 @@
 
     border-radius: var(--borderRadiusMedium);
     display: block;
-    line-height: var(--lineHeightBase200);
     padding: var(--spacingVerticalS) var(--spacingHorizontalSNudge);
   }
 }

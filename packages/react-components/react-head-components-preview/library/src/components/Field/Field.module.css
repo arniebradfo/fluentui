@@ -40,7 +40,7 @@
       }
 
       &[data-size='large'] > .Field__label {
-        padding-block: calc((40px - var(--lineHeightBase400)) / 2);
+        padding-block: calc((40px - 1lh) / 2);
       }
     }
 
@@ -67,7 +67,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase200);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase200);
   }
 
   .Field__validationMessage {

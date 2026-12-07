@@ -42,12 +42,10 @@
     }
 
     &[data-size='large'] .AccordionHeader__button {
-      line-height: var(--lineHeightBase400);
       font-size: var(--fontSizeBase400);
     }
 
     &[data-size='extra-large'] .AccordionHeader__button {
-      line-height: var(--lineHeightBase500);
       font-size: var(--fontSizeBase500);
     }
 
@@ -107,7 +105,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
     box-sizing: border-box;
   }
 
@@ -116,7 +113,6 @@
     height: 100%;
     display: flex;
     align-items: center;
-    line-height: var(--lineHeightBase500);
     font-size: var(--fontSizeBase500);
   }
 

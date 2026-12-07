@@ -4,6 +4,7 @@ import { polyfillBodyAndObserve } from '@microsoft/focusgroup-polyfill/shadowles
 import { tokens } from '../../library/src/theme';
 import { FluentProvider } from '../../library/src/provider';
 import * as rootPreview from '../../../../../.storybook/preview';
+import './preview.css';
 
 polyfillBodyAndObserve();
 

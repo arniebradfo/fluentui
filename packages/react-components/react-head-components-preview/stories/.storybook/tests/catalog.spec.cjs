@@ -59,6 +59,42 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
+test('typography follows each font size without changing stock v9', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-visual-comparison--light&viewMode=story');
+  const candidate = page.getByTestId('candidate');
+  const stock = page.getByTestId('stock');
+  await expect(candidate).toHaveCSS('line-height', '20px');
+  await expect(stock.getByRole('button', { name: 'Primary button' })).toHaveCSS('letter-spacing', 'normal');
+
+  const sizes = [10, 12, 14, 16, 17, 18, 20, 24, 28, 32, 40, 68];
+  const { heights, tracking } = await candidate.evaluate((scope, fontSizes) => {
+    const doc = scope.ownerDocument;
+    const view = doc.defaultView;
+    const metrics = fontSizes.map(fontSize => {
+      const sample = doc.createElement('span');
+      sample.style.fontSize = `${fontSize}px`;
+      scope.append(sample);
+      const { lineHeight, letterSpacing } = view.getComputedStyle(sample);
+      sample.remove();
+      return [parseFloat(lineHeight), parseFloat(letterSpacing)];
+    });
+    return {
+      heights: metrics.map(([height]) => height),
+      tracking: metrics.slice(0, 7).map(([, spacing]) => spacing),
+    };
+  }, sizes);
+
+  expect(heights).toEqual([14, 16, 20, 22, 24, 26, 28, 32, 36, 40, 52, 92]);
+  const expectedTracking = [0.66, 0.624, 0.532, 0.384, 0.289, 0.18, 0.2];
+  tracking.forEach((spacing, i) => expect(spacing).toBeCloseTo(expectedTracking[i], 3));
+
+  const button = candidate.getByRole('button', { name: 'Primary button' });
+  await expect(button).toHaveCSS('line-height', '20px');
+  await page.addStyleTag({ content: '[data-testid="candidate"] button { line-height: 2; letter-spacing: normal; }' });
+  await expect(button).toHaveCSS('line-height', '28px');
+  await expect(button).toHaveCSS('letter-spacing', 'normal');
+});
+
 async function sampleColor(locator, color, mode) {
   const computed = await locator.evaluate(
     (element, { color, mode }) => {
@@ -121,6 +157,7 @@ test('inverted overlays switch surface themes without changing their triggers', 
       if (surface === tip) {
         const fontSize = await surface.evaluate(node => getComputedStyle(node).getPropertyValue('--fontSizeBase200'));
         await expect(surface).toHaveCSS('font-size', fontSize.trim());
+        await expect(surface).toHaveCSS('line-height', '16px');
         await page.mouse.move(0, 0);
       } else {
         await page.keyboard.press('Escape');
@@ -525,8 +562,8 @@ test('matches stock NavDivider and bundled-icon selection', async ({ page }) => 
     normalizeComputedColors(page, await root.locator('.fui-NavDivider').evaluateAll(readDivider));
   expect(await dividerStyles(candidate)).toEqual(await dividerStyles(stock));
 
-  const readIcon = item =>
-    item.evaluate(root => {
+  const readIcon = async item => {
+    const icons = await item.evaluate(root => {
       const iconSlot = root.querySelector('.fui-NavItem__icon, .fui-NavCategoryItem__icon');
       if (!iconSlot) {
         throw new Error('The Nav icon regression requires an actual icon slot.');
@@ -544,6 +581,8 @@ test('matches stock NavDivider and bundled-icon selection', async ({ page }) => 
           color: getComputedStyle(icon).color,
         }));
     });
+    return normalizeComputedColors(page, icons);
+  };
   const compareIcon = async (name, kind) => {
     const expected = await readIcon(stock.getByRole('button', { name, exact: true }));
     expect(expected).toHaveLength(1);
@@ -559,6 +598,15 @@ test('matches stock NavDivider and bundled-icon selection', async ({ page }) => 
   await compareIcon('Icon category', 'regular');
   await clickBoth('Icon target');
   await compareIcon('Icon target', 'filled');
+  const selected = candidate.getByRole('button', { name: 'Icon target', exact: true });
+  const { markerHeight, lineHeight } = await selected.evaluate(node => {
+    const view = node.ownerDocument.defaultView;
+    return {
+      markerHeight: view.getComputedStyle(node, '::after').height,
+      lineHeight: view.getComputedStyle(node).lineHeight,
+    };
+  });
+  expect(markerHeight).toBe(lineHeight);
   await clickBoth('Other item');
   await compareIcon('Icon target', 'regular');
   await clickBoth('Icon category');
@@ -602,9 +650,13 @@ test('matches stock NavDrawer exposed edges and intrinsic footer controls', asyn
     const button = footer.querySelector('.fui-Button');
     const item = footer.querySelector('.fui-NavItem');
     const style = getComputedStyle(footer);
+    const buttonWidth = button.getBoundingClientRect().width;
+    const text = button.ownerDocument.createRange();
+    text.selectNodeContents(button);
     return {
       alignItems: style.alignItems,
-      buttonWidth: button.getBoundingClientRect().width,
+      buttonWidth,
+      buttonWidthWithoutText: buttonWidth - text.getBoundingClientRect().width,
       itemWidth: item.getBoundingClientRect().width,
       contentWidth: footer.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
     };
@@ -612,7 +664,7 @@ test('matches stock NavDrawer exposed edges and intrinsic footer controls', asyn
   const expected = await stock.getByTestId('body-footer').evaluate(readFooter);
   const actual = await candidate.getByTestId('body-footer').evaluate(readFooter);
   expect(actual.alignItems).toBe(expected.alignItems);
-  expect(actual.buttonWidth).toBe(expected.buttonWidth);
+  expect(actual.buttonWidthWithoutText).toBeCloseTo(expected.buttonWidthWithoutText, 1);
   for (const footer of [expected, actual]) {
     expect(footer.buttonWidth).toBeLessThan(footer.contentWidth);
     expect(footer.itemWidth).toBe(footer.contentWidth);

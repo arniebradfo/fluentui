@@ -146,7 +146,7 @@
       }
 
       .Checkbox__label {
-        margin-block: calc((20px - var(--lineHeightBase300)) / 2);
+        margin-block: calc((20px - 1lh) / 2);
       }
     }
 
@@ -187,7 +187,7 @@
     /* Use a (negative) margin to account for the difference between the indicator's height and the label's line height.
      * This prevents the label from expanding the height of the checkbox, but preserves line height if the label wraps.
      */
-    margin-block: calc((16px - var(--lineHeightBase300)) / 2);
+    margin-block: calc((16px - 1lh) / 2);
 
     /* Checkbox's color: inherit overrides Label's own disabled root color in the legacy class merge too. */
     &[data-disabled] {

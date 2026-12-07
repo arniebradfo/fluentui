@@ -89,7 +89,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
     grid-column-start: primary;
     grid-row-start: primary;
     grid-row-end: secondary;
@@ -97,13 +96,11 @@
 
     &:is([data-size='small'], [data-size='extra-small']) {
       font-size: var(--fontSizeBase200);
-      line-height: var(--lineHeightBase200);
     }
 
     &[data-has-secondary-text] {
       grid-area: primary;
       font-size: var(--fontSizeBase200);
-      line-height: var(--lineHeightBase200);
       margin-top: calc(var(--spacingVerticalXXS) * -1);
       padding-bottom: 0;
     }
@@ -115,7 +112,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase100);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase100);
     white-space: nowrap;
   }
 }

@@ -31,31 +31,25 @@
 
       &[data-size='small'] {
         --fui-Breadcrumb--icon-size: var(--fontSizeBase200);
-        --fui-Breadcrumb--icon-line-height: var(--lineHeightBase200);
 
         height: 24px;
         font-size: var(--fontSizeBase200);
-        line-height: var(--lineHeightBase200);
         padding: var(--spacingHorizontalSNudge);
       }
 
       &[data-size='medium'] {
         --fui-Breadcrumb--icon-size: var(--fontSizeBase400);
-        --fui-Breadcrumb--icon-line-height: var(--lineHeightBase400);
 
         height: 32px;
         font-size: var(--fontSizeBase300);
-        line-height: var(--lineHeightBase300);
         padding: var(--spacingHorizontalSNudge);
       }
 
       &[data-size='large'] {
         --fui-Breadcrumb--icon-size: var(--fontSizeBase500);
-        --fui-Breadcrumb--icon-line-height: var(--lineHeightBase600);
 
         height: 40px;
         font-size: var(--fontSizeBase400);
-        line-height: var(--lineHeightBase400);
         padding: var(--spacingHorizontalS);
       }
 
@@ -79,7 +73,6 @@
     &[data-size][data-icon-position] > .BreadcrumbButton__icon {
       font-size: var(--fui-Breadcrumb--icon-size);
       height: var(--fui-Breadcrumb--icon-size);
-      line-height: var(--fui-Breadcrumb--icon-line-height);
       width: var(--fui-Breadcrumb--icon-size);
       margin-inline-end: var(--spacingHorizontalXS);
     }

@@ -1,0 +1,11 @@
+@layer fluent-components {
+  /* Reset only stock panels inside the preview, not Storybook's outer v9 provider. */
+  .fluent-css-theme .fui-FluentProvider:not([data-fluent-theme]) {
+    letter-spacing: normal;
+
+    & * {
+      line-height: revert-layer;
+      letter-spacing: revert-layer;
+    }
+  }
+}

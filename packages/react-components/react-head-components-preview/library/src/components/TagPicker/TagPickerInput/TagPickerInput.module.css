@@ -21,7 +21,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
     max-width: 100%;
     min-width: 24px;
     padding-block: var(--spacingVerticalSNudge);

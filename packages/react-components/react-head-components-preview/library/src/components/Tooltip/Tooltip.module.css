@@ -26,7 +26,6 @@
       max-width: 240px;
       cursor: default;
       font-size: var(--fontSizeBase200);
-      line-height: var(--lineHeightBase200);
       overflow-wrap: break-word;
       padding: var(--spacingVerticalXS) calc(var(--spacingHorizontalM) - var(--strokeWidthThin))
         var(--spacingVerticalSNudge);

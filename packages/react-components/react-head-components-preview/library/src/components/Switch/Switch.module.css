@@ -109,9 +109,8 @@
 
       > .Switch__label {
         font-size: var(--fontSizeBase200);
-        line-height: var(--lineHeightBase200);
-        margin-bottom: calc((16px - var(--lineHeightBase200)) / 2);
-        margin-top: calc((16px - var(--lineHeightBase200)) / 2);
+        margin-bottom: calc((16px - 1lh) / 2);
+        margin-top: calc((16px - 1lh) / 2);
       }
     }
   }
@@ -265,8 +264,8 @@
     /* Use a (negative) margin to account for the difference between the track's height
        and the label's line height. This prevents the label from expanding the height
        of the switch, but preserves line height if the label wraps. */
-    margin-bottom: calc((20px - var(--lineHeightBase300)) / 2);
-    margin-top: calc((20px - var(--lineHeightBase300)) / 2);
+    margin-bottom: calc((20px - 1lh) / 2);
+    margin-top: calc((20px - 1lh) / 2);
     padding: var(--spacingVerticalS) var(--spacingHorizontalS);
   }
 

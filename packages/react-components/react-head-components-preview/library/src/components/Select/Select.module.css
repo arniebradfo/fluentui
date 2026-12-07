@@ -143,7 +143,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fui-input-font-size);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--fui-input-line-height);
 
     &:focus {
       outline: var(--strokeWidthThick) solid transparent;

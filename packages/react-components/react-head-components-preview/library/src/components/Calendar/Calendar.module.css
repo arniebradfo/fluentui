@@ -29,7 +29,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
 
     &[data-side-by-side] {
       grid-template-columns: auto auto auto;
@@ -76,7 +75,6 @@
     cursor: pointer;
     font-family: inherit;
     font-size: var(--fontSizeBase200);
-    line-height: var(--lineHeightBase200);
     overflow: hidden;
     white-space: nowrap;
 
@@ -115,7 +113,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase300);
 
     &:has(.CalendarDay__body th) {
       --fui-CalendarDay--width: 226px;
@@ -143,7 +140,6 @@
     font-family: inherit;
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightSemibold);
-    line-height: var(--lineHeightBase500);
     text-align: start;
     overflow: hidden;
     white-space: nowrap;
@@ -247,11 +243,10 @@
     text-align: center;
 
     & th[role='columnheader'] {
-      padding: var(--spacingVerticalXXS) var(--spacingHorizontalXXS);
+      padding: var(--spacingVerticalXS) var(--spacingHorizontalXXS);
       color: var(--colorNeutralForeground1);
       font-size: var(--fontSizeBase200);
       font-weight: var(--fontWeightRegular);
-      line-height: var(--lineHeightBase300);
       text-align: center;
     }
 
@@ -305,7 +300,6 @@
         font-family: inherit;
         font-size: var(--fontSizeBase200);
         font-weight: inherit;
-        line-height: var(--lineHeightBase400);
         outline: none;
 
         & > span:first-child {
@@ -512,7 +506,6 @@
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase200);
     font-weight: var(--fontWeightRegular);
-    line-height: var(--lineHeightBase200);
   }
 
   .CalendarPicker__header {
@@ -534,7 +527,6 @@
     font-family: inherit;
     font-size: var(--fontSizeBase300);
     font-weight: var(--fontWeightSemibold);
-    line-height: var(--lineHeightBase500);
     text-align: start;
 
     &:is(button) {
@@ -605,7 +597,6 @@
         cursor: inherit;
         font-family: inherit;
         font-size: var(--fontSizeBase200);
-        line-height: var(--lineHeightBase700);
         outline: none;
       }
 
