@@ -39,7 +39,7 @@ export const PopoverSurface: ForwardRefComponent<PopoverSurfaceProps> = React.fo
     ...(mode && { 'data-fui-mode': mode }),
     'data-appearance': appearance,
     'data-size': size,
-    className: [popoverSurfaceClassNames.root, styles.PopoverSurface, mode && 'fui-css-theme', state.root.className]
+    className: [popoverSurfaceClassNames.root, styles.PopoverSurface, mode && 'fui-theme', state.root.className]
       .filter(Boolean)
       .join(' '),
   };

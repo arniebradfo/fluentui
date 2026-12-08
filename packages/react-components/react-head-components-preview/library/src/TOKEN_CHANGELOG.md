@@ -93,7 +93,7 @@ autoplay button.
 ### Responsive typography
 
 One [theme rule](./tokens.css) computes line height and letter spacing on
-each element inside `.fui-css-theme`. For example, a body sample resized
+each element inside `.fui-theme`. For example, a body sample resized
 from 14px to 17px now uses a 24px line height instead of keeping 20px.
 The extra letter spacing can change where text wraps.
 
@@ -171,7 +171,7 @@ modes, set it on the outer theme wrapper.
 
 Canvas styling is opt-in. To set the default background, text color, and
 base typography on plain HTML, load [`canvas.css`](./styles/Canvas.css)
-and add `.fui-css-canvas` alongside `.fui-css-theme`.
+and add `.fui-canvas` alongside `.fui-theme`.
 `FluentProvider` does this automatically when it opens a mode scope.
 
 ### CSS namespace and mode names
@@ -180,8 +180,8 @@ Update these preview names in markup and styles:
 
 | Previous name                             | Current name            |
 | ----------------------------------------- | ----------------------- |
-| `.fluent-css-theme`                       | `.fui-css-theme`        |
-| `.fluent-css-canvas`                      | `.fui-css-canvas`       |
+| `.fluent-css-theme` or `.fui-css-theme`   | `.fui-theme`            |
+| `.fluent-css-canvas` or `.fui-css-canvas` | `.fui-canvas`           |
 | `data-fluent-theme` or `data-fluent-mode` | `data-fui-mode`         |
 | `fluent-token-defaults`                   | `fui-token-defaults`    |
 | `fluent-components`                       | `fui-components`        |

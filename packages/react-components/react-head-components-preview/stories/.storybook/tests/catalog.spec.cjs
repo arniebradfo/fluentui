@@ -32,7 +32,7 @@ for (const story of stories) {
       }
     });
     await page.goto(`/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`);
-    await expect(page.locator('#storybook-root .fui-css-theme').first()).toBeVisible();
+    await expect(page.locator('#storybook-root .fui-theme').first()).toBeVisible();
     await expect(page.locator('.sb-errordisplay')).toBeHidden();
     expect(errors).toEqual([]);
   });
@@ -154,7 +154,7 @@ async function sampleColor(locator, color, mode) {
       const probe = doc.createElement('span');
       probe.hidden = true;
       if (mode) {
-        probe.className = 'fui-css-theme';
+        probe.className = 'fui-theme';
         probe.dataset.fuiMode = mode;
       }
       probe.style.color = color;
@@ -171,10 +171,10 @@ async function sampleColor(locator, color, mode) {
 
 test('plain CSS mode scopes only paint a canvas when opted in', async ({ page }) => {
   await page.setContent(`
-    <div class="fui-css-theme" data-fui-mode="dark" data-testid="outer-mode">
-      <main class="fui-css-canvas">
+    <div class="fui-theme" data-fui-mode="dark" data-testid="outer-mode">
+      <main class="fui-canvas">
         Text on the canvas
-        <div class="fui-css-theme" data-fui-mode="light" data-testid="inner-mode">Text in a different mode</div>
+        <div class="fui-theme" data-fui-mode="light" data-testid="inner-mode">Text in a different mode</div>
       </main>
     </div>
   `);
@@ -196,9 +196,9 @@ test('plain CSS mode scopes only paint a canvas when opted in', async ({ page })
 
 test('descendant scrollbars are thin and use their local mode colors', async ({ page }) => {
   await page.setContent(`
-    <div class="fui-css-theme" data-fui-mode="dark" data-testid="dark-mode">
+    <div class="fui-theme" data-fui-mode="dark" data-testid="dark-mode">
       <div><div class="scroller" data-testid="dark-scroll">Dark content</div></div>
-      <div class="fui-css-theme" data-fui-mode="light" data-testid="light-mode">
+      <div class="fui-theme" data-fui-mode="light" data-testid="light-mode">
         <div><div class="scroller" data-testid="light-scroll">Light content</div></div>
       </div>
     </div>
@@ -252,8 +252,8 @@ test('inverted overlays switch surface modes without changing their triggers', a
 
       await expect(surface).toBeVisible();
       await expect(surface).toHaveAttribute('data-fui-mode', mode);
-      await expect(surface).not.toHaveClass(/\bfui-css-canvas\b/);
-      expect(await trigger.evaluate(node => node.closest('.fui-css-theme')?.getAttribute('data-fui-mode'))).toBe(
+      await expect(surface).not.toHaveClass(/\bfui-canvas\b/);
+      expect(await trigger.evaluate(node => node.closest('.fui-theme')?.getAttribute('data-fui-mode'))).toBe(
         dark ? 'dark' : 'light',
       );
       const [surfaceColors] = await readStyles(surface, ['backgroundColor', 'color']);
@@ -280,7 +280,7 @@ test('inverted overlays switch surface modes without changing their triggers', a
 
 test('nested mode scopes and inverted overlays keep the theme settings', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story&globals=theme:light');
-  const theme = page.locator('#storybook-root .fui-css-theme').first();
+  const theme = page.locator('#storybook-root .fui-theme').first();
   const nested = page.getByTestId('mode-scope');
   const trigger = nested.getByRole('button', { name: 'Hover for tip' });
   const tooltip = page.getByRole('tooltip', { name: 'Locally themed tooltip' });

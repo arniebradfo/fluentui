@@ -32,7 +32,7 @@ export const TeachingPopoverSurface: ForwardRefComponent<TeachingPopoverSurfaceP
         'data-size': size,
         'data-teaching-popover-surface': '',
       },
-      `${popoverSurfaceClassNames.root} ${teachingPopoverSurfaceClassNames.root}${mode ? ' fui-css-theme' : ''}`,
+      `${popoverSurfaceClassNames.root} ${teachingPopoverSurfaceClassNames.root}${mode ? ' fui-theme' : ''}`,
       styles.TeachingPopoverSurface,
     ),
   });

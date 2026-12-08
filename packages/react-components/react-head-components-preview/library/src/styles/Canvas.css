@@ -1,9 +1,9 @@
 @layer fui-token-defaults {
-  :where(.fui-css-canvas) {
+  :where(.fui-canvas) {
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
 
-    &:not(:where(.fui-css-canvas *)) {
+    &:not(:where(.fui-canvas *)) {
       font-family: var(--fontFamilyBase);
       font-size: var(--fontSizeBase300);
       font-weight: var(--fontWeightRegular);

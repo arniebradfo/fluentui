@@ -1,6 +1,6 @@
 @layer fui-components {
   /* Reset only stock panels inside the preview, not Storybook's outer v9 provider. */
-  .fui-css-theme .fui-FluentProvider:not([data-fui-mode]) {
+  .fui-theme .fui-FluentProvider:not([data-fui-mode]) {
     letter-spacing: normal;
 
     & * {

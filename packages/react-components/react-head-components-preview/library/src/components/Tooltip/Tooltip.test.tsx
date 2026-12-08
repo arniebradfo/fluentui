@@ -49,7 +49,7 @@ describe('styled native Tooltip and Popover', () => {
     expect(tooltip).toHaveAttribute('popover');
     expect(tooltip).toHaveAttribute('data-appearance', 'inverted');
     expect(tooltip).toHaveAttribute('data-fui-mode', 'dark');
-    expect(tooltip).toHaveClass('fui-css-theme');
+    expect(tooltip).toHaveClass('fui-theme');
     expect(screen.getByRole('button', { name: 'Trigger' })).not.toHaveAttribute('data-fui-mode');
     expect(tooltip).toHaveClass('consumer-tooltip');
     expect(tooltip).toHaveStyle({ maxWidth: 'none' });

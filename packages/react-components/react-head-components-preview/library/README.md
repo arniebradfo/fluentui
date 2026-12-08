@@ -70,8 +70,8 @@ See the [token changelog](./src/TOKEN_CHANGELOG.md) for renames, replacements,
 and removed names when moving Fluent v9 styles to this CSS theme.
 For literal colors, use up to three decimal places for lightness as a percentage,
 five for chroma, and two for hue. Keep alpha at its existing precision.
-Set `data-fui-mode="dark"` on a `.fui-css-theme` wrapper for dark mode.
-A nested `.fui-css-theme` selects its own palette without resetting the
+Set `data-fui-mode="dark"` on a `.fui-theme` wrapper for dark mode.
+A nested `.fui-theme` selects its own palette without resetting the
 shared design settings. It selects light mode if no attribute is set. Use a
 plain descendant for local overrides without selecting a mode. The headless
 `Provider` adds no DOM element; set `dir` on the wrapper as well as on the
@@ -81,10 +81,10 @@ To use the canvas styles without React, load [tokens.css](./src/tokens.css)
 and [Canvas.css](./src/styles/Canvas.css), then add the opt-in canvas class:
 
 ```html
-<main class="fui-css-theme fui-css-canvas" data-fui-mode="dark">...</main>
+<main class="fui-theme fui-canvas" data-fui-mode="dark">...</main>
 ```
 
-`.fui-css-canvas` sets the background and text colors. An outermost canvas
+`.fui-canvas` sets the background and text colors. An outermost canvas
 also sets base typography. A nested canvas inherits typography. A mode scope
 without this class does not paint a canvas or set base typography.
 
@@ -120,7 +120,7 @@ shadow roles resolve in each mode scope from the inherited inputs.
 
 The CSS files are also available at the `tokens.css`, `canvas.css`, and
 `icons.css` package subpaths. `FluentProvider` imports all three and adds
-`.fui-css-canvas` when it opens a mode scope. Set `mode` to `light`, `dark`,
+`.fui-canvas` when it opens a mode scope. Set `mode` to `light`, `dark`,
 or `system`. Omit it to inherit the nearest provider's mode or follow the
 system at the root. A nested provider
 with an explicit `mode` selects its palette and still inherits shared design

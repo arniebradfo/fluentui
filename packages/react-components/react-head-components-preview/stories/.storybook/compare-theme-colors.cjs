@@ -18,13 +18,13 @@ function measuredTokens(css) {
 
 async function renderTheme(page, css, tokens) {
   // Match the selectors in each stylesheet, including historical baselines.
-  const modeAttribute = ['data-fui-mode', 'data-fluent-mode', 'data-fluent-theme'].find(attribute =>
-    css.includes(`[${attribute}=`),
+  const modeSelector = css.match(
+    /\.(fui-theme|fui-css-theme|fluent-css-theme)\[(data-fui-mode|data-fluent-mode|data-fluent-theme)=/,
   );
-  if (!modeAttribute) {
-    throw new Error('The theme stylesheet has no recognized mode attribute.');
+  if (!modeSelector) {
+    throw new Error('The theme stylesheet has no recognized mode selector.');
   }
-  const scopeClass = modeAttribute === 'data-fui-mode' ? 'fui-css-theme' : 'fluent-css-theme';
+  const [, scopeClass, modeAttribute] = modeSelector;
   await page.setContent(modes.map(mode => `<div class="${scopeClass}" ${modeAttribute}="${mode}"></div>`).join(''));
   await page.addStyleTag({ content: css });
 

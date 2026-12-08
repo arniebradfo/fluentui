@@ -52,8 +52,8 @@ describe('FluentProvider', () => {
 
     const root = screen.getByTestId('nested');
     expect(root).toHaveAttribute('data-fui-mode', 'dark');
-    expect(root).not.toHaveClass('fui-css-theme');
-    expect(root).not.toHaveClass('fui-css-canvas');
+    expect(root).not.toHaveClass('fui-theme');
+    expect(root).not.toHaveClass('fui-canvas');
   });
 
   it('preserves the root ref and caller class and style overrides', () => {

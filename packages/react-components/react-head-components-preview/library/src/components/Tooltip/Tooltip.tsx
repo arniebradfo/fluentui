@@ -33,7 +33,7 @@ export const Tooltip: {
   applyTooltipContentStyles(state.content, appearance);
   if (mode) {
     Object.assign(state.content, { 'data-fui-mode': mode });
-    state.content.className = `fui-css-theme ${state.content.className}`;
+    state.content.className = `fui-theme ${state.content.className}`;
   }
   return renderTooltip(state);
 }, HeadlessTooltip);
