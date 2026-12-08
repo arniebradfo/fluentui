@@ -117,8 +117,8 @@ Three unitless theme settings preserve the current spacing at their defaults:
   per pixel below 18px, before scaling. `0` keeps only the base spacing.
 
 Use a positive line-height scale and non-negative letter-spacing values. Set
-them on the theme wrapper or a subtree. A new theme scope, including an
-inverted overlay, applies these defaults again. Set `line-height` or
+them on the theme wrapper or a subtree. A nested mode scope, including an
+inverted overlay, inherits these values. Set `line-height` or
 `letter-spacing` directly to override either default on an element.
 
 The line-height rule uses [`round()`](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/round)
@@ -156,6 +156,18 @@ change only that role.
   `--shadow28`, and `--shadow64`. They share `--shadowColorChannels` and reuse
   the ambient and key layers. Change a whole shadow token to customize one
   level, or change a layer color to update the levels that share it.
+
+### Theme settings and mode palettes
+
+A nested mode scope no longer resets the theme's typography, spacing, radii,
+stroke widths, or motion. It also inherits the brand ramp and shadow inputs.
+Override shadow geometry to change it in both modes; the complete shadow
+tokens still use each mode's colors and opacity.
+
+Each mode scope resets palette roles so a light-mode child does not inherit
+dark-mode colors. To customize a color role inside nested scopes, set it on
+the mode scopes where it should apply. To customize the brand ramp in both
+modes, set it on the outer theme wrapper.
 
 ### Mode names and color values
 

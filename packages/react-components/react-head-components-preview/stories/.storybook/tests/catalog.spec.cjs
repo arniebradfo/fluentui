@@ -172,7 +172,7 @@ async function sampleColor(locator, color, mode) {
 test('inverted overlays switch surface modes without changing their triggers', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story');
   for (const dark of [false, true]) {
-    await page.getByLabel('Dark page theme').setChecked(dark);
+    await page.getByLabel('Dark mode').setChecked(dark);
     const mode = dark ? 'light' : 'dark';
     const popover = page.getByRole('group', { name: 'Locally themed popover' });
     const teaching = page.getByRole('group', { name: 'Locally themed teaching popover' });
@@ -216,6 +216,76 @@ test('inverted overlays switch surface modes without changing their triggers', a
         await expect(surface).toBeHidden();
       }
     }
+  }
+});
+
+test('nested mode scopes and inverted overlays keep the theme settings', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story&globals=theme:light');
+  const theme = page.locator('#storybook-root .fluent-css-theme').first();
+  const nested = page.getByTestId('mode-scope');
+  const trigger = nested.getByRole('button', { name: 'Hover for tip' });
+  const tooltip = page.getByRole('tooltip', { name: 'Locally themed tooltip' });
+  const overrides = {
+    '--fontFamilyBase': 'var(--fontFamilyMonospace)',
+    '--fontSizeBase200': 'var(--fontSizeBase300)',
+    '--lineHeightScale': '1.125',
+    '--spacingL': 'var(--spacingXXXL)',
+    '--borderRadiusMedium': 'var(--borderRadiusXLarge)',
+    '--strokeWidthThin': 'var(--strokeWidthThick)',
+    '--durationNormal': 'var(--durationSlow)',
+    '--curveEasyEaseMin': 'var(--curveLinear)',
+    '--shadowKey16Geometry': 'var(--shadowKey8Geometry)',
+    '--colorBrandRamp70': 'var(--colorBrandRamp120)',
+    '--colorBrandRamp80': 'var(--colorBrandRamp130)',
+  };
+
+  await expect(theme).toHaveAttribute('data-fluent-mode', 'light');
+  await theme.evaluate((node, values) => {
+    for (const [property, value] of Object.entries(values)) {
+      node.style.setProperty(property, value);
+    }
+    node.style.fontWeight = 'var(--fontWeightBold)';
+  }, overrides);
+
+  const readSettings = scope =>
+    scope.evaluate(
+      (node, properties) => {
+        const css = node.ownerDocument.defaultView.getComputedStyle(node);
+        return Object.fromEntries(properties.map(name => [name, css.getPropertyValue(name).trim()]));
+      },
+      [...Object.keys(overrides), '--spacingVerticalL'],
+    );
+  const settings = await readSettings(theme);
+  const fontWeight = await theme.evaluate(node => node.ownerDocument.defaultView.getComputedStyle(node).fontWeight);
+  const lightCanvas = await sampleColor(theme, 'var(--colorNeutralBackground1)');
+
+  for (const dark of [false, true]) {
+    await nested.getByLabel('Dark mode').setChecked(dark);
+    await trigger.hover();
+
+    for (const [scope, isDark] of [
+      [nested, dark],
+      [tooltip, !dark],
+    ]) {
+      await expect(scope).toHaveAttribute('data-fluent-mode', isDark ? 'dark' : 'light');
+      expect(await readSettings(scope)).toEqual(settings);
+      const brand = await sampleColor(scope, 'var(--colorBrandBackground)');
+      expect(brand).toBe(await sampleColor(theme, isDark ? 'var(--colorBrandRamp70)' : 'var(--colorBrandRamp80)'));
+      const [{ backgroundColor }] = await readStyles(scope, ['backgroundColor']);
+      if (isDark) {
+        expect(backgroundColor).not.toBe(lightCanvas);
+      } else {
+        expect(backgroundColor).toBe(lightCanvas);
+      }
+    }
+    await expect(nested).toHaveCSS('font-weight', fontWeight);
+    await expect(nested).toHaveCSS('padding-top', settings['--spacingVerticalL']);
+    await expect(tooltip).toHaveCSS('font-size', settings['--fontSizeBase200']);
+    await expect(tooltip).toHaveCSS('line-height', '22.5px');
+    await expect(tooltip).toHaveCSS('border-top-left-radius', settings['--borderRadiusMedium']);
+    await expect(tooltip).toHaveCSS('border-top-width', settings['--strokeWidthThin']);
+    await page.mouse.move(0, 0);
+    await expect(tooltip).toBeHidden();
   }
 });
 

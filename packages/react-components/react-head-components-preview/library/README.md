@@ -71,9 +71,11 @@ and removed names when moving Fluent v9 styles to this CSS theme.
 For literal colors, use up to three decimal places for lightness as a percentage,
 five for chroma, and two for hue. Keep alpha at its existing precision.
 Set `data-fluent-mode="dark"` on a `.fluent-css-theme` wrapper for dark mode.
-Use a plain descendant for a partial override; a second
-`.fluent-css-theme` starts a fresh theme. The headless `Provider` adds
-no DOM element; set `dir` on the wrapper as well as on the provider.
+A nested `.fluent-css-theme` selects its own palette without resetting the
+shared design settings. It selects light mode if no attribute is set. Use a
+plain descendant for local overrides without selecting a mode. The headless
+`Provider` adds no DOM element; set `dir` on the wrapper as well as on the
+provider.
 
 Scrollable elements in a theme scope use `--colorNeutralForeground3` for the
 scrollbar thumb and a transparent track. The page scrollbar stays unchanged
@@ -84,7 +86,7 @@ scope. Set `font-size` and let the theme handle both, or override `line-height`
 and `letter-spacing` in your CSS. The default line-height scale matches the
 previous values. Use `--lineHeightScale` and `--letterSpacingScale` to tighten
 or loosen spacing, and `--letterSpacingSmallRamp` to adjust the extra spacing
-below 18px. A new theme scope resets these settings to their defaults.
+below 18px. Nested mode scopes and inverted overlays inherit these settings.
 See [Responsive typography](./src/TOKEN_CHANGELOG.md#responsive-typography)
 for defaults and examples.
 
@@ -99,17 +101,19 @@ foreground colors, and light and dark brand roles select steps from one
 brand ramp. Both spacing axes use one scale. Shadows share geometry and
 color channels, with separate opacity for each layer.
 
-Set shared inputs on the theme wrapper itself. A descendant override does not
-recompute an alias inherited from an ancestor. Override the role token directly
-to change just that role.
+Set shared inputs such as `--spacingS` on the outermost theme wrapper. A
+descendant override does not recompute a spacing alias inherited from an
+ancestor. Override the role token directly for a local change. Brand and
+shadow roles resolve in each mode scope from the inherited inputs.
 
 The CSS files are also available at the `tokens.css` and `icons.css` package
 subpaths. `FluentProvider` imports both and uses CSS rather than a v9 theme
 object. Set `mode` to `light`, `dark`, or `system`. Omit it to inherit the
 nearest provider's mode or follow the system at the root. A nested provider
-without a `mode` also inherits text styles instead of resetting them.
-System mode renders light on the server and resolves the browser preference
-after hydration. The provider writes `light` or `dark` to `data-fluent-mode`.
+with an explicit `mode` selects its palette and still inherits shared design
+settings and surrounding text styles. System renders in light mode on the
+server and resolves the browser preference after hydration. The provider
+writes the resolved mode (`light` or `dark`) to `data-fluent-mode`.
 `onResolvedModeChange` reports the effective mode; the app owns persistence
 and controls direction through `dir`.
 

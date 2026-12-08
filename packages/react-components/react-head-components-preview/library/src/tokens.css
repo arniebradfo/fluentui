@@ -25,9 +25,9 @@
  */
 
 /*
- * .fluent-css-theme uses light defaults. Set data-fluent-mode="dark" on the
- * wrapper to apply the dark overrides. Roles without overrides still use the
- * default declarations, including references to tokens that change in dark mode.
+ * The outermost .fluent-css-theme sets the shared design defaults. Nested
+ * scopes inherit them. Each .fluent-css-theme selects a palette: light mode
+ * by default, or dark mode with data-fluent-mode="dark".
  *
  * Use role tokens in component styles. To change several roles together, edit
  * their shared inputs (spacing, brand ramp, shadow parts) on the theme wrapper.
@@ -45,9 +45,7 @@
  * See TOKEN_CHANGELOG.md for names that changed or were removed.
  */
 @layer fluent-token-defaults {
-  /* TODO: Let nested color scopes inherit all non-color settings instead of
-     reapplying their defaults. */
-  :where(.fluent-css-theme) {
+  :where(.fluent-css-theme:not(.fluent-css-theme *)) {
     /* Typography: font stacks. Base is the default UI face; Monospace is for
        fixed-width text like code; Numeric prefers Bahnschrift for numbers. */
     --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto,
@@ -182,9 +180,8 @@
     --curveEasyEaseMin: cubic-bezier(0.33, 0, 0.67, 1); /* 9 reads, 7 files */
     --curveEasyEaseMax: cubic-bezier(0.8, 0, 0.2, 1); /* 3 reads, 2 files */
 
-    /* Elevation: shared shadow inputs. The ambient layer is centered and soft;
-       the key layer is offset down. Geometry is x offset, y offset, then blur.
-       Both layers take the same OKLCH channels but have separate opacity. */
+    /* Elevation: both modes share the OKLCH channels and geometry. Geometry
+       is x offset, y offset, then blur. The key layer is offset downward. */
     --shadowColorChannels: 0% 0 0;
     --shadowAmbientNearGeometry: 0 0 2px;
     --shadowAmbientWideGeometry: 0 0 8px;
@@ -195,13 +192,36 @@
     --shadowKey28Geometry: 0 14px 28px;
     --shadowKey64Geometry: 0 32px 64px;
 
+    /* Brand ramp: shared inputs, 10 darkest to 160 lightest. These are explicit
+       shades, not equal steps or a ramp calculated from one color. Each mode
+       picks steps independently for each role and state. */
+    --colorBrandRamp10: oklch(19.727% 0.03513 243.31);
+    --colorBrandRamp20: oklch(24.78% 0.05148 245.6);
+    --colorBrandRamp30: oklch(29.195% 0.0649 246.42);
+    --colorBrandRamp40: oklch(34.125% 0.07827 246.07);
+    --colorBrandRamp50: oklch(38.832% 0.09606 248.43);
+    --colorBrandRamp60: oklch(43.643% 0.11229 249.12);
+    --colorBrandRamp70: oklch(47.636% 0.13103 251.42);
+    --colorBrandRamp80: oklch(52.63% 0.14931 251.63);
+    --colorBrandRamp90: oklch(61.098% 0.15813 251.19);
+    --colorBrandRamp100: oklch(68.627% 0.1534 251.07);
+    --colorBrandRamp110: oklch(72.499% 0.13095 250.37);
+    --colorBrandRamp120: oklch(76.169% 0.11363 249.52);
+    --colorBrandRamp130: oklch(81.166% 0.08968 250.95);
+    --colorBrandRamp140: oklch(86.344% 0.06195 250.03);
+    --colorBrandRamp150: oklch(91.014% 0.0376 249.48);
+    --colorBrandRamp160: oklch(96.074% 0.01481 251.16);
+  }
+
+  /* Resolve the palette at each scope so light mode can also nest inside dark mode. */
+  :where(.fluent-css-theme) {
     /* Elevation: layer colors. Dark mode raises opacity, not the blur. */
     --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.12); /* 1 read, 1 file */
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
 
-    /* Elevation: complete box shadows. The number tracks the key blur, not
-       stacking order. Lower levels lift controls or cards; higher levels
-       separate raised surfaces, up to Dialog and NavDrawer at 64. */
+    /* Elevation: combine inherited geometry with this mode's shadow colors.
+       The number tracks the key blur, not stacking order. Lower levels lift
+       controls or cards; higher levels separate raised surfaces. */
     --shadow2: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
       var(--shadowKey2Geometry) var(--colorNeutralShadowKey); /* 4 reads, 2 files */
     --shadow4: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
@@ -349,26 +369,6 @@
 
     /* Transparent strokes: keep the border or outline without a visible color. */
     --colorTransparentStroke: oklch(0% 0 0 / 0); /* 50 reads, 30 files */
-
-    /* Brand ramp: shared inputs, 10 darkest to 160 lightest. These are explicit
-       shades, not equal steps or a ramp calculated from one color. Light and
-       dark pick steps independently for each role and state. */
-    --colorBrandRamp10: oklch(19.727% 0.03513 243.31);
-    --colorBrandRamp20: oklch(24.78% 0.05148 245.6);
-    --colorBrandRamp30: oklch(29.195% 0.0649 246.42);
-    --colorBrandRamp40: oklch(34.125% 0.07827 246.07);
-    --colorBrandRamp50: oklch(38.832% 0.09606 248.43);
-    --colorBrandRamp60: oklch(43.643% 0.11229 249.12);
-    --colorBrandRamp70: oklch(47.636% 0.13103 251.42);
-    --colorBrandRamp80: oklch(52.63% 0.14931 251.63);
-    --colorBrandRamp90: oklch(61.098% 0.15813 251.19);
-    --colorBrandRamp100: oklch(68.627% 0.1534 251.07);
-    --colorBrandRamp110: oklch(72.499% 0.13095 250.37);
-    --colorBrandRamp120: oklch(76.169% 0.11363 249.52);
-    --colorBrandRamp130: oklch(81.166% 0.08968 250.95);
-    --colorBrandRamp140: oklch(86.344% 0.06195 250.03);
-    --colorBrandRamp150: oklch(91.014% 0.0376 249.48);
-    --colorBrandRamp160: oklch(96.074% 0.01481 251.16);
 
     /* Brand foreground: accents on ordinary or tinted surfaces. Foreground1
        colors text or icons on neutral surfaces. Foreground2 also pairs with
@@ -964,14 +964,17 @@
     scrollbar-color: var(--colorNeutralForeground3) transparent;
   }
 
-  /* The wrapper sets canvas and text defaults. Themed overlays keep their own surface styles. */
+  /* Mode wrappers set the canvas and text colors. Overlays style their own surfaces. */
   :where(.fluent-css-theme:not([data-popover-surface], [data-tooltip-content], .fui-Toast)) {
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
-    font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
-    font-weight: var(--fontWeightRegular);
-    text-align: start;
+
+    &:not(:where(.fluent-css-theme *)) {
+      font-family: var(--fontFamilyBase);
+      font-size: var(--fontSizeBase300);
+      font-weight: var(--fontWeightRegular);
+      text-align: start;
+    }
   }
 }
 

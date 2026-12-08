@@ -21,16 +21,16 @@ export const LocalPopoverTheme = () => {
   const surfaceMode = mode === 'light' ? 'dark' : 'light';
 
   return (
-    <FluentProvider mode={mode} style={{ padding: tokens.spacingVerticalL }}>
+    <FluentProvider mode={mode} style={{ padding: tokens.spacingVerticalL }} data-testid="mode-scope">
       <label>
         <input
           type="checkbox"
           checked={mode === 'dark'}
           onChange={event => setMode(event.currentTarget.checked ? 'dark' : 'light')}
         />
-        Dark page theme
+        Dark mode
       </label>
-      <p>These overlay surfaces use the opposite theme. The triggers keep the page theme.</p>
+      <p>These overlay surfaces use the opposite mode. The triggers stay in this mode. Both use the same theme.</p>
       <Popover appearance="inverted" withArrow>
         <PopoverTrigger>
           <Button>Open {surfaceMode} popover</Button>
