@@ -114,9 +114,13 @@ brand ramp. Shadows share geometry and color channels, with separate opacity
 for each layer.
 
 Use `--spacing*` for gap, padding, or margin on either axis. For typography,
-use the `--fontSize100` through `--fontSize1000` scale. Set shared inputs on
-the outermost theme wrapper. Brand and shadow roles resolve in each mode
-scope from the inherited inputs.
+use the `--fontSize100` through `--fontSize1000` scale. The default
+`--fontFamilyBase` reads `--fontFamilySans`; set
+`--fontFamilyBase: var(--fontFamilySerif)` on the theme wrapper to switch stacks.
+Set shared inputs such as `--fontFamilySans` on the outermost theme wrapper.
+A descendant override does not recompute an inherited alias. Override the
+role directly for a local change. Brand and shadow roles resolve in each
+mode scope from the inherited inputs.
 
 The CSS files are also available at the `tokens.css`, `canvas.css`, and
 `icons.css` package subpaths. `FluentProvider` imports all three and adds

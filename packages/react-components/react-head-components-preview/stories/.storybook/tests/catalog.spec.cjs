@@ -285,7 +285,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
   const trigger = nested.getByRole('button', { name: 'Hover for tip' });
   const tooltip = page.getByRole('tooltip', { name: 'Locally themed tooltip' });
   const overrides = {
-    '--fontFamilyBase': 'var(--fontFamilyMonospace)',
+    '--fontFamilySans': 'var(--fontFamilySerif)',
     '--fontSize200': 'var(--fontSize300)',
     '--lineHeightScale': '1.125',
     '--spacingL': 'var(--spacingXXXL)',
@@ -307,12 +307,16 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
   }, overrides);
 
   const readSettings = scope =>
-    scope.evaluate((node, properties) => {
-      const css = node.ownerDocument.defaultView.getComputedStyle(node);
-      return Object.fromEntries(properties.map(name => [name, css.getPropertyValue(name).trim()]));
-    }, Object.keys(overrides));
+    scope.evaluate(
+      (node, properties) => {
+        const css = node.ownerDocument.defaultView.getComputedStyle(node);
+        return Object.fromEntries(properties.map(name => [name, css.getPropertyValue(name).trim()]));
+      },
+      [...Object.keys(overrides), '--fontFamilyBase'],
+    );
   const settings = await readSettings(theme);
-  const fontWeight = await theme.evaluate(node => node.ownerDocument.defaultView.getComputedStyle(node).fontWeight);
+  const [{ fontFamily, fontWeight }] = await readStyles(theme, ['fontFamily', 'fontWeight']);
+  expect(fontFamily).toContain('Segoe Serif');
   const lightCanvas = await sampleColor(theme, 'var(--colorNeutralBackground1)');
 
   for (const dark of [false, true]) {
@@ -336,6 +340,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
     }
     await expect(nested).toHaveCSS('font-weight', fontWeight);
     await expect(nested).toHaveCSS('padding-top', settings['--spacingL']);
+    await expect(tooltip).toHaveCSS('font-family', fontFamily);
     await expect(tooltip).toHaveCSS('font-size', settings['--fontSize200']);
     await expect(tooltip).toHaveCSS('line-height', '22.5px');
     await expect(tooltip).toHaveCSS('border-top-left-radius', settings['--borderRadiusM']);

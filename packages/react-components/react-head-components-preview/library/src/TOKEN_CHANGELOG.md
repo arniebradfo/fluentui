@@ -39,6 +39,9 @@ The preview does not supply aliases for the old names.
   become `XL` / `XXL` / `XXXL`. Use `4XL` through `6XL` in place of
   `4XLarge` through `6XLarge`. `None` and `Circular` stay the same.
 
+`--curveEasyEaseMid` adds a step between `Min` and `Max`. Existing transitions
+keep their easing curves.
+
 ### Removed names with a matching default
 
 These are optional substitutions, not aliases in the preview. The listed
@@ -153,6 +156,9 @@ Keep using the role names in component CSS. Set a shared input on the theme
 wrapper to change every role that reads it, or override a role directly to
 change only that role.
 
+- **Font family:** `--fontFamilyBase` reads `--fontFamilySans` by default.
+  Set `--fontFamilyBase: var(--fontFamilySerif)` on the theme wrapper to use
+  the new serif stack as the UI font.
 - **Brand:** Brand roles read the fixed ramp `--colorBrandRamp10` through
   `--colorBrandRamp160` in steps of ten. Light maps the primary fill and hover
   to steps 80 and 70. Dark reverses those assignments. Keep using

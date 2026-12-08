@@ -46,10 +46,12 @@
  */
 @layer fui-token-defaults {
   :where(.fui-theme:not(.fui-theme *)) {
-    /* Typography: font stacks. Base is the default UI face; Monospace is for
-       fixed-width text like code; Numeric prefers Bahnschrift for numbers. */
-    --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto,
-      'Helvetica Neue', sans-serif; /* 54 reads, 41 files */
+    /* Typography: Base selects the UI stack. Monospace is fixed-width;
+       Numeric prefers Bahnschrift and falls back to Base. */
+    --fontFamilyBase: var(--fontFamilySans); /* 54 reads, 41 files */
+    --fontFamilySans: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto,
+      'Helvetica Neue', sans-serif; /* 0 reads, 0 files; used by Base */
+    --fontFamilySerif: 'Segoe Serif', 'Georgia Pro', Georgia, 'Times New Roman', serif; /* 0 reads, 0 files */
     --fontFamilyMonospace: Consolas, 'Courier New', Courier, monospace; /* 1 read, 1 file */
     --fontFamilyNumeric: Bahnschrift, var(--fontFamilyBase); /* 1 read, 1 file */
 
@@ -146,6 +148,7 @@
 
     /* EasyEase: start and end gently, for a change that stays on screen. */
     --curveEasyEaseMin: cubic-bezier(0.33, 0, 0.67, 1); /* 9 reads, 7 files */
+    --curveEasyEaseMid: cubic-bezier(0.565, 0, 0.435, 1); /* 0 reads, 0 files */
     --curveEasyEaseMax: cubic-bezier(0.8, 0, 0.2, 1); /* 3 reads, 2 files */
 
     /* Elevation: both modes share the OKLCH channels and geometry. Geometry
