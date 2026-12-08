@@ -19,7 +19,8 @@
 ## Public props
 
 - When renaming a prop, keep its option names and default behavior unless the
-  request changes them.
+  request changes them. For a backwards-compatible rename, keep the old prop
+  as a deprecated alias. Prefer the new prop when both are set.
 
 ## Fix shared issues at the source
 

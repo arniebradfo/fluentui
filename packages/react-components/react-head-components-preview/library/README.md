@@ -153,8 +153,9 @@ through its slots and `renderCell`/`renderRow`/`renderWeekdayCell` callbacks.
 Import TimePicker from `src/time-picker` and use the headless `value`,
 `defaultValue` and `onChange` API.
 
-For determinate ProgressBar, rename `color` to `intent`. The values stay the
-same: `brand`, `error`, `warning`, and `success`. If you omit `intent`, the bar
+Use `intent` to set the determinate ProgressBar fill: `brand`, `error`,
+`warning`, or `success`. The deprecated `color` prop still accepts the same
+values. If both props are set, `intent` wins. If neither is set, the bar
 inherits Field validation or uses the brand fill when there is no validation.
 Set `intent="brand"` to use the brand fill regardless of Field validation.
 Custom selectors should use `data-intent` instead of `data-color`.

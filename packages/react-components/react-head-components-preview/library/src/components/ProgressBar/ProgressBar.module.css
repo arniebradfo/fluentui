@@ -32,17 +32,18 @@
       --fui-ProgressBar--thickness: var(--strokeWidthThickest);
     }
 
+    /* Status foregrounds keep the fill distinct from the track in both modes. */
     &:not([data-indeterminate]) {
       &[data-intent='error'] {
-        --fui-ProgressBar--barColor: var(--colorPaletteRedBackground3);
+        --fui-ProgressBar--barColor: var(--colorStatusDangerForeground1);
       }
 
       &[data-intent='warning'] {
-        --fui-ProgressBar--barColor: var(--colorPaletteDarkOrangeBackground3);
+        --fui-ProgressBar--barColor: var(--colorStatusWarningForeground1);
       }
 
       &[data-intent='success'] {
-        --fui-ProgressBar--barColor: var(--colorPaletteGreenBackground3);
+        --fui-ProgressBar--barColor: var(--colorStatusSuccessForeground1);
       }
     }
 
