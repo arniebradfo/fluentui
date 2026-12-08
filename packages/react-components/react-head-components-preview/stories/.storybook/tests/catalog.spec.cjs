@@ -194,6 +194,39 @@ test('plain CSS mode scopes only paint a canvas when opted in', async ({ page })
   await expect(canvas).toHaveCSS('font-size', '14px');
 });
 
+test('descendant scrollbars are thin and use their local mode colors', async ({ page }) => {
+  await page.setContent(`
+    <div class="fluent-css-theme" data-fluent-mode="dark" data-testid="dark-mode">
+      <div><div class="scroller" data-testid="dark-scroll">Dark content</div></div>
+      <div class="fluent-css-theme" data-fluent-mode="light" data-testid="light-mode">
+        <div><div class="scroller" data-testid="light-scroll">Light content</div></div>
+      </div>
+    </div>
+    <div class="scroller" data-testid="unscoped-scroll">Unscoped content</div>
+  `);
+  await page.addStyleTag({ path: path.resolve(__dirname, '../../../library/src/tokens.css') });
+  await page.addStyleTag({ content: '.scroller { height: 1px; overflow: scroll; }' });
+
+  const scrollbarColor = locator =>
+    locator.evaluate(node => node.ownerDocument.defaultView.getComputedStyle(node).scrollbarColor);
+  const darkColor = await scrollbarColor(page.getByTestId('dark-mode'));
+  const lightColor = await scrollbarColor(page.getByTestId('light-mode'));
+  expect(darkColor).not.toBe(lightColor);
+  for (const [mode, color] of [
+    ['dark', darkColor],
+    ['light', lightColor],
+  ]) {
+    const scroller = page.getByTestId(`${mode}-scroll`);
+    await expect(scroller).toHaveCSS('scrollbar-width', 'thin');
+    await expect(scroller).toHaveCSS('scrollbar-color', color);
+  }
+  await expect(page.getByTestId('unscoped-scroll')).toHaveCSS('scrollbar-width', 'auto');
+  await expect(page.getByTestId('unscoped-scroll')).toHaveCSS('scrollbar-color', 'auto');
+
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(page.getByTestId('dark-scroll')).toHaveCSS('scrollbar-color', 'auto');
+});
+
 test('inverted overlays switch surface modes without changing their triggers', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story');
   for (const dark of [false, true]) {

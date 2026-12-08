@@ -88,9 +88,10 @@ and [Canvas.css](./src/styles/Canvas.css), then add the opt-in canvas class:
 also sets base typography. A nested canvas inherits typography. A mode scope
 without this class does not paint a canvas or set base typography.
 
-Scrollable elements in a theme scope use `--colorNeutralForeground3` for the
-scrollbar thumb and a transparent track. The page scrollbar stays unchanged
-unless the theme scope is on `html`. Forced colors use the browser's defaults.
+Scrollable elements in a theme scope use thin scrollbars with
+`--colorNeutralForeground3` from their active mode for the thumb and a
+transparent track. The page scrollbar stays unchanged unless the theme scope is
+on `html`. In forced colors, the browser chooses the scrollbar colors.
 
 Line height and letter spacing follow each element's font size in the theme
 scope. Set `font-size` and let the theme handle both, or override `line-height`

@@ -958,17 +958,15 @@
     --colorPaletteTealForeground2: oklch(84.414% 0.06291 198.55);
     --colorPaletteTealBorderActive: oklch(71.087% 0.09524 197.85);
   }
-
-  :where(.fluent-css-theme) {
-    scrollbar-width: thin;
-    scrollbar-color: var(--colorNeutralForeground3) transparent;
-  }
 }
 
 @layer fluent-components {
-  /* Compute from each element's font size. Zero specificity lets component
-     styles override these defaults regardless of stylesheet order. */
   :where(.fluent-css-theme, .fluent-css-theme *) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--colorNeutralForeground3) transparent;
+
+    /* Responsive Typography: Compute line-height and letter-spacing from each element's font size. */
+
     /* Aim for 8px above the font size, bounded by 1.4em - 4px and 1.4em.
        Round to the nearest 2px to match the old scale, then multiply by the
        line-height scale so small adjustments aren't rounded away. */
