@@ -153,11 +153,11 @@ through its slots and `renderCell`/`renderRow`/`renderWeekdayCell` callbacks.
 Import TimePicker from `src/time-picker` and use the headless `value`,
 `defaultValue` and `onChange` API.
 
-For determinate ProgressBar, use `intent="error"`, `intent="warning"`, or
-`intent="success"`. Omit it to inherit Field validation, or set `intent="none"`
-to keep the brand fill. The old `color` prop still works and `color="brand"`
-maps to `intent="none"`. If both props are set, `intent` wins. Custom selectors
-should use `data-intent` instead of `data-color`.
+For determinate ProgressBar, rename `color` to `intent`. The values stay the
+same: `brand`, `error`, `warning`, and `success`. If you omit `intent`, the bar
+inherits Field validation or uses the brand fill when there is no validation.
+Set `intent="brand"` to use the brand fill regardless of Field validation.
+Custom selectors should use `data-intent` instead of `data-color`.
 
 Use the current headless contracts, not assumptions about legacy v9 DOM.
 Focus indicators use native `:focus-visible`, not v9's Tabster visibility marker.

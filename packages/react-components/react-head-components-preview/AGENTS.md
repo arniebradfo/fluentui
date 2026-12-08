@@ -16,6 +16,11 @@
   `--fui-` for internal component properties. Keep shared design token names
   and properties supplied by headless unchanged.
 
+## Public props
+
+- When renaming a prop, keep its option names and default behavior unless the
+  request changes them.
+
 ## Fix shared issues at the source
 
 - Trace the defect to the token, shared CSS recipe, or component that owns it.

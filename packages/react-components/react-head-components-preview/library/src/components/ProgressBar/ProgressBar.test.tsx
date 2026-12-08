@@ -5,13 +5,11 @@ import { ProgressBar } from './ProgressBar.js';
 
 describe('ProgressBar intent', () => {
   it.each([
-    [undefined, {}, 'none'],
+    [undefined, {}, 'brand'],
+    ['none', {}, 'brand'],
     ['success', {}, 'success'],
     ['error', { intent: 'warning' }, 'warning'],
-    ['error', { intent: 'none' }, 'none'],
-    ['error', { color: 'warning' }, 'warning'],
-    ['error', { color: 'brand' }, 'none'],
-    ['error', { intent: 'success', color: 'warning' }, 'success'],
+    ['error', { intent: 'brand' }, 'brand'],
   ] as const)('resolves Field state %s and props %p to %s', (validationState, props, intent) => {
     const bar = <ProgressBar {...props} aria-label="Upload progress" value={0.5} />;
     const { getByRole } = render(validationState ? <Field validationState={validationState}>{bar}</Field> : bar);
@@ -19,6 +17,6 @@ describe('ProgressBar intent', () => {
 
     expect(progressBar).toHaveAttribute('data-intent', intent);
     expect(progressBar).not.toHaveAttribute('intent');
-    expect(progressBar).not.toHaveAttribute('color');
+    expect(progressBar).not.toHaveAttribute('data-color');
   });
 });
