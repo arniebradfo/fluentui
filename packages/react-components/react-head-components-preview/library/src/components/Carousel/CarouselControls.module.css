@@ -8,9 +8,9 @@
  * Headless story styles: [carousel.module.css](../../../../../react-headless-components-preview/stories/src/Carousel/carousel.module.css)
  */
 
-@layer fluent-components;
+@layer fui-components;
 
-@layer fluent-components {
+@layer fui-components {
   .CarouselDirectionButton {
     /* Match the medium icon-only Button geometry while an arrow's button is unmounted. */
     min-inline-size: 32px;

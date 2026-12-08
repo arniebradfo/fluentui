@@ -25,13 +25,13 @@
  * The footer owns consumer children; its navigation controls use the styled Button adapter.
  */
 
-@layer fluent-components;
+@layer fui-components;
 
 .TeachingPopoverSurface {
   composes: PopoverSurface from '../Popover/PopoverSurface/PopoverSurface.module.css';
 }
 
-@layer fluent-components {
+@layer fui-components {
   /* Resolved-state specificity protects family rules from re-emitted composed foundations. */
   .TeachingPopoverSurface[data-teaching-popover-surface][data-popover-surface] {
     padding: var(--spacingVerticalL);

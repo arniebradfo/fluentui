@@ -1,4 +1,4 @@
-@layer fluent-components {
+@layer fui-components {
   .ChoiceGroupLabel {
     color: var(--colorNeutralForeground3);
     font-size: var(--fontSizeBase200);

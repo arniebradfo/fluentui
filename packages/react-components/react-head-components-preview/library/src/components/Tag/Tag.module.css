@@ -13,7 +13,7 @@
  * Focus uses native :focus-visible instead of legacy focus attributes. No motion is defined upstream.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Tag {
     composes: TagLayout TagExtraSmallHitTarget from './TagLayout.module.css';
     composes: FocusOutline from '../../styles/FocusOutlines.module.css';

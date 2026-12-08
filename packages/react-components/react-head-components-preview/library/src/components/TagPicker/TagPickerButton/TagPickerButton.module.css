@@ -11,7 +11,7 @@
  * control; it has no button-specific selector.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .TagPickerButton {
     align-items: center;
     min-height: 32px;

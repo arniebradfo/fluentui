@@ -10,7 +10,7 @@
  * Logical required-indicator padding preserves Griffel's RTL flipping.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the label */
   .Label {
     font-family: var(--fontFamilyBase);

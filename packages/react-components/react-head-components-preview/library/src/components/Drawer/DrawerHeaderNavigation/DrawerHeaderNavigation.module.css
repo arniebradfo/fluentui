@@ -8,7 +8,7 @@
  * Headless render: [renderDrawerHeaderNavigation.ts](../../../../../../react-headless-components-preview/library/src/components/Drawer/DrawerHeaderNavigation/renderDrawerHeaderNavigation.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .DrawerHeaderNavigation {
     margin: calc(var(--spacingVerticalS) * -1) calc(var(--spacingHorizontalL) * -1);

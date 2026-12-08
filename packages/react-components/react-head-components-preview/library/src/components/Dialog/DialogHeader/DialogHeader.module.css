@@ -10,7 +10,7 @@
  * DialogHeader is a public headless boundary. Consumers compose their own close action.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .DialogHeader {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

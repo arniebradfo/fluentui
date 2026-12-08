@@ -12,7 +12,7 @@
  * Shared size/child rules port useSizeStyles and useGroupChildClassName once for the family.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .AvatarGroup {
     display: inline-flex;
     position: relative;

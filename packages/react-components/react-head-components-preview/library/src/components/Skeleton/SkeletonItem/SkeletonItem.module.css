@@ -10,7 +10,7 @@
  * Native :dir() selectors and mirrored keyframes preserve Griffel's RTL flipping.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot. */
   .SkeletonItem {
     --fui-skeleton-fill: color-mix(in oklch, var(--colorNeutralForeground1) 25%, var(--fui-skeleton-fill-alpha));

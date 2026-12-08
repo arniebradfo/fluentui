@@ -12,7 +12,7 @@
  * Typed slot adapters reuse Button and MenuButton. Joined corners and seams follow text direction.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .SplitButton {
     /* Base styles */
     display: inline-flex;

@@ -10,7 +10,7 @@
  * The styled Label slot supplies its own visual foundation.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Field {
     /* Size of the icon in the validation message. */
     --fui-Field--validation-icon-size: var(--fontSizeBase200);

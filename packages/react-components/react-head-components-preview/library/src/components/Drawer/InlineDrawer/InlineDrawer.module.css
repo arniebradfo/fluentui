@@ -11,13 +11,13 @@
  * The public hook owns mounting. Closed mounted inline content is not focusable.
  */
 
-@layer fluent-components;
+@layer fui-components;
 
 .InlineDrawer {
   composes: Drawer from '../Drawer.module.css';
 }
 
-@layer fluent-components {
+@layer fui-components {
   .InlineDrawer[data-position] {
     position: relative;
     display: flex;

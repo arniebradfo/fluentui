@@ -10,7 +10,7 @@
  * Native :dir() preserves Griffel's RTL object-position adjustment.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Image {
     /* Base styles */
     border-color: var(--colorNeutralStroke1);

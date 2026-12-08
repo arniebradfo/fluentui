@@ -8,13 +8,13 @@
  * Headless render: [renderTreeItem.ts](../../../../../../react-headless-components-preview/library/src/components/Tree/TreeItem/renderTreeItem.ts).
  * Related Fluent sources: [createCustomFocusIndicatorStyle.ts](../../../../../../react-tabster/src/focus/createCustomFocusIndicatorStyle.ts).
  *
- * The --fluent-TreeItem--level indentation token is set inline by TreeItem.tsx for every
+ * The --fui-TreeItem--level indentation token is set inline by TreeItem.tsx for every
  * level instead of v9's ten static level classes plus inline fallback.
  * Native :focus-visible replaces the Tabster focus-visible attribute; the indicator is drawn
  * on the item's own layout, as in v9.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .TreeItem {
     position: relative;
     cursor: pointer;

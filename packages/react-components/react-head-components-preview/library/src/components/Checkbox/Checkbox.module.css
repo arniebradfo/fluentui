@@ -11,7 +11,7 @@
  * The styled Label supplies typography; native :focus-visible supplies keyboard modality.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .CheckboxIndicatorColors {
     --fui-checkbox-unchecked-border: var(--colorNeutralStrokeAccessible);
     --fui-checkbox-checked-fill: var(--colorCompoundBrandBackground);

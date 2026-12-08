@@ -11,7 +11,7 @@
  * Display belongs to each variant so closed native dialogs stay hidden.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Default shared styles for the Drawer component */
   .Drawer {
     composes: OverlaySurfaceColors from '../../styles/OverlaySurface.module.css';

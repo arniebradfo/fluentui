@@ -36,9 +36,9 @@ export const Toast: ForwardRefComponent<ToastProps> = React.forwardRef<HTMLDivEl
     const state = useToast(props, ref);
     Object.assign(state.root, {
       'data-appearance': mode ? 'inverted' : undefined,
-      ...(mode && { 'data-fluent-mode': mode }),
+      ...(mode && { 'data-fui-mode': mode }),
     });
-    state.root.className = [toastClassNames.root, styles.Toast, mode && 'fluent-css-theme', state.root.className]
+    state.root.className = [toastClassNames.root, styles.Toast, mode && 'fui-css-theme', state.root.className]
       .filter(Boolean)
       .join(' ');
 

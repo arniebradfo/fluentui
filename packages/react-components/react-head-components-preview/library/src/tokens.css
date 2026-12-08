@@ -25,9 +25,9 @@
  */
 
 /*
- * The outermost .fluent-css-theme sets the shared design defaults. Nested
- * scopes inherit them. Each .fluent-css-theme selects a palette: light mode
- * by default, or dark mode with data-fluent-mode="dark".
+ * The outermost .fui-css-theme sets the shared design defaults. Nested
+ * scopes inherit them. Each .fui-css-theme selects a palette: light mode
+ * by default, or dark mode with data-fui-mode="dark".
  *
  * Use role tokens in component styles. To change several roles together, edit
  * their shared inputs (spacing, brand ramp, shadow parts) on the theme wrapper.
@@ -44,8 +44,8 @@
  * only. Zero reads does not rule out aliases, app styles, or story usage.
  * See TOKEN_CHANGELOG.md for names that changed or were removed.
  */
-@layer fluent-token-defaults {
-  :where(.fluent-css-theme:not(.fluent-css-theme *)) {
+@layer fui-token-defaults {
+  :where(.fui-css-theme:not(.fui-css-theme *)) {
     /* Typography: font stacks. Base is the default UI face; Monospace is for
        fixed-width text like code; Numeric prefers Bahnschrift for numbers. */
     --fontFamilyBase: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto,
@@ -214,7 +214,7 @@
   }
 
   /* Resolve the palette at each scope so light mode can also nest inside dark mode. */
-  :where(.fluent-css-theme) {
+  :where(.fui-css-theme) {
     /* Elevation: layer colors. Dark mode raises opacity, not the blur. */
     --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.12); /* 1 read, 1 file */
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
@@ -654,7 +654,7 @@
   }
 
   /* Dark overrides. Role descriptions are next to the default declarations. */
-  :where(.fluent-css-theme[data-fluent-mode='dark']) {
+  :where(.fui-css-theme[data-fui-mode='dark']) {
     /* Elevation: layer colors */
     --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.24);
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.28);
@@ -960,8 +960,8 @@
   }
 }
 
-@layer fluent-components {
-  :where(.fluent-css-theme, .fluent-css-theme *) {
+@layer fui-components {
+  :where(.fui-css-theme, .fui-css-theme *) {
     scrollbar-width: thin;
     scrollbar-color: var(--colorNeutralForeground3) transparent;
 

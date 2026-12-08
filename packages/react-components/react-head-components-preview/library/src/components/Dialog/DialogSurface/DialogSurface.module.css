@@ -11,7 +11,7 @@
  * The native surface owns layout; DialogBody is the content area, not the old body grid.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .DialogSurface {
     composes: OverlayFrame OverlayBoxShadow from '../../../styles/OverlaySurface.module.css';
     composes: InsetFocusOutline from '../../../styles/FocusOutlines.module.css';

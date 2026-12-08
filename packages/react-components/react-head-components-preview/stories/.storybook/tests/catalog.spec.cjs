@@ -32,7 +32,7 @@ for (const story of stories) {
       }
     });
     await page.goto(`/iframe.html?id=${encodeURIComponent(story.id)}&viewMode=story`);
-    await expect(page.locator('#storybook-root .fluent-css-theme').first()).toBeVisible();
+    await expect(page.locator('#storybook-root .fui-css-theme').first()).toBeVisible();
     await expect(page.locator('.sb-errordisplay')).toBeHidden();
     expect(errors).toEqual([]);
   });
@@ -47,7 +47,7 @@ for (const mode of ['light', 'dark']) {
     await expect(candidate).toBeVisible();
     const [before] = await readStyles(stock, ['backgroundColor']);
     await expect.poll(() => readStyles(candidate, ['backgroundColor'])).toEqual([before]);
-    await expect(candidateRoot).toHaveAttribute('data-fluent-mode', mode);
+    await expect(candidateRoot).toHaveAttribute('data-fui-mode', mode);
 
     const [{ color }] = await readStyles(candidateRoot, ['color']);
     expect(color).not.toBe(before.backgroundColor);
@@ -154,8 +154,8 @@ async function sampleColor(locator, color, mode) {
       const probe = doc.createElement('span');
       probe.hidden = true;
       if (mode) {
-        probe.className = 'fluent-css-theme';
-        probe.dataset.fluentMode = mode;
+        probe.className = 'fui-css-theme';
+        probe.dataset.fuiMode = mode;
       }
       probe.style.color = color;
       probe.style.forcedColorAdjust = 'none';
@@ -171,10 +171,10 @@ async function sampleColor(locator, color, mode) {
 
 test('plain CSS mode scopes only paint a canvas when opted in', async ({ page }) => {
   await page.setContent(`
-    <div class="fluent-css-theme" data-fluent-mode="dark" data-testid="outer-mode">
-      <main class="fluent-css-canvas">
+    <div class="fui-css-theme" data-fui-mode="dark" data-testid="outer-mode">
+      <main class="fui-css-canvas">
         Text on the canvas
-        <div class="fluent-css-theme" data-fluent-mode="light" data-testid="inner-mode">Text in a different mode</div>
+        <div class="fui-css-theme" data-fui-mode="light" data-testid="inner-mode">Text in a different mode</div>
       </main>
     </div>
   `);
@@ -196,9 +196,9 @@ test('plain CSS mode scopes only paint a canvas when opted in', async ({ page })
 
 test('descendant scrollbars are thin and use their local mode colors', async ({ page }) => {
   await page.setContent(`
-    <div class="fluent-css-theme" data-fluent-mode="dark" data-testid="dark-mode">
+    <div class="fui-css-theme" data-fui-mode="dark" data-testid="dark-mode">
       <div><div class="scroller" data-testid="dark-scroll">Dark content</div></div>
-      <div class="fluent-css-theme" data-fluent-mode="light" data-testid="light-mode">
+      <div class="fui-css-theme" data-fui-mode="light" data-testid="light-mode">
         <div><div class="scroller" data-testid="light-scroll">Light content</div></div>
       </div>
     </div>
@@ -251,9 +251,9 @@ test('inverted overlays switch surface modes without changing their triggers', a
       }
 
       await expect(surface).toBeVisible();
-      await expect(surface).toHaveAttribute('data-fluent-mode', mode);
-      await expect(surface).not.toHaveClass(/\bfluent-css-canvas\b/);
-      expect(await trigger.evaluate(node => node.closest('.fluent-css-theme')?.getAttribute('data-fluent-mode'))).toBe(
+      await expect(surface).toHaveAttribute('data-fui-mode', mode);
+      await expect(surface).not.toHaveClass(/\bfui-css-canvas\b/);
+      expect(await trigger.evaluate(node => node.closest('.fui-css-theme')?.getAttribute('data-fui-mode'))).toBe(
         dark ? 'dark' : 'light',
       );
       const [surfaceColors] = await readStyles(surface, ['backgroundColor', 'color']);
@@ -280,7 +280,7 @@ test('inverted overlays switch surface modes without changing their triggers', a
 
 test('nested mode scopes and inverted overlays keep the theme settings', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story&globals=theme:light');
-  const theme = page.locator('#storybook-root .fluent-css-theme').first();
+  const theme = page.locator('#storybook-root .fui-css-theme').first();
   const nested = page.getByTestId('mode-scope');
   const trigger = nested.getByRole('button', { name: 'Hover for tip' });
   const tooltip = page.getByRole('tooltip', { name: 'Locally themed tooltip' });
@@ -298,7 +298,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
     '--colorBrandRamp80': 'var(--colorBrandRamp130)',
   };
 
-  await expect(theme).toHaveAttribute('data-fluent-mode', 'light');
+  await expect(theme).toHaveAttribute('data-fui-mode', 'light');
   await theme.evaluate((node, values) => {
     for (const [property, value] of Object.entries(values)) {
       node.style.setProperty(property, value);
@@ -326,7 +326,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
       [nested, dark],
       [tooltip, !dark],
     ]) {
-      await expect(scope).toHaveAttribute('data-fluent-mode', isDark ? 'dark' : 'light');
+      await expect(scope).toHaveAttribute('data-fui-mode', isDark ? 'dark' : 'light');
       expect(await readSettings(scope)).toEqual(settings);
       const brand = await sampleColor(scope, 'var(--colorBrandBackground)');
       expect(brand).toBe(await sampleColor(theme, isDark ? 'var(--colorBrandRamp70)' : 'var(--colorBrandRamp80)'));
@@ -361,13 +361,13 @@ for (const mode of ['light', 'dark']) {
       await expect(panel.locator('.fui-Toast')).toHaveCount(4);
     }
 
-    await expect(preview).toHaveAttribute('data-fluent-mode', mode);
+    await expect(preview).toHaveAttribute('data-fui-mode', mode);
     const surfaceMode = mode === 'light' ? 'dark' : 'light';
     const toast = intent => preview.locator(`.fui-Toast[data-intent="${intent}"]`);
     const stockToast = intent => stock.locator('.fui-Toast').filter({ has: page.getByText(intent, { exact: true }) });
     for (const intent of ['info', 'success', 'warning', 'error']) {
       const current = toast(intent);
-      await expect(current).toHaveAttribute('data-fluent-mode', surfaceMode);
+      await expect(current).toHaveAttribute('data-fui-mode', surfaceMode);
       const surfaceStyles = ['backgroundColor', 'color', 'fontWeight'];
       expect(await readStyles(current, surfaceStyles)).toEqual(await readStyles(stockToast(intent), surfaceStyles));
       if (intent !== 'info') {
@@ -428,7 +428,7 @@ for (const mode of ['light', 'dark']) {
     const candidate = page.getByTestId('brand-avatar-candidate');
     const stock = page.getByTestId('brand-avatar-stock');
     const slots = '.fui-Avatar__initials, .fui-Avatar__icon';
-    await expect(candidate).toHaveAttribute('data-fluent-mode', mode);
+    await expect(candidate).toHaveAttribute('data-fui-mode', mode);
     await expect(candidate.locator(slots)).toHaveCount(2);
     const brand = {
       backgroundColor: await sampleColor(candidate, 'var(--colorBrandBackground)'),
@@ -453,7 +453,7 @@ for (const mode of ['light', 'dark']) {
     const panel = page.getByTestId('themed-spinner-candidate');
     const spinner = panel.locator('.fui-Spinner__spinner');
     const stock = page.getByTestId('themed-spinner-stock').locator('.fui-Spinner__spinner');
-    await expect(panel).toHaveAttribute('data-fluent-mode', mode === 'light' ? 'dark' : 'light');
+    await expect(panel).toHaveAttribute('data-fui-mode', mode === 'light' ? 'dark' : 'light');
     await expect(spinner).toBeVisible();
     await expect(panel.getByRole('progressbar')).not.toHaveAttribute('data-appearance');
     const properties = ['backgroundColor', 'color'];

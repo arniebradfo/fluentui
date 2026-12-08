@@ -9,7 +9,7 @@
  * The low-specificity drawing lets a consumer change the ring's inset or shape locally.
  */
 
-@layer fluent-components {
+@layer fui-components {
   :where(.FocusBorder)::after {
     position: absolute;
     pointer-events: none;

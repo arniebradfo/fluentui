@@ -9,7 +9,7 @@
  * Composed CSS: [InputFocus.module.css](../Input/InputFocus.module.css).
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root (wrapper) slot. */
   .Textarea {
     composes: InputAppearance from '../Input/InputAppearance.module.css';

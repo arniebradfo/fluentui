@@ -20,7 +20,7 @@
  * Logical properties replace Griffel's automatic RTL flipping.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .TreeItemLayout {
     display: flex;
     align-items: center;
@@ -41,11 +41,11 @@
     }
 
     [data-item-type='leaf'] > & {
-      padding-inline-start: calc(var(--fluent-TreeItem--level, 1) * var(--spacingHorizontalXXL));
+      padding-inline-start: calc(var(--fui-TreeItem--level, 1) * var(--spacingHorizontalXXL));
     }
 
     [data-item-type='branch'] > & {
-      padding-inline-start: calc((var(--fluent-TreeItem--level, 1) - 1) * var(--spacingHorizontalXXL));
+      padding-inline-start: calc((var(--fui-TreeItem--level, 1) - 1) * var(--spacingHorizontalXXL));
     }
 
     &[data-size='small'] {

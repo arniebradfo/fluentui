@@ -27,12 +27,12 @@ export const TeachingPopoverSurface: ForwardRefComponent<TeachingPopoverSurfaceP
     root: styleSlot(
       {
         ...state.root,
-        ...(mode && { 'data-fluent-mode': mode }),
+        ...(mode && { 'data-fui-mode': mode }),
         'data-appearance': appearance,
         'data-size': size,
         'data-teaching-popover-surface': '',
       },
-      `${popoverSurfaceClassNames.root} ${teachingPopoverSurfaceClassNames.root}${mode ? ' fluent-css-theme' : ''}`,
+      `${popoverSurfaceClassNames.root} ${teachingPopoverSurfaceClassNames.root}${mode ? ' fui-css-theme' : ''}`,
       styles.TeachingPopoverSurface,
     ),
   });

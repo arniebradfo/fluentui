@@ -9,9 +9,9 @@
  * Headless render: [renderTimePicker.ts](../../../../../react-headless-components-preview/library/src/components/TimePicker/renderTimePicker.ts).
  */
 
-@layer fluent-components;
+@layer fui-components;
 
-@layer fluent-components {
+@layer fui-components {
   .TimePicker__listbox[data-empty] {
     display: none;
   }

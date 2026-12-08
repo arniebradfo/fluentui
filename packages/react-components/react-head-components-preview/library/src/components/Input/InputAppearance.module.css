@@ -1,4 +1,4 @@
-@layer fluent-components {
+@layer fui-components {
   /* The frame may be the root or a native control. Each consumer owns its state precedence. */
   .InputAppearance {
     --fui-input-background: var(--colorNeutralBackground1);

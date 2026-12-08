@@ -65,10 +65,10 @@ export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.fo
             {...props}
             ref={ref}
             dir={dir}
-            data-fluent-mode={resolvedMode}
+            data-fui-mode={resolvedMode}
             className={[
               fluentProviderClassNames.root,
-              mode === undefined && parentMode ? undefined : 'fluent-css-theme fluent-css-canvas',
+              mode === undefined && parentMode ? undefined : 'fui-css-theme fui-css-canvas',
               className,
             ]
               .filter(Boolean)

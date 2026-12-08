@@ -11,7 +11,7 @@
  * Logical text alignment preserves Griffel's RTL flipping.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Common styles. */
   .Link {
     --fui-Link-color: var(--colorBrandForegroundLink);

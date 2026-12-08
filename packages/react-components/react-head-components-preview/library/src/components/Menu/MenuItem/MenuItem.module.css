@@ -10,7 +10,7 @@
  * Shared visual foundation from react-menu's MenuItem and selectable checkmark styles.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MenuItem {
     composes: ChoiceRow from '../../../styles/ChoiceRow.module.css';
     composes: FocusBorderSelf from '../../../styles/FocusOutlines.module.css';

@@ -10,7 +10,7 @@
  * Logical placement and :dir(rtl) preserve thumb direction; native focus supplies modality.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .SwitchTrack {
     --fui-switch-track-width: 40px;
     --fui-switch-track-height: 20px;

@@ -13,7 +13,7 @@
  * Active-descendant state is supplied by the public headless component.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Option {
     composes: ChoiceRow from '../../../styles/ChoiceRow.module.css';
     composes: FocusBorder from '../../../styles/FocusOutlines.module.css';

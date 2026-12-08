@@ -8,7 +8,7 @@
  * Headless render: [renderMessageBarTitle.ts](../../../../../../react-headless-components-preview/library/src/components/MessageBar/MessageBarTitle/renderMessageBarTitle.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MessageBarTitle {
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase300);

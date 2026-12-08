@@ -12,13 +12,13 @@
  * Option supplies shared visuals; public headless owns selection and active-descendant state.
  */
 
-@layer fluent-components;
+@layer fui-components;
 
 .TagPickerOption {
   composes: Option from '../../Dropdown/Option/Option.module.css';
 }
 
-@layer fluent-components {
+@layer fui-components {
   .TagPickerOption[data-has-secondary-content] {
     /* Resolved-state specificity protects this grid from later composed Option sheets. */
     display: grid;

@@ -10,7 +10,7 @@
  * Layout is visual only; native named radio inputs own keyboard navigation and selection.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .RadioGroup {
     display: flex;
     align-items: flex-start;

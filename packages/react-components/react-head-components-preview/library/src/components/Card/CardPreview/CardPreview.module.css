@@ -8,7 +8,7 @@
  * Headless render: [renderCardPreview.ts](../../../../../../react-headless-components-preview/library/src/components/Card/CardPreview/renderCardPreview.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .CardPreview {
     position: relative;
 

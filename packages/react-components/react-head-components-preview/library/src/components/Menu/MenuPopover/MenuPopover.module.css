@@ -10,7 +10,7 @@
  * Native visibility and CSS anchor positioning are owned by the headless hook.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MenuPopover {
     composes: OverlayFrame OverlayBoxShadow from '../../../styles/OverlaySurface.module.css';
 

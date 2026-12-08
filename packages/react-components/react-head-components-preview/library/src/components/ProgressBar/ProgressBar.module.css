@@ -12,7 +12,7 @@
  * Native :dir() mirrors the gradient; upstream motion translates physically in both directions.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot. */
   .ProgressBar {
     --fui-ProgressBar--thickness: var(--strokeWidthThick);

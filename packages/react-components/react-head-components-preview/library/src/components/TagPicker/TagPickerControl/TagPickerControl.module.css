@@ -11,7 +11,7 @@
  * Public headless owns the measured --fui-TagPickerControl-aside-width variable.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .TagPickerControl {
     composes: ListboxPickerFrame from '../../../styles/ListboxPickerFrame.module.css';
     composes: InputFocus from '../../Input/InputFocus.module.css';

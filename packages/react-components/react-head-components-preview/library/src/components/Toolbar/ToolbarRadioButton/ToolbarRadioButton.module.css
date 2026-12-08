@@ -15,7 +15,7 @@
  * shared checked and high-contrast rules.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .ToolbarRadioButton {
     composes: ToolbarToggleButton from '../ToolbarToggleButton/ToolbarToggleButton.module.css';
   }

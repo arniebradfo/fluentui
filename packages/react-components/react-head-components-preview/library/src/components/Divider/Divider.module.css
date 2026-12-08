@@ -8,7 +8,7 @@
  * Headless render: [renderDivider.ts](../../../../../react-headless-components-preview/library/src/components/Divider/renderDivider.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Divider {
     --fui-divider-content-spacing: var(--spacingHorizontalM);
     --fui-divider-inset-spacing: var(--spacingHorizontalM);

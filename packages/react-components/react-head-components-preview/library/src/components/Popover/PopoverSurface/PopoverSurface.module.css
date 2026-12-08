@@ -12,7 +12,7 @@
  * surface-center/edge approximation, not measured alignment to the trigger.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .PopoverSurface {
     composes: OverlayFrame OverlayDropShadow from '../../../styles/OverlaySurface.module.css';
 

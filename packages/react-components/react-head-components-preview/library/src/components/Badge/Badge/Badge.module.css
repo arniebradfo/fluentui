@@ -8,7 +8,7 @@
  * Headless render: [renderBadge.tsx](../../../../../../react-headless-components-preview/library/src/components/Badge/Badge/renderBadge.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Badge {
     /* The text content has additional horizontal padding, but there is no text slot.
      * Add padding to the root and a negative icon margin to remove it around the icon.

@@ -10,7 +10,7 @@
  * The styled Listbox supplies popup visuals; public headless owns native positioning.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .TagPickerList {
     composes: ListboxPopupFrame from '../../Dropdown/Listbox/Listbox.module.css';
   }

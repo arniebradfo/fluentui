@@ -12,7 +12,7 @@
  * The native hint popover owns visibility and top-layer behavior.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Tooltip__content {
     composes: PopoverSurface from '../Popover/PopoverSurface/PopoverSurface.module.css';
 

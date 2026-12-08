@@ -135,7 +135,7 @@ referenced by a copied component, including any composed
 imports; do not load them as a global stylesheet. The catalog is deliberately
 easy to edit, not a set of dependency-free single-file snippets.
 
-Most component CSS is in the `fluent-components` cascade layer. Ordinary, unlayered
+Most component CSS is in the `fui-components` cascade layer. Ordinary, unlayered
 consumer CSS wins over that layer. Putting a class last in a `className` string
 does not determine CSS precedence. Inline styles still follow normal CSS rules.
 Composition-specific selectors must also retain their intended specificity.

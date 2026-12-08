@@ -11,7 +11,7 @@
  * Default glyphs use the style-free public @fluentui/react-icons headless SVG entries.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .PresenceBadge {
     display: inline-flex;
     box-sizing: border-box;

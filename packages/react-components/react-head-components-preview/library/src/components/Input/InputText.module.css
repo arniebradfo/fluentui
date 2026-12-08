@@ -1,4 +1,4 @@
-@layer fluent-components {
+@layer fui-components {
   /* The inner text control inherits its type scale unless the component sets one. */
   :where(.InputText) {
     background-color: var(--colorTransparentBackground);

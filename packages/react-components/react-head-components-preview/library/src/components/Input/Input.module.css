@@ -12,7 +12,7 @@
  * Logical spacing supports RTL; native :focus-within drives the focus indicator.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Input {
     composes: InputFrame from './InputFrame.module.css';
 

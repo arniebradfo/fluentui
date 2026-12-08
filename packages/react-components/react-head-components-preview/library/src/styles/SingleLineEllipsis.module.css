@@ -1,4 +1,4 @@
-@layer fluent-components {
+@layer fui-components {
   .SingleLineEllipsis {
     overflow: hidden;
     text-overflow: ellipsis;

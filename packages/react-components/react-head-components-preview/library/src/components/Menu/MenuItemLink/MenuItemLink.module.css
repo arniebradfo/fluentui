@@ -8,7 +8,7 @@
  * Headless render: [renderMenuItemLink.tsx](../../../../../../react-headless-components-preview/library/src/components/Menu/MenuItemLink/renderMenuItemLink.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MenuItemLink {
     text-decoration-line: none;
     text-decoration-thickness: initial;

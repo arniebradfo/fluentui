@@ -1,4 +1,4 @@
-@layer fluent-components {
+@layer fui-components {
   :where(.DisclosureChevron) {
     transform: rotate(0deg);
   }

@@ -8,7 +8,7 @@
  * Headless render: [renderSwatchPickerRow.ts](../../../../../../react-headless-components-preview/library/src/components/SwatchPicker/SwatchPickerRow/renderSwatchPickerRow.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .SwatchPickerRow {
     display: flex;
     flex-direction: row;

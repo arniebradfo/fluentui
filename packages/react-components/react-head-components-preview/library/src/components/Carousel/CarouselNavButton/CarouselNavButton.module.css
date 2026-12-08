@@ -7,9 +7,9 @@
  * The indicator is a headless slot rather than v9's ::after.
  */
 
-@layer fluent-components;
+@layer fui-components;
 
-@layer fluent-components {
+@layer fui-components {
   .CarouselNavButton {
     composes: FocusOutline from '../../../styles/FocusOutlines.module.css';
 

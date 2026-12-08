@@ -15,7 +15,7 @@
  * rather than copying Griffel's RTL mirroring of the old visual styles.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .ColorArea {
     --fui-Slider__thumb--size: 20px;

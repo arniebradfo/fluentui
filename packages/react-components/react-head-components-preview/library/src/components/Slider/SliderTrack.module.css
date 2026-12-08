@@ -1,6 +1,6 @@
 /* Slider and RangeSlider share the track and thumb visuals. The widgets own
  * their progress values, native inputs, and focus targets. */
-@layer fluent-components {
+@layer fui-components {
   .SliderLayout {
     --fui-slider-thumb-size: 20px;
     --fui-slider-inner-thumb-radius: 6px;

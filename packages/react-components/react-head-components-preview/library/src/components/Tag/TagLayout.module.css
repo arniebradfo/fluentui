@@ -17,7 +17,7 @@
  * Headless render: [renderInteractionTagPrimary.ts](../../../../../react-headless-components-preview/library/src/components/InteractionTag/InteractionTagPrimary/renderInteractionTagPrimary.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .TagLayout {
     /* Inner horizontal space left and right of Tag. */
     --fui-tag-spacing: calc(var(--spacingHorizontalS) - var(--strokeWidthThin));

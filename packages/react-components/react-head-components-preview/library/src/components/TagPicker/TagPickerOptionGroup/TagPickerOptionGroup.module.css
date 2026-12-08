@@ -14,7 +14,7 @@
  * The public alias reuses the OptionGroup visual foundation.
  */
 
-@layer fluent-components;
+@layer fui-components;
 
 .TagPickerOptionGroup {
   composes: OptionGroup from '../../Dropdown/OptionGroup/OptionGroup.module.css';

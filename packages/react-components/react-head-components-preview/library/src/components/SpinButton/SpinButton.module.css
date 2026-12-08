@@ -11,7 +11,7 @@
  * Logical spacing and corners support RTL; focus uses native :focus-within.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .SpinButton {
     composes: InputFocus from '../Input/InputFocus.module.css';
 

@@ -8,7 +8,7 @@
  * Headless render: [renderBreadcrumbItem.ts](../../../../../../react-headless-components-preview/library/src/components/Breadcrumb/BreadcrumbItem/renderBreadcrumbItem.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .BreadcrumbItem {
     display: flex;
     align-items: center;

@@ -26,7 +26,7 @@
  * Headless render: [renderNav.tsx](../../../../../react-headless-components-preview/library/src/components/Nav/renderNav.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Nav {
     display: flex;
     flex-direction: column;

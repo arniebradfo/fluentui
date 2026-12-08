@@ -8,7 +8,7 @@
  * Headless render: [renderMessageBar.ts](../../../../../react-headless-components-preview/library/src/components/MessageBar/renderMessageBar.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MessageBar {
     white-space: nowrap;
     display: grid;

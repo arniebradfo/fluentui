@@ -11,7 +11,7 @@
  * must not use colorTransparentStroke, which is visible in high-contrast themes.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Button {
     --fui-button-focus-radius: var(--borderRadiusMedium);
     --fui-button-focus-stroke: var(--strokeWidthThin);

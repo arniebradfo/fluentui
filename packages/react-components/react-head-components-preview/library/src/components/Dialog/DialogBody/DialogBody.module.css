@@ -10,7 +10,7 @@
  * Public headless DialogBody has the content role formerly named DialogContent.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .DialogBody {
     padding: var(--strokeWidthThick);
     margin: calc(var(--strokeWidthThick) * -1);

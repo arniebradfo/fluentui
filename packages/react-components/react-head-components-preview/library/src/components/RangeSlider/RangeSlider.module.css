@@ -21,7 +21,7 @@
  * feature probe and -webkit-appearance: slider-vertical fallback are not needed.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .RangeSlider {
     composes: SliderLayout from '../Slider/SliderTrack.module.css';

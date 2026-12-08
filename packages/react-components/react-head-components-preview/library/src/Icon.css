@@ -3,6 +3,6 @@
  * Global-only defaults belong to a side-effect stylesheet, below component and consumer styling.
  */
 
-@import '@fluentui/react-icons/headless/styles.css' layer(fluent-components);
+@import '@fluentui/react-icons/headless/styles.css' layer(fui-components);
 
-@layer fluent-components;
+@layer fui-components;

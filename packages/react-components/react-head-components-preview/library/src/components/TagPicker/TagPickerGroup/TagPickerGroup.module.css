@@ -12,13 +12,13 @@
  * TagGroup supplies shared visuals; behavior stays in the public headless context.
  */
 
-@layer fluent-components;
+@layer fui-components;
 
 .TagPickerGroup {
   composes: TagGroup from '../../TagGroup/TagGroup.module.css';
 }
 
-@layer fluent-components {
+@layer fui-components {
   .TagPickerGroup[data-picker-size] {
     box-sizing: border-box;
     cursor: text;

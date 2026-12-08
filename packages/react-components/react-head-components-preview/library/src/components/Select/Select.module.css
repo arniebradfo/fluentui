@@ -11,7 +11,7 @@
  * Logical positioning supports RTL; focus uses native :focus-within.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Select {
     composes: InputAppearance from '../Input/InputAppearance.module.css';
     composes: InputFocus from '../Input/InputFocus.module.css';

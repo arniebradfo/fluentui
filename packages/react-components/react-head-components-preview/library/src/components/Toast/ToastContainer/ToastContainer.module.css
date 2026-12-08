@@ -11,7 +11,7 @@
  * The direct-div bridge shares this baseline without replacing those children.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .ToastContainer,
   .Toaster__containers > div {
     box-sizing: border-box;

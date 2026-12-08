@@ -14,7 +14,7 @@
  * Native :focus-visible replaces legacy focus attributes. No motion is defined upstream.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .InteractionTagPrimary {
     composes: TagLayout TagExtraSmallHitTarget from '../../Tag/TagLayout.module.css';
     composes: FocusOutline from '../../../styles/FocusOutlines.module.css';

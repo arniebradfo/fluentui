@@ -10,7 +10,7 @@
  * The public renderer places media, title, and action in sibling grid cells.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .ToastTitle {
     display: flex;
     grid-column-end: 3;

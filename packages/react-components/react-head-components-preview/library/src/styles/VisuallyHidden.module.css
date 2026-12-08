@@ -1,4 +1,4 @@
-@layer fluent-components {
+@layer fui-components {
   .VisuallyHidden {
     position: absolute;
     width: 1px;

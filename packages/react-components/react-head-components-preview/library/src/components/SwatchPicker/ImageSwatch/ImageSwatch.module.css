@@ -10,7 +10,7 @@
  * Native :focus-visible replaces legacy Tabster focus attributes.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .ImageSwatch {
     composes: SwatchFrame SwatchInsetShadows from '../Swatch.module.css';
 

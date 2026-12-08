@@ -10,6 +10,12 @@
 - Say **light mode** and **dark mode**, not "light theme" or "dark theme".
   An inverted overlay selects the opposite mode, not a different theme.
 
+## CSS names
+
+- Use `fui-` for preview-owned cascade layers and global CSS classes, and
+  `--fui-` for internal component properties. Keep shared design token names
+  and properties supplied by headless unchanged.
+
 ## Fix shared issues at the source
 
 - Trace the defect to the token, shared CSS recipe, or component that owns it.

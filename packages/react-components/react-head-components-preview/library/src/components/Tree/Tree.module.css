@@ -11,7 +11,7 @@
  * replaces v9's `state.level > 1` subtree check.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Tree {
     display: flex;
     flex-direction: column;

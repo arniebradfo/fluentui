@@ -14,7 +14,7 @@
  * its tab; the old JavaScript slide between registered tabs is intentionally not recreated.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot. */
   .Tab {
     --fui-Tab__indicator-inline-inset: var(--spacingHorizontalM);

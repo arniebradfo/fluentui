@@ -12,7 +12,7 @@
  * Button.module.css supplies the shared root and icon styles.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MenuButton {
     composes: Button from '../Button/Button.module.css';
     composes: ButtonOnAppearance from '../Button/ButtonOnAppearance.module.css';

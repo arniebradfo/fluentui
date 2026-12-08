@@ -9,7 +9,7 @@
  * Headless render: [renderInteractionTag.ts](../../../../../react-headless-components-preview/library/src/components/InteractionTag/renderInteractionTag.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .InteractionTag {
     display: inline-flex;
     align-items: center;

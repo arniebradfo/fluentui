@@ -8,7 +8,7 @@
  * Headless render: [renderMenuList.tsx](../../../../../../react-headless-components-preview/library/src/components/Menu/MenuList/renderMenuList.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MenuList {
     display: flex;
     flex-direction: column;

@@ -8,7 +8,7 @@
  * Visual styles only. The owning component keeps its layout, visibility, backdrop and edge treatment.
  */
 
-@layer fluent-components {
+@layer fui-components {
   :where(.OverlaySurfaceColors) {
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);

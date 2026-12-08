@@ -26,8 +26,7 @@ export const treeItemClassNames = {
   root: 'fui-TreeItem',
 } as const;
 
-/** Upstream indentation token (`treeItemLevelToken`), read by TreeItemLayout padding. */
-const treeItemLevelVar = '--fluent-TreeItem--level';
+const treeItemLevelVar = '--fui-TreeItem--level';
 
 export const TreeItem: ForwardRefComponent<TreeItemProps> = React.forwardRef<HTMLDivElement, TreeItemProps>(
   (props, ref) => {

@@ -16,7 +16,7 @@
  * Owned default glyph forced-color rule: @fluentui/react-icons,
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .RatingItem {
     composes: FocusBorderWithin from '../../../styles/FocusOutlines.module.css';

@@ -9,13 +9,13 @@
  * Composed CSS: [DrawerScrollSeparators.module.css](../DrawerScrollSeparators.module.css).
  */
 
-@layer fluent-components;
+@layer fui-components;
 
 .DrawerFooter {
   composes: DrawerFooterSeparator from '../DrawerScrollSeparators.module.css';
 }
 
-@layer fluent-components {
+@layer fui-components {
   .DrawerFooter[data-scroll-state] {
     width: 100%;
     max-width: 100%;

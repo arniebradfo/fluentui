@@ -10,7 +10,7 @@
  * Headless behavior: @fluentui/react-headless-components-preview /tab-list.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot. */
   .TabList {
     display: flex;

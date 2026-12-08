@@ -11,7 +11,7 @@
  * name is retained; no second measurement or query controller is added.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .TagPickerInput {
     composes: InputText from '../../Input/InputText.module.css';
 

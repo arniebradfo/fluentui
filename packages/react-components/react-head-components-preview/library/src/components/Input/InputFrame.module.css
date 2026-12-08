@@ -6,7 +6,7 @@
  * Input and DatePicker share this outer frame. Their slots and invalid-state selectors stay local.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .InputFrame {
     composes: InputAppearance from './InputAppearance.module.css';
     composes: InputFocus from './InputFocus.module.css';

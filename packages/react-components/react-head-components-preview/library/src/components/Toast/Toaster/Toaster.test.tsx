@@ -64,9 +64,9 @@ describe('styled headless Toaster', () => {
     expect(container).toHaveAttribute('aria-labelledby', getByText('Saved').id);
     expect(container.querySelector('.fui-ToastTitle__media')).toHaveAttribute('data-intent', 'success');
     expect(container.querySelector('.fui-ToastTitle__media svg')).not.toBeNull();
-    expect(container).not.toHaveAttribute('data-fluent-mode');
-    expect(toast).toHaveClass('fluent-css-theme');
-    expect(toast).toHaveAttribute('data-fluent-mode', 'dark');
+    expect(container).not.toHaveAttribute('data-fui-mode');
+    expect(toast).toHaveClass('fui-css-theme');
+    expect(toast).toHaveAttribute('data-fui-mode', 'dark');
     expect(toast).toContainElement(getByRole('link', { name: 'Details' }));
     expect(onStatusChange).toHaveBeenCalledWith(null, expect.objectContaining({ status: 'visible' }));
 
@@ -83,8 +83,8 @@ describe('styled headless Toaster', () => {
     });
     expect(getByText('Updated')).toBeInTheDocument();
     const updatedToast = container.querySelector('.fui-Toast');
-    expect(updatedToast).not.toHaveClass('fluent-css-theme');
-    expect(updatedToast).not.toHaveAttribute('data-fluent-mode');
+    expect(updatedToast).not.toHaveClass('fui-css-theme');
+    expect(updatedToast).not.toHaveAttribute('data-fui-mode');
     expect(updatedToast).not.toHaveAttribute('data-appearance');
     act(() => {
       controller.dismissToast('saved');

@@ -11,7 +11,7 @@
  * Native :focus-visible replaces Tabster focus attributes and pseudo-border focus machinery.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Card {
     overflow: hidden;
     border-radius: var(--fui-Card--border-radius);

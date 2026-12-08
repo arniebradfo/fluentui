@@ -8,7 +8,7 @@
  * Headless render: [renderDialogTitle.tsx](../../../../../../react-headless-components-preview/library/src/components/Dialog/DialogTitle/renderDialogTitle.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .DialogTitle {
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeBase500);

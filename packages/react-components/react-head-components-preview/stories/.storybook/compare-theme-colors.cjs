@@ -17,12 +17,18 @@ function measuredTokens(css) {
 }
 
 async function renderTheme(page, css, tokens) {
-  // Match the attribute used by the stylesheet, including historical baselines.
-  const modeAttribute = css.includes('[data-fluent-theme=') ? 'data-fluent-theme' : 'data-fluent-mode';
-  await page.setContent(modes.map(mode => `<div class="fluent-css-theme" ${modeAttribute}="${mode}"></div>`).join(''));
+  // Match the selectors in each stylesheet, including historical baselines.
+  const modeAttribute = ['data-fui-mode', 'data-fluent-mode', 'data-fluent-theme'].find(attribute =>
+    css.includes(`[${attribute}=`),
+  );
+  if (!modeAttribute) {
+    throw new Error('The theme stylesheet has no recognized mode attribute.');
+  }
+  const scopeClass = modeAttribute === 'data-fui-mode' ? 'fui-css-theme' : 'fluent-css-theme';
+  await page.setContent(modes.map(mode => `<div class="${scopeClass}" ${modeAttribute}="${mode}"></div>`).join(''));
   await page.addStyleTag({ content: css });
 
-  const resolved = await page.locator('.fluent-css-theme').evaluateAll(
+  const resolved = await page.locator(`.${scopeClass}`).evaluateAll(
     (scopes, { names, attribute }) => {
       const doc = scopes[0].ownerDocument;
       const browser = doc.defaultView;

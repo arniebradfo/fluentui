@@ -11,7 +11,7 @@
  * Keep native popover visibility; reset only its UA chrome and positioning.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Toaster {
     position: fixed;
     inset: auto;

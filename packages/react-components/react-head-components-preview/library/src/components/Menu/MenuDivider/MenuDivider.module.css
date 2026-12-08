@@ -8,7 +8,7 @@
  * Headless render: [renderMenuDivider.tsx](../../../../../../react-headless-components-preview/library/src/components/Menu/MenuDivider/renderMenuDivider.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MenuDivider {
     composes: ChoiceGroupSeparator from '../../../styles/ChoiceGroup.module.css';
 

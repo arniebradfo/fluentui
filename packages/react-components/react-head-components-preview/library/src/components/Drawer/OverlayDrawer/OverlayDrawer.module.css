@@ -11,14 +11,14 @@
  * The public dialog surface owns the native top layer, focus and closed-state hiding.
  */
 
-@layer fluent-components;
+@layer fui-components;
 
 .OverlayDrawer {
   composes: Drawer from '../Drawer.module.css';
   composes: InsetFocusOutline from '../../../styles/FocusOutlines.module.css';
 }
 
-@layer fluent-components {
+@layer fui-components {
   /* Position is always emitted; variant chrome outranks re-emitted shared foundations. */
   .OverlayDrawer[data-position] {
     position: fixed;

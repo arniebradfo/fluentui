@@ -10,7 +10,7 @@
  * containerAction is a sibling of the root, not its descendant.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MessageBarActions {
     grid-area: secondaryActions;
     display: flex;

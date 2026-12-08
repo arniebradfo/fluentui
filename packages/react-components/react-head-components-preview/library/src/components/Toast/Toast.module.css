@@ -8,7 +8,7 @@
  * Headless render: [renderToast.tsx](../../../../../react-headless-components-preview/library/src/components/Toast/renderToast.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Toast {
     composes: OverlayFrame OverlayBoxShadow from '../../styles/OverlaySurface.module.css';
 

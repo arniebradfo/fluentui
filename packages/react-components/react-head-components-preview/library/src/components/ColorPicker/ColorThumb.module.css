@@ -6,7 +6,7 @@
  * - [color-picker.module.css](../../../../../react-headless-components-preview/stories/src/ColorPicker/color-picker.module.css)
  */
 
-@layer fluent-components {
+@layer fui-components {
   .ColorThumb {
     position: absolute;
     width: var(--fui-Slider__thumb--size);

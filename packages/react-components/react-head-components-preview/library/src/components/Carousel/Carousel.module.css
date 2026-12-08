@@ -12,9 +12,9 @@
  * The inline control row lays out headless parts without a Slider or NavContainer.
  */
 
-@layer fluent-components;
+@layer fui-components;
 
-@layer fluent-components {
+@layer fui-components {
   .Carousel {
     --fui-carousel-slide-gap: 0;
     --fui-carousel-control-background: color-mix(in srgb, var(--colorNeutralBackground1) 50%, transparent);

@@ -12,7 +12,7 @@
  * Native :dir() selectors and mirrored keyframes preserve Griffel's RTL flipping.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Spinner {
     display: flex;
     align-items: center;

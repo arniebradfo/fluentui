@@ -1,5 +1,5 @@
 /* Draw a selection marker on the native input without replacing its behavior. */
-@layer fluent-components {
+@layer fui-components {
   .CheckedListItem {
     position: relative;
     box-sizing: border-box;

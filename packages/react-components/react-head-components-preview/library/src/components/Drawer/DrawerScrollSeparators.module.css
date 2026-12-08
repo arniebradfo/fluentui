@@ -17,7 +17,7 @@
  * The public drawer body and context own scroll state.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .DrawerHeaderSeparator,
   .DrawerFooterSeparator {
     position: relative;

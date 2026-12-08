@@ -26,13 +26,13 @@ describe('FluentProvider', () => {
           <FluentProvider mode="light" data-testid="explicit" />
         </FluentProvider>,
       );
-      expect(screen.getByTestId('system')).toHaveAttribute('data-fluent-mode', 'dark');
+      expect(screen.getByTestId('system')).toHaveAttribute('data-fui-mode', 'dark');
       act(() => {
         matches = false;
         preference.dispatchEvent(new Event('change'));
       });
-      expect(screen.getByTestId('system')).toHaveAttribute('data-fluent-mode', 'light');
-      expect(screen.getByTestId('explicit')).toHaveAttribute('data-fluent-mode', 'light');
+      expect(screen.getByTestId('system')).toHaveAttribute('data-fui-mode', 'light');
+      expect(screen.getByTestId('explicit')).toHaveAttribute('data-fui-mode', 'light');
       expect(onResolvedModeChange.mock.calls).toEqual([['dark'], ['light']]);
       unmount();
     } finally {
@@ -51,9 +51,9 @@ describe('FluentProvider', () => {
     );
 
     const root = screen.getByTestId('nested');
-    expect(root).toHaveAttribute('data-fluent-mode', 'dark');
-    expect(root).not.toHaveClass('fluent-css-theme');
-    expect(root).not.toHaveClass('fluent-css-canvas');
+    expect(root).toHaveAttribute('data-fui-mode', 'dark');
+    expect(root).not.toHaveClass('fui-css-theme');
+    expect(root).not.toHaveClass('fui-css-canvas');
   });
 
   it('preserves the root ref and caller class and style overrides', () => {
@@ -95,7 +95,7 @@ describe('FluentProvider', () => {
 
   it('renders a deterministic light scope for system mode on the server', () => {
     const html = renderToString(<FluentProvider>Server content</FluentProvider>);
-    expect(html).toContain('data-fluent-mode="light"');
+    expect(html).toContain('data-fui-mode="light"');
     expect(html).not.toContain('--colorNeutralBackground1:');
     expect(html).toContain('Server content');
   });
@@ -108,7 +108,7 @@ describe('FluentProvider', () => {
     );
 
     const root = screen.getByTestId('root');
-    expect(root).toHaveAttribute('data-fluent-mode', 'light');
+    expect(root).toHaveAttribute('data-fui-mode', 'light');
     expect(root).not.toHaveAttribute('theme');
   });
 });

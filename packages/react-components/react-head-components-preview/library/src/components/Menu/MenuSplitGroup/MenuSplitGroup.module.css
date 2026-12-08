@@ -10,7 +10,7 @@
  * :has() handles multiline alignment without adding mutation-driven state.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MenuSplitGroup {
     display: flex;
 

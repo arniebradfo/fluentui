@@ -93,7 +93,7 @@ autoplay button.
 ### Responsive typography
 
 One [theme rule](./tokens.css) computes line height and letter spacing on
-each element inside `.fluent-css-theme`. For example, a body sample resized
+each element inside `.fui-css-theme`. For example, a body sample resized
 from 14px to 17px now uses a 24px line height instead of keeping 20px.
 The extra letter spacing can change where text wraps.
 
@@ -169,16 +169,29 @@ dark-mode colors. To customize a color role inside nested scopes, set it on
 the mode scopes where it should apply. To customize the brand ramp in both
 modes, set it on the outer theme wrapper.
 
-Canvas styling is opt-in. If you used `.fluent-css-theme` on plain HTML for
-the default background, text color, and base typography, also load
-[`canvas.css`](./styles/Canvas.css) and add `.fluent-css-canvas`.
+Canvas styling is opt-in. To set the default background, text color, and
+base typography on plain HTML, load [`canvas.css`](./styles/Canvas.css)
+and add `.fui-css-canvas` alongside `.fui-css-theme`.
 `FluentProvider` does this automatically when it opens a mode scope.
 
-### Mode names and color values
+### CSS namespace and mode names
 
-- Replace `data-fluent-theme` with `data-fluent-mode` in markup and selectors.
-  Use `light` or `dark`, not `web-light` or `web-dark`. Light mode is the
-  default. The React `mode` prop is unchanged.
+Update these preview names in markup and styles:
+
+| Previous name                             | Current name            |
+| ----------------------------------------- | ----------------------- |
+| `.fluent-css-theme`                       | `.fui-css-theme`        |
+| `.fluent-css-canvas`                      | `.fui-css-canvas`       |
+| `data-fluent-theme` or `data-fluent-mode` | `data-fui-mode`         |
+| `fluent-token-defaults`                   | `fui-token-defaults`    |
+| `fluent-components`                       | `fui-components`        |
+| `--fluent-TreeItem--level`                | `--fui-TreeItem--level` |
+
+Use `light` or `dark`, not `web-light` or `web-dark`. Light mode is the
+default. The React `mode` prop and shared design token names are unchanged.
+
+### Color values
+
 - The stylesheet no longer includes `teams-light`, `teams-dark`,
   `teams-light-v21`, `teams-dark-v21`, or `teams-high-contrast`. This does not
   disable OS forced colors.

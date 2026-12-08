@@ -12,7 +12,7 @@
  * Hidden state comes from the current public headless hook, including numeric zero children.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .CounterBadge {
     &[data-dot] {
       min-width: auto;

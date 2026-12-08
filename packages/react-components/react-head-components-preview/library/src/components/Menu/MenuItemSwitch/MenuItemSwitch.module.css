@@ -11,7 +11,7 @@
  * The menu item shares Switch visuals, not its input or state handlers.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .MenuItemSwitch__switchIndicator {
     composes: SwitchTrack from '../../Switch/Switch.module.css';
 

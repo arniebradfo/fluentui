@@ -8,7 +8,7 @@
  * Headless render: [renderSwatchPicker.ts](../../../../../react-headless-components-preview/library/src/components/SwatchPicker/renderSwatchPicker.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .SwatchPicker {
     padding: var(--spacingHorizontalNone) var(--spacingVerticalNone);

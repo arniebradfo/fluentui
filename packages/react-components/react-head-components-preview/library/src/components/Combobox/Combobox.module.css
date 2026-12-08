@@ -11,7 +11,7 @@
  * The styled Listbox supplies popup visuals; public headless owns native positioning.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Combobox {
     composes: ListboxPickerFrame PickerInvalid from '../../styles/ListboxPickerFrame.module.css';
     composes: InputFocus from '../Input/InputFocus.module.css';

@@ -12,7 +12,7 @@
  * Closed popovers retain the UA display:none; only open or explicitly inline listboxes use flex.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .Listbox {
     background-color: var(--colorNeutralBackground1);
     box-sizing: border-box;

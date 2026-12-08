@@ -1,4 +1,4 @@
-@layer fluent-components {
+@layer fui-components {
   /* These are single-line input metrics, not a component-wide size scale. */
   .InputSize {
     --fui-input-height: 32px;

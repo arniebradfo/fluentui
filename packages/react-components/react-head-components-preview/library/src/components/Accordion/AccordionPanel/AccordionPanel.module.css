@@ -11,7 +11,7 @@
  * CSS hides closed panels independently of inert serialization, without a legacy collapseMotion slot.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .AccordionPanel {
     margin: 0 var(--spacingHorizontalM);

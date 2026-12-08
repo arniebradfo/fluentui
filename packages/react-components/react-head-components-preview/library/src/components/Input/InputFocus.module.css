@@ -22,7 +22,7 @@
  * controls with a separate border can place the line at their outer edge instead.
  */
 
-@layer fluent-components {
+@layer fui-components {
   :where(.InputFocus)::after {
     inset-inline: calc(-1 * var(--strokeWidthThin));
     bottom: calc(-1 * var(--strokeWidthThin));

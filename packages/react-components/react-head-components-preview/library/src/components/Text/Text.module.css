@@ -7,7 +7,7 @@
  * Text is a local native primitive; neither the styled component nor its hook is imported.
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .Text {
     --fui-text-font-family: var(--fontFamilyBase);

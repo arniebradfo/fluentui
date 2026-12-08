@@ -10,7 +10,7 @@
  * Headless render: [renderOptionGroup.tsx](../../../../../../react-headless-components-preview/library/src/components/Dropdown/OptionGroup/renderOptionGroup.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .OptionGroup {
     composes: ChoiceGroupSeparatorAfter from '../../../styles/ChoiceGroup.module.css';
 

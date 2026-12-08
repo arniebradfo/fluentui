@@ -13,7 +13,7 @@
  * - [useTagPickerControl.ts](../../../../react-headless-components-preview/library/src/components/TagPicker/TagPickerControl/useTagPickerControl.ts)
  */
 
-@layer fluent-components {
+@layer fui-components {
   .ListboxPickerFrame {
     composes: InputAppearance from '../components/Input/InputAppearance.module.css';
 

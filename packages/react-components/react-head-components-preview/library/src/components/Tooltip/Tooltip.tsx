@@ -32,8 +32,8 @@ export const Tooltip: {
   const state = useTooltip(behaviorProps);
   applyTooltipContentStyles(state.content, appearance);
   if (mode) {
-    Object.assign(state.content, { 'data-fluent-mode': mode });
-    state.content.className = `fluent-css-theme ${state.content.className}`;
+    Object.assign(state.content, { 'data-fui-mode': mode });
+    state.content.className = `fui-css-theme ${state.content.className}`;
   }
   return renderTooltip(state);
 }, HeadlessTooltip);

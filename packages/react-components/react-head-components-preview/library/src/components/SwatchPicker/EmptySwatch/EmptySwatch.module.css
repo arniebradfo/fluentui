@@ -10,7 +10,7 @@
  * The native button retains its own keyboard focus indicator.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .EmptySwatch {
     composes: SwatchFrame from '../Swatch.module.css';
 

@@ -15,7 +15,7 @@
  * and the popup is a native top-layer popover; the positioning hook owns inset, margin and anchoring.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .DatePicker {
     composes: InputFrame from '../Input/InputFrame.module.css';
 

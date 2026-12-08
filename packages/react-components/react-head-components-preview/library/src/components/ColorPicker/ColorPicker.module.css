@@ -8,7 +8,7 @@
  * Headless render: [renderColorPicker.ts](../../../../../react-headless-components-preview/library/src/components/ColorPicker/renderColorPicker.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .ColorPicker {
     display: flex;

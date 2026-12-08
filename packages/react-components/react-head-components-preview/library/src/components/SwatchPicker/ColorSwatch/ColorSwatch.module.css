@@ -12,7 +12,7 @@
  * Default glyph styles: @fluentui/react-icons,
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .ColorSwatch {
     composes: SwatchFrame SwatchInsetShadows from '../Swatch.module.css';

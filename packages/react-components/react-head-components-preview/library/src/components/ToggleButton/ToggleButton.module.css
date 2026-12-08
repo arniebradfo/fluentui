@@ -13,7 +13,7 @@
  * Focus indicators use native :focus-visible.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .ToggleButton {
     composes: Button from '../Button/Button.module.css';
     composes: ButtonOnAppearance from '../Button/ButtonOnAppearance.module.css';

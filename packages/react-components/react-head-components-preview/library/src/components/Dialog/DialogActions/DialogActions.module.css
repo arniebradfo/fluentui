@@ -8,7 +8,7 @@
  * Headless render: [renderDialogActions.tsx](../../../../../../react-headless-components-preview/library/src/components/Dialog/DialogActions/renderDialogActions.tsx).
  */
 
-@layer fluent-components {
+@layer fui-components {
   .DialogActions {
     gap: var(--spacingHorizontalS);
     height: fit-content;

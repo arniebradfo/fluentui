@@ -48,9 +48,9 @@ describe('styled native Tooltip and Popover', () => {
     expect(contentRef.current).toBe(tooltip);
     expect(tooltip).toHaveAttribute('popover');
     expect(tooltip).toHaveAttribute('data-appearance', 'inverted');
-    expect(tooltip).toHaveAttribute('data-fluent-mode', 'dark');
-    expect(tooltip).toHaveClass('fluent-css-theme');
-    expect(screen.getByRole('button', { name: 'Trigger' })).not.toHaveAttribute('data-fluent-mode');
+    expect(tooltip).toHaveAttribute('data-fui-mode', 'dark');
+    expect(tooltip).toHaveClass('fui-css-theme');
+    expect(screen.getByRole('button', { name: 'Trigger' })).not.toHaveAttribute('data-fui-mode');
     expect(tooltip).toHaveClass('consumer-tooltip');
     expect(tooltip).toHaveStyle({ maxWidth: 'none' });
     expect(tooltip.querySelector('[data-arrow]')).not.toBeNull();

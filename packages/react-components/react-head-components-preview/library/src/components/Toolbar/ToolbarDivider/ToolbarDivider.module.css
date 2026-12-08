@@ -12,7 +12,7 @@
  * Divider.module.css supplies the shared separator styles.
  */
 
-@layer fluent-components {
+@layer fui-components {
   .ToolbarDivider {
     composes: Divider from '../../Divider/Divider.module.css';
 

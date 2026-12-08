@@ -8,7 +8,7 @@
  * Headless render: [renderDrawerBody.ts](../../../../../../react-headless-components-preview/library/src/components/Drawer/DrawerBody/renderDrawerBody.ts).
  */
 
-@layer fluent-components {
+@layer fui-components {
   /* Styles for the root slot */
   .DrawerBody {
     padding: 0 var(--spacingHorizontalXXL);
