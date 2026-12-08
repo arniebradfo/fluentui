@@ -1,5 +1,15 @@
 # React Head Components Preview
 
+## Theme and mode
+
+- A **theme** defines the design on top of the base styles and tokens. It can
+  change colors, typography, spacing, radii, stroke widths, and motion. Each
+  theme supports both light and dark modes.
+- A **mode** selects the light or dark palette of the same theme. The `system`
+  setting follows the OS preference and resolves to one of those modes.
+- Say **light mode** and **dark mode**, not "light theme" or "dark theme".
+  An inverted overlay selects the opposite mode, not a different theme.
+
 ## Fix shared issues at the source
 
 - Trace the defect to the token, shared CSS recipe, or component that owns it.
@@ -7,6 +17,8 @@
 - Do not add a component-specific workaround for a shared defect. If the fix
   is out of scope, leave the shared behavior as-is. Put a short TODO next to
   the source with the affected state and the expected result.
+- Keep `tokens.css` component-agnostic. Do not list individual components as
+  exceptions to shared rules.
 - When changing a shared rule, verify the reported case and other
   representative consumers.
 - Change how nested themes inherit non-color tokens as a group. Do not make
