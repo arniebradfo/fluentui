@@ -20,7 +20,7 @@
 
   :where(.OverlayFrame) {
     border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
   }
 
   :where(.OverlayBoxShadow) {
@@ -30,7 +30,7 @@
   }
 
   :where(.OverlayDropShadow) {
-    --fui-overlay-drop-shadow: 0 var(--spacingVerticalS) var(--spacingVerticalL);
+    --fui-overlay-drop-shadow: 0 var(--spacingS) var(--spacingL);
 
     /* A filter shadows the arrow along with the surface. */
     filter: drop-shadow(0 0 var(--strokeWidthThick) var(--colorNeutralShadowAmbient))

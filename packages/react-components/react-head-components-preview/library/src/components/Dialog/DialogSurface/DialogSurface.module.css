@@ -16,14 +16,14 @@
     composes: OverlayFrame OverlayBoxShadow from '../../../styles/OverlaySurface.module.css';
     composes: InsetFocusOutline from '../../../styles/FocusOutlines.module.css';
 
-    --fui-Dialog--surface-padding: var(--spacingHorizontalXXL);
-    --fui-Dialog--gap: var(--spacingHorizontalS);
+    --fui-Dialog--surface-padding: var(--spacingXXL);
+    --fui-Dialog--gap: var(--spacingS);
     --fui-overlay-box-shadow: var(--shadow64);
 
     inset: 0;
     padding: var(--fui-Dialog--surface-padding);
     margin: auto;
-    border-radius: var(--borderRadiusXLarge);
+    border-radius: var(--borderRadiusXL);
     overflow: visible;
     user-select: unset;
     visibility: unset;
@@ -67,7 +67,7 @@
       overflow-y: auto;
       /* Offset the scrollbar with transparent borders so it cannot conflict
        * with the border radius. Logical edges preserve the original RTL flip. */
-      padding-inline-end: calc(var(--fui-Dialog--surface-padding) - var(--spacingHorizontalXS));
+      padding-inline-end: calc(var(--fui-Dialog--surface-padding) - var(--spacingXS));
       border-inline-end-width: var(--strokeWidthThicker);
       border-block-start-width: var(--strokeWidthThicker);
       border-block-end-width: var(--strokeWidthThicker);

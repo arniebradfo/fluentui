@@ -17,7 +17,7 @@
     color: var(--colorNeutralForeground1);
     background-color: var(--colorTransparentBackground);
     margin: 0;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
 
     &[data-disabled] {
       background-image: none;
@@ -38,34 +38,34 @@
 
     &[data-size='small'] .AccordionHeader__button {
       min-height: 32px;
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
     }
 
     &[data-size='large'] .AccordionHeader__button {
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
     }
 
     &[data-size='extra-large'] .AccordionHeader__button {
-      font-size: var(--fontSizeBase500);
+      font-size: var(--fontSize500);
     }
 
     &[data-expand-icon-position='start'] .AccordionHeader__expandIcon {
-      padding-inline-end: var(--spacingHorizontalS);
+      padding-inline-end: var(--spacingS);
     }
 
     &[data-expand-icon-position='end'] {
       .AccordionHeader__button {
-        padding-inline-end: var(--spacingHorizontalMNudge);
+        padding-inline-end: var(--spacingMNudge);
       }
 
       &:not([data-has-icon]) .AccordionHeader__button {
-        padding-inline-start: var(--spacingHorizontalM);
+        padding-inline-start: var(--spacingM);
       }
 
       .AccordionHeader__expandIcon {
         flex: 1 1 0%;
         justify-content: flex-end;
-        padding-inline-start: var(--spacingHorizontalS);
+        padding-inline-start: var(--spacingS);
       }
 
       .AccordionHeader__chevron {
@@ -97,13 +97,13 @@
     width: 100%;
     border-width: 0;
     padding-block: 0;
-    padding-inline: var(--spacingHorizontalMNudge) var(--spacingHorizontalM);
+    padding-inline: var(--spacingMNudge) var(--spacingM);
     min-height: 44px;
     display: flex;
     align-items: center;
     cursor: pointer;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     box-sizing: border-box;
   }
@@ -113,11 +113,11 @@
     height: 100%;
     display: flex;
     align-items: center;
-    font-size: var(--fontSizeBase500);
+    font-size: var(--fontSize500);
   }
 
   .AccordionHeader__icon {
-    padding-inline-end: var(--spacingHorizontalS);
+    padding-inline-end: var(--spacingS);
   }
 
   .AccordionHeader__chevron {

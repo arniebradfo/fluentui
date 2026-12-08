@@ -17,7 +17,7 @@
 
 @layer fui-components {
   .Persona {
-    --fui-Persona__avatar--spacing: var(--spacingHorizontalS);
+    --fui-Persona__avatar--spacing: var(--spacingS);
 
     display: inline-grid;
     grid-auto-rows: max-content;
@@ -26,20 +26,20 @@
     grid-template-columns: max-content [middle] auto;
 
     &[data-size='extra-small'] {
-      --fui-Persona__avatar--spacing: var(--spacingHorizontalSNudge);
+      --fui-Persona__avatar--spacing: var(--spacingSNudge);
     }
 
     &[data-size='large'],
     &[data-size='extra-large'] {
-      --fui-Persona__avatar--spacing: var(--spacingHorizontalMNudge);
+      --fui-Persona__avatar--spacing: var(--spacingMNudge);
     }
 
     &[data-size='huge'] {
-      --fui-Persona__avatar--spacing: var(--spacingHorizontalM);
+      --fui-Persona__avatar--spacing: var(--spacingM);
     }
 
     &[data-presence-only][data-size='small'] {
-      --fui-Persona__avatar--spacing: var(--spacingHorizontalSNudge);
+      --fui-Persona__avatar--spacing: var(--spacingSNudge);
     }
 
     &[data-text-position='before'] {
@@ -152,12 +152,12 @@
     }
 
     &[data-presence-only][data-size='extra-small'][data-text-lines='1'] > .Persona__primaryText {
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
     }
 
     &[data-size='extra-large'] > .Persona__primaryText,
     &[data-size='huge'] > .Persona__primaryText {
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
       font-weight: var(--fontWeightSemibold);
     }
 
@@ -165,7 +165,7 @@
       & > .Persona__secondaryText,
       & > .Persona__tertiaryText,
       & > .Persona__quaternaryText {
-        font-size: var(--fontSizeBase300);
+        font-size: var(--fontSize300);
       }
     }
   }
@@ -174,7 +174,7 @@
     display: block;
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
   }
 
@@ -184,11 +184,11 @@
     display: block;
     color: var(--colorNeutralForeground2);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
   }
 
   .Persona__secondaryText {
-    margin-block-start: calc(-1 * var(--spacingVerticalXXS));
+    margin-block-start: calc(-1 * var(--spacingXXS));
   }
 }

@@ -15,13 +15,13 @@
     /* With no side content, combined padding extends the input's hit target. */
     --fui-input-root-padding: var(--fui-input-inline-padding);
     --fui-input-slot-padding: var(--fui-input-slot-gap);
-    --fui-input-combined-padding: var(--spacingHorizontalM);
+    --fui-input-combined-padding: var(--spacingM);
 
     display: inline-flex;
     align-items: center;
     flex-wrap: nowrap;
     gap: var(--fui-input-slot-gap);
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     position: relative;
     box-sizing: border-box;
     vertical-align: middle;
@@ -107,7 +107,7 @@
 
   /* Keep size defaults below component-specific spacing, such as SearchBox padding. */
   :where(.InputFrame)[data-size='small'] {
-    --fui-input-combined-padding: var(--spacingHorizontalS);
+    --fui-input-combined-padding: var(--spacingS);
   }
 
   :where(.InputFrame)[data-size='large'] {

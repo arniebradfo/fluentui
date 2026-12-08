@@ -75,7 +75,7 @@
   }
 
   .SliderRail {
-    border-radius: var(--borderRadiusXLarge);
+    border-radius: var(--borderRadiusXL);
     pointer-events: none;
     grid-area: 2 / 2 / 2 / 2;
     position: relative;

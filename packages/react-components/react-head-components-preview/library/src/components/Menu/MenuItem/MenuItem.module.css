@@ -17,14 +17,14 @@
 
     color: var(--colorNeutralForeground2);
     background-color: var(--colorNeutralBackground1);
-    padding: var(--spacingVerticalSNudge);
+    padding: var(--spacingSNudge);
     box-sizing: border-box;
     max-width: 290px;
     min-height: 32px;
     flex-shrink: 0;
     align-items: start;
     font-weight: var(--fontWeightRegular);
-    row-gap: var(--spacingHorizontalXS);
+    row-gap: var(--spacingXS);
     user-select: none;
 
     &:not([data-disabled]):is(:hover, [data-submenu-open]) {
@@ -134,15 +134,15 @@
   }
 
   .MenuItem__content {
-    padding-inline: var(--spacingHorizontalXXS);
+    padding-inline: var(--spacingXXS);
     background-color: transparent;
     flex-grow: 1;
   }
 
   .MenuItem__secondaryContent {
-    padding-inline: var(--spacingHorizontalXXS);
+    padding-inline: var(--spacingXXS);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
     /* Keep the shortcut aligned with the main text. */
     line-height: inherit;
@@ -158,7 +158,7 @@
   .MenuItem__submenuIndicator {
     width: 20px;
     height: 20px;
-    font-size: var(--fontSizeBase500);
+    font-size: var(--fontSize500);
     line-height: 0;
     align-items: center;
     display: inline-flex;
@@ -171,10 +171,10 @@
 
   /* Applies styles to a checkmark slot for selectable menu items. */
   .MenuItem__checkmark {
-    margin-top: var(--spacingVerticalXXS);
+    margin-top: var(--spacingXXS);
     width: 16px;
     height: 16px;
-    font-size: var(--fontSizeBase400);
+    font-size: var(--fontSize400);
     line-height: 0;
     visibility: hidden;
     flex-shrink: 0;
@@ -182,7 +182,7 @@
 
   .MenuItem__subText {
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase100);
+    font-size: var(--fontSize100);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground3);
   }

@@ -26,14 +26,14 @@
     overflow-anchor: none;
 
     &[data-paged] {
-      row-gap: var(--spacingVerticalM);
+      row-gap: var(--spacingM);
     }
 
     &[data-appearance='elevated'] {
-      --fui-carousel-slide-gap: var(--spacingHorizontalXXL);
+      --fui-carousel-slide-gap: var(--spacingXXL);
 
-      margin: var(--spacingVerticalL);
-      padding: var(--spacingVerticalL);
+      margin: var(--spacingL);
+      padding: var(--spacingL);
     }
 
     /* Leave reading and tab order to the composition; place direct children in the v9 inline row. */
@@ -102,7 +102,7 @@
     }
 
     &:not([data-paged]) > [data-carousel-page] + [data-carousel-page] {
-      margin-block-start: var(--spacingVerticalM);
+      margin-block-start: var(--spacingM);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -143,10 +143,10 @@
   }
 
   .Carousel[data-appearance='elevated'] > .CarouselViewport {
-    overflow-clip-margin: var(--spacingVerticalL);
+    overflow-clip-margin: var(--spacingL);
 
     & > [data-carousel-page] > [data-carousel-slides] > .CarouselCard {
-      border-radius: var(--borderRadiusXLarge);
+      border-radius: var(--borderRadiusXL);
       box-shadow: var(--shadow16);
       overflow: hidden;
     }
@@ -157,8 +157,8 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    margin-inline: var(--spacingHorizontalS);
-    border-radius: var(--borderRadiusXLarge);
+    margin-inline: var(--spacingS);
+    border-radius: var(--borderRadiusXL);
     background-color: var(--fui-carousel-control-background);
   }
 

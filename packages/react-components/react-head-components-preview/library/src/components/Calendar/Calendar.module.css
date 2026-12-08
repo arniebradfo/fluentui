@@ -27,7 +27,7 @@
     box-sizing: border-box;
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
 
     &[data-side-by-side] {
@@ -64,17 +64,17 @@
     grid-column: -2 / -1;
     justify-self: end;
     height: 30px;
-    margin-block: calc(var(--spacingVerticalXXS) + var(--strokeWidthThin)) 0;
-    margin-inline-end: var(--spacingHorizontalL);
+    margin-block: calc(var(--spacingXXS) + var(--strokeWidthThin)) 0;
+    margin-inline-end: var(--spacingL);
     padding-block: 0;
-    padding-inline: var(--spacingHorizontalXS);
+    padding-inline: var(--spacingXS);
     border: none;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     background-color: transparent;
     color: var(--colorNeutralForeground1);
     cursor: pointer;
     font-family: inherit;
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     overflow: hidden;
     white-space: nowrap;
 
@@ -108,10 +108,10 @@
 
     box-sizing: content-box;
     width: var(--fui-CalendarDay--width);
-    padding: var(--spacingVerticalM) var(--spacingHorizontalM);
+    padding: var(--spacingM) var(--spacingM);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
 
     &:has(.CalendarDay__body th) {
@@ -132,13 +132,13 @@
     flex-grow: 1;
     min-width: 0;
     padding-block: 0;
-    padding-inline: var(--spacingHorizontalMNudge) var(--spacingHorizontalXS);
+    padding-inline: var(--spacingMNudge) var(--spacingXS);
     border: none;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     background-color: transparent;
     color: var(--colorNeutralForeground1);
     font-family: inherit;
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightSemibold);
     text-align: start;
     overflow: hidden;
@@ -193,12 +193,12 @@
     height: 28px;
     padding: 0;
     border: none;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     background-color: transparent;
     color: var(--colorNeutralForeground3);
     cursor: pointer;
     font-family: inherit;
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     overflow: hidden;
 
     &:hover {
@@ -234,18 +234,18 @@
   .CalendarDay__grid {
     box-sizing: border-box;
     width: var(--fui-CalendarDay--width);
-    margin-block: var(--spacingVerticalXS) 0;
+    margin-block: var(--spacingXS) 0;
     margin-inline: auto;
     border-collapse: collapse;
     border-spacing: 0;
     table-layout: fixed;
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     text-align: center;
 
     & th[role='columnheader'] {
-      padding: var(--spacingVerticalXS) var(--spacingHorizontalXXS);
+      padding: var(--spacingXS) var(--spacingXXS);
       color: var(--colorNeutralForeground1);
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
       font-weight: var(--fontWeightRegular);
       text-align: center;
     }
@@ -264,7 +264,7 @@
       border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
       background-color: transparent;
       color: var(--colorNeutralForeground4);
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
       font-weight: var(--fontWeightRegular);
     }
 
@@ -272,10 +272,10 @@
       position: relative;
       box-sizing: border-box;
       height: 28px;
-      padding: var(--spacingVerticalXXS) var(--spacingHorizontalXXS);
-      border-radius: var(--borderRadiusMedium);
+      padding: var(--spacingXXS) var(--spacingXXS);
+      border-radius: var(--borderRadiusM);
       color: var(--colorNeutralForeground1);
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
       cursor: pointer;
 
       &:focus-visible {
@@ -293,12 +293,12 @@
         height: 24px;
         padding: 0;
         border: var(--strokeWidthThin) solid transparent;
-        border-radius: var(--borderRadiusMedium);
+        border-radius: var(--borderRadiusM);
         background-color: transparent;
         color: inherit;
         cursor: inherit;
         font-family: inherit;
-        font-size: var(--fontSizeBase200);
+        font-size: var(--fontSize200);
         font-weight: inherit;
         outline: none;
 
@@ -463,8 +463,8 @@
       }
 
       &:not(:has(+ td[data-selected])) {
-        border-start-end-radius: var(--borderRadiusMedium);
-        border-end-end-radius: var(--borderRadiusMedium);
+        border-start-end-radius: var(--borderRadiusM);
+        border-end-end-radius: var(--borderRadiusM);
 
         &::after {
           border-inline-end: var(--strokeWidthThin) solid var(--colorBrandStroke1);
@@ -474,8 +474,8 @@
 
     &:not([data-selected]) + td[data-selected],
     &:first-of-type[data-selected] {
-      border-start-start-radius: var(--borderRadiusMedium);
-      border-end-start-radius: var(--borderRadiusMedium);
+      border-start-start-radius: var(--borderRadiusM);
+      border-end-start-radius: var(--borderRadiusM);
 
       &::after {
         border-inline-start: var(--strokeWidthThin) solid var(--colorBrandStroke1);
@@ -500,11 +500,11 @@
   .CalendarPicker {
     box-sizing: content-box;
     width: 196px;
-    padding: var(--spacingVerticalM) var(--spacingHorizontalM);
+    padding: var(--spacingM) var(--spacingM);
     overflow: hidden;
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
   }
 
@@ -519,13 +519,13 @@
     flex-grow: 1;
     min-width: 0;
     padding-block: 0;
-    padding-inline: var(--spacingHorizontalMNudge) var(--spacingHorizontalXS);
+    padding-inline: var(--spacingMNudge) var(--spacingXS);
     border: none;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     background-color: transparent;
     color: inherit;
     font-family: inherit;
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightSemibold);
     text-align: start;
 
@@ -564,12 +564,12 @@
   }
 
   .CalendarPicker__grid {
-    margin-block-start: var(--spacingVerticalXS);
+    margin-block-start: var(--spacingXS);
 
     & > [role='row'] {
       display: flex;
       justify-content: space-between;
-      margin-block-end: var(--spacingVerticalL);
+      margin-block-end: var(--spacingL);
 
       &:last-child {
         margin-block-end: 0;
@@ -577,7 +577,7 @@
     }
 
     & [role='gridcell'] {
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
       color: var(--colorNeutralForeground3);
       cursor: pointer;
 
@@ -591,12 +591,12 @@
         height: 40px;
         padding: 0;
         border: none;
-        border-radius: var(--borderRadiusMedium);
+        border-radius: var(--borderRadiusM);
         background-color: transparent;
         color: inherit;
         cursor: inherit;
         font-family: inherit;
-        font-size: var(--fontSizeBase200);
+        font-size: var(--fontSize200);
         outline: none;
       }
 

@@ -29,17 +29,17 @@ const panelStyle: React.CSSProperties = {
   display: 'grid',
   placeItems: 'center',
   minBlockSize: '8rem',
-  padding: tokens.spacingVerticalL,
+  padding: 'var(--spacingL)',
   backgroundColor: tokens.colorNeutralBackground2,
   color: tokens.colorNeutralForeground1,
-  fontSize: tokens.fontSizeBase400,
+  fontSize: 'var(--fontSize400)',
   fontWeight: tokens.fontWeightSemibold,
 };
 const fixtureStyle: React.CSSProperties = { inlineSize: '22rem', maxInlineSize: '100%' };
 const pageLabel = (index: number, total: number) => `Page ${index} of ${total}`;
 
 export const StockComparison = () => (
-  <div style={{ display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalL }}>
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacingL)' }}>
     <StockProvider theme={webLightTheme} style={fixtureStyle} data-testid="stock-carousel">
       <StockCarousel aria-label="Featured projects" circular draggable={false}>
         <StockViewport>

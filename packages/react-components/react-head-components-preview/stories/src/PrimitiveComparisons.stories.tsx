@@ -24,21 +24,21 @@ const stack: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
-  gap: tokens.spacingVerticalS,
+  gap: 'var(--spacingS)',
 };
-const row: React.CSSProperties = { display: 'flex', alignItems: 'flex-start', gap: tokens.spacingHorizontalL };
+const row: React.CSSProperties = { display: 'flex', alignItems: 'flex-start', gap: 'var(--spacingL)' };
 const grid: React.CSSProperties = {
   display: 'grid',
   gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-  gap: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalL}`,
-  minInlineSize: `calc(${tokens.spacingHorizontalXXXL} * 23)`,
+  gap: 'var(--spacingS) var(--spacingL)',
+  minInlineSize: 'calc(var(--spacingXXXL) * 23)',
 };
 const panel: React.CSSProperties = {
   ...stack,
   minInlineSize: 0,
-  padding: tokens.spacingVerticalM,
+  padding: 'var(--spacingM)',
   border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-  borderRadius: tokens.borderRadiusMedium,
+  borderRadius: 'var(--borderRadiusM)',
 };
 
 function Comparison({
@@ -61,14 +61,14 @@ function Comparison({
       <p>{instructions}</p>
       {children}
       {/* Keep the columns in place when both examples switch to RTL. */}
-      <div dir="ltr" style={{ overflowX: 'auto', padding: tokens.spacingVerticalXXS }}>
+      <div dir="ltr" style={{ overflowX: 'auto', padding: 'var(--spacingXXS)' }}>
         <div style={grid}>
           {columns.map(({ id, title }) => (
             <strong key={id}>{title}</strong>
           ))}
           {examples.map(({ id, label, render }) => (
             <React.Fragment key={id}>
-              <h2 style={{ gridColumn: '1 / -1', marginBlockEnd: 0, fontSize: tokens.fontSizeBase400 }}>{label}</h2>
+              <h2 style={{ gridColumn: '1 / -1', marginBlockEnd: 0, fontSize: 'var(--fontSize400)' }}>{label}</h2>
               <V9.FluentProvider theme={theme} dir={dir} style={panel} data-testid={`${id}-stock`}>
                 {render(stock, 'stock')}
               </V9.FluentProvider>
@@ -128,7 +128,7 @@ function TypographyComparison({ globals }: { globals: Globals }) {
           render: ui =>
             typographySizes.map(size => (
               <div key={size} style={row}>
-                <ui.Text size={200} style={{ minInlineSize: tokens.spacingHorizontalXXXL }}>
+                <ui.Text size={200} style={{ minInlineSize: 'var(--spacingXXXL)' }}>
                   {size}
                 </ui.Text>
                 <ui.Text block size={size}>
@@ -188,7 +188,7 @@ export const ResponsiveTypography: StoryObj = {
   render: (_, { globals }) => <TypographyComparison globals={globals} />,
 };
 
-const sliderWidth = { inlineSize: `calc(${tokens.spacingHorizontalXXXL} * 5)` };
+const sliderWidth = { inlineSize: 'calc(var(--spacingXXXL) * 5)' };
 const rangeInputs = { startInput: { 'aria-label': 'Minimum' }, endInput: { 'aria-label': 'Maximum' } };
 
 function ColorSliders({ ui }: { ui: UI }) {
@@ -437,7 +437,7 @@ function DrawerComparison({ globals }: { globals: Globals }) {
     }
   };
   const drawerSize: React.CSSProperties = {
-    height: `calc(${tokens.spacingVerticalXXXL} * 5)`,
+    height: 'calc(var(--spacingXXXL) * 5)',
     width: '100%',
   };
   const items = Array.from({ length: 12 }, (_, index) => `Page ${index + 1}`);
@@ -903,7 +903,7 @@ export const FocusAndClippedContent: StoryObj = {
           id: 'truncated-date',
           label: 'Constrained DatePicker value',
           render: ui => (
-            <div style={{ inlineSize: `calc(${tokens.spacingHorizontalXXXL} * 4)` }}>
+            <div style={{ inlineSize: 'calc(var(--spacingXXXL) * 4)' }}>
               <ui.DatePicker
                 aria-label="Due date"
                 today={comparisonDate}
@@ -917,7 +917,7 @@ export const FocusAndClippedContent: StoryObj = {
           id: 'truncated-text',
           label: 'Text: truncation with and without wrapping',
           render: ui => (
-            <div style={{ inlineSize: `calc(${tokens.spacingHorizontalXXXL} * 4)` }}>
+            <div style={{ inlineSize: 'calc(var(--spacingXXXL) * 4)' }}>
               <ui.Text block truncate wrap={false}>
                 A long project title that does not wrap
               </ui.Text>

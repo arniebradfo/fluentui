@@ -20,10 +20,10 @@
 
   .ToastTitle__media {
     display: flex;
-    padding-top: var(--spacingVerticalXXS);
+    padding-top: var(--spacingXXS);
     grid-column-end: 2;
-    padding-inline-end: var(--spacingHorizontalS);
-    font-size: var(--fontSizeBase400);
+    padding-inline-end: var(--spacingS);
+    font-size: var(--fontSize400);
     color: var(--colorNeutralForeground1);
 
     &[data-intent='info'] {
@@ -46,7 +46,7 @@
   .ToastTitle__action {
     display: flex;
     align-items: start;
-    padding-inline-start: var(--spacingHorizontalM);
+    padding-inline-start: var(--spacingM);
     grid-column-end: -1;
     color: var(--colorBrandForeground1);
   }

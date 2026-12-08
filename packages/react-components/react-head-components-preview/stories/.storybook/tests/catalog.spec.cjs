@@ -266,7 +266,7 @@ test('inverted overlays switch surface modes without changing their triggers', a
         expect(await readStyles(surface.getByRole('textbox'), ['color'])).toEqual([{ color: surfaceColors.color }]);
       }
       if (surface === tip) {
-        const fontSize = await surface.evaluate(node => getComputedStyle(node).getPropertyValue('--fontSizeBase200'));
+        const fontSize = await surface.evaluate(node => getComputedStyle(node).getPropertyValue('--fontSize200'));
         await expect(surface).toHaveCSS('font-size', fontSize.trim());
         await expect(surface).toHaveCSS('line-height', '16px');
         await page.mouse.move(0, 0);
@@ -286,10 +286,10 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
   const tooltip = page.getByRole('tooltip', { name: 'Locally themed tooltip' });
   const overrides = {
     '--fontFamilyBase': 'var(--fontFamilyMonospace)',
-    '--fontSizeBase200': 'var(--fontSizeBase300)',
+    '--fontSize200': 'var(--fontSize300)',
     '--lineHeightScale': '1.125',
     '--spacingL': 'var(--spacingXXXL)',
-    '--borderRadiusMedium': 'var(--borderRadiusXLarge)',
+    '--borderRadiusM': 'var(--borderRadiusXL)',
     '--strokeWidthThin': 'var(--strokeWidthThick)',
     '--durationNormal': 'var(--durationSlow)',
     '--curveEasyEaseMin': 'var(--curveLinear)',
@@ -307,13 +307,10 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
   }, overrides);
 
   const readSettings = scope =>
-    scope.evaluate(
-      (node, properties) => {
-        const css = node.ownerDocument.defaultView.getComputedStyle(node);
-        return Object.fromEntries(properties.map(name => [name, css.getPropertyValue(name).trim()]));
-      },
-      [...Object.keys(overrides), '--spacingVerticalL'],
-    );
+    scope.evaluate((node, properties) => {
+      const css = node.ownerDocument.defaultView.getComputedStyle(node);
+      return Object.fromEntries(properties.map(name => [name, css.getPropertyValue(name).trim()]));
+    }, Object.keys(overrides));
   const settings = await readSettings(theme);
   const fontWeight = await theme.evaluate(node => node.ownerDocument.defaultView.getComputedStyle(node).fontWeight);
   const lightCanvas = await sampleColor(theme, 'var(--colorNeutralBackground1)');
@@ -338,10 +335,10 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
       }
     }
     await expect(nested).toHaveCSS('font-weight', fontWeight);
-    await expect(nested).toHaveCSS('padding-top', settings['--spacingVerticalL']);
-    await expect(tooltip).toHaveCSS('font-size', settings['--fontSizeBase200']);
+    await expect(nested).toHaveCSS('padding-top', settings['--spacingL']);
+    await expect(tooltip).toHaveCSS('font-size', settings['--fontSize200']);
     await expect(tooltip).toHaveCSS('line-height', '22.5px');
-    await expect(tooltip).toHaveCSS('border-top-left-radius', settings['--borderRadiusMedium']);
+    await expect(tooltip).toHaveCSS('border-top-left-radius', settings['--borderRadiusM']);
     await expect(tooltip).toHaveCSS('border-top-width', settings['--strokeWidthThin']);
     await page.mouse.move(0, 0);
     await expect(tooltip).toBeHidden();

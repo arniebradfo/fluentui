@@ -15,9 +15,9 @@
   .ToastContainer,
   .Toaster__containers > div {
     box-sizing: border-box;
-    margin-top: var(--spacingVerticalL);
+    margin-top: var(--spacingL);
     pointer-events: all;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     outline-style: none;
 
     &:focus-visible {

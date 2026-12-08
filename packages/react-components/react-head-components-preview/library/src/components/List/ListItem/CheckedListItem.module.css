@@ -10,7 +10,7 @@
     padding: 0;
     cursor: pointer;
     border: var(--strokeWidthThin) solid var(--fui-list-check-border, var(--colorNeutralStrokeAccessible));
-    border-radius: var(--borderRadiusSmall);
+    border-radius: var(--borderRadiusS);
     background-color: var(
       --fui-list-check-background,
       var(--fui-list-check-empty-background, var(--colorTransparentBackground))

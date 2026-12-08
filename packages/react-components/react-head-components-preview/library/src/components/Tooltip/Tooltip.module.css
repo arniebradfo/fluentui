@@ -20,15 +20,14 @@
     &[data-tooltip-content][data-appearance] {
       --fui-positioning-arrow-height: 8.484px;
       --fui-positioning-arrow-offset: -4.242px;
-      --fui-overlay-drop-shadow: 0 var(--spacingVerticalXS) var(--spacingVerticalS);
+      --fui-overlay-drop-shadow: 0 var(--spacingXS) var(--spacingS);
 
       box-sizing: border-box;
       max-width: 240px;
       cursor: default;
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
       overflow-wrap: break-word;
-      padding: var(--spacingVerticalXS) calc(var(--spacingHorizontalM) - var(--strokeWidthThin))
-        var(--spacingVerticalSNudge);
+      padding: var(--spacingXS) calc(var(--spacingM) - var(--strokeWidthThin)) var(--spacingSNudge);
     }
   }
 }

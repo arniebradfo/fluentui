@@ -15,7 +15,7 @@
   .Toolbar {
     display: flex;
     align-items: center;
-    padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+    padding: var(--spacingXS) var(--spacingS);
 
     &:is([data-orientation='vertical'], [data-vertical]) {
       flex-direction: column;
@@ -23,11 +23,11 @@
     }
 
     &[data-size='small']:not([data-orientation='vertical'], [data-vertical]) {
-      padding: 0 var(--spacingHorizontalXS);
+      padding: 0 var(--spacingXS);
     }
 
     &[data-size='large']:not([data-orientation='vertical'], [data-vertical]) {
-      padding: var(--spacingVerticalXS) var(--spacingHorizontalXL);
+      padding: var(--spacingXS) var(--spacingXL);
     }
   }
 }

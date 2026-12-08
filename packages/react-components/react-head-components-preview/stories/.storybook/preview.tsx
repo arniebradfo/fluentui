@@ -1,7 +1,6 @@
 import * as React from 'react';
 import type { Decorator } from '@storybook/react';
 import { polyfillBodyAndObserve } from '@microsoft/focusgroup-polyfill/shadowless';
-import { tokens } from '../../library/src/theme';
 import { FluentProvider } from '../../library/src/provider';
 import * as rootPreview from '../../../../../.storybook/preview';
 import './preview.css';
@@ -27,7 +26,7 @@ export const decorators: Decorator[] = [
     <FluentProvider
       mode={context.globals.theme === 'dark' ? 'dark' : 'light'}
       dir={context.globals.direction === 'rtl' ? 'rtl' : 'ltr'}
-      style={{ padding: tokens.spacingVerticalL }}
+      style={{ padding: 'var(--spacingL)' }}
     >
       <Story />
     </FluentProvider>

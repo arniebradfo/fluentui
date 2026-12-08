@@ -21,7 +21,7 @@
     /* Reserve one stroke below the native resize handle for the InputFocus line. */
     padding: 0 0 var(--strokeWidthThick);
     margin: 0;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     vertical-align: top;
 
     &:not([data-disabled]) {
@@ -93,15 +93,15 @@
     &[data-size='small'] .Textarea__textarea {
       min-height: 40px;
       max-height: 200px;
-      padding: var(--spacingVerticalXS) calc(var(--spacingHorizontalSNudge) + var(--spacingHorizontalXXS));
-      font-size: var(--fontSizeBase200);
+      padding: var(--spacingXS) calc(var(--spacingSNudge) + var(--spacingXXS));
+      font-size: var(--fontSize200);
     }
 
     &[data-size='large'] .Textarea__textarea {
       min-height: 64px;
       max-height: 320px;
-      padding: var(--spacingVerticalS) calc(var(--spacingHorizontalM) + var(--spacingHorizontalXXS));
-      font-size: var(--fontSizeBase400);
+      padding: var(--spacingS) calc(var(--spacingM) + var(--spacingXXS));
+      font-size: var(--fontSize400);
     }
 
     /* Styles for the textarea's resize property. */
@@ -126,12 +126,12 @@
     box-sizing: border-box;
     flex-grow: 1;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     height: 100%;
     min-height: 52px;
     max-height: 260px;
-    padding: var(--spacingVerticalSNudge) calc(var(--spacingHorizontalMNudge) + var(--spacingHorizontalXXS));
+    padding: var(--spacingSNudge) calc(var(--spacingMNudge) + var(--spacingXXS));
     outline-style: none;
     resize: none;
   }

@@ -15,16 +15,16 @@
   .SearchBox {
     composes: Input from '../Input/Input.module.css';
 
-    --fui-searchbox-padding: var(--spacingHorizontalS);
+    --fui-searchbox-padding: var(--spacingS);
 
     max-width: 468px;
 
     &[data-size='small'] {
-      --fui-searchbox-padding: var(--spacingHorizontalSNudge);
+      --fui-searchbox-padding: var(--spacingSNudge);
     }
 
     &[data-size='large'] {
-      --fui-searchbox-padding: var(--spacingHorizontalMNudge);
+      --fui-searchbox-padding: var(--spacingMNudge);
     }
 
     &[data-size] {
@@ -34,7 +34,7 @@
       padding-inline: var(--fui-searchbox-padding);
 
       & > .SearchBox__input {
-        padding-inline: var(--spacingHorizontalSNudge) 0;
+        padding-inline: var(--spacingSNudge) 0;
       }
 
       &:not([data-focused]) {
@@ -75,8 +75,8 @@
   .SearchBox__contentAfter {
     composes: Input__contentAfter from '../Input/Input.module.css';
 
-    padding-inline-start: var(--spacingHorizontalM);
-    column-gap: var(--spacingHorizontalXS);
+    padding-inline-start: var(--spacingM);
+    column-gap: var(--spacingXS);
   }
 
   .SearchBox__dismiss {

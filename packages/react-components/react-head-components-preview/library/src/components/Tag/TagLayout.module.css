@@ -20,23 +20,23 @@
 @layer fui-components {
   .TagLayout {
     /* Inner horizontal space left and right of Tag. */
-    --fui-tag-spacing: calc(var(--spacingHorizontalS) - var(--strokeWidthThin));
-    --fui-tag-icon-size: var(--fontSizeBase500);
-    --fui-tag-icon-spacing: var(--spacingHorizontalXS);
-    --fui-tag-media-spacing: var(--spacingHorizontalS);
+    --fui-tag-spacing: calc(var(--spacingS) - var(--strokeWidthThin));
+    --fui-tag-icon-size: var(--fontSize500);
+    --fui-tag-icon-spacing: var(--spacingXS);
+    --fui-tag-media-spacing: var(--spacingS);
 
     &:is([data-size='small'], [data-size='extra-small']) {
-      --fui-tag-spacing: calc(var(--spacingHorizontalSNudge) - var(--strokeWidthThin));
-      --fui-tag-icon-spacing: var(--spacingHorizontalXXS);
-      --fui-tag-media-spacing: var(--spacingHorizontalSNudge);
+      --fui-tag-spacing: calc(var(--spacingSNudge) - var(--strokeWidthThin));
+      --fui-tag-icon-spacing: var(--spacingXXS);
+      --fui-tag-media-spacing: var(--spacingSNudge);
     }
 
     &[data-size='small'] {
-      --fui-tag-icon-size: var(--fontSizeBase400);
+      --fui-tag-icon-size: var(--fontSize400);
     }
 
     &[data-size='extra-small'] {
-      --fui-tag-icon-size: var(--fontSizeBase200);
+      --fui-tag-icon-size: var(--fontSize200);
     }
   }
 
@@ -51,7 +51,7 @@
       &::after {
         content: '';
         position: absolute;
-        height: var(--spacingVerticalXXS);
+        height: var(--spacingXXS);
         inset-inline-start: 0;
         width: 100%;
       }
@@ -85,32 +85,32 @@
 
   .TagLayout__primaryText {
     white-space: nowrap;
-    padding-inline: var(--spacingHorizontalXXS);
+    padding-inline: var(--spacingXXS);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     grid-column-start: primary;
     grid-row-start: primary;
     grid-row-end: secondary;
-    padding-bottom: var(--spacingHorizontalXXS);
+    padding-bottom: var(--spacingXXS);
 
     &:is([data-size='small'], [data-size='extra-small']) {
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
     }
 
     &[data-has-secondary-text] {
       grid-area: primary;
-      font-size: var(--fontSizeBase200);
-      margin-top: calc(var(--spacingVerticalXXS) * -1);
+      font-size: var(--fontSize200);
+      margin-top: calc(var(--spacingXXS) * -1);
       padding-bottom: 0;
     }
   }
 
   .TagLayout__secondaryText {
     grid-area: secondary;
-    padding-inline: var(--spacingHorizontalXXS);
+    padding-inline: var(--spacingXXS);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase100);
+    font-size: var(--fontSize100);
     font-weight: var(--fontWeightRegular);
     white-space: nowrap;
   }

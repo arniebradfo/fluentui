@@ -16,7 +16,7 @@
 @layer fui-components {
   .Avatar {
     --fui-Avatar-size: 32px;
-    --fui-Avatar-icon-size: var(--fontSizeBase500);
+    --fui-Avatar-icon-size: var(--fontSize500);
     --fui-Avatar-foreground: var(--colorNeutralForeground3);
     --fui-Avatar-background: var(--colorNeutralBackground6);
     --fui-Avatar-ring-color: var(--colorBrandStroke1);
@@ -30,7 +30,7 @@
     border-radius: var(--borderRadiusCircular);
     font-family: var(--fontFamilyBase);
     font-weight: var(--fontWeightSemibold);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     width: var(--fui-Avatar-size);
     height: var(--fui-Avatar-size);
 
@@ -60,17 +60,17 @@
 
     &[data-size='16'] {
       --fui-Avatar-size: 16px;
-      --fui-Avatar-icon-size: var(--fontSizeBase200);
+      --fui-Avatar-icon-size: var(--fontSize200);
     }
 
     &[data-size='20'] {
       --fui-Avatar-size: 20px;
-      --fui-Avatar-icon-size: var(--fontSizeBase400);
+      --fui-Avatar-icon-size: var(--fontSize400);
     }
 
     &[data-size='24'] {
       --fui-Avatar-size: 24px;
-      --fui-Avatar-icon-size: var(--fontSizeBase400);
+      --fui-Avatar-icon-size: var(--fontSize400);
     }
 
     &[data-size='28'] {
@@ -87,84 +87,84 @@
 
     &[data-size='48'] {
       --fui-Avatar-size: 48px;
-      --fui-Avatar-icon-size: var(--fontSizeBase600);
+      --fui-Avatar-icon-size: var(--fontSize600);
     }
 
     &[data-size='56'] {
       --fui-Avatar-size: 56px;
-      --fui-Avatar-icon-size: var(--fontSizeHero700);
+      --fui-Avatar-icon-size: var(--fontSize700);
     }
 
     &[data-size='64'] {
       --fui-Avatar-size: 64px;
-      --fui-Avatar-icon-size: var(--fontSizeHero800);
+      --fui-Avatar-icon-size: var(--fontSize800);
     }
 
     &[data-size='72'] {
       --fui-Avatar-size: 72px;
-      --fui-Avatar-icon-size: var(--fontSizeHero800);
+      --fui-Avatar-icon-size: var(--fontSize800);
     }
 
     &[data-size='96'] {
       --fui-Avatar-size: 96px;
-      --fui-Avatar-icon-size: calc(var(--fontSizeHero800) * 1.5);
+      --fui-Avatar-icon-size: calc(var(--fontSize800) * 1.5);
     }
 
     &[data-size='120'] {
       --fui-Avatar-size: 120px;
-      --fui-Avatar-icon-size: calc(var(--fontSizeHero800) * 1.5);
+      --fui-Avatar-icon-size: calc(var(--fontSize800) * 1.5);
     }
 
     &[data-size='128'] {
       --fui-Avatar-size: 128px;
-      --fui-Avatar-icon-size: calc(var(--fontSizeHero800) * 1.5);
+      --fui-Avatar-icon-size: calc(var(--fontSize800) * 1.5);
     }
 
     &[data-size='16'],
     &[data-size='20'],
     &[data-size='24'] {
-      font-size: var(--fontSizeBase100);
+      font-size: var(--fontSize100);
     }
 
     &[data-size='28'] {
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
     }
 
     &[data-size='48'],
     &[data-size='56'] {
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
     }
 
     &[data-size='64'],
     &[data-size='72'],
     &[data-size='96'] {
-      font-size: var(--fontSizeBase500);
+      font-size: var(--fontSize500);
     }
 
     &[data-size='120'],
     &[data-size='128'] {
-      font-size: var(--fontSizeBase600);
+      font-size: var(--fontSize600);
     }
 
     &[data-shape='square'] {
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
 
       &[data-size='16'],
       &[data-size='20'],
       &[data-size='24'] {
-        border-radius: var(--borderRadiusSmall);
+        border-radius: var(--borderRadiusS);
       }
 
       &[data-size='56'],
       &[data-size='64'],
       &[data-size='72'] {
-        border-radius: var(--borderRadiusLarge);
+        border-radius: var(--borderRadiusL);
       }
 
       &[data-size='96'],
       &[data-size='120'],
       &[data-size='128'] {
-        border-radius: var(--borderRadiusXLarge);
+        border-radius: var(--borderRadiusXL);
       }
     }
 

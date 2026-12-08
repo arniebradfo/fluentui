@@ -13,7 +13,7 @@
 
 @layer fui-components {
   .Button {
-    --fui-button-focus-radius: var(--borderRadiusMedium);
+    --fui-button-focus-radius: var(--borderRadiusM);
     --fui-button-focus-stroke: var(--strokeWidthThin);
 
     align-items: center;
@@ -29,10 +29,10 @@
     border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
     font-family: var(--fontFamilyBase);
     outline-style: none;
-    padding: calc(var(--spacingVerticalSNudge) - var(--strokeWidthThin)) var(--spacingHorizontalM);
+    padding: calc(var(--spacingSNudge) - var(--strokeWidthThin)) var(--spacingM);
     min-width: 96px;
-    border-radius: var(--borderRadiusMedium);
-    font-size: var(--fontSizeBase300);
+    border-radius: var(--borderRadiusM);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightSemibold);
     /* Transition styles */
     transition-duration: var(--durationFaster);
@@ -180,36 +180,36 @@
 
     /* Size variations */
     &[data-size='small'] {
-      --fui-button-focus-radius: var(--borderRadiusSmall);
+      --fui-button-focus-radius: var(--borderRadiusS);
 
       min-width: 64px;
-      padding: calc(var(--spacingVerticalXS) - var(--strokeWidthThin)) var(--spacingHorizontalS);
-      font-size: var(--fontSizeBase200);
+      padding: calc(var(--spacingXS) - var(--strokeWidthThin)) var(--spacingS);
+      font-size: var(--fontSize200);
       font-weight: var(--fontWeightRegular);
 
       &[data-has-icon] {
-        padding-block: calc(var(--spacingVerticalXXS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacingXXS) - var(--strokeWidthThin));
       }
 
       .Button__icon {
-        --fui-button-icon-spacing: var(--spacingHorizontalXS);
+        --fui-button-icon-spacing: var(--spacingXS);
       }
     }
 
     &[data-size='large'] {
-      --fui-button-focus-radius: var(--borderRadiusLarge);
+      --fui-button-focus-radius: var(--borderRadiusL);
 
       min-width: 96px;
-      padding: var(--spacingVerticalS) var(--spacingHorizontalL);
-      font-size: var(--fontSizeBase400);
+      padding: var(--spacingS) var(--spacingL);
+      font-size: var(--fontSize400);
       font-weight: var(--fontWeightSemibold);
 
       &[data-has-icon] {
-        padding-block: calc(var(--spacingVerticalS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacingS) - var(--strokeWidthThin));
       }
 
       .Button__icon {
-        font-size: var(--fontSizeBase600);
+        font-size: var(--fontSize600);
         height: 24px;
         width: 24px;
       }
@@ -295,22 +295,19 @@
     /* Icon-only size variations */
     &[data-icon-only] {
       &[data-size='small'] {
-        padding: calc(var(--spacingVerticalXXS) - var(--strokeWidthThin))
-          calc(var(--spacingHorizontalXXS) - var(--strokeWidthThin));
+        padding: calc(var(--spacingXXS) - var(--strokeWidthThin)) calc(var(--spacingXXS) - var(--strokeWidthThin));
         min-width: 24px;
         max-width: 24px;
       }
 
       &[data-size='medium'] {
-        padding: calc(var(--spacingVerticalSNudge) - var(--strokeWidthThin))
-          calc(var(--spacingHorizontalSNudge) - var(--strokeWidthThin));
+        padding: calc(var(--spacingSNudge) - var(--strokeWidthThin)) calc(var(--spacingSNudge) - var(--strokeWidthThin));
         min-width: 32px;
         max-width: 32px;
       }
 
       &[data-size='large'] {
-        padding: calc(var(--spacingVerticalS) - var(--strokeWidthThin))
-          calc(var(--spacingHorizontalS) - var(--strokeWidthThin));
+        padding: calc(var(--spacingS) - var(--strokeWidthThin)) calc(var(--spacingS) - var(--strokeWidthThin));
         min-width: 40px;
         max-width: 40px;
       }
@@ -339,12 +336,12 @@
   }
 
   .Button__icon {
-    --fui-button-icon-spacing: var(--spacingHorizontalSNudge);
+    --fui-button-icon-spacing: var(--spacingSNudge);
 
     align-items: center;
     display: inline-flex;
     justify-content: center;
-    font-size: var(--fontSizeBase500);
+    font-size: var(--fontSize500);
     height: 20px;
     width: 20px;
   }

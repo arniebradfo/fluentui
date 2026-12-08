@@ -17,18 +17,18 @@
     composes: InputFocus from '../../Input/InputFocus.module.css';
 
     --fui-tag-picker-control-min-height: 32px;
-    --fui-input-adornment-size: var(--fontSizeBase400);
-    --fui-tag-picker-icon-gap: var(--spacingHorizontalXXS);
+    --fui-input-adornment-size: var(--fontSize400);
+    --fui-tag-picker-icon-gap: var(--spacingXXS);
 
     align-items: center;
     box-sizing: border-box;
-    column-gap: var(--spacingHorizontalXXS);
+    column-gap: var(--spacingXXS);
     display: flex;
     flex-wrap: wrap;
     min-width: 250px;
     min-height: var(--fui-tag-picker-control-min-height);
-    padding-inline: var(--spacingHorizontalM);
-    padding-inline-end: calc(var(--spacingHorizontalM) + var(--fui-TagPickerControl-aside-width, 0px));
+    padding-inline: var(--spacingM);
+    padding-inline-end: calc(var(--spacingM) + var(--fui-TagPickerControl-aside-width, 0px));
     position: relative;
 
     /* Windows high contrast mode focus indicator. */
@@ -38,13 +38,13 @@
 
     &[data-size='large'] {
       --fui-tag-picker-control-min-height: 40px;
-      --fui-input-adornment-size: var(--fontSizeBase500);
+      --fui-input-adornment-size: var(--fontSize500);
     }
 
     &[data-size='extra-large'] {
       --fui-tag-picker-control-min-height: 44px;
-      --fui-input-adornment-size: var(--fontSizeBase600);
-      --fui-tag-picker-icon-gap: var(--spacingHorizontalSNudge);
+      --fui-input-adornment-size: var(--fontSize600);
+      --fui-tag-picker-icon-gap: var(--spacingSNudge);
     }
 
     &[data-invalid]:not([data-appearance='underline']):not(:focus-within),
@@ -64,7 +64,7 @@
     height: 100%;
     min-height: var(--fui-tag-picker-control-min-height);
     position: absolute;
-    inset-inline-end: var(--spacingHorizontalM);
+    inset-inline-end: var(--spacingM);
     top: 0;
   }
 

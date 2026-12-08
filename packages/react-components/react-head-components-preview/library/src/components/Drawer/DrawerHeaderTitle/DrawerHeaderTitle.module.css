@@ -16,7 +16,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    column-gap: var(--spacingHorizontalS);
+    column-gap: var(--spacingS);
   }
 
   .DrawerHeaderTitle__heading {
@@ -26,6 +26,6 @@
   /* Styles for the action slot */
   .DrawerHeaderTitle__action {
     align-self: start;
-    margin-inline-end: calc(var(--spacingHorizontalS) * -1);
+    margin-inline-end: calc(var(--spacingS) * -1);
   }
 }

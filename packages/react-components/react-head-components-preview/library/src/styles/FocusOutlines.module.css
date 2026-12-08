@@ -15,7 +15,7 @@
     pointer-events: none;
     z-index: 1;
     border: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     inset: calc(-1 * var(--strokeWidthThick));
 
     @media (forced-colors: active) {

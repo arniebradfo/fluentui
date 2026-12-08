@@ -26,10 +26,10 @@
 
     &[data-appearance='subtle-circular'],
     &[data-appearance='filled-circular'] {
-      gap: var(--spacingHorizontalS);
+      gap: var(--spacingS);
 
       &[data-size='small'] {
-        gap: var(--spacingHorizontalSNudge);
+        gap: var(--spacingSNudge);
       }
     }
   }

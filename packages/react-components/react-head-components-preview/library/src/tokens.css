@@ -30,7 +30,7 @@
  * by default, or dark mode with data-fui-mode="dark".
  *
  * Use role tokens in component styles. To change several roles together, edit
- * their shared inputs (spacing, brand ramp, shadow parts) on the theme wrapper.
+ * their shared inputs (brand ramp, shadow parts) on the theme wrapper.
  * These inputs are preview additions, not stock v9 tokens. Changing an input
  * only on a child does not recompute inherited aliases.
  *
@@ -55,19 +55,17 @@
 
     /* Typography: size scale. 100-200 are caption sizes, 300 is Body1,
        400-600 cover larger body text, subtitles, and smaller titles,
-       and 700-1000 are for large titles and display text.
-       Future naming cleanup: keep one numeric scale instead of switching
-       from Base to Hero at 700, e.g. --fontSize700. */
-    --fontSizeBase100: 10px; /* 11 reads, 7 files */
-    --fontSizeBase200: 12px; /* 57 reads, 36 files */
-    --fontSizeBase300: 14px; /* 42 reads, 36 files */
-    --fontSizeBase400: 16px; /* 32 reads, 27 files */
-    --fontSizeBase500: 20px; /* 29 reads, 23 files */
-    --fontSizeBase600: 24px; /* 13 reads, 9 files */
-    --fontSizeHero700: 28px; /* 5 reads, 5 files */
-    --fontSizeHero800: 32px; /* 8 reads, 3 files */
-    --fontSizeHero900: 40px; /* 2 reads, 2 files */
-    --fontSizeHero1000: 68px; /* 1 read, 1 file */
+       and 700-1000 are for large titles and display text. */
+    --fontSize100: 10px; /* 11 reads, 7 files */
+    --fontSize200: 12px; /* 57 reads, 36 files */
+    --fontSize300: 14px; /* 42 reads, 36 files */
+    --fontSize400: 16px; /* 32 reads, 27 files */
+    --fontSize500: 20px; /* 29 reads, 23 files */
+    --fontSize600: 24px; /* 13 reads, 9 files */
+    --fontSize700: 28px; /* 5 reads, 5 files */
+    --fontSize800: 32px; /* 8 reads, 3 files */
+    --fontSize900: 40px; /* 2 reads, 2 files */
+    --fontSize1000: 68px; /* 1 read, 1 file */
 
     /* Typography: responsive spacing. Both scales are unitless; 1 keeps the
        default spacing. Set the small-text ramp to 0 to remove the extra
@@ -83,62 +81,32 @@
     --fontWeightSemibold: 600; /* 27 reads, 18 files */
     --fontWeightBold: 700; /* 1 read, 1 file */
 
-    /* Spacing: shared inputs. None removes space; XXS through XXXL cover gaps,
-       padding, and margins from tight to wide. Nudge is an in-between step:
-       SNudge and MNudge are both smaller than the named S and M steps. */
-    --spacingNone: 0;
-    --spacingXXS: 2px;
-    --spacingXS: 4px;
-    --spacingSNudge: 6px;
-    --spacingS: 8px;
-    --spacingMNudge: 10px;
-    --spacingM: 12px;
-    --spacingL: 16px;
-    --spacingXL: 20px;
-    --spacingXXL: 24px;
-    --spacingXXXL: 32px;
+    /* Spacing: one scale for both axes. None removes space. SNudge and
+       MNudge are in-between steps just below S and M. */
+    --spacingNone: 0; /* 4 reads, 3 files */
+    --spacingXXS: 2px; /* 69 reads, 31 files */
+    --spacingXS: 4px; /* 88 reads, 43 files */
+    --spacingSNudge: 6px; /* 51 reads, 28 files */
+    --spacingS: 8px; /* 95 reads, 48 files */
+    --spacingMNudge: 10px; /* 30 reads, 16 files */
+    --spacingM: 12px; /* 59 reads, 34 files */
+    --spacingL: 16px; /* 27 reads, 17 files */
+    --spacingXL: 20px; /* 9 reads, 6 files */
+    --spacingXXL: 24px; /* 15 reads, 7 files */
+    --spacingXXXL: 32px; /* 0 reads, 0 files; read by Storybook */
 
-    /* Spacing: horizontal roles. Override these for left/right space without
-       changing top/bottom space, for example to make a button wider. */
-    --spacingHorizontalNone: var(--spacingNone); /* 2 reads, 2 files */
-    --spacingHorizontalXXS: var(--spacingXXS); /* 36 reads, 20 files */
-    --spacingHorizontalXS: var(--spacingXS); /* 51 reads, 36 files */
-    --spacingHorizontalSNudge: var(--spacingSNudge); /* 31 reads, 19 files */
-    --spacingHorizontalS: var(--spacingS); /* 55 reads, 36 files */
-    --spacingHorizontalMNudge: var(--spacingMNudge); /* 21 reads, 12 files */
-    --spacingHorizontalM: var(--spacingM); /* 44 reads, 31 files */
-    --spacingHorizontalL: var(--spacingL); /* 10 reads, 8 files */
-    --spacingHorizontalXL: var(--spacingXL); /* 5 reads, 4 files */
-    --spacingHorizontalXXL: var(--spacingXXL); /* 8 reads, 6 files */
-    --spacingHorizontalXXXL: var(--spacingXXXL); /* 0 reads, 0 files; read by Storybook */
-
-    /* Spacing: vertical roles. Override these independently for row padding
-       or vertical gaps. Edit the shared inputs above to change both axes. */
-    --spacingVerticalNone: var(--spacingNone); /* 2 reads, 2 files */
-    --spacingVerticalXXS: var(--spacingXXS); /* 34 reads, 18 files */
-    --spacingVerticalXS: var(--spacingXS); /* 35 reads, 25 files */
-    --spacingVerticalSNudge: var(--spacingSNudge); /* 20 reads, 15 files */
-    --spacingVerticalS: var(--spacingS); /* 33 reads, 22 files */
-    --spacingVerticalMNudge: var(--spacingMNudge); /* 9 reads, 8 files */
-    --spacingVerticalM: var(--spacingM); /* 13 reads, 9 files */
-    --spacingVerticalL: var(--spacingL); /* 12 reads, 10 files */
-    --spacingVerticalXL: var(--spacingXL); /* 4 reads, 3 files */
-    --spacingVerticalXXL: var(--spacingXXL); /* 6 reads, 4 files */
-    --spacingVerticalXXXL: var(--spacingXXXL); /* 0 reads, 0 files; read by Storybook */
-
-    /* Shape: corner radii. None gives square corners; Medium is the common
-       control and surface radius. Larger steps allow more rounding on bigger
-       shapes. Spacing abbreviates sizes (S/M/L); radii spell them out. */
+    /* Shape: None gives square corners; M is the common control and surface
+       radius. Larger steps allow more rounding on bigger shapes. */
     --borderRadiusNone: 0; /* 18 reads, 11 files */
-    --borderRadiusSmall: 2px; /* 8 reads, 7 files */
-    --borderRadiusMedium: 4px; /* 62 reads, 37 files */
-    --borderRadiusLarge: 6px; /* 3 reads, 3 files */
-    --borderRadiusXLarge: 8px; /* 4 reads, 4 files */
-    --borderRadius2XLarge: 12px; /* 0 reads, 0 files */
-    --borderRadius3XLarge: 16px; /* 0 reads, 0 files */
-    --borderRadius4XLarge: 24px; /* 0 reads, 0 files */
-    --borderRadius5XLarge: 32px; /* 0 reads, 0 files */
-    --borderRadius6XLarge: 40px; /* 0 reads, 0 files */
+    --borderRadiusS: 2px; /* 8 reads, 7 files */
+    --borderRadiusM: 4px; /* 64 reads, 38 files */
+    --borderRadiusL: 6px; /* 3 reads, 3 files */
+    --borderRadiusXL: 8px; /* 6 reads, 5 files */
+    --borderRadiusXXL: 12px; /* 0 reads, 0 files */
+    --borderRadiusXXXL: 16px; /* 0 reads, 0 files */
+    --borderRadius4XL: 24px; /* 0 reads, 0 files */
+    --borderRadius5XL: 32px; /* 0 reads, 0 files */
+    --borderRadius6XL: 40px; /* 0 reads, 0 files */
 
     /* Fully rounded: a circle on a square box, a pill on a rectangular one. */
     --borderRadiusCircular: 10000px; /* 38 reads, 24 files */

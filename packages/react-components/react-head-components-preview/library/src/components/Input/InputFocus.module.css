@@ -34,9 +34,9 @@
       content: '';
       position: absolute;
       /* Keep the full corner radius without losing the line at a zero radius. */
-      height: max(var(--strokeWidthThick), var(--borderRadiusMedium));
-      border-bottom-left-radius: var(--borderRadiusMedium);
-      border-bottom-right-radius: var(--borderRadiusMedium);
+      height: max(var(--strokeWidthThick), var(--borderRadiusM));
+      border-bottom-left-radius: var(--borderRadiusM);
+      border-bottom-right-radius: var(--borderRadiusM);
       /* Clip the border to a flat line while keeping its color overridable. */
       border-bottom: var(--strokeWidthThick) solid var(--colorCompoundBrandStroke);
       clip-path: inset(calc(100% - var(--strokeWidthThick)) 0 0 0);

@@ -51,11 +51,11 @@
     }
 
     &:not([data-icon-only]) .MenuButton__menuIcon {
-      margin-inline-start: var(--spacingHorizontalXS);
+      margin-inline-start: var(--spacingXS);
     }
 
     &[data-size='large'] .MenuButton__menuIcon {
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
       height: 16px;
       width: 16px;
     }
@@ -74,7 +74,7 @@
 
   .MenuButton__menuIcon {
     /* Base and size styles */
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     height: 12px;
     width: 12px;
   }

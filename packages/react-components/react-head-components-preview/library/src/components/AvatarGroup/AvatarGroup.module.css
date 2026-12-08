@@ -31,13 +31,13 @@
 
   .AvatarGroup__size {
     --fui-AvatarGroup-size: 32px;
-    --fui-AvatarGroup-stack-gap: var(--spacingHorizontalXS);
-    --fui-AvatarGroup-spread-gap: var(--spacingHorizontalL);
+    --fui-AvatarGroup-stack-gap: var(--spacingXS);
+    --fui-AvatarGroup-spread-gap: var(--spacingL);
     --fui-AvatarGroup-outline-width: var(--strokeWidthThick);
 
     &[data-size='16'] {
       --fui-AvatarGroup-size: 16px;
-      --fui-AvatarGroup-spread-gap: var(--spacingHorizontalS);
+      --fui-AvatarGroup-spread-gap: var(--spacingS);
     }
 
     &[data-size='20'] {
@@ -90,20 +90,20 @@
 
     &[data-size='16'],
     &[data-size='20'] {
-      --fui-AvatarGroup-stack-gap: var(--spacingHorizontalXXS);
+      --fui-AvatarGroup-stack-gap: var(--spacingXXS);
     }
 
     &[data-size='20'],
     &[data-size='24'],
     &[data-size='28'] {
-      --fui-AvatarGroup-spread-gap: var(--spacingHorizontalMNudge);
+      --fui-AvatarGroup-spread-gap: var(--spacingMNudge);
     }
 
     &[data-size='48'],
     &[data-size='56'],
     &[data-size='64'],
     &[data-size='72'] {
-      --fui-AvatarGroup-stack-gap: var(--spacingHorizontalS);
+      --fui-AvatarGroup-stack-gap: var(--spacingS);
     }
 
     &[data-size='56'],
@@ -123,13 +123,13 @@
     &[data-size='96'],
     &[data-size='120'],
     &[data-size='128'] {
-      --fui-AvatarGroup-spread-gap: var(--spacingHorizontalXL);
+      --fui-AvatarGroup-spread-gap: var(--spacingXL);
     }
 
     &[data-size='96'],
     &[data-size='120'],
     &[data-size='128'] {
-      --fui-AvatarGroup-stack-gap: var(--spacingHorizontalL);
+      --fui-AvatarGroup-stack-gap: var(--spacingL);
     }
   }
 

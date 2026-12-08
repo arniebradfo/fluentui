@@ -36,7 +36,6 @@ import {
   SplitButton,
   Text,
   Tooltip,
-  tokens,
 } from '../../library/src';
 import type { DialogModalType } from '../../library/src';
 
@@ -56,7 +55,7 @@ const stack: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
-  gap: tokens.spacingVerticalM,
+  gap: 'var(--spacingM)',
 };
 
 function DialogExample({ modalType }: { modalType: DialogModalType }) {
@@ -188,7 +187,7 @@ export const SplitSeparatorComparison = () => (
     style={{
       display: 'grid',
       gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-      gap: tokens.spacingHorizontalXXL,
+      gap: 'var(--spacingXXL)',
     }}
   >
     <StockProvider theme={webLightTheme} dir="rtl" data-testid="stock-split">

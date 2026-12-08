@@ -1,5 +1,11 @@
 // Test-only, explicit facade for the allowlisted stock v9 story bodies.
 // Every component comes from the styled candidate. Griffel is only for demo layout.
+import { tokens as stockTokens } from '../../library/src/theme';
+
+// The reused SpinButton story uses the stock key for its label margin.
+const tokens = { ...stockTokens, spacingVerticalXXS: 'var(--spacingXXS)' };
+export { tokens };
+
 export {
   Accordion,
   AccordionHeader,
@@ -81,7 +87,6 @@ export {
   TreeItem,
   TreeItemLayout,
   partitionAvatarGroupItems,
-  tokens,
 } from '../../library/src';
 export type {
   AvatarGroupProps,

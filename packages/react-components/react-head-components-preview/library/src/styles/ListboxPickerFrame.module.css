@@ -17,7 +17,7 @@
   .ListboxPickerFrame {
     composes: InputAppearance from '../components/Input/InputAppearance.module.css';
 
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
 
     &:is([data-appearance='outline'], [data-appearance='filled-lighter'], [data-appearance='filled-darker']) {
       background-color: var(--fui-input-background);

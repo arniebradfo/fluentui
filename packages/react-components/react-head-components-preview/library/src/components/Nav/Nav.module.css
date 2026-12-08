@@ -53,11 +53,10 @@
     width: 100%;
     justify-content: start;
     align-items: flex-start;
-    gap: var(--spacingHorizontalL);
-    padding: var(--spacingVerticalMNudge) var(--spacingHorizontalS) var(--spacingVerticalMNudge)
-      var(--spacingHorizontalMNudge);
+    gap: var(--spacingL);
+    padding: var(--spacingMNudge) var(--spacingS) var(--spacingMNudge) var(--spacingMNudge);
     border: 0;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     background-color: var(--colorNeutralBackground4);
     color: var(--colorNeutralForeground2);
     cursor: pointer;
@@ -65,7 +64,7 @@
     text-transform: none;
     text-decoration: none;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     transition: background-color var(--durationFaster) var(--curveLinear);
 
@@ -83,7 +82,7 @@
       &::after {
         content: '';
         position: absolute;
-        inset-inline-start: calc(var(--spacingHorizontalMNudge) - var(--spacingHorizontalL));
+        inset-inline-start: calc(var(--spacingMNudge) - var(--spacingL));
         width: var(--strokeWidthThickest);
         height: 1lh;
         border-radius: var(--borderRadiusCircular);
@@ -119,9 +118,7 @@
   }
 
   .NavSubItem {
-    padding-inline-start: calc(
-      var(--spacingHorizontalMNudge) + var(--spacingHorizontalXXL) + var(--spacingHorizontalM)
-    );
+    padding-inline-start: calc(var(--spacingMNudge) + var(--spacingXXL) + var(--spacingM));
   }
 
   .NavItem__icon {
@@ -133,7 +130,7 @@
     min-width: 1em;
     min-height: 1em;
     justify-content: center;
-    font-size: var(--fontSizeBase500);
+    font-size: var(--fontSize500);
     line-height: 1;
     overflow: hidden;
 
@@ -158,7 +155,7 @@
     flex-shrink: 0;
     margin-inline-start: auto;
     height: 1em;
-    font-size: var(--fontSizeBase500);
+    font-size: var(--fontSize500);
     transform: none;
   }
 
@@ -186,10 +183,10 @@
     display: flex;
     align-items: center;
     flex-grow: 0;
-    margin-block: var(--spacingVerticalXS);
+    margin-block: var(--spacingXS);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
 
     &::before,
@@ -201,15 +198,15 @@
   }
 
   .NavDivider__wrapper {
-    margin-inline: var(--spacingHorizontalM);
+    margin-inline: var(--spacingM);
   }
 
   .NavSectionHeader {
-    margin-block: var(--spacingVerticalS);
-    margin-inline: var(--spacingHorizontalMNudge) 0;
+    margin-block: var(--spacingS);
+    margin-inline: var(--spacingMNudge) 0;
     color: var(--colorNeutralForeground2);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     font-weight: var(--fontWeightSemibold);
   }
 
@@ -233,7 +230,7 @@
     background-color: var(--colorNeutralBackground4);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
 
     &[data-type='inline'] {
       position: relative;
@@ -320,9 +317,9 @@
     composes: DrawerHeaderSeparator from '../Drawer/DrawerScrollSeparators.module.css';
 
     margin: 0;
-    gap: var(--spacingHorizontalS);
-    padding-block: calc(var(--spacingVerticalXS) + var(--spacingVerticalXXS) / 2);
-    padding-inline: calc(var(--spacingHorizontalM) + var(--spacingHorizontalXXS)) var(--spacingHorizontalXXL);
+    gap: var(--spacingS);
+    padding-block: calc(var(--spacingXS) + var(--spacingXXS) / 2);
+    padding-inline: calc(var(--spacingM) + var(--spacingXXS)) var(--spacingXXL);
   }
 
   .NavDrawerBody {
@@ -332,16 +329,16 @@
     position: relative;
     z-index: 1;
     flex: 1;
-    padding: 0 var(--spacingHorizontalXS) 0 var(--spacingHorizontalMNudge);
-    row-gap: var(--spacingVerticalXXS);
+    padding: 0 var(--spacingXS) 0 var(--spacingMNudge);
+    row-gap: var(--spacingXXS);
     overflow: auto;
 
     &:first-child {
-      padding-top: calc(var(--spacingVerticalXXL) + var(--strokeWidthThin));
+      padding-top: calc(var(--spacingXXL) + var(--strokeWidthThin));
     }
 
     &:last-child {
-      padding-bottom: calc(var(--spacingVerticalXXL) + var(--strokeWidthThin));
+      padding-bottom: calc(var(--spacingXXL) + var(--strokeWidthThin));
     }
   }
 
@@ -349,9 +346,8 @@
     composes: DrawerFooterSeparator from '../Drawer/DrawerScrollSeparators.module.css';
 
     align-items: center;
-    row-gap: var(--spacingVerticalXXS);
-    padding: var(--spacingVerticalXXS) var(--spacingHorizontalXS) var(--spacingVerticalXXS)
-      var(--spacingHorizontalMNudge);
+    row-gap: var(--spacingXXS);
+    padding: var(--spacingXXS) var(--spacingXS) var(--spacingXXS) var(--spacingMNudge);
   }
 
   @keyframes navSelection {
@@ -366,7 +362,7 @@
   @keyframes navGroupEnter {
     from {
       opacity: 0;
-      transform: translateY(calc(-1 * var(--spacingVerticalXS)));
+      transform: translateY(calc(-1 * var(--spacingXS)));
     }
     to {
       opacity: 1;

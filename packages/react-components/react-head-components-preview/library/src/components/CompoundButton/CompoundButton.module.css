@@ -57,22 +57,20 @@
      */
     &[data-size][data-appearance] {
       &[data-size='small'] {
-        padding: var(--spacingVerticalS) var(--spacingHorizontalS) var(--spacingVerticalMNudge);
-        font-size: var(--fontSizeBase300);
+        padding: var(--spacingS) var(--spacingS) var(--spacingMNudge);
+        font-size: var(--fontSize300);
       }
 
       &[data-size='medium'] {
-        padding: calc(var(--spacingVerticalL) - var(--spacingVerticalXXS)) var(--spacingHorizontalM)
-          var(--spacingVerticalL);
+        padding: calc(var(--spacingL) - var(--spacingXXS)) var(--spacingM) var(--spacingL);
       }
 
       &[data-size='large'] {
-        padding: calc(var(--spacingVerticalXL) - var(--spacingVerticalXXS)) var(--spacingHorizontalL)
-          var(--spacingVerticalXL);
+        padding: calc(var(--spacingXL) - var(--spacingXXS)) var(--spacingL) var(--spacingXL);
       }
 
       .CompoundButton__icon {
-        font-size: var(--fontSizeHero900);
+        font-size: var(--fontSize900);
         height: 40px;
         width: 40px;
       }
@@ -81,19 +79,19 @@
     /* Icon-only size variations */
     &[data-icon-only][data-size] {
       &[data-size='small'] {
-        padding: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+        padding: var(--spacingXS) var(--spacingXS);
         min-width: 48px;
         max-width: 48px;
       }
 
       &[data-size='medium'] {
-        padding: var(--spacingVerticalSNudge) var(--spacingHorizontalSNudge);
+        padding: var(--spacingSNudge) var(--spacingSNudge);
         min-width: 52px;
         max-width: 52px;
       }
 
       &[data-size='large'] {
-        padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+        padding: var(--spacingS) var(--spacingS);
         min-width: 56px;
         max-width: 56px;
       }
@@ -101,11 +99,11 @@
 
     /* Icon position variations */
     &[data-size][data-has-primary-content][data-icon-position='before'] .CompoundButton__icon {
-      margin-inline-end: var(--spacingHorizontalM);
+      margin-inline-end: var(--spacingM);
     }
 
     &[data-size][data-has-primary-content][data-icon-position='after'] .CompoundButton__icon {
-      margin-inline-start: var(--spacingHorizontalM);
+      margin-inline-start: var(--spacingM);
     }
 
     /* Disabled styles */
@@ -152,10 +150,10 @@
   .CompoundButton__secondaryContent {
     line-height: 100%;
     font-weight: var(--fontWeightRegular);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
   }
 
   .CompoundButton[data-size='large'] .CompoundButton__secondaryContent {
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
   }
 }

@@ -24,17 +24,17 @@
 
       .Radio__input {
         width: 100%;
-        height: calc(16px + 2 * var(--spacingVerticalS));
+        height: calc(16px + 2 * var(--spacingS));
       }
 
       .Radio__label {
-        padding-block-start: var(--spacingVerticalXS);
+        padding-block-start: var(--spacingXS);
         text-align: center;
       }
     }
 
     &[data-label-position='after'] .Radio__label {
-      padding-inline-start: var(--spacingHorizontalXS);
+      padding-inline-start: var(--spacingXS);
       /* Use a (negative) margin to account for the difference between the indicator's height
        * and the label's line height. This prevents the label from expanding the height of
        * the Radio, but preserves line height if the label wraps.
@@ -58,7 +58,7 @@
     inset-inline-start: 0;
     inset-block-start: 0;
     /* The indicator size is used by the indicator and label styles. */
-    width: calc(16px + 2 * var(--spacingHorizontalS));
+    width: calc(16px + 2 * var(--spacingS));
     height: 100%;
     box-sizing: border-box;
     margin: 0;
@@ -173,7 +173,7 @@
     position: relative;
     width: 16px;
     height: 16px;
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     box-sizing: border-box;
     flex-shrink: 0;
     display: flex;
@@ -182,7 +182,7 @@
     overflow: hidden;
     border: var(--strokeWidthThin) solid;
     border-radius: var(--borderRadiusCircular);
-    margin: var(--spacingVerticalS) var(--spacingHorizontalS);
+    margin: var(--spacingS) var(--spacingS);
     fill: currentColor;
     pointer-events: none;
 
@@ -202,6 +202,6 @@
   /* Label supplies its own visual foundation; Radio adds only its layout. */
   .Radio > .Radio__label {
     align-self: center;
-    padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+    padding: var(--spacingS) var(--spacingS);
   }
 }

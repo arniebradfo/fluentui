@@ -14,7 +14,7 @@
 @layer fui-components {
   /* Styles for the root slot */
   .AccordionPanel {
-    margin: 0 var(--spacingHorizontalM);
+    margin: 0 var(--spacingM);
 
     &:not([data-open]) {
       display: none;

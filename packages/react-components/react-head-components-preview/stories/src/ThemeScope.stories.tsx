@@ -10,7 +10,6 @@ import {
   TeachingPopoverTitle,
   TeachingPopoverTrigger,
   Tooltip,
-  tokens,
 } from '../../library/src';
 import { FluentProvider } from '../../library/src/provider';
 
@@ -21,7 +20,7 @@ export const LocalPopoverTheme = () => {
   const surfaceMode = mode === 'light' ? 'dark' : 'light';
 
   return (
-    <FluentProvider mode={mode} style={{ padding: tokens.spacingVerticalL }} data-testid="mode-scope">
+    <FluentProvider mode={mode} style={{ padding: 'var(--spacingL)' }} data-testid="mode-scope">
       <label>
         <input
           type="checkbox"

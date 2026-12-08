@@ -11,6 +11,6 @@
 @layer fui-components {
   /* Styles for the root slot */
   .DrawerHeaderNavigation {
-    margin: calc(var(--spacingVerticalS) * -1) calc(var(--spacingHorizontalL) * -1);
+    margin: calc(var(--spacingS) * -1) calc(var(--spacingL) * -1);
   }
 }

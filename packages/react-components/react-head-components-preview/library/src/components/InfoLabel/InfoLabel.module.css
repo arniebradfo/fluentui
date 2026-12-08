@@ -21,11 +21,11 @@
   .InfoLabel[data-size] > .InfoLabel__infoButton {
     vertical-align: top;
     /* Negative margin aligns the button with the text. */
-    margin-block: calc(0px - var(--spacingVerticalXXS));
+    margin-block: calc(0px - var(--spacingXXS));
   }
 
   .InfoLabel[data-size='large'] > .InfoLabel__infoButton {
     /* Negative margin aligns the button with the text. */
-    margin-block: calc(-1 * var(--spacingVerticalXXS) / 2);
+    margin-block: calc(-1 * var(--spacingXXS) / 2);
   }
 }

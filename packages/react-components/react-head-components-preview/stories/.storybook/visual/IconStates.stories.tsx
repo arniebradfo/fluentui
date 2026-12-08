@@ -7,11 +7,11 @@ import {
   SplitButton,
   ToggleButton,
   Input,
-  tokens,
   type ButtonProps,
   type JSXElement,
 } from '@fluentui/react-components';
 import { bundleIcon, CalendarMonthFilled, CalendarMonthRegular } from '@fluentui/react-icons';
+import { webLightTheme } from '@fluentui/react-theme';
 import { Steps } from 'storywright';
 import { getStoryVariant, HIGH_CONTRAST } from '../../../../../../apps/vr-tests-react-components/src/utilities';
 
@@ -42,8 +42,8 @@ const IconStates = ({ appearance, disabled }: Pick<ButtonProps, 'appearance' | '
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
-        gap: tokens.spacingVerticalS,
-        padding: tokens.spacingVerticalS,
+        gap: webLightTheme.spacingVerticalS,
+        padding: webLightTheme.spacingVerticalS,
       }}
     >
       <div data-icon-case="button">

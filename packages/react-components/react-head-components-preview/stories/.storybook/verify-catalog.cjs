@@ -20,7 +20,8 @@ for (const node of readSource(path.join(root, 'src/reuse.ts')).statements) {
       'The test facade must use explicit named exports, not a fallback barrel',
     );
     assert(
-      ['../../library/src', '@griffel/react', '@fluentui/react-utilities'].includes(node.moduleSpecifier?.text),
+      ['../../library/src', '@griffel/react', '@fluentui/react-utilities'].includes(node.moduleSpecifier?.text) ||
+        (!node.moduleSpecifier && node.exportClause.elements.every(item => item.name.text === 'tokens')),
       'The test facade must use styled candidate components or approved demo helpers',
     );
   }

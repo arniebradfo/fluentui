@@ -11,14 +11,14 @@
 @layer fui-components {
   .TagGroup {
     display: inline-flex;
-    column-gap: var(--spacingHorizontalS);
+    column-gap: var(--spacingS);
 
     &[data-size='small'] {
-      column-gap: var(--spacingHorizontalSNudge);
+      column-gap: var(--spacingSNudge);
     }
 
     &[data-size='extra-small'] {
-      column-gap: var(--spacingHorizontalXS);
+      column-gap: var(--spacingXS);
     }
   }
 }

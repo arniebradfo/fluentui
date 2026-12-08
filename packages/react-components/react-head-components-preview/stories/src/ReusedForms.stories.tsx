@@ -6,7 +6,7 @@ import {
   Dropdown as StockDropdown,
   FluentProvider as StockProvider,
 } from '@fluentui/react-components';
-import { Combobox as CandidateCombobox, Dropdown as CandidateDropdown, tokens } from '../../library/src';
+import { Combobox as CandidateCombobox, Dropdown as CandidateDropdown } from '../../library/src';
 import { Default as TextareaDefault } from '../../../react-textarea/stories/src/Textarea/TextareaDefault.stories';
 import { Default as SwitchDefault } from '../../../react-switch/stories/src/Switch/SwitchDefault.stories';
 import { Default as RadioGroupDefault } from '../../../react-radio/stories/src/RadioGroup/RadioGroupDefault.stories';
@@ -46,8 +46,8 @@ export const PickerStateComparison = () => {
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
-    gap: tokens.spacingVerticalM,
-    padding: tokens.spacingVerticalL,
+    gap: 'var(--spacingM)',
+    padding: 'var(--spacingL)',
   };
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)' }}>

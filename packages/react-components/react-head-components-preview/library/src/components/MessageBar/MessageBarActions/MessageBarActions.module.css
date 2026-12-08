@@ -14,15 +14,15 @@
   .MessageBarActions {
     grid-area: secondaryActions;
     display: flex;
-    column-gap: var(--spacingHorizontalM);
-    padding-inline-end: var(--spacingHorizontalM);
+    column-gap: var(--spacingM);
+    padding-inline-end: var(--spacingM);
 
     &[data-layout='multiline'] {
       justify-content: end;
-      margin-top: var(--spacingVerticalMNudge);
-      margin-bottom: var(--spacingVerticalS);
+      margin-top: var(--spacingMNudge);
+      margin-bottom: var(--spacingS);
       margin-inline-end: 0;
-      padding-inline-end: var(--spacingHorizontalM);
+      padding-inline-end: var(--spacingM);
     }
 
     &:not([data-has-actions]) {
@@ -32,6 +32,6 @@
 
   .MessageBarActions__containerAction {
     grid-area: actions;
-    padding-inline-end: var(--spacingHorizontalM);
+    padding-inline-end: var(--spacingM);
   }
 }

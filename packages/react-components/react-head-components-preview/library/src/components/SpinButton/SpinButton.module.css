@@ -21,7 +21,7 @@
     display: inline-grid;
     grid-template-columns: 1fr 24px;
     grid-template-rows: 1fr 1fr;
-    column-gap: var(--spacingHorizontalXS);
+    column-gap: var(--spacingXS);
     row-gap: 0;
     position: relative;
     isolation: isolate;
@@ -29,8 +29,8 @@
     background-color: var(--colorNeutralBackground1);
     min-height: 32px;
     padding-block: 0;
-    padding-inline: var(--spacingHorizontalMNudge) 0;
-    border-radius: var(--borderRadiusMedium);
+    padding-inline: var(--spacingMNudge) 0;
+    border-radius: var(--borderRadiusM);
 
     /* Apply the border on ::before; ::after is used for selection.
      * Placing the border above content keeps the buttons visually aligned at high zoom
@@ -46,7 +46,7 @@
       z-index: 10;
       border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
       border-bottom-color: var(--colorNeutralStrokeAccessible);
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
     }
 
     /* Align the focus line to the outer edge, above the ::before border. */
@@ -63,22 +63,22 @@
     &[data-size='small'] {
       min-height: 24px;
       font-family: var(--fontFamilyBase);
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
       font-weight: var(--fontWeightRegular);
-      padding-inline-start: var(--spacingHorizontalS);
+      padding-inline-start: var(--spacingS);
 
       /* Padding values do not match the design specs numerically, but align visually.
        * The 16px artwork is inset, and fractional design values are rounded by hand.
        */
       & > .SpinButton__incrementButton {
-        padding-block: calc(var(--spacingVerticalSNudge) / 2) 0;
-        padding-inline: var(--spacingHorizontalXS) var(--spacingHorizontalSNudge);
+        padding-block: calc(var(--spacingSNudge) / 2) 0;
+        padding-inline: var(--spacingXS) var(--spacingSNudge);
         height: 12px;
       }
 
       & > .SpinButton__decrementButton {
-        padding-block: 0 calc(var(--spacingVerticalSNudge) / 2);
-        padding-inline: var(--spacingHorizontalXS) var(--spacingHorizontalSNudge);
+        padding-block: 0 calc(var(--spacingSNudge) / 2);
+        padding-inline: var(--spacingXS) var(--spacingSNudge);
         height: 12px;
       }
     }
@@ -207,7 +207,7 @@
     color: var(--colorNeutralForeground3);
     grid-column-start: 2;
     border-radius: 0;
-    padding: 0 calc(var(--spacingHorizontalMNudge) / 2);
+    padding: 0 calc(var(--spacingMNudge) / 2);
 
     &:active {
       outline-style: none;
@@ -240,13 +240,13 @@
 
   .SpinButton__incrementButton {
     grid-row-start: 1;
-    border-start-end-radius: var(--borderRadiusMedium);
-    padding-block: var(--spacingVerticalXS) calc(var(--spacingVerticalXXS) / 2);
+    border-start-end-radius: var(--borderRadiusM);
+    padding-block: var(--spacingXS) calc(var(--spacingXXS) / 2);
   }
 
   .SpinButton__decrementButton {
     grid-row-start: 2;
-    border-end-end-radius: var(--borderRadiusMedium);
-    padding-block: calc(var(--spacingVerticalXXS) / 2) var(--spacingVerticalXS);
+    border-end-end-radius: var(--borderRadiusM);
+    padding-block: calc(var(--spacingXXS) / 2) var(--spacingXS);
   }
 }

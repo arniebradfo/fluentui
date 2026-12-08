@@ -19,11 +19,11 @@
     box-sizing: border-box;
     flex-grow: 1;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     max-width: 100%;
     min-width: 24px;
-    padding-block: var(--spacingVerticalSNudge);
+    padding-block: var(--spacingSNudge);
     padding-inline: 0;
     /* By default width is 0. The current hook stretches it when text overflows;
      * see upstream setTagPickerInputStretchStyle for the measurement contract. */
@@ -39,11 +39,11 @@
     }
 
     &[data-size='large'] {
-      padding-block: var(--spacingVerticalMNudge);
+      padding-block: var(--spacingMNudge);
     }
 
     &[data-size='extra-large'] {
-      padding-block: var(--spacingVerticalM);
+      padding-block: var(--spacingM);
     }
 
     &[data-disabled] {

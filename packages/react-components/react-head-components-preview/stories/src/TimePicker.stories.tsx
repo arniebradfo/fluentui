@@ -2,7 +2,7 @@ import * as React from 'react';
 import { FluentProvider as StockProvider } from '@fluentui/react-components';
 import { webLightTheme } from '@fluentui/react-theme';
 import { TimePicker as StockTimePicker } from '@fluentui/react-timepicker-compat';
-import { FluentProvider, TimePicker, tokens } from '../../library/src';
+import { FluentProvider, TimePicker } from '../../library/src';
 
 export default { title: 'CSS Modules/Time picker' };
 
@@ -17,7 +17,7 @@ const timeRange = {
 const selected = new Date(2026, 6, 1, 10, 30);
 
 export const StockComparison = () => (
-  <div style={{ display: 'flex', gap: tokens.spacingHorizontalL }}>
+  <div style={{ display: 'flex', gap: 'var(--spacingL)' }}>
     <StockProvider theme={webLightTheme} data-testid="stock-time-picker">
       <StockTimePicker {...timeRange} />
     </StockProvider>

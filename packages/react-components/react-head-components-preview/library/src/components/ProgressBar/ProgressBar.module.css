@@ -22,7 +22,7 @@
     width: 100%;
     height: var(--fui-ProgressBar--thickness);
     overflow: hidden;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
 
     &[data-shape='square'] {
       border-radius: var(--borderRadiusNone);

@@ -51,7 +51,7 @@
     justify-content: space-between;
     text-align: left;
     width: 100%;
-    padding-block: calc(var(--spacingVerticalMNudge) / 2);
+    padding-block: calc(var(--spacingMNudge) / 2);
     padding-inline: calc(var(--fui-input-inline-padding) + var(--fui-input-slot-gap)) var(--fui-input-inline-padding);
 
     &:focus {
@@ -63,11 +63,11 @@
     }
 
     &[data-size='small'] {
-      padding-block: calc(var(--spacingVerticalSNudge) / 2);
+      padding-block: calc(var(--spacingSNudge) / 2);
     }
 
     &[data-size='large'] {
-      padding-block: calc(var(--spacingVerticalS) - var(--strokeWidthThin));
+      padding-block: calc(var(--spacingS) - var(--strokeWidthThin));
     }
 
     &[data-placeholder] {
@@ -94,12 +94,12 @@
     cursor: pointer;
     height: fit-content;
     margin-block: 0;
-    margin-inline-end: var(--spacingHorizontalMNudge);
+    margin-inline-end: var(--spacingMNudge);
     padding: 0;
     position: relative;
 
     &:focus-visible {
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
       z-index: 1;
     }
   }

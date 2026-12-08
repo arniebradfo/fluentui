@@ -11,7 +11,7 @@
 @layer fui-components {
   .DialogTitle {
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase500);
+    font-size: var(--fontSize500);
     font-weight: var(--fontWeightSemibold);
     margin: 0;
     min-width: 0;

@@ -13,7 +13,7 @@
 @layer fui-components {
   .Field {
     /* Size of the icon in the validation message. */
-    --fui-Field--validation-icon-size: var(--fontSizeBase200);
+    --fui-Field--validation-icon-size: var(--fontSize200);
 
     display: grid;
 
@@ -30,13 +30,13 @@
       }
 
       & > .Field__label {
-        padding-block: var(--spacingVerticalSNudge);
-        margin-inline-end: var(--spacingHorizontalM);
+        padding-block: var(--spacingSNudge);
+        margin-inline-end: var(--spacingM);
         grid-row: 1 / -1;
       }
 
       &[data-size='small'] > .Field__label {
-        padding-block: var(--spacingVerticalXS);
+        padding-block: var(--spacingXS);
       }
 
       &[data-size='large'] > .Field__label {
@@ -45,13 +45,13 @@
     }
 
     &[data-orientation='vertical'] > .Field__label {
-      padding-block: var(--spacingVerticalXXS);
-      margin-bottom: var(--spacingVerticalXXS);
+      padding-block: var(--spacingXXS);
+      margin-bottom: var(--spacingXXS);
     }
 
     &[data-orientation='vertical'][data-size='large'] > .Field__label {
-      padding-block: calc(var(--spacingVerticalXXS) / 2);
-      margin-bottom: var(--spacingVerticalXS);
+      padding-block: calc(var(--spacingXXS) / 2);
+      margin-bottom: var(--spacingXS);
     }
   }
 
@@ -62,10 +62,10 @@
 
   .Field__validationMessage,
   .Field__hint {
-    margin-top: var(--spacingVerticalXXS);
+    margin-top: var(--spacingXXS);
     color: var(--colorNeutralForeground3);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
   }
 
@@ -76,7 +76,7 @@
 
     &[data-has-icon] {
       /* A gutter lets multiple lines line up to the right of the icon. */
-      padding-inline-start: calc(var(--fui-Field--validation-icon-size) + var(--spacingHorizontalXS));
+      padding-inline-start: calc(var(--fui-Field--validation-icon-size) + var(--spacingXS));
     }
   }
 
@@ -84,8 +84,8 @@
     display: inline-block;
     font-size: var(--fui-Field--validation-icon-size);
     /* Negative margin puts the icon in the validation message's gutter. */
-    margin-inline-start: calc(0px - var(--fui-Field--validation-icon-size) - var(--spacingHorizontalXS));
-    margin-inline-end: var(--spacingHorizontalXS);
+    margin-inline-start: calc(0px - var(--fui-Field--validation-icon-size) - var(--spacingXS));
+    margin-inline-end: var(--spacingXS);
     /* Zero line-height prevents vertical-align from affecting the text's line height. */
     line-height: 0;
     /* Shift the inline icon down to align with the text (effectively top padding). */

@@ -18,7 +18,7 @@
     align-items: center;
     justify-content: center;
     line-height: 0;
-    gap: var(--spacingHorizontalS);
+    gap: var(--spacingS);
     overflow: hidden;
     min-width: min-content;
 
@@ -80,7 +80,7 @@
     &[data-size='extra-small'] .Spinner__label,
     &[data-size='small'] .Spinner__label {
       font-family: var(--fontFamilyBase);
-      font-size: var(--fontSizeBase300);
+      font-size: var(--fontSize300);
       font-weight: var(--fontWeightRegular);
     }
 
@@ -88,13 +88,13 @@
     &[data-size='large'] .Spinner__label,
     &[data-size='extra-large'] .Spinner__label {
       font-family: var(--fontFamilyBase);
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
       font-weight: var(--fontWeightSemibold);
     }
 
     &[data-size='huge'] .Spinner__label {
       font-family: var(--fontFamilyBase);
-      font-size: var(--fontSizeBase500);
+      font-size: var(--fontSize500);
       font-weight: var(--fontWeightSemibold);
     }
   }

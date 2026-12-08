@@ -43,7 +43,6 @@ const {
   Tree,
   TreeItem,
   TreeItemLayout,
-  tokens,
 } = Catalog;
 
 polyfillBodyAndObserve();
@@ -54,8 +53,8 @@ function App() {
   const layout: React.CSSProperties = {
     display: 'flex',
     flexDirection: 'column',
-    gap: tokens.spacingVerticalL,
-    padding: tokens.spacingVerticalL,
+    gap: 'var(--spacingL)',
+    padding: 'var(--spacingL)',
   };
 
   return (
@@ -64,7 +63,7 @@ function App() {
         Fluent CSS Modules draft
       </Text>
       <Text data-testid="export-count">{Object.keys(Catalog).length} public runtime exports</Text>
-      <div style={{ display: 'flex', gap: tokens.spacingHorizontalM, alignItems: 'center' }}>
+      <div style={{ display: 'flex', gap: 'var(--spacingM)', alignItems: 'center' }}>
         <Button data-testid="default-button">Default button</Button>
         <Button className="consumerButton" data-testid="override-button">
           Consumer override
@@ -92,7 +91,7 @@ function App() {
           {submitted}
         </Text>
       </form>
-      <div style={{ display: 'flex', gap: tokens.spacingHorizontalM }}>
+      <div style={{ display: 'flex', gap: 'var(--spacingM)' }}>
         <Menu>
           <MenuTrigger disableButtonEnhancement>
             <MenuButton>Open action menu</MenuButton>

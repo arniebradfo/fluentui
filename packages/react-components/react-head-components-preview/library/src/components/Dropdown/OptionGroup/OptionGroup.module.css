@@ -16,21 +16,21 @@
 
     display: flex;
     flex-direction: column;
-    row-gap: var(--spacingVerticalXXS);
+    row-gap: var(--spacingXXS);
 
     &:not(:last-child)::after {
       content: '';
       display: block;
-      padding-bottom: var(--spacingVerticalXS);
-      margin: 0 calc(var(--spacingHorizontalXS) * -1) var(--spacingVerticalXS);
+      padding-bottom: var(--spacingXS);
+      margin: 0 calc(var(--spacingXS) * -1) var(--spacingXS);
     }
   }
 
   .OptionGroup__label {
     composes: ChoiceGroupLabel from '../../../styles/ChoiceGroup.module.css';
 
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     display: block;
-    padding: var(--spacingVerticalS) var(--spacingHorizontalSNudge);
+    padding: var(--spacingS) var(--spacingSNudge);
   }
 }

@@ -33,7 +33,7 @@
       'media primary'
       'media secondary';
     border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     padding-inline-end: var(--fui-tag-spacing);
 
     &:focus-visible {
@@ -134,8 +134,8 @@
         border-top: var(--strokeWidthThin) solid;
         position: absolute;
         inset: calc(var(--strokeWidthThin) * -1);
-        border-start-start-radius: var(--borderRadiusMedium);
-        border-start-end-radius: var(--borderRadiusMedium);
+        border-start-start-radius: var(--borderRadiusM);
+        border-start-end-radius: var(--borderRadiusM);
       }
 
       &[data-shape='circular']::before {

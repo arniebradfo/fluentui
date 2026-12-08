@@ -2,10 +2,10 @@
   .ChoiceRow {
     display: flex;
     position: relative;
-    border-radius: var(--borderRadiusMedium);
-    column-gap: var(--spacingHorizontalXS);
+    border-radius: var(--borderRadiusM);
+    column-gap: var(--spacingXS);
     cursor: pointer;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
   }
 }

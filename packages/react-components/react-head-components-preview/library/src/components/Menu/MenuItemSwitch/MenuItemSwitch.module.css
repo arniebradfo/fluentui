@@ -17,7 +17,7 @@
 
     --fui-switch-reduced-motion-duration: 0s;
 
-    margin-inline-end: var(--spacingHorizontalXS);
+    margin-inline-end: var(--spacingXS);
     color: var(--colorNeutralStrokeAccessible);
 
     &:where(:hover) {

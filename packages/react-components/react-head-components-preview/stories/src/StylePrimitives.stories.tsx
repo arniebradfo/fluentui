@@ -65,7 +65,6 @@ import {
   TeachingPopoverTrigger,
   Textarea,
   Tooltip,
-  tokens,
   type TagPickerAppearance,
 } from '../../library/src';
 
@@ -75,21 +74,21 @@ const stack: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
-  gap: tokens.spacingVerticalS,
+  gap: 'var(--spacingS)',
 };
 const examples: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'flex-start',
-  gap: `${tokens.spacingVerticalL} ${tokens.spacingHorizontalXXL}`,
+  gap: 'var(--spacingL) var(--spacingXXL)',
 };
 
 function Review({ title, instructions, children }: React.PropsWithChildren<{ title: string; instructions: string }>) {
   return (
-    <div style={{ ...stack, gap: tokens.spacingVerticalL }}>
+    <div style={{ ...stack, gap: 'var(--spacingL)' }}>
       <header>
-        <h1 style={{ margin: 0, fontSize: tokens.fontSizeBase600 }}>{title}</h1>
-        <p style={{ marginBlock: `${tokens.spacingVerticalS} 0` }}>{instructions}</p>
+        <h1 style={{ margin: 0, fontSize: 'var(--fontSize600)' }}>{title}</h1>
+        <p style={{ marginBlock: 'var(--spacingS) 0' }}>{instructions}</p>
       </header>
       <div style={examples}>{children}</div>
     </div>
@@ -100,7 +99,7 @@ function ExampleGroup({ label, children }: React.PropsWithChildren<{ label: stri
   const headingId = React.useId();
   return (
     <section aria-labelledby={headingId} style={stack}>
-      <h2 id={headingId} style={{ margin: 0, fontSize: tokens.fontSizeBase400 }}>
+      <h2 id={headingId} style={{ margin: 0, fontSize: 'var(--fontSize400)' }}>
         {label}
       </h2>
       {children}

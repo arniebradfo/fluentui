@@ -10,7 +10,7 @@
 
 @layer fui-components {
   .CardHeader {
-    --fui-CardHeader--gap: var(--spacingHorizontalM);
+    --fui-CardHeader--gap: var(--spacingM);
 
     display: flex;
     align-items: center;

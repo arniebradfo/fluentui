@@ -20,8 +20,8 @@
     min-width: 160px;
     overflow-y: auto;
     outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
-    padding: var(--spacingVerticalXS) var(--spacingHorizontalXS);
-    row-gap: var(--spacingVerticalXXS);
+    padding: var(--spacingXS) var(--spacingXS);
+    row-gap: var(--spacingXXS);
 
     &:not([popover]),
     &:popover-open {
@@ -39,7 +39,7 @@
     composes: OverlayBoxShadow from '../../../styles/OverlaySurface.module.css';
 
     box-sizing: border-box;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     max-height: 80vh;
   }
 }

@@ -72,7 +72,7 @@
 
     &[data-shape='rectangle'] {
       width: 100%;
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
     }
 
     &[data-shape='square'],

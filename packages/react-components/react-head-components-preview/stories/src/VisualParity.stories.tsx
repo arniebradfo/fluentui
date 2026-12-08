@@ -26,7 +26,6 @@ import {
   Toast,
   Toaster,
   ToastTitle,
-  tokens,
   useToastController,
 } from '../../library/src';
 import type { ToasterProps, ToastPosition } from '../../library/src';
@@ -38,8 +37,8 @@ function Comparison({ dark = false, dir = 'ltr' }: { dark?: boolean; dir?: 'ltr'
   const layout: React.CSSProperties = {
     display: 'flex',
     flexDirection: 'column',
-    gap: tokens.spacingVerticalM,
-    padding: tokens.spacingVerticalL,
+    gap: 'var(--spacingM)',
+    padding: 'var(--spacingL)',
   };
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
@@ -136,7 +135,7 @@ export const ToastPositionOffsets = () => {
   };
 
   return (
-    <div style={{ paddingBlock: `calc(${tokens.spacingVerticalXXXL} * 3)` }}>
+    <div style={{ paddingBlock: 'calc(var(--spacingXXXL) * 3)' }}>
       <label>
         <input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} />
         Right-to-left
@@ -170,11 +169,7 @@ export const ToastPositionOffsets = () => {
             timeout={-1}
             limit={toastPositions.length}
             offset={mode === 'caller' ? { horizontal: 0, vertical: 0 } : offset}
-            style={
-              mode === 'caller'
-                ? { insetInlineStart: tokens.spacingHorizontalXXL, top: tokens.spacingVerticalXXXL }
-                : undefined
-            }
+            style={mode === 'caller' ? { insetInlineStart: 'var(--spacingXXL)', top: 'var(--spacingXXXL)' } : undefined}
             data-testid="candidate-toast-stack"
           />
         </FluentProvider>

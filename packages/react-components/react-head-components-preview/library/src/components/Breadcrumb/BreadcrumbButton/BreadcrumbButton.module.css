@@ -30,27 +30,27 @@
       }
 
       &[data-size='small'] {
-        --fui-Breadcrumb--icon-size: var(--fontSizeBase200);
+        --fui-Breadcrumb--icon-size: var(--fontSize200);
 
         height: 24px;
-        font-size: var(--fontSizeBase200);
-        padding: var(--spacingHorizontalSNudge);
+        font-size: var(--fontSize200);
+        padding: var(--spacingSNudge);
       }
 
       &[data-size='medium'] {
-        --fui-Breadcrumb--icon-size: var(--fontSizeBase400);
+        --fui-Breadcrumb--icon-size: var(--fontSize400);
 
         height: 32px;
-        font-size: var(--fontSizeBase300);
-        padding: var(--spacingHorizontalSNudge);
+        font-size: var(--fontSize300);
+        padding: var(--spacingSNudge);
       }
 
       &[data-size='large'] {
-        --fui-Breadcrumb--icon-size: var(--fontSizeBase500);
+        --fui-Breadcrumb--icon-size: var(--fontSize500);
 
         height: 40px;
-        font-size: var(--fontSizeBase400);
-        padding: var(--spacingHorizontalS);
+        font-size: var(--fontSize400);
+        padding: var(--spacingS);
       }
 
       &[data-current] {
@@ -74,12 +74,12 @@
       font-size: var(--fui-Breadcrumb--icon-size);
       height: var(--fui-Breadcrumb--icon-size);
       width: var(--fui-Breadcrumb--icon-size);
-      margin-inline-end: var(--spacingHorizontalXS);
+      margin-inline-end: var(--spacingXS);
     }
 
     &[data-size][data-icon-position='before'] > .BreadcrumbButton__icon {
       /* The composed Button margin rule also reads this variable. */
-      --fui-button-icon-spacing: var(--spacingHorizontalXS);
+      --fui-button-icon-spacing: var(--spacingXS);
     }
   }
 

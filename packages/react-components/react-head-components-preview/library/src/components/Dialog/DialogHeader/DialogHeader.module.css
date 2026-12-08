@@ -15,7 +15,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    gap: var(--fui-Dialog--gap, var(--spacingHorizontalS));
+    gap: var(--fui-Dialog--gap, var(--spacingS));
     grid-row: 1 / 1;
     grid-column: 1 / -1;
     min-width: 0;

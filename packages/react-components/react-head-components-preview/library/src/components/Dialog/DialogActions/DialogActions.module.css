@@ -10,7 +10,7 @@
 
 @layer fui-components {
   .DialogActions {
-    gap: var(--spacingHorizontalS);
+    gap: var(--spacingS);
     height: fit-content;
     box-sizing: border-box;
     display: flex;

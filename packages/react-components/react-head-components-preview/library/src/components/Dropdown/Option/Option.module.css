@@ -21,7 +21,7 @@
 
     align-items: center;
     color: var(--colorNeutralForeground1);
-    padding: var(--spacingVerticalSNudge) var(--spacingHorizontalS);
+    padding: var(--spacingSNudge) var(--spacingS);
 
     &:not([data-disabled]) {
       &:hover {
@@ -57,12 +57,12 @@
   .Option__checkIcon {
     flex-shrink: 0;
     /* Shift icons to give text extra spacing, rather than spacing icon > icon with gap. */
-    margin-inline-start: calc(var(--spacingHorizontalXXS) * -1);
-    margin-inline-end: var(--spacingHorizontalXXS);
+    margin-inline-start: calc(var(--spacingXXS) * -1);
+    margin-inline-end: var(--spacingXXS);
     visibility: hidden;
 
     &:not([data-multiselect]) {
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
     }
 
     & svg,

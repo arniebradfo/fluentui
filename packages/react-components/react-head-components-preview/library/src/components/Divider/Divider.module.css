@@ -10,9 +10,9 @@
 
 @layer fui-components {
   .Divider {
-    --fui-divider-content-spacing: var(--spacingHorizontalM);
-    --fui-divider-inset-spacing: var(--spacingHorizontalM);
-    --fui-divider-start-end-length: var(--spacingHorizontalS);
+    --fui-divider-content-spacing: var(--spacingM);
+    --fui-divider-inset-spacing: var(--spacingM);
+    --fui-divider-start-end-length: var(--spacingS);
 
     /* Base styles */
     align-items: center;
@@ -22,7 +22,7 @@
     flex-grow: 1;
     position: relative;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
     text-align: center;
 
@@ -137,9 +137,9 @@
     }
 
     &[data-orientation='vertical'] {
-      --fui-divider-content-spacing: var(--spacingVerticalM);
-      --fui-divider-inset-spacing: var(--spacingVerticalM);
-      --fui-divider-start-end-length: var(--spacingVerticalS);
+      --fui-divider-content-spacing: var(--spacingM);
+      --fui-divider-inset-spacing: var(--spacingM);
+      --fui-divider-start-end-length: var(--spacingS);
 
       /* Base styles */
       flex-direction: column;

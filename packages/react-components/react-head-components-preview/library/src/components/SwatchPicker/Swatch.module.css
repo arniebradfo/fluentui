@@ -19,7 +19,7 @@
     }
 
     &[data-shape='rounded'] {
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
     }
 
     &[data-shape='circular'] {

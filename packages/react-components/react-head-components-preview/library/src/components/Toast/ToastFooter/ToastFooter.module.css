@@ -10,10 +10,10 @@
 
 @layer fui-components {
   .ToastFooter {
-    padding-top: var(--spacingVerticalL);
+    padding-top: var(--spacingL);
     grid-column: 2 / 3;
     display: flex;
     align-items: center;
-    gap: calc(var(--spacingHorizontalM) + var(--spacingHorizontalXXS));
+    gap: calc(var(--spacingM) + var(--spacingXXS));
   }
 }

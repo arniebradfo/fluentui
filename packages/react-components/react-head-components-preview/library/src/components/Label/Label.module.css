@@ -17,15 +17,15 @@
     color: var(--colorNeutralForeground1);
 
     &[data-size='small'] {
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
     }
 
     &[data-size='medium'] {
-      font-size: var(--fontSizeBase300);
+      font-size: var(--fontSize300);
     }
 
     &[data-size='large'] {
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
       font-weight: var(--fontWeightSemibold);
     }
 
@@ -52,6 +52,6 @@
 
   .Label__required {
     color: var(--colorPaletteRedForeground3);
-    padding-inline-start: var(--spacingHorizontalXS);
+    padding-inline-start: var(--spacingXS);
   }
 }

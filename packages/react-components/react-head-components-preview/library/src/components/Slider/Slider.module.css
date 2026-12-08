@@ -43,11 +43,11 @@
       &::after {
         content: '';
         inset-block: 0;
-        inset-inline: var(--spacingHorizontalXXS);
+        inset-inline: var(--spacingXXS);
       }
 
       &:is([data-orientation='vertical'], [data-vertical])::after {
-        inset-inline: calc(-1 * var(--spacingHorizontalSNudge));
+        inset-inline: calc(-1 * var(--spacingSNudge));
       }
     }
   }

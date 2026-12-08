@@ -4,7 +4,7 @@ import { FluentProvider } from '../../library/src/provider';
 import { Calendar as StockCalendar, DateRangeType } from '@fluentui/react-calendar-compat';
 import { DatePicker as StockDatePicker } from '@fluentui/react-datepicker-compat';
 import { FluentProvider as StockProvider } from '@fluentui/react-components';
-import { Calendar, DatePicker, Field, Text, tokens } from '../../library/src';
+import { Calendar, DatePicker, Field, Text } from '../../library/src';
 
 export default {
   title: 'CSS Modules/Calendar and date picker',
@@ -23,7 +23,7 @@ const stack: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
-  gap: tokens.spacingVerticalM,
+  gap: 'var(--spacingM)',
 };
 
 export const CalendarSelection = () => {
@@ -88,7 +88,7 @@ const comparisonLayout: React.CSSProperties = {
 };
 const comparisonPanel: React.CSSProperties = {
   ...stack,
-  padding: tokens.spacingVerticalL,
+  padding: 'var(--spacingL)',
 };
 const datePickerGapCases = [
   { id: 'medium-button', size: 'medium', editable: false },

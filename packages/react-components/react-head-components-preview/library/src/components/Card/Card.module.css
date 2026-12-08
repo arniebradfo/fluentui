@@ -39,18 +39,18 @@
     }
 
     &[data-size='small'] {
-      --fui-Card--size: var(--spacingHorizontalS);
-      --fui-Card--border-radius: var(--borderRadiusSmall);
+      --fui-Card--size: var(--spacingS);
+      --fui-Card--border-radius: var(--borderRadiusS);
     }
 
     &[data-size='medium'] {
-      --fui-Card--size: var(--spacingHorizontalM);
-      --fui-Card--border-radius: var(--borderRadiusMedium);
+      --fui-Card--size: var(--spacingM);
+      --fui-Card--border-radius: var(--borderRadiusM);
     }
 
     &[data-size='large'] {
-      --fui-Card--size: var(--spacingHorizontalL);
-      --fui-Card--border-radius: var(--borderRadiusLarge);
+      --fui-Card--size: var(--spacingL);
+      --fui-Card--border-radius: var(--borderRadiusL);
     }
 
     &[data-orientation='horizontal'] {
@@ -293,8 +293,8 @@
 
   .Card__floatingAction {
     position: absolute;
-    inset-block-start: var(--spacingVerticalXS);
-    inset-inline-end: var(--spacingHorizontalXS);
+    inset-block-start: var(--spacingXS);
+    inset-inline-end: var(--spacingXS);
     z-index: var(--zIndexContent);
   }
 

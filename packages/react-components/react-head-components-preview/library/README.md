@@ -110,13 +110,13 @@ Neutral background levels 1-3 have fixed OKLCH values for hover, pressed, and
 selected states in both modes. Other roles that share a color can point to
 the same token. For example, neutral foreground states reuse existing
 foreground colors, and light and dark brand roles select steps from one
-brand ramp. Both spacing axes use one scale. Shadows share geometry and
-color channels, with separate opacity for each layer.
+brand ramp. Shadows share geometry and color channels, with separate opacity
+for each layer.
 
-Set shared inputs such as `--spacingS` on the outermost theme wrapper. A
-descendant override does not recompute a spacing alias inherited from an
-ancestor. Override the role token directly for a local change. Brand and
-shadow roles resolve in each mode scope from the inherited inputs.
+Use `--spacing*` for gap, padding, or margin on either axis. For typography,
+use the `--fontSize100` through `--fontSize1000` scale. Set shared inputs on
+the outermost theme wrapper. Brand and shadow roles resolve in each mode
+scope from the inherited inputs.
 
 The CSS files are also available at the `tokens.css`, `canvas.css`, and
 `icons.css` package subpaths. `FluentProvider` imports all three and adds

@@ -11,7 +11,7 @@
 @layer fui-components {
   /* Styles for the root slot */
   .DrawerBody {
-    padding: 0 var(--spacingHorizontalXXL);
+    padding: 0 var(--spacingXXL);
     flex: 1;
     align-self: stretch;
     position: relative;
@@ -19,11 +19,11 @@
     overflow: auto;
 
     &:last-child {
-      padding-bottom: calc(var(--spacingVerticalXXL) + var(--strokeWidthThin));
+      padding-bottom: calc(var(--spacingXXL) + var(--strokeWidthThin));
     }
 
     &:first-child {
-      padding-top: calc(var(--spacingVerticalXXL) + var(--strokeWidthThin));
+      padding-top: calc(var(--spacingXXL) + var(--strokeWidthThin));
     }
   }
 }

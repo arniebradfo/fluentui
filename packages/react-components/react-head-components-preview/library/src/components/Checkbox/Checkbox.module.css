@@ -43,9 +43,9 @@
     );
     border-style: solid;
     border-width: var(--strokeWidthThin);
-    border-radius: var(--borderRadiusSmall);
+    border-radius: var(--borderRadiusS);
     fill: currentColor;
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     height: 16px;
     width: 16px;
   }
@@ -119,7 +119,7 @@
       }
 
       .Checkbox__label {
-        padding-inline-end: var(--spacingHorizontalXS);
+        padding-inline-end: var(--spacingXS);
       }
     }
 
@@ -129,18 +129,18 @@
       }
 
       .Checkbox__label {
-        padding-inline-start: var(--spacingHorizontalXS);
+        padding-inline-start: var(--spacingXS);
       }
     }
 
     /* The indicator size is used by the indicator and label styles. */
     &[data-size='large'] {
       .Checkbox__input {
-        width: calc(20px + 2 * var(--spacingHorizontalS));
+        width: calc(20px + 2 * var(--spacingS));
       }
 
       .Checkbox__indicator {
-        font-size: var(--fontSizeBase400);
+        font-size: var(--fontSize400);
         height: 20px;
         width: 20px;
       }
@@ -166,7 +166,7 @@
     /* Calculate the width of the hidden input by taking into account the size of the indicator + the padding around it.
      * This is done so that clicking on that "empty space" still toggles the checkbox.
      */
-    width: calc(16px + 2 * var(--spacingHorizontalS));
+    width: calc(16px + 2 * var(--spacingS));
   }
 
   .Checkbox__indicator {
@@ -174,7 +174,7 @@
 
     align-self: flex-start;
     overflow: hidden;
-    margin: var(--spacingVerticalS) var(--spacingHorizontalS);
+    margin: var(--spacingS) var(--spacingS);
     pointer-events: none;
   }
 
@@ -183,7 +183,7 @@
     align-self: center;
     color: inherit;
     cursor: inherit;
-    padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+    padding: var(--spacingS) var(--spacingS);
     /* Use a (negative) margin to account for the difference between the indicator's height and the label's line height.
      * This prevents the label from expanding the height of the checkbox, but preserves line height if the label wraps.
      */

@@ -19,11 +19,11 @@
   .DrawerFooter[data-scroll-state] {
     width: 100%;
     max-width: 100%;
-    padding: var(--spacingVerticalL) var(--spacingHorizontalXXL) var(--spacingVerticalXXL);
+    padding: var(--spacingL) var(--spacingXXL) var(--spacingXXL);
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    column-gap: var(--spacingHorizontalS);
+    column-gap: var(--spacingS);
     box-sizing: border-box;
     z-index: 2;
   }

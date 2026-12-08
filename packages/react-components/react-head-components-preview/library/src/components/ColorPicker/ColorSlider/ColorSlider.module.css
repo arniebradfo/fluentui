@@ -50,7 +50,7 @@
     position: relative;
     forced-color-adjust: none;
     outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
 
     &::before {
       content: '';

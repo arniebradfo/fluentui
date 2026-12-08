@@ -23,7 +23,7 @@
     &:has(> .ListItem__checkmark:focus-visible),
     &:has(> [role='gridcell'] > .ListItem__checkmark:focus-visible) {
       outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
 
       @media (forced-colors: active) {
         outline-color: Highlight;
@@ -45,7 +45,7 @@
     composes: CheckedListItem from './CheckedListItem.module.css';
 
     align-self: center;
-    margin: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+    margin: var(--spacingXS) var(--spacingXS);
     color: var(--fui-list-check-glyph, var(--colorTransparentStroke));
 
     &::after {

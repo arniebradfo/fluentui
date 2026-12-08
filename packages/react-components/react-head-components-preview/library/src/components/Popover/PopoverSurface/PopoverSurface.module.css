@@ -20,10 +20,10 @@
      * to get the edge length; the original helper uses 1.414 for this conversion. */
     --fui-positioning-arrow-height: 11.312px;
     --fui-positioning-arrow-offset: -5.656px;
-    --fui-PopoverSurface--arrow-padding: var(--spacingHorizontalS);
+    --fui-PopoverSurface--arrow-padding: var(--spacingS);
 
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     padding: 0;
     overflow: visible;
@@ -42,15 +42,15 @@
       --fui-positioning-arrow-height: 8.484px;
       --fui-positioning-arrow-offset: -4.242px;
 
-      padding: var(--spacingVerticalM) var(--spacingHorizontalM);
+      padding: var(--spacingM) var(--spacingM);
     }
 
     &[data-size='medium'] {
-      padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+      padding: var(--spacingL) var(--spacingL);
     }
 
     &[data-size='large'] {
-      padding: var(--spacingVerticalXL) var(--spacingHorizontalXL);
+      padding: var(--spacingXL) var(--spacingXL);
     }
 
     & > [data-arrow] {
@@ -59,7 +59,7 @@
       z-index: -1;
       background-color: inherit;
       background-clip: content-box;
-      border-bottom-left-radius: var(--borderRadiusSmall);
+      border-bottom-left-radius: var(--borderRadiusS);
       transform: rotate(var(--fui-positioning-arrow-angle));
       height: var(--fui-positioning-arrow-height);
       width: var(--fui-positioning-arrow-height);
@@ -72,7 +72,7 @@
         width: 100%;
         height: 100%;
         border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
-        border-bottom-left-radius: var(--borderRadiusSmall);
+        border-bottom-left-radius: var(--borderRadiusS);
         clip-path: polygon(0% 0%, 100% 100%, 0% 100%);
       }
     }

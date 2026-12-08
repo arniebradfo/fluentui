@@ -19,7 +19,7 @@
 
     /* Reset default button style. */
     font-family: inherit;
-    padding: 0 calc(var(--spacingHorizontalSNudge) - var(--strokeWidthThin));
+    padding: 0 calc(var(--spacingSNudge) - var(--strokeWidthThin));
     appearance: button;
     text-align: unset;
     display: flex;
@@ -30,9 +30,9 @@
     border-inline-start-color: var(--colorNeutralStroke1);
     border-start-start-radius: var(--borderRadiusNone);
     border-end-start-radius: var(--borderRadiusNone);
-    border-start-end-radius: var(--borderRadiusMedium);
-    border-end-end-radius: var(--borderRadiusMedium);
-    font-size: var(--fontSizeBase500);
+    border-start-end-radius: var(--borderRadiusM);
+    border-end-end-radius: var(--borderRadiusM);
+    font-size: var(--fontSize500);
     background-color: var(--colorNeutralBackground3);
     color: var(--colorNeutralForeground2);
 
@@ -42,12 +42,12 @@
     }
 
     &[data-size='small'] {
-      font-size: var(--fontSizeBase400);
-      padding-inline: calc(var(--spacingHorizontalXS) - var(--strokeWidthThin));
+      font-size: var(--fontSize400);
+      padding-inline: calc(var(--spacingXS) - var(--strokeWidthThin));
     }
 
     &[data-size='extra-small'] {
-      font-size: var(--fontSizeBase200);
+      font-size: var(--fontSize200);
     }
 
     &:not([data-disabled]) {

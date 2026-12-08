@@ -11,17 +11,17 @@
 @layer fui-components {
   /* Styles for the root slot */
   .SwatchPicker {
-    padding: var(--spacingHorizontalNone) var(--spacingVerticalNone);
+    padding: var(--spacingNone) var(--spacingNone);
     display: flex;
     flex-direction: row;
-    gap: var(--spacingHorizontalXS);
+    gap: var(--spacingXS);
 
     &[data-layout='grid'] {
       flex-direction: column;
     }
 
     &[data-spacing='small'] {
-      gap: var(--spacingHorizontalXXS);
+      gap: var(--spacingXXS);
     }
   }
 }

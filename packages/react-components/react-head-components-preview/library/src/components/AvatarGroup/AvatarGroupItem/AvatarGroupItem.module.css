@@ -19,7 +19,7 @@
     position: relative;
 
     &[data-overflow] {
-      padding: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+      padding: var(--spacingXS) var(--spacingXS);
     }
 
     &:not([data-overflow]) {
@@ -97,10 +97,10 @@
   }
 
   .AvatarGroupItem__overflowLabel {
-    margin-inline-start: var(--spacingHorizontalS);
+    margin-inline-start: var(--spacingS);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
   }
 }

@@ -15,9 +15,9 @@
     grid-template-columns: auto 1fr auto auto;
     grid-template-rows: 1fr;
     grid-template-areas: 'icon body secondaryActions actions';
-    padding-inline-start: var(--spacingHorizontalM);
+    padding-inline-start: var(--spacingM);
     border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     align-items: center;
     min-height: 36px;
     box-sizing: border-box;
@@ -26,7 +26,7 @@
     &[data-layout='multiline'] {
       white-space: normal;
       align-items: start;
-      padding-top: var(--spacingVerticalMNudge);
+      padding-top: var(--spacingMNudge);
       grid-template-columns: auto 1fr auto;
       grid-template-areas:
         'icon body actions'
@@ -55,8 +55,8 @@
 
   .MessageBar__icon {
     grid-area: icon;
-    font-size: var(--fontSizeBase500);
-    margin-inline-end: var(--spacingHorizontalS);
+    font-size: var(--fontSize500);
+    margin-inline-end: var(--spacingS);
     color: var(--colorNeutralForeground3);
     display: flex;
     align-items: center;
@@ -75,7 +75,7 @@
   }
 
   .MessageBar__bottomReflowSpacer {
-    margin-bottom: var(--spacingVerticalS);
+    margin-bottom: var(--spacingS);
     grid-area: secondaryActions;
   }
 }

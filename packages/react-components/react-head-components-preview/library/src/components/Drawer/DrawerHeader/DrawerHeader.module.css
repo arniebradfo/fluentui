@@ -20,8 +20,8 @@
   .DrawerHeader[data-scroll-state] {
     width: 100%;
     max-width: 100%;
-    padding: var(--spacingVerticalXXL) var(--spacingHorizontalXXL) var(--spacingVerticalS);
-    gap: var(--spacingHorizontalS);
+    padding: var(--spacingXXL) var(--spacingXXL) var(--spacingS);
+    gap: var(--spacingS);
     align-self: stretch;
     display: flex;
     flex-direction: column;

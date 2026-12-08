@@ -25,7 +25,7 @@
     box-sizing: border-box;
     fill: currentColor;
     flex-shrink: 0;
-    font-size: calc(var(--fontSizeBase500) - var(--spacingHorizontalXXS));
+    font-size: calc(var(--fontSize500) - var(--spacingXXS));
     height: var(--fui-switch-track-height);
     width: var(--fui-switch-track-width);
     transition-duration: var(--durationNormal);
@@ -80,7 +80,7 @@
       &[data-label-position='above'] {
         > .Switch__input {
           bottom: 0;
-          height: calc(20px + var(--spacingVerticalS));
+          height: calc(20px + var(--spacingS));
         }
 
         &:not([data-size='small']) > .Switch__input {
@@ -99,16 +99,16 @@
         --fui-switch-track-width: 32px;
         --fui-switch-track-height: 16px;
 
-        font-size: var(--fontSizeBase300);
+        font-size: var(--fontSize300);
       }
 
       /* Size is merged after label placement in the source, including label-above width. */
       > .Switch__input {
-        width: calc(32px + 2 * var(--spacingHorizontalS));
+        width: calc(32px + 2 * var(--spacingS));
       }
 
       > .Switch__label {
-        font-size: var(--fontSizeBase200);
+        font-size: var(--fontSize200);
         margin-bottom: calc((16px - 1lh) / 2);
         margin-top: calc((16px - 1lh) / 2);
       }
@@ -118,7 +118,7 @@
   .Switch__indicator {
     composes: SwitchTrack;
 
-    margin: var(--spacingVerticalS) var(--spacingHorizontalS);
+    margin: var(--spacingS) var(--spacingS);
     pointer-events: none;
 
     @media (forced-colors: active) {
@@ -152,7 +152,7 @@
     /* Calculate the width of the hidden input by taking into account the size of
        the indicator + the padding around it. This is done so that clicking on
        that "empty space" still toggles the switch. */
-    width: calc(40px + 2 * var(--spacingHorizontalS));
+    width: calc(40px + 2 * var(--spacingS));
 
     /* Checked (both enabled and disabled). Native :checked also covers uncontrolled state. */
     &:checked ~ .Switch__indicator > * {
@@ -266,21 +266,21 @@
        of the switch, but preserves line height if the label wraps. */
     margin-bottom: calc((20px - 1lh) / 2);
     margin-top: calc((20px - 1lh) / 2);
-    padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+    padding: var(--spacingS) var(--spacingS);
   }
 
   .Switch[data-label-position='above'] > .Switch__label {
-    padding-top: var(--spacingVerticalXS);
-    padding-bottom: var(--spacingVerticalXS);
+    padding-top: var(--spacingXS);
+    padding-bottom: var(--spacingXS);
     width: 100%;
   }
 
   .Switch[data-label-position='after'] > .Switch__label {
-    padding-inline-start: var(--spacingHorizontalXS);
+    padding-inline-start: var(--spacingXS);
   }
 
   .Switch[data-label-position='before'] > .Switch__label {
-    padding-inline-end: var(--spacingHorizontalXS);
+    padding-inline-end: var(--spacingXS);
   }
 
   /* Only the default glyph receives this class. Consumer indicator children are unchanged. */

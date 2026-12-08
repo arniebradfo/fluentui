@@ -12,7 +12,7 @@
   .CardFooter {
     display: flex;
     flex-direction: row;
-    gap: var(--spacingHorizontalM);
+    gap: var(--spacingM);
   }
 
   .CardFooter__action {

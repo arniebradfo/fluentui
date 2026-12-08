@@ -12,7 +12,7 @@ import { FluentProvider } from '../../library/src/provider';
 
 export default { title: 'CSS Modules/Skeleton' };
 
-const panel: React.CSSProperties = { padding: tokens.spacingVerticalL, minWidth: 0 };
+const panel: React.CSSProperties = { padding: 'var(--spacingL)', minWidth: 0 };
 const animations = ['wave', 'pulse'] as const;
 
 export const ForegroundTintComparison = () => {
@@ -29,9 +29,7 @@ export const ForegroundTintComparison = () => {
         <input type="checkbox" checked={tinted} onChange={event => setTinted(event.currentTarget.checked)} />
         Tinted surface
       </label>
-      <div
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: tokens.spacingHorizontalM }}
-      >
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 'var(--spacingM)' }}>
         <StockProvider theme={dark ? webDarkTheme : webLightTheme} style={{ ...panel, ...surface }}>
           <strong>Fluent v9 (Griffel)</strong>
           {animations.map(animation => (

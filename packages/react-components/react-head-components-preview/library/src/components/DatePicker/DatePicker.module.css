@@ -127,10 +127,10 @@
   }
 
   .DatePicker__errorMessage {
-    margin-block-start: var(--spacingVerticalXXS);
+    margin-block-start: var(--spacingXXS);
     color: var(--colorPaletteRedForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
 
     &:empty {
       margin: 0;
@@ -145,7 +145,7 @@
     padding: 0;
     overflow: visible;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
 
     &::backdrop {

@@ -12,10 +12,10 @@
   .SwatchPickerRow {
     display: flex;
     flex-direction: row;
-    column-gap: var(--spacingHorizontalXS);
+    column-gap: var(--spacingXS);
 
     &[data-spacing='small'] {
-      column-gap: var(--spacingHorizontalXXS);
+      column-gap: var(--spacingXXS);
     }
   }
 }

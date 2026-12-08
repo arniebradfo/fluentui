@@ -24,14 +24,14 @@
     cursor: text;
     flex-wrap: wrap;
     /* TagGroup's column-gap survives the upstream TagPicker gap shorthand. */
-    row-gap: var(--spacingVerticalXS);
-    padding-block: var(--spacingVerticalSNudge);
+    row-gap: var(--spacingXS);
+    padding-block: var(--spacingSNudge);
     padding-inline: 0;
 
     &[data-picker-size='large'],
     &[data-picker-size='extra-large'] {
-      row-gap: var(--spacingVerticalSNudge);
-      padding-block: var(--spacingVerticalS);
+      row-gap: var(--spacingSNudge);
+      padding-block: var(--spacingS);
     }
   }
 }

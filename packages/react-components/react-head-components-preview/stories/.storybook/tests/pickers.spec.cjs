@@ -154,7 +154,7 @@ for (const forcedColors of ['none', 'active']) {
       });
 
     const normal = await focusLine();
-    await root.evaluate(node => node.style.setProperty('--borderRadiusMedium', '0px'));
+    await root.evaluate(node => node.style.setProperty('--borderRadiusM', '0px'));
     const square = await focusLine();
     expect(square.borderWidth).toBe(outline.outlineWidth);
     expect(square.borderWidth).toBe(normal.borderWidth);

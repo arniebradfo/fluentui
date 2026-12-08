@@ -17,13 +17,13 @@
 @layer fui-components {
   /* Styles for the root slot. */
   .Tab {
-    --fui-Tab__indicator-inline-inset: var(--spacingHorizontalM);
-    --fui-Tab__indicator-block-inset: var(--spacingVerticalS);
+    --fui-Tab__indicator-inline-inset: var(--spacingM);
+    --fui-Tab__indicator-block-inset: var(--spacingS);
     --fui-Tab__indicator-thickness: var(--strokeWidthThicker);
 
     align-items: center;
     border: none;
-    border-radius: var(--borderRadiusMedium);
+    border-radius: var(--borderRadiusM);
     cursor: pointer;
     display: grid;
     flex-shrink: 0;
@@ -36,34 +36,34 @@
     overflow: hidden;
     text-transform: none;
     justify-content: center;
-    column-gap: var(--spacingHorizontalSNudge);
-    padding: var(--spacingVerticalM) var(--spacingHorizontalMNudge);
+    column-gap: var(--spacingSNudge);
+    padding: var(--spacingM) var(--spacingMNudge);
 
     &[data-size='small'] {
-      --fui-Tab__indicator-inline-inset: var(--spacingHorizontalSNudge);
-      --fui-Tab__indicator-block-inset: var(--spacingVerticalXS);
+      --fui-Tab__indicator-inline-inset: var(--spacingSNudge);
+      --fui-Tab__indicator-block-inset: var(--spacingXS);
       --fui-Tab__indicator-thickness: var(--strokeWidthThick);
 
-      column-gap: var(--spacingHorizontalXXS);
-      padding: var(--spacingVerticalSNudge) var(--spacingHorizontalSNudge);
+      column-gap: var(--spacingXXS);
+      padding: var(--spacingSNudge) var(--spacingSNudge);
     }
 
     &[data-size='large'] {
-      --fui-Tab__indicator-block-inset: var(--spacingVerticalMNudge);
+      --fui-Tab__indicator-block-inset: var(--spacingMNudge);
 
-      padding-block: var(--spacingVerticalL);
+      padding-block: var(--spacingL);
     }
 
     &[data-orientation='vertical'] {
       justify-content: start;
-      padding-block: var(--spacingVerticalSNudge);
+      padding-block: var(--spacingSNudge);
 
       &[data-size='small'] {
-        padding-block: var(--spacingVerticalXXS);
+        padding-block: var(--spacingXXS);
       }
 
       &[data-size='large'] {
-        padding-block: var(--spacingVerticalS);
+        padding-block: var(--spacingS);
       }
     }
 
@@ -271,7 +271,7 @@
     &:is([data-appearance='subtle-circular'], [data-appearance='filled-circular']) {
       border-radius: var(--borderRadiusCircular);
       border: solid var(--strokeWidthThin) var(--colorTransparentStroke);
-      padding-block: calc(var(--spacingVerticalSNudge) - var(--strokeWidthThin));
+      padding-block: calc(var(--spacingSNudge) - var(--strokeWidthThin));
       color: var(--colorNeutralForeground2);
 
       & > .Tab__icon,
@@ -280,11 +280,11 @@
       }
 
       &[data-size='small'] {
-        padding-block: calc(var(--spacingVerticalXXS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacingXXS) - var(--strokeWidthThin));
       }
 
       &[data-size='large'] {
-        padding-block: calc(var(--spacingVerticalS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacingS) - var(--strokeWidthThin));
       }
 
       &:focus-visible {
@@ -427,14 +427,14 @@
     justify-content: center;
     overflow: hidden;
     /* Per design, small and medium icons are the same size; spacing differs. */
-    font-size: var(--fontSizeBase500);
-    height: var(--fontSizeBase500);
-    width: var(--fontSizeBase500);
+    font-size: var(--fontSize500);
+    height: var(--fontSize500);
+    width: var(--fontSize500);
 
     .Tab[data-size='large'] > & {
-      font-size: var(--fontSizeBase600);
-      height: var(--fontSizeBase600);
-      width: var(--fontSizeBase600);
+      font-size: var(--fontSize600);
+      height: var(--fontSize600);
+      width: var(--fontSize600);
     }
   }
 
@@ -442,11 +442,11 @@
   .Tab__content,
   .Tab__contentReservedSpace {
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     overflow: hidden;
     /* Content padding is the same for medium/small, horizontal/vertical. */
-    padding: var(--spacingVerticalNone) var(--spacingHorizontalXXS);
+    padding: var(--spacingNone) var(--spacingXXS);
     grid-column-start: 1;
     grid-row-start: 1;
 
@@ -455,7 +455,7 @@
     }
 
     .Tab[data-size='large'] > & {
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
     }
   }
 

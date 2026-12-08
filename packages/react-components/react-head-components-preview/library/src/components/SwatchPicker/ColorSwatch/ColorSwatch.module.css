@@ -57,15 +57,15 @@
     position: absolute;
     display: flex;
     align-self: center;
-    font-size: var(--fontSizeBase500);
+    font-size: var(--fontSize500);
 
     .ColorSwatch[data-size='extra-small'] > &,
     .ColorSwatch[data-size='small'] > & {
-      font-size: var(--fontSizeBase400);
+      font-size: var(--fontSize400);
     }
 
     .ColorSwatch[data-size='large'] > & {
-      font-size: var(--fontSizeBase600);
+      font-size: var(--fontSize600);
     }
   }
 

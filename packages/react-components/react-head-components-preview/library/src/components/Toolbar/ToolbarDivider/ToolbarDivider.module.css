@@ -18,7 +18,7 @@
 
     /* Base styles. Delegated Divider wins display:flex in the actual merge order. */
     max-width: var(--strokeWidthThin);
-    padding: 0 var(--spacingHorizontalM);
+    padding: 0 var(--spacingM);
 
     &[data-orientation='horizontal'] {
       max-width: initial;

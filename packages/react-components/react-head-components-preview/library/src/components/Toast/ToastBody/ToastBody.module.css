@@ -11,18 +11,18 @@
 @layer fui-components {
   .ToastBody {
     grid-column: 2 / 3;
-    padding-top: var(--spacingVerticalSNudge);
-    font-size: var(--fontSizeBase300);
+    padding-top: var(--spacingSNudge);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground1);
     word-break: break-word;
   }
 
   .ToastBody__subtitle {
-    padding-top: var(--spacingVerticalXS);
+    padding-top: var(--spacingXS);
     grid-column: 2 / 3;
-    font-size: var(--fontSizeBase200);
-    line-height: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
+    line-height: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground2);
   }

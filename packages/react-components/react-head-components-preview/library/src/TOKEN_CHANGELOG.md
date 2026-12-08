@@ -24,6 +24,21 @@ The [theme exports](./theme.ts) still expose the stock v9 token object. For
 example, use `var(--curveEasyEaseMin)` in CSS; there is no
 `tokens.curveEasyEaseMin` in that object.
 
+The spacing, font size, and radius renames keep the same default values.
+The preview does not supply aliases for the old names.
+
+- **Spacing:** Drop `Horizontal` or `Vertical`, for example
+  `--spacingHorizontalS` and `--spacingVerticalS` both become `--spacingS`.
+  If a custom theme used different values per axis, use an app-owned token
+  for the difference.
+- **Font size:** Drop `Base` or `Hero`, for example
+  `--fontSizeBase300` becomes `--fontSize300` and `--fontSizeHero800` becomes
+  `--fontSize800`.
+- **Radius:** Use the same size suffixes as spacing: `Small` / `Medium` /
+  `Large` become `S` / `M` / `L`, and `XLarge` / `2XLarge` / `3XLarge`
+  become `XL` / `XXL` / `XXXL`. Use `4XL` through `6XL` in place of
+  `4XLarge` through `6XLarge`. `None` and `Circular` stay the same.
+
 ### Removed names with a matching default
 
 These are optional substitutions, not aliases in the preview. The listed
@@ -98,9 +113,9 @@ from 14px to 17px now uses a 24px line height instead of keeping 20px.
 The extra letter spacing can change where text wraps.
 
 The preview no longer defines `--lineHeightBase100` through `--lineHeightBase600`
-or `--lineHeightHero700` through `--lineHeightHero1000`. Keep the font-size
-token and remove the old `line-height` reference. The rule rounds line height
-to the nearest 2px, matching the old heights at all ten default font sizes.
+or `--lineHeightHero700` through `--lineHeightHero1000`. Use the matching
+`--fontSize*` token and remove the old `line-height` reference. The rule rounds
+line height to the nearest 2px, matching the old heights at all ten defaults.
 
 For layout that tracks the current element's line height, use `1lh`.
 For fixed control geometry, use a size specific to that control. The
@@ -138,9 +153,6 @@ Keep using the role names in component CSS. Set a shared input on the theme
 wrapper to change every role that reads it, or override a role directly to
 change only that role.
 
-- **Spacing:** Both axes read one scale. For example, set `--spacingS` to change
-  both `--spacingHorizontalS` and `--spacingVerticalS`. The axis names still work
-  and can be overridden separately.
 - **Brand:** Brand roles read the fixed ramp `--colorBrandRamp10` through
   `--colorBrandRamp160` in steps of ten. Light maps the primary fill and hover
   to steps 80 and 70. Dark reverses those assignments. Keep using
@@ -188,7 +200,7 @@ Update these preview names in markup and styles:
 | `--fluent-TreeItem--level`                | `--fui-TreeItem--level` |
 
 Use `light` or `dark`, not `web-light` or `web-dark`. Light mode is the
-default. The React `mode` prop and shared design token names are unchanged.
+default. The React `mode` prop is unchanged.
 
 ### Color values
 

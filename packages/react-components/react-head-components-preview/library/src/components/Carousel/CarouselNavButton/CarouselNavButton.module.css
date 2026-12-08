@@ -13,9 +13,9 @@
   .CarouselNavButton {
     composes: FocusOutline from '../../../styles/FocusOutlines.module.css';
 
-    inline-size: var(--spacingHorizontalS);
-    block-size: var(--spacingVerticalS);
-    padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+    inline-size: var(--spacingS);
+    block-size: var(--spacingS);
+    padding: var(--spacingS) var(--spacingS);
     box-sizing: content-box;
     display: inline-flex;
     align-items: center;
@@ -29,7 +29,7 @@
     }
 
     &:focus-visible {
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
     }
 
     &[hidden] {
@@ -45,12 +45,12 @@
     }
 
     &[data-selected] {
-      inline-size: var(--spacingHorizontalL);
-      padding-inline: var(--spacingHorizontalXS);
+      inline-size: var(--spacingL);
+      padding-inline: var(--spacingXS);
 
       & > .CarouselNavButton__indicator {
-        inline-size: var(--spacingHorizontalL);
-        border-radius: var(--borderRadiusMedium);
+        inline-size: var(--spacingL);
+        border-radius: var(--borderRadiusM);
         background-color: var(--fui-carousel-nav-selected, var(--colorNeutralForeground1));
         opacity: 1;
       }
@@ -75,8 +75,8 @@
 
   .CarouselNavButton__indicator {
     display: block;
-    inline-size: var(--spacingHorizontalS);
-    block-size: var(--spacingVerticalS);
+    inline-size: var(--spacingS);
+    block-size: var(--spacingS);
     border-radius: var(--borderRadiusCircular);
     background-color: var(--colorNeutralForeground1);
     opacity: 0.6;

@@ -15,10 +15,10 @@
   .Tree {
     display: flex;
     flex-direction: column;
-    row-gap: var(--spacingVerticalXXS);
+    row-gap: var(--spacingXXS);
 
     &:not([data-navigation-mode]) {
-      padding-top: var(--spacingVerticalXXS);
+      padding-top: var(--spacingXXS);
     }
   }
 }

@@ -73,7 +73,7 @@ export const SelectionAndCategories = () => {
   const [selectedValue, setSelectedValue] = React.useState<NavItemValue>('home');
   const [selectedCategoryValue, setSelectedCategoryValue] = React.useState<NavItemValue | undefined>();
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacingL)' }}>
       <Nav
         aria-label="Workspace"
         selectedValue={selectedValue}
@@ -97,7 +97,7 @@ export const InlineNavigationDrawer = () => (
     open
     aria-label="Inline workspace navigation"
     defaultSelectedValue="home"
-    style={{ minBlockSize: `calc(${tokens.spacingVerticalXXXL} * 10)` }}
+    style={{ minBlockSize: 'calc(var(--spacingXXXL) * 10)' }}
   >
     <NavDrawerHeader>
       <Text as="h2" size={500} weight="semibold">
@@ -144,11 +144,11 @@ const regressionLayout: React.CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
-  gap: tokens.spacingVerticalL,
+  gap: 'var(--spacingL)',
   fontWeight: tokens.fontWeightSemibold,
 };
 const regressionDrawer: React.CSSProperties = {
-  height: `calc(${tokens.spacingVerticalXXXL} * 6)`,
+  height: 'calc(var(--spacingXXXL) * 6)',
 };
 
 export const StockStyleRegressions = () => (
@@ -156,7 +156,7 @@ export const StockStyleRegressions = () => (
     style={{
       display: 'grid',
       gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-      gap: tokens.spacingHorizontalXXL,
+      gap: 'var(--spacingXXL)',
     }}
   >
     <StockProvider theme={webLightTheme} style={regressionLayout} data-testid="stock-navigation">

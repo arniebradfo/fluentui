@@ -21,8 +21,8 @@
 
   .CardPreview__logo {
     position: absolute;
-    inset-block-end: var(--spacingVerticalM);
-    inset-inline-start: var(--spacingHorizontalM);
+    inset-block-end: var(--spacingM);
+    inset-inline-start: var(--spacingM);
     width: 32px;
     height: 32px;
   }

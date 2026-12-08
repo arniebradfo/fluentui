@@ -28,7 +28,7 @@
   .TagPickerOption__secondaryContent {
     grid-column-start: 2;
     grid-row-start: 2;
-    font-size: var(--fontSizeBase200);
+    font-size: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
   }
 

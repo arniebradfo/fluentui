@@ -34,8 +34,8 @@
 @layer fui-components {
   /* Resolved-state specificity protects family rules from re-emitted composed foundations. */
   .TeachingPopoverSurface[data-teaching-popover-surface][data-popover-surface] {
-    padding: var(--spacingVerticalL);
-    border-radius: var(--borderRadiusXLarge);
+    padding: var(--spacingL);
+    border-radius: var(--borderRadiusXL);
     min-width: min(320px, 100vw);
     box-sizing: border-box;
   }
@@ -45,8 +45,8 @@
     flex-direction: row;
     color: var(--colorNeutralForeground3);
     font-weight: var(--fontWeightSemibold);
-    font-size: var(--fontSizeBase200);
-    padding-bottom: var(--spacingVerticalXS);
+    font-size: var(--fontSize200);
+    padding-bottom: var(--spacingXS);
     align-items: center;
     margin-top: 0;
     margin-bottom: 0;
@@ -64,7 +64,7 @@
     align-items: center;
     cursor: pointer;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSizeBase300);
+    font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     background-color: var(--colorTransparentBackground);
     box-sizing: border-box;
@@ -75,7 +75,7 @@
 
     &:focus-visible {
       outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
       border-color: transparent;
     }
 
@@ -91,13 +91,13 @@
 
   .TeachingPopoverHeader__dismissButton {
     color: var(--colorNeutralForeground2);
-    padding: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+    padding: var(--spacingXS) var(--spacingXS);
   }
 
   .TeachingPopoverHeader__icon {
-    height: var(--fontSizeBase200);
-    width: var(--fontSizeBase200);
-    font-size: var(--fontSizeBase200);
+    height: var(--fontSize200);
+    width: var(--fontSize200);
+    font-size: var(--fontSize200);
     align-items: center;
     box-sizing: content-box;
     display: inline-flex;
@@ -107,7 +107,7 @@
     position: relative;
     background-color: var(--colorTransparentBackground);
     color: var(--colorNeutralForeground2);
-    margin-inline-end: var(--spacingHorizontalXS);
+    margin-inline-end: var(--spacingXS);
 
     &[data-appearance='brand'] {
       color: var(--colorNeutralForegroundOnBrand);
@@ -118,10 +118,10 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    font-size: var(--fontSizeBase400);
+    font-size: var(--fontSize400);
     font-weight: var(--fontWeightSemibold);
     color: var(--colorNeutralForeground1);
-    padding-bottom: var(--spacingVerticalS);
+    padding-bottom: var(--spacingS);
     margin-top: 0;
     margin-bottom: 0;
 
@@ -133,14 +133,14 @@
   .TeachingPopoverBody {
     display: flex;
     flex-direction: column;
-    padding-bottom: var(--spacingVerticalM);
+    padding-bottom: var(--spacingM);
   }
 
   .TeachingPopoverBody__media {
     grid-area: media;
     overflow: hidden;
     width: auto;
-    margin-bottom: var(--spacingVerticalM);
+    margin-bottom: var(--spacingM);
     vertical-align: middle;
     justify-content: center;
     display: flex;
@@ -160,8 +160,8 @@
 
   .TeachingPopoverFooter {
     display: flex;
-    gap: var(--spacingHorizontalS);
-    padding-top: var(--spacingVerticalM);
+    gap: var(--spacingS);
+    padding-top: var(--spacingM);
     flex-direction: column;
 
     &[data-footer-layout='horizontal'] {
@@ -173,7 +173,7 @@
   .TeachingPopoverCarouselFooter {
     display: flex;
     flex-direction: row;
-    gap: var(--spacingHorizontalS);
+    gap: var(--spacingS);
 
     &[data-layout='centered'] {
       justify-content: space-between;
@@ -260,13 +260,13 @@
   .TeachingPopoverCarouselNav {
     display: flex;
     flex-direction: row;
-    column-gap: var(--spacingHorizontalXS);
+    column-gap: var(--spacingXS);
     align-items: center;
     justify-content: center;
 
     &:focus-visible {
       outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
       border-color: transparent;
     }
   }
@@ -285,7 +285,7 @@
 
     &:focus-visible {
       outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
       border-color: transparent;
     }
 
@@ -295,7 +295,7 @@
 
     &[data-selected] {
       width: 16px;
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
       background-color: var(--colorBrandBackground);
       opacity: 1;
 

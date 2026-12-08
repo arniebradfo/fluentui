@@ -13,6 +13,6 @@
   .ColorPicker {
     display: flex;
     flex-direction: column;
-    gap: var(--spacingVerticalXS);
+    gap: var(--spacingXS);
   }
 }

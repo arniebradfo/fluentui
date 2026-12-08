@@ -23,7 +23,7 @@
     box-sizing: border-box;
     background-color: var(--colorSubtleBackground);
     color: var(--colorNeutralForeground2);
-    padding-inline-end: var(--spacingHorizontalNone);
+    padding-inline-end: var(--spacingNone);
 
     &:focus,
     &:focus-visible {
@@ -31,7 +31,7 @@
     }
 
     &:focus-visible > :global(.fui-TreeItemLayout) {
-      border-radius: var(--borderRadiusMedium);
+      border-radius: var(--borderRadiusM);
       outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
 
       @media (forced-colors: active) {
