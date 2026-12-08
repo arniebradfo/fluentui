@@ -53,6 +53,7 @@ describe('FluentProvider', () => {
     const root = screen.getByTestId('nested');
     expect(root).toHaveAttribute('data-fluent-mode', 'dark');
     expect(root).not.toHaveClass('fluent-css-theme');
+    expect(root).not.toHaveClass('fluent-css-canvas');
   });
 
   it('preserves the root ref and caller class and style overrides', () => {

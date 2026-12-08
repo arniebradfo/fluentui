@@ -169,6 +169,11 @@ dark-mode colors. To customize a color role inside nested scopes, set it on
 the mode scopes where it should apply. To customize the brand ramp in both
 modes, set it on the outer theme wrapper.
 
+Canvas styling is opt-in. If you used `.fluent-css-theme` on plain HTML for
+the default background, text color, and base typography, also load
+[`canvas.css`](./styles/Canvas.css) and add `.fluent-css-canvas`.
+`FluentProvider` does this automatically when it opens a mode scope.
+
 ### Mode names and color values
 
 - Replace `data-fluent-theme` with `data-fluent-mode` in markup and selectors.

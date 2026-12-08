@@ -6,6 +6,7 @@ import { useFluent_unstable } from '@fluentui/react-shared-contexts';
 import type { ForwardRefComponent } from '@fluentui/react-utilities';
 import { FluentThemeContext, useFluentThemeMode, type ResolvedMode } from './FluentThemeContext.js';
 import '../../tokens.css';
+import '../../styles/Canvas.css';
 import '../../Icon.css';
 
 export type FluentThemeMode = ResolvedMode | 'system';
@@ -67,7 +68,7 @@ export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.fo
             data-fluent-mode={resolvedMode}
             className={[
               fluentProviderClassNames.root,
-              mode === undefined && parentMode ? undefined : 'fluent-css-theme',
+              mode === undefined && parentMode ? undefined : 'fluent-css-theme fluent-css-canvas',
               className,
             ]
               .filter(Boolean)

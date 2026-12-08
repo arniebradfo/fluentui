@@ -77,6 +77,17 @@ plain descendant for local overrides without selecting a mode. The headless
 `Provider` adds no DOM element; set `dir` on the wrapper as well as on the
 provider.
 
+To use the canvas styles without React, load [tokens.css](./src/tokens.css)
+and [Canvas.css](./src/styles/Canvas.css), then add the opt-in canvas class:
+
+```html
+<main class="fluent-css-theme fluent-css-canvas" data-fluent-mode="dark">...</main>
+```
+
+`.fluent-css-canvas` sets the background and text colors. An outermost canvas
+also sets base typography. A nested canvas inherits typography. A mode scope
+without this class does not paint a canvas or set base typography.
+
 Scrollable elements in a theme scope use `--colorNeutralForeground3` for the
 scrollbar thumb and a transparent track. The page scrollbar stays unchanged
 unless the theme scope is on `html`. Forced colors use the browser's defaults.
@@ -106,10 +117,11 @@ descendant override does not recompute a spacing alias inherited from an
 ancestor. Override the role token directly for a local change. Brand and
 shadow roles resolve in each mode scope from the inherited inputs.
 
-The CSS files are also available at the `tokens.css` and `icons.css` package
-subpaths. `FluentProvider` imports both and uses CSS rather than a v9 theme
-object. Set `mode` to `light`, `dark`, or `system`. Omit it to inherit the
-nearest provider's mode or follow the system at the root. A nested provider
+The CSS files are also available at the `tokens.css`, `canvas.css`, and
+`icons.css` package subpaths. `FluentProvider` imports all three and adds
+`.fluent-css-canvas` when it opens a mode scope. Set `mode` to `light`, `dark`,
+or `system`. Omit it to inherit the nearest provider's mode or follow the
+system at the root. A nested provider
 with an explicit `mode` selects its palette and still inherits shared design
 settings and surrounding text styles. System renders in light mode on the
 server and resolves the browser preference after hydration. The provider

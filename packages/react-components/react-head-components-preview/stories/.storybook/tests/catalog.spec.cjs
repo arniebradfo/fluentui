@@ -169,6 +169,31 @@ async function sampleColor(locator, color, mode) {
   return normalizeComputedColors(locator.page(), computed);
 }
 
+test('plain CSS mode scopes only paint a canvas when opted in', async ({ page }) => {
+  await page.setContent(`
+    <div class="fluent-css-theme" data-fluent-mode="dark" data-testid="outer-mode">
+      <main class="fluent-css-canvas">
+        Text on the canvas
+        <div class="fluent-css-theme" data-fluent-mode="light" data-testid="inner-mode">Text in a different mode</div>
+      </main>
+    </div>
+  `);
+  await page.addStyleTag({ path: path.resolve(__dirname, '../../../library/src/tokens.css') });
+  await page.addStyleTag({ path: path.resolve(__dirname, '../../../library/src/styles/Canvas.css') });
+
+  const outer = page.getByTestId('outer-mode');
+  const inner = page.getByTestId('inner-mode');
+  const canvas = page.getByRole('main');
+  await expect(outer).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(inner).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  const [{ backgroundColor, color }] = await readStyles(canvas, ['backgroundColor', 'color']);
+  expect(backgroundColor).toBe(await sampleColor(outer, 'var(--colorNeutralBackground1)'));
+  expect(color).toBe(await sampleColor(outer, 'var(--colorNeutralForeground1)'));
+  expect(await readStyles(inner, ['color'])).toEqual([{ color }]);
+  expect(await sampleColor(inner, 'var(--colorNeutralBackground1)')).not.toBe(backgroundColor);
+  await expect(canvas).toHaveCSS('font-size', '14px');
+});
+
 test('inverted overlays switch surface modes without changing their triggers', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story');
   for (const dark of [false, true]) {
@@ -194,6 +219,7 @@ test('inverted overlays switch surface modes without changing their triggers', a
 
       await expect(surface).toBeVisible();
       await expect(surface).toHaveAttribute('data-fluent-mode', mode);
+      await expect(surface).not.toHaveClass(/\bfluent-css-canvas\b/);
       expect(await trigger.evaluate(node => node.closest('.fluent-css-theme')?.getAttribute('data-fluent-mode'))).toBe(
         dark ? 'dark' : 'light',
       );
