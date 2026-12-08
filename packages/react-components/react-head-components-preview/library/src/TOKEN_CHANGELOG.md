@@ -157,11 +157,12 @@ change only that role.
   the ambient and key layers. Change a whole shadow token to customize one
   level, or change a layer color to update the levels that share it.
 
-### Theme names and color values
+### Mode names and color values
 
-- Replace `data-fluent-theme="web-light"` with `data-fluent-theme="light"` and
-  `data-fluent-theme="web-dark"` with `data-fluent-theme="dark"`. Light is the
-  default. The stylesheet no longer includes `teams-light`, `teams-dark`,
+- Replace `data-fluent-theme` with `data-fluent-mode` in markup and selectors.
+  Use `light` or `dark`, not `web-light` or `web-dark`. Light mode is the
+  default. The React `mode` prop is unchanged.
+- The stylesheet no longer includes `teams-light`, `teams-dark`,
   `teams-light-v21`, `teams-dark-v21`, or `teams-high-contrast`. This does not
   disable OS forced colors.
 - Literal colors are now OKLCH. Neutral background levels 1-3 keep fixed
@@ -193,7 +194,7 @@ OS forced colors work independently of the selected theme mode.
 
 Inverted Popover, TeachingPopover, Tooltip, and Toast use the opposite of the
 provider's mode on their existing surfaces. Only the surface and its DOM
-contents change theme. The overlay does not start a new React theme scope.
+contents change mode. The overlay does not change the React mode context.
 `--colorNeutralBackgroundStatic` and `--colorNeutralBackgroundInverted` are
 removed. In an inverted scope, use `--colorNeutralBackground1` for the surface.
 
@@ -201,7 +202,7 @@ Toast titles, body text, intent icons, and actions now use the normal roles
 from the local theme. The subtitle and info icon use the secondary text color.
 
 These status tokens were removed from both modes. Use the corresponding
-`Foreground1` role in the opposite theme scope for the same default color:
+`Foreground1` role in the opposite mode for the same default color:
 
 - `--colorStatusSuccessForegroundInverted` → `--colorStatusSuccessForeground1`
 - `--colorStatusWarningForegroundInverted` → `--colorStatusWarningForeground1`

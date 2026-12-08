@@ -27,7 +27,7 @@ export const TeachingPopoverSurface: ForwardRefComponent<TeachingPopoverSurfaceP
     root: styleSlot(
       {
         ...state.root,
-        ...(mode && { 'data-fluent-theme': mode }),
+        ...(mode && { 'data-fluent-mode': mode }),
         'data-appearance': appearance,
         'data-size': size,
         'data-teaching-popover-surface': '',

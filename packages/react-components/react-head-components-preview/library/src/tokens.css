@@ -25,7 +25,7 @@
  */
 
 /*
- * .fluent-css-theme uses light defaults. Set data-fluent-theme="dark" on the
+ * .fluent-css-theme uses light defaults. Set data-fluent-mode="dark" on the
  * wrapper to apply the dark overrides. Roles without overrides still use the
  * default declarations, including references to tokens that change in dark mode.
  *
@@ -654,7 +654,7 @@
   }
 
   /* Dark overrides. Role descriptions are next to the default declarations. */
-  :where(.fluent-css-theme[data-fluent-theme='dark']) {
+  :where(.fluent-css-theme[data-fluent-mode='dark']) {
     /* Elevation: layer colors */
     --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.24);
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.28);

@@ -36,7 +36,7 @@ export const PopoverSurface: ForwardRefComponent<PopoverSurfaceProps> = React.fo
   const state = usePopoverSurface(props, ref);
   const root: StyledPopoverSurfaceRoot = {
     ...state.root,
-    ...(mode && { 'data-fluent-theme': mode }),
+    ...(mode && { 'data-fluent-mode': mode }),
     'data-appearance': appearance,
     'data-size': size,
     className: [popoverSurfaceClassNames.root, styles.PopoverSurface, mode && 'fluent-css-theme', state.root.className]

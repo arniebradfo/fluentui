@@ -64,7 +64,7 @@ export const FluentProvider: ForwardRefComponent<FluentProviderProps> = React.fo
             {...props}
             ref={ref}
             dir={dir}
-            data-fluent-theme={resolvedMode}
+            data-fluent-mode={resolvedMode}
             className={[
               fluentProviderClassNames.root,
               mode === undefined && parentMode ? undefined : 'fluent-css-theme',

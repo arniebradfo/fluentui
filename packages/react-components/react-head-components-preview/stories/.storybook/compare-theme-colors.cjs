@@ -17,31 +17,37 @@ function measuredTokens(css) {
 }
 
 async function renderTheme(page, css, tokens) {
-  await page.setContent(modes.map(mode => `<div class="fluent-css-theme" data-fluent-theme="${mode}"></div>`).join(''));
+  // Match the attribute used by the stylesheet, including historical baselines.
+  const modeAttribute = css.includes('[data-fluent-theme=') ? 'data-fluent-theme' : 'data-fluent-mode';
+  await page.setContent(modes.map(mode => `<div class="fluent-css-theme" ${modeAttribute}="${mode}"></div>`).join(''));
   await page.addStyleTag({ content: css });
 
-  const resolved = await page.locator('.fluent-css-theme').evaluateAll((scopes, names) => {
-    const doc = scopes[0].ownerDocument;
-    const browser = doc.defaultView;
+  const resolved = await page.locator('.fluent-css-theme').evaluateAll(
+    (scopes, { names, attribute }) => {
+      const doc = scopes[0].ownerDocument;
+      const browser = doc.defaultView;
 
-    return Object.fromEntries(
-      scopes.map(scope => {
-        const probe = doc.createElement('span');
-        scope.append(probe);
-        const styles = browser.getComputedStyle(probe);
-        const results = names.map(name => {
-          const value = styles.getPropertyValue(name).trim();
-          const property = name.startsWith('--color') ? 'background-color' : 'box-shadow';
-          if (!browser.CSS.supports(property, value)) {
-            throw new Error(`${scope.dataset.fluentTheme}: ${name} is missing or invalid for ${property}: ${value}`);
-          }
-          probe.style.setProperty(property, `var(${name})`);
-          return [name, styles.getPropertyValue(property)];
-        });
-        return [scope.dataset.fluentTheme, Object.fromEntries(results)];
-      }),
-    );
-  }, tokens);
+      return Object.fromEntries(
+        scopes.map(scope => {
+          const mode = scope.getAttribute(attribute);
+          const probe = doc.createElement('span');
+          scope.append(probe);
+          const styles = browser.getComputedStyle(probe);
+          const results = names.map(name => {
+            const value = styles.getPropertyValue(name).trim();
+            const property = name.startsWith('--color') ? 'background-color' : 'box-shadow';
+            if (!browser.CSS.supports(property, value)) {
+              throw new Error(`${mode}: ${name} is missing or invalid for ${property}: ${value}`);
+            }
+            probe.style.setProperty(property, `var(${name})`);
+            return [name, styles.getPropertyValue(property)];
+          });
+          return [mode, Object.fromEntries(results)];
+        }),
+      );
+    },
+    { names: tokens, attribute: modeAttribute },
+  );
 
   const normalized = await normalizeComputedColors(page, resolved);
   for (const [mode, values] of Object.entries(normalized)) {

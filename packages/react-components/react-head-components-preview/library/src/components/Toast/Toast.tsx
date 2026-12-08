@@ -26,7 +26,7 @@ export type {
 export const toastClassNames = { root: 'fui-Toast' } as const;
 
 export type ToastProps = HeadlessToastProps & {
-  /** Uses the opposite CSS theme. Omit to use the surrounding theme. */
+  /** Uses the opposite mode. Omit to use the surrounding mode. */
   appearance?: 'inverted';
 };
 
@@ -36,7 +36,7 @@ export const Toast: ForwardRefComponent<ToastProps> = React.forwardRef<HTMLDivEl
     const state = useToast(props, ref);
     Object.assign(state.root, {
       'data-appearance': mode ? 'inverted' : undefined,
-      ...(mode && { 'data-fluent-theme': mode }),
+      ...(mode && { 'data-fluent-mode': mode }),
     });
     state.root.className = [toastClassNames.root, styles.Toast, mode && 'fluent-css-theme', state.root.className]
       .filter(Boolean)

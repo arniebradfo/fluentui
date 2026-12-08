@@ -39,7 +39,7 @@ for (const story of stories) {
 }
 
 for (const mode of ['light', 'dark']) {
-  test(`preview buttons take their ${mode} theme from CSS without changing stock v9`, async ({ page }) => {
+  test(`preview buttons use CSS in ${mode} mode without changing stock v9`, async ({ page }) => {
     await page.goto(`/iframe.html?id=css-modules-visual-comparison--${mode}&viewMode=story`);
     const candidateRoot = page.getByTestId('candidate');
     const candidate = candidateRoot.getByRole('button', { name: 'Primary button' });
@@ -47,7 +47,7 @@ for (const mode of ['light', 'dark']) {
     await expect(candidate).toBeVisible();
     const [before] = await readStyles(stock, ['backgroundColor']);
     await expect.poll(() => readStyles(candidate, ['backgroundColor'])).toEqual([before]);
-    await expect(candidateRoot).toHaveAttribute('data-fluent-theme', mode);
+    await expect(candidateRoot).toHaveAttribute('data-fluent-mode', mode);
 
     const [{ color }] = await readStyles(candidateRoot, ['color']);
     expect(color).not.toBe(before.backgroundColor);
@@ -155,7 +155,7 @@ async function sampleColor(locator, color, mode) {
       probe.hidden = true;
       if (mode) {
         probe.className = 'fluent-css-theme';
-        probe.dataset.fluentTheme = mode;
+        probe.dataset.fluentMode = mode;
       }
       probe.style.color = color;
       probe.style.forcedColorAdjust = 'none';
@@ -169,7 +169,7 @@ async function sampleColor(locator, color, mode) {
   return normalizeComputedColors(locator.page(), computed);
 }
 
-test('inverted overlays switch surface themes without changing their triggers', async ({ page }) => {
+test('inverted overlays switch surface modes without changing their triggers', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story');
   for (const dark of [false, true]) {
     await page.getByLabel('Dark page theme').setChecked(dark);
@@ -193,8 +193,8 @@ test('inverted overlays switch surface themes without changing their triggers', 
       }
 
       await expect(surface).toBeVisible();
-      await expect(surface).toHaveAttribute('data-fluent-theme', mode);
-      expect(await trigger.evaluate(node => node.closest('.fluent-css-theme')?.getAttribute('data-fluent-theme'))).toBe(
+      await expect(surface).toHaveAttribute('data-fluent-mode', mode);
+      expect(await trigger.evaluate(node => node.closest('.fluent-css-theme')?.getAttribute('data-fluent-mode'))).toBe(
         dark ? 'dark' : 'light',
       );
       const [surfaceColors] = await readStyles(surface, ['backgroundColor', 'color']);
@@ -232,13 +232,13 @@ for (const mode of ['light', 'dark']) {
       await expect(panel.locator('.fui-Toast')).toHaveCount(4);
     }
 
-    await expect(preview).toHaveAttribute('data-fluent-theme', mode);
+    await expect(preview).toHaveAttribute('data-fluent-mode', mode);
     const surfaceMode = mode === 'light' ? 'dark' : 'light';
     const toast = intent => preview.locator(`.fui-Toast[data-intent="${intent}"]`);
     const stockToast = intent => stock.locator('.fui-Toast').filter({ has: page.getByText(intent, { exact: true }) });
     for (const intent of ['info', 'success', 'warning', 'error']) {
       const current = toast(intent);
-      await expect(current).toHaveAttribute('data-fluent-theme', surfaceMode);
+      await expect(current).toHaveAttribute('data-fluent-mode', surfaceMode);
       const surfaceStyles = ['backgroundColor', 'color', 'fontWeight'];
       expect(await readStyles(current, surfaceStyles)).toEqual(await readStyles(stockToast(intent), surfaceStyles));
       if (intent !== 'info') {
@@ -299,7 +299,7 @@ for (const mode of ['light', 'dark']) {
     const candidate = page.getByTestId('brand-avatar-candidate');
     const stock = page.getByTestId('brand-avatar-stock');
     const slots = '.fui-Avatar__initials, .fui-Avatar__icon';
-    await expect(candidate).toHaveAttribute('data-fluent-theme', mode);
+    await expect(candidate).toHaveAttribute('data-fluent-mode', mode);
     await expect(candidate.locator(slots)).toHaveCount(2);
     const brand = {
       backgroundColor: await sampleColor(candidate, 'var(--colorBrandBackground)'),
@@ -324,7 +324,7 @@ for (const mode of ['light', 'dark']) {
     const panel = page.getByTestId('themed-spinner-candidate');
     const spinner = panel.locator('.fui-Spinner__spinner');
     const stock = page.getByTestId('themed-spinner-stock').locator('.fui-Spinner__spinner');
-    await expect(panel).toHaveAttribute('data-fluent-theme', mode === 'light' ? 'dark' : 'light');
+    await expect(panel).toHaveAttribute('data-fluent-mode', mode === 'light' ? 'dark' : 'light');
     await expect(spinner).toBeVisible();
     await expect(panel.getByRole('progressbar')).not.toHaveAttribute('data-appearance');
     const properties = ['backgroundColor', 'color'];

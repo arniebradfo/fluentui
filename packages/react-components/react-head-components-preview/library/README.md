@@ -70,7 +70,7 @@ See the [token changelog](./src/TOKEN_CHANGELOG.md) for renames, replacements,
 and removed names when moving Fluent v9 styles to this CSS theme.
 For literal colors, use up to three decimal places for lightness as a percentage,
 five for chroma, and two for hue. Keep alpha at its existing precision.
-Set `data-fluent-theme="dark"` on a `.fluent-css-theme` wrapper for dark mode.
+Set `data-fluent-mode="dark"` on a `.fluent-css-theme` wrapper for dark mode.
 Use a plain descendant for a partial override; a second
 `.fluent-css-theme` starts a fresh theme. The headless `Provider` adds
 no DOM element; set `dir` on the wrapper as well as on the provider.
@@ -109,12 +109,12 @@ object. Set `mode` to `light`, `dark`, or `system`. Omit it to inherit the
 nearest provider's mode or follow the system at the root. A nested provider
 without a `mode` also inherits text styles instead of resetting them.
 System mode renders light on the server and resolves the browser preference
-after hydration.
+after hydration. The provider writes `light` or `dark` to `data-fluent-mode`.
 `onResolvedModeChange` reports the effective mode; the app owns persistence
 and controls direction through `dir`.
 
-`Toast appearance="inverted"` applies the opposite CSS theme to the toast and
-its contents without changing the rest of the toast stack.
+`Toast appearance="inverted"` applies the opposite mode to the toast and its
+contents without changing the rest of the toast stack.
 Link and Spinner read the surrounding CSS theme. Set the link color tokens on
 a custom brand surface if it needs different link colors.
 
