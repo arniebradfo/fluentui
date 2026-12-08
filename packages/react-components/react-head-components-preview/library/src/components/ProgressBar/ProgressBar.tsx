@@ -22,7 +22,9 @@ export type ProgressBarProps = HeadlessProgressBarProps & {
   shape?: 'rounded' | 'square';
   /** Visual track thickness. @default 'medium' */
   thickness?: 'medium' | 'large';
-  /** Determinate bar color; inherits Field validation state. @default 'brand' */
+  /** Feedback for determinate progress. Inherits Field validation when omitted. Use 'none' for the brand fill. */
+  intent?: 'error' | 'warning' | 'success' | 'none';
+  /** @deprecated Use `intent` instead. Use `intent="none"` in place of `color="brand"`. */
   color?: 'brand' | 'error' | 'warning' | 'success';
 };
 
@@ -31,20 +33,16 @@ export type ProgressBarProps = HeadlessProgressBarProps & {
 const ZERO_THRESHOLD = 0.01;
 
 export const ProgressBar: ForwardRefComponent<ProgressBarProps> = React.forwardRef<HTMLDivElement, ProgressBarProps>(
-  ({ shape = 'rounded', thickness = 'medium', color: colorProp, ...props }, ref) => {
+  // eslint-disable-next-line @typescript-eslint/no-deprecated -- Accept the legacy color prop.
+  ({ shape = 'rounded', thickness = 'medium', intent: intentProp, color, ...props }, ref) => {
     const field = useFieldContext();
-    const validationState = field?.validationState;
-    const color =
-      colorProp ??
-      (validationState === 'error' || validationState === 'warning' || validationState === 'success'
-        ? validationState
-        : 'brand');
+    const intent = intentProp ?? (color === 'brand' ? 'none' : color) ?? field?.validationState ?? 'none';
     const state = useProgressBar(props, ref);
 
     Object.assign(state.root, {
       'data-shape': shape,
       'data-thickness': thickness,
-      'data-color': color,
+      'data-intent': intent,
       'data-nonzero-determinate': state.value !== undefined && state.value > ZERO_THRESHOLD ? '' : undefined,
     });
     state.root.className = [progressBarClassNames.root, styles.ProgressBar, state.root.className]

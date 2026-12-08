@@ -33,15 +33,15 @@
     }
 
     &:not([data-indeterminate]) {
-      &[data-color='error'] {
+      &[data-intent='error'] {
         --fui-ProgressBar--barColor: var(--colorPaletteRedBackground3);
       }
 
-      &[data-color='warning'] {
+      &[data-intent='warning'] {
         --fui-ProgressBar--barColor: var(--colorPaletteDarkOrangeBackground3);
       }
 
-      &[data-color='success'] {
+      &[data-intent='success'] {
         --fui-ProgressBar--barColor: var(--colorPaletteGreenBackground3);
       }
     }
