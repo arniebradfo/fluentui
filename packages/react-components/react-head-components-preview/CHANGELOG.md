@@ -3,6 +3,13 @@
 Each section records what that level adds to the one below it. See the
 [branch stack](./AGENTS.md#branch-stack) for the update order.
 
+## Level 3: CSS rework
+
+Starts from `react-head-components-2-css-simplification` with no CSS, API,
+or behavior changes. Use level 2 as the comparison point for future changes.
+The scope of the rework and any adoption in other repositories are not part
+of this setup.
+
 ## Level 2: CSS simplification
 
 Compared with `react-head-components-1-css-modules-parity`:
