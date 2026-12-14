@@ -305,7 +305,10 @@ Keep the current public headless APIs where they differ from v9. In particular:
   the old v9 selected-time props. It reuses the Combobox and Option CSS.
 - Vertical Slider, RangeSlider and Toolbar styles read the new
   `data-orientation` attribute and the `0.5.0` `data-vertical` attribute.
+  Toolbar uses the same size-based padding in both orientations.
   Inactive Avatar also supports both versions during this release gap.
+- TeachingPopover wraps text at its default 320px width or the viewport width
+  if narrower. Fixed-width content can still make the surface wider.
 - TagPicker exposes `useTagPickerContext`. The previous
   `useTagPickerContext_unstable` name still works.
 - `Drawer` accepts a root render function as `children`. It receives the

@@ -36,7 +36,8 @@
   .TeachingPopoverSurface[data-teaching-popover-surface][data-popover-surface] {
     padding: var(--spacingL);
     border-radius: var(--borderRadiusXL);
-    min-width: min(320px, 100vw);
+    width: min(320px, 100vw);
+    min-width: min-content;
     box-sizing: border-box;
   }
 

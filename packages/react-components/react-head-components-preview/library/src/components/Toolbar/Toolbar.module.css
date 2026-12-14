@@ -22,11 +22,11 @@
       width: fit-content;
     }
 
-    &[data-size='small']:not([data-orientation='vertical'], [data-vertical]) {
+    &[data-size='small'] {
       padding: 0 var(--spacingXS);
     }
 
-    &[data-size='large']:not([data-orientation='vertical'], [data-vertical]) {
+    &[data-size='large'] {
       padding: var(--spacingXS) var(--spacingXL);
     }
   }

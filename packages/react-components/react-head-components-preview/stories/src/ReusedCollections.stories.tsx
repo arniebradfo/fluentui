@@ -32,6 +32,14 @@ export const List = () => <ListDefault />;
 export const Tree = () => <TreeDefault />;
 export const Toolbar = () => <ToolbarDefault />;
 
+export const VerticalToolbarSizes = () => (
+  <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--spacingM)' }}>
+    {(['small', 'medium', 'large'] as const).map(size => (
+      <ToolbarDefault key={size} vertical size={size} aria-label={`${size} vertical toolbar`} />
+    ))}
+  </div>
+);
+
 export const CardComposition = () => (
   <Card aria-label="Project update">
     <CardHeader

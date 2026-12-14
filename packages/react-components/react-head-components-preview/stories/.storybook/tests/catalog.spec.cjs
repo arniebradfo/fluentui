@@ -278,6 +278,36 @@ test('inverted overlays switch surface modes without changing their triggers', a
   }
 });
 
+test('TeachingPopover keeps its default width for long text and grows for fixed-width content', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-style-primitives--overlay-surfaces&viewMode=story');
+  await page.getByRole('button', { name: 'Open teaching popover' }).click();
+  const surface = page.getByRole('group', { name: 'Teaching popover' });
+  const text = surface.getByText('This text wraps', { exact: false });
+  await expect(surface).toHaveCSS('width', '320px');
+
+  await text.evaluate(node => {
+    node.style.width = '400px';
+  });
+  await expect.poll(async () => (await surface.boundingBox())?.width).toBeGreaterThan(400);
+
+  await text.evaluate(node => node.style.removeProperty('width'));
+  await page.setViewportSize({ width: 280, height: 720 });
+  await expect.poll(async () => (await surface.boundingBox())?.width).toBeLessThanOrEqual(280);
+});
+
+test('vertical Toolbar uses the padding for each size', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-collections--vertical-toolbar-sizes&viewMode=story');
+  for (const [size, padding] of [
+    ['small', '0px 4px'],
+    ['medium', '4px 8px'],
+    ['large', '4px 20px'],
+  ]) {
+    const toolbar = page.getByRole('toolbar', { name: `${size} vertical toolbar` });
+    await expect(toolbar).toHaveCSS('flex-direction', 'column');
+    await expect(toolbar).toHaveCSS('padding', padding);
+  }
+});
+
 test('nested mode scopes and inverted overlays keep the theme settings', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-theme-scope--local-popover-theme&viewMode=story&globals=theme:light');
   const theme = page.locator('#storybook-root .fui-theme').first();

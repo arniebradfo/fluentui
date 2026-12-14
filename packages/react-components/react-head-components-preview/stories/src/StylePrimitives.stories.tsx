@@ -339,7 +339,10 @@ export const OverlaySurfaces = () => (
         <TeachingPopoverSurface aria-label="Teaching popover">
           <TeachingPopoverBody>
             <TeachingPopoverTitle>Teaching popover</TeachingPopoverTitle>
-            <p>The larger radius stays local to this surface.</p>
+            <p>
+              This text wraps at the default width. Content that cannot wrap, such as a wide image, can still make the
+              surface wider.
+            </p>
           </TeachingPopoverBody>
         </TeachingPopoverSurface>
       </TeachingPopover>
