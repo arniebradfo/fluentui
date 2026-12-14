@@ -10,11 +10,8 @@ import {
 } from '@fluentui/react-headless-components-preview/tag-picker';
 import { resolvePickerPositioning } from '../Dropdown/Listbox/resolvePickerPositioning.js';
 
-export {
-  useTagPickerContext_unstable,
-  useTagPickerContextValues,
-  useTagPickerFilter,
-} from '@fluentui/react-headless-components-preview/tag-picker';
+export { useTagPickerContextValues, useTagPickerFilter } from '@fluentui/react-headless-components-preview/tag-picker';
+export { useTagPickerContext, useTagPickerContext as useTagPickerContext_unstable } from './useTagPickerContext.js';
 export type {
   TagPickerContextValue,
   TagPickerContextValues,

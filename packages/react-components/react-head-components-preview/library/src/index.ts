@@ -718,6 +718,7 @@ export {
 } from './tag-group.js';
 export {
   TagPicker,
+  useTagPickerContext,
   useTagPickerContext_unstable,
   useTagPickerContextValues,
   useTagPickerFilter,

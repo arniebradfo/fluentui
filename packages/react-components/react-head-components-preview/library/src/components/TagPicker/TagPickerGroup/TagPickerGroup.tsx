@@ -3,7 +3,6 @@
 import * as React from 'react';
 import {
   renderTagPickerGroup,
-  useTagPickerContext_unstable,
   useTagPickerGroup,
   useTagPickerGroupContextValues,
   type TagPickerGroupProps,
@@ -11,6 +10,7 @@ import {
 import type { ForwardRefComponent } from '@fluentui/react-utilities';
 import { tagGroupClassNames } from '../../TagGroup/TagGroup.js';
 import { TagGroupVisualContext, type TagSize } from '../../Tag/TagVisualContext.js';
+import { useTagPickerContext } from '../useTagPickerContext.js';
 import styles from './TagPickerGroup.module.css';
 
 export { useTagPickerGroupContextValues } from '@fluentui/react-headless-components-preview/tag-picker';
@@ -32,8 +32,8 @@ export const TagPickerGroup: ForwardRefComponent<TagPickerGroupProps> = React.fo
   HTMLDivElement,
   TagPickerGroupProps
 >((props, ref) => {
-  const pickerSize = useTagPickerContext_unstable(context => context.size);
-  const pickerAppearance = useTagPickerContext_unstable(context => context.appearance);
+  const pickerSize = useTagPickerContext(context => context.size);
+  const pickerAppearance = useTagPickerContext(context => context.appearance);
   const size = tagSizes[pickerSize];
   const appearance = pickerAppearance === 'filled-darker' ? 'outline' : 'filled';
   const state = useTagPickerGroup(props, ref);

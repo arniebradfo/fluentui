@@ -72,7 +72,13 @@ describe('styled native Tooltip and Popover', () => {
             </button>
           </PopoverTrigger>
         </Tooltip>
-        <PopoverSurface as="div" ref={surfaceRef} className="consumer-popover" style={{ maxWidth: 'none' }}>
+        <PopoverSurface
+          as="div"
+          id="custom-details"
+          ref={surfaceRef}
+          className="consumer-popover"
+          style={{ maxWidth: 'none' }}
+        >
           {renderSurface}
         </PopoverSurface>
       </Popover>,
@@ -84,6 +90,8 @@ describe('styled native Tooltip and Popover', () => {
 
     const surface = screen.getByTestId('custom-surface');
     expect(surfaceRef.current).toBe(surface);
+    expect(surface).toHaveAttribute('id', 'custom-details');
+    expect(trigger).toHaveAttribute('aria-controls', 'custom-details');
     expect(surface).toHaveAttribute('popover', 'auto');
     expect(surface).toHaveAttribute('data-size', 'medium');
     expect(surface).toHaveAttribute('data-appearance', 'brand');

@@ -3,12 +3,12 @@
 import * as React from 'react';
 import {
   renderTagPickerControl,
-  useTagPickerContext_unstable,
   useTagPickerControl,
   type TagPickerControlProps,
 } from '@fluentui/react-headless-components-preview/tag-picker';
 import { ChevronDownRegular } from '@fluentui/react-icons/headless/svg/chevron-down';
 import type { ForwardRefComponent } from '@fluentui/react-utilities';
+import { useTagPickerContext } from '../useTagPickerContext.js';
 import styles from './TagPickerControl.module.css';
 
 export type {
@@ -29,9 +29,9 @@ export const TagPickerControl: ForwardRefComponent<TagPickerControlProps> = Reac
   HTMLDivElement,
   TagPickerControlProps
 >((props, ref) => {
-  const appearance = useTagPickerContext_unstable(context => context.appearance);
-  const size = useTagPickerContext_unstable(context => context.size);
-  const noPopover = useTagPickerContext_unstable(context => context.noPopover);
+  const appearance = useTagPickerContext(context => context.appearance);
+  const size = useTagPickerContext(context => context.size);
+  const noPopover = useTagPickerContext(context => context.noPopover);
   const state = useTagPickerControl(
     !noPopover && props.expandIcon === undefined ? { ...props, expandIcon: <ChevronDownRegular aria-hidden /> } : props,
     ref,

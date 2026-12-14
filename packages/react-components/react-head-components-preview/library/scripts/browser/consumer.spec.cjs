@@ -135,6 +135,16 @@ test('the copied TimePicker renders and selects public-npm options', async ({ pa
   await expect(time).toHaveValue('10:30');
 });
 
+test('the copied TagPicker uses the published context hook for styling and selection', async ({ page }) => {
+  await page.goto('/');
+  const input = page.getByRole('combobox', { name: 'Project tags' });
+  await expect(input).toHaveAttribute('data-size', 'large');
+  await expect(input).toHaveCSS('padding-top', '10px');
+  await input.press('ArrowDown');
+  await page.getByRole('option', { name: 'Design' }).click();
+  await expect(page.getByTestId('selected')).toHaveText('Design');
+});
+
 test('native Tree selectors retain a visible keyboard focus indicator', async ({ page }) => {
   await page.goto('/');
   const selector = page.getByRole('checkbox', { name: 'Readme', exact: true });

@@ -3,6 +3,13 @@ import { createRoot } from 'react-dom/client';
 import { polyfillBodyAndObserve } from '@microsoft/focusgroup-polyfill/shadowless';
 import { canUseDOM } from '@fluentui/react-utilities';
 import * as Catalog from '@fluentui/react-head-components-preview';
+import {
+  TagPicker,
+  TagPickerControl,
+  TagPickerInput,
+  TagPickerList,
+  TagPickerOption,
+} from '@fluentui/react-head-components-preview/tag-picker';
 import { TimePicker } from '@fluentui/react-head-components-preview/time-picker';
 
 const {
@@ -146,6 +153,14 @@ function App() {
       <Field label="Start time">
         <TimePicker dateAnchor={new Date(2026, 6, 1)} startHour={9} endHour={11} locale="en-GB" hourCycle="h23" />
       </Field>
+      <TagPicker size="large" onOptionSelect={(_, data) => setSelected(data.value)}>
+        <TagPickerControl>
+          <TagPickerInput aria-label="Project tags" />
+        </TagPickerControl>
+        <TagPickerList>
+          <TagPickerOption value="Design">Design</TagPickerOption>
+        </TagPickerList>
+      </TagPicker>
       <Calendar />
       <Slider aria-label="Amount" defaultValue={30} />
       <Slider vertical aria-label="Vertical amount" defaultValue={30} />

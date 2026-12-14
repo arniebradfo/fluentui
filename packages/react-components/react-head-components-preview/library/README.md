@@ -156,6 +156,10 @@ Calendar's day, month and year views are managed by `Calendar`; customize them
 through its slots and `renderCell`/`renderRow`/`renderWeekdayCell` callbacks.
 Import TimePicker from `src/time-picker` and use the headless `value`,
 `defaultValue` and `onChange` API.
+TagPicker exposes `useTagPickerContext` and retains
+`useTagPickerContext_unstable` as an alias. For nested controls in selectable
+Cards, the published headless pin still requires a caller-supplied
+`shouldRestrictTriggerAction` predicate.
 
 Use `intent` to set the determinate ProgressBar fill: `brand`, `error`,
 `warning`, or `success`. The deprecated `color` prop still accepts the same
