@@ -4,6 +4,9 @@ An experimental, private styled layer on the public
 `@fluentui/react-headless-components-preview@0.5.0` APIs. This is a first draft, not
 a production release or a claim of complete v9 parity.
 
+See the [branch stack](./AGENTS.md#branch-stack) for the role of each level and
+the [changelog](./CHANGELOG.md) for what changed at each level.
+
 The existing v9 components remain unchanged by the catalog. The wrappers add
 Fluent visual defaults, CSS Modules and default icons to headless behavior.
 They do not add Griffel, Tabster, legacy portals or a positioning engine.
