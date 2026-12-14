@@ -43,6 +43,11 @@ level before moving on.
 
 ## Level 2 guidance
 
+See [theme setup](./README.md#theme-and-mode-setup) for how the styles load and
+[shared style recipes](./README.md#shared-style-recipes) for which module owns a
+rule. Use the [token changelog](./library/src/TOKEN_CHANGELOG.md) when bringing
+styles forward from level 1.
+
 ### Theme and mode
 
 - A **theme** defines the design on top of the base styles and tokens. It can

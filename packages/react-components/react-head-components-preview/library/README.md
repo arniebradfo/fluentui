@@ -36,7 +36,8 @@ their implementation, CSS and adjacent tests stay together. Shared family CSS
 and helpers can remain at the family root.
 
 Copy the relevant entrypoint and family folders, including referenced shared
-dependencies. The root entrypoint remains compatible with existing imports.
+dependencies. Keep any stylesheets referenced by `composes`, even when they
+are outside the component family you copy.
 For a copied package, preserve `sideEffects: ["**/*.css"]` from the manifest so
 bundlers can remove unused implementation modules without discarding used CSS.
 Family isolation does not imply declaration-level pruning inside shared CSS.
@@ -64,6 +65,8 @@ module.exports = {
 
 Other bundlers can resolve these specifiers to TypeScript themselves. SSR builds
 must use matching server/client CSS Module identifiers.
+
+## Theme setup
 
 Edit the OKLCH colors in [tokens.css](./src/tokens.css) to change the theme. Light is the default.
 See the [token changelog](./src/TOKEN_CHANGELOG.md) for renames, replacements,
@@ -135,9 +138,13 @@ writes the resolved mode (`light` or `dark`) to `data-fui-mode`.
 and controls direction through `dir`.
 
 `Toast appearance="inverted"` applies the opposite mode to the toast and its
-contents without changing the rest of the toast stack.
+contents without changing the rest of the toast stack. Use `FluentProvider`
+for automatic inversion: a plain CSS mode scope does not set the React mode
+context that inverted overlays read.
 Link and Spinner read the surrounding CSS theme. Set the link color tokens on
 a custom brand surface if it needs different link colors.
+
+## CSS and browser behavior
 
 Component rules use the `fui-components` layer. Unlayered consumer CSS
 overrides that layer; class-name string order is not CSS precedence.

@@ -3,6 +3,38 @@
 Each section records what that level adds to the one below it. See the
 [branch stack](./AGENTS.md#branch-stack) for the update order.
 
+## Level 2: CSS simplification
+
+Compared with `react-head-components-1-css-modules-parity`:
+
+- Extracts [shared CSS recipes](./README.md#shared-style-recipes) for focus rings,
+  field frames and appearances, overlays, selection markers, and other repeated
+  styles. Components still own their slots, positioning rules, and selectors
+  that depend on their specific markup.
+- Moves token values from provider-written variables to
+  [CSS theme scopes](./README.md#theme-and-mode-setup). Only the palette changes
+  when a nested scope changes mode. The shared design settings still inherit.
+  The new theme uses OKLCH colors, a shared brand ramp and shadow inputs, a
+  single spacing scale, and typography spacing derived from font size. See the
+  [token changelog](./library/src/TOKEN_CHANGELOG.md) for renames and replacements.
+- Replaces the preview `FluentProvider`'s `theme` prop with `mode` and drops
+  the re-exported JS theme objects and factories. Skeleton and SkeletonItem
+  are always translucent. Spinner and Link use the surrounding colors.
+  Inverted Toast, Tooltip, Popover, and TeachingPopover use a local CSS mode
+  scope instead of separate inverted token sets. Toast no longer accepts
+  `appearance="brand"`. ProgressBar uses `intent` and accepts `color` as a
+  deprecated alias.
+- Aligns the default listbox position and width for Dropdown, Combobox, and
+  TagPicker. Multiselect Option markers use Checkbox states, and selected
+  Calendar dates have an outline. TeachingPopover wraps to its default width
+  unless fixed-width content requires more space. Toolbars use the same
+  size-based padding in both orientations. These are not requirements for
+  the level 1 reference.
+- Adds [style recipe demos](./stories/src/StylePrimitives.stories.tsx),
+  [stock v9 comparisons](./stories/src/PrimitiveComparisons.stories.tsx),
+  and a [theme scope demo](./stories/src/ThemeScope.stories.tsx). Use the level 1
+  branch to separate an intentional change from a baseline regression.
+
 ## Level 1: CSS Modules parity
 
 Compared with `master`:

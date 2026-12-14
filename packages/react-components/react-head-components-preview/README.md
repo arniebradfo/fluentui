@@ -72,10 +72,9 @@ import { Button } from '@fluentui/react-head-components-preview/button';
 import { Field } from '@fluentui/react-head-components-preview/field';
 import { FluentProvider } from '@fluentui/react-head-components-preview/provider';
 import { Input } from '@fluentui/react-head-components-preview/input';
-import { webLightTheme } from '@fluentui/react-head-components-preview/theme';
 
 export const Example = () => (
-  <FluentProvider theme={webLightTheme}>
+  <FluentProvider mode="light">
     <Field label="Name">
       <Input />
     </Field>
@@ -84,7 +83,7 @@ export const Example = () => (
 );
 ```
 
-The root barrel retains the existing API. Selective imports rely on family
+The root barrel still exports the component families. Selective imports rely on family
 and utility entrypoints and the package's CSS
 `sideEffects` metadata, not on folders alone.
 Use family subpaths for CSS isolation: the compatibility root barrel can retain
@@ -101,16 +100,39 @@ dragging. At non-circular boundaries, arrows hide without moving the controls.
 Page motion respects `prefers-reduced-motion`. Autoplay is opt-in and starts
 only when the user presses Play.
 
-`FluentProvider` is an optional DOM theme root. It supplies Fluent CSS variables,
-direction and target-document context. Partial nested themes merge with their
-parent. Caller classes and inline styles are retained.
+### Theme and mode setup
 
-You can instead provide the CSS variables yourself and use the unstyled public
-headless `Provider` for direction and target-document context. Native top-layer
-surfaces retain their actual DOM ancestry and inherit those variables.
+`FluentProvider` loads [tokens.css](./library/src/tokens.css),
+[Canvas.css](./library/src/styles/Canvas.css), and [Icon.css](./library/src/Icon.css).
+You do not need separate imports. Set `mode` to `light`, `dark`, or `system`.
+If you omit `mode`, the provider inherits the nearest preview provider's mode
+or follows the OS at the root. A root provider or one with an explicit mode
+opens a `.fui-theme` scope and adds `.fui-canvas` for the background and text
+styles. A nested mode scope selects its own palette but inherits shared
+settings such as spacing, typography, and motion.
 
-The theme root imports [Icon.css](./library/src/Icon.css). If you omit it, import
-that stylesheet explicitly when using default headless icons.
+The preview no longer takes a `theme` object. The `/theme` entrypoint still
+re-exports stock `tokens` and `typographyStyles`, but the CSS theme does not
+define every stock variable. Use the
+[token changelog](./library/src/TOKEN_CHANGELOG.md) when you bring styles
+forward from level 1.
+
+To supply the CSS yourself, import the theme and icon styles through the
+workspace package's CSS subpaths:
+
+```ts
+import '@fluentui/react-head-components-preview/tokens.css';
+import '@fluentui/react-head-components-preview/icons.css';
+```
+
+Add `.fui-theme` to a DOM wrapper. It defaults to light; set `data-fui-mode="dark"`
+for dark mode. For canvas styles, also import `@fluentui/react-head-components-preview/canvas.css`
+and add `.fui-canvas` to the wrapper. Use `Provider` from
+`@fluentui/react-headless-components-preview/provider` for direction and
+target-document context, and set `dir` on the wrapper as well as that provider.
+Native top-layer surfaces inherit the variables from their DOM ancestors.
+Inverted overlays read the React mode context, not `data-fui-mode` on an ancestor.
+Use the preview `FluentProvider` when an inverted overlay must follow the active mode.
 
 ## Copy into another design system
 
@@ -123,8 +145,8 @@ that stylesheet explicitly when using default headless icons.
 3. Use a bundler with CSS Modules, CSS nesting, `composes` and cascade-layer
    support. Import the copied source directly. TypeScript consumers need the
    usual `*.module.css` declarations.
-4. Provide a theme root or the equivalent Fluent CSS variables. Import the icon
-   stylesheet if you do not use the supplied theme root.
+4. Use the supplied `FluentProvider`, or load the CSS files and set up a DOM
+   theme scope as described in the [source-consumer guide](./library/README.md#theme-setup).
 5. Customize the local source, tokens or slot classes.
 
 This package is not published. Do not replace its local source import with an
@@ -150,6 +172,13 @@ Webpack needs `.js` extension aliases for these raw TypeScript sources; see the
 their CSS Module identifiers.
 
 ### Shared style recipes
+
+Compose a recipe on the class for the slot it styles. For example, the root
+class in [Input.module.css](./library/src/components/Input/Input.module.css)
+composes `InputFrame`, which composes `InputFocus`. CSS Modules include the
+referenced classes without a React wrapper or a global stylesheet import.
+Look in [shared styles](./library/src/styles) for cross-family recipes and in
+the owning component family for specialized recipes.
 
 - [OverlaySurface](./library/src/styles/OverlaySurface.module.css) separates
   the surface colors and frame from elevation. Popover, MenuPopover, DialogSurface,
@@ -188,7 +217,8 @@ their CSS Module identifiers.
   Radio, and RatingItem show the border when they or a descendant receive
   visible focus. AccordionHeader and MenuItem use self-focus; Switch,
   sliders, and Option keep their own input or active-option selectors.
-  Carousel cards, Nav rows, and the Dropdown clear button use `InsetFocusOutline`.
+  Dialog and overlay Drawer surfaces, Carousel cards, Nav rows, and the
+  Dropdown clear button use `InsetFocusOutline`.
   Carousel navigation buttons use `FocusOutline`. Both recipes use `Highlight`
   in forced colors.
 - [TagLayout](./library/src/components/Tag/TagLayout.module.css) shares tag
@@ -260,8 +290,8 @@ consumers of each shared stylesheet. Press Tab to review the focus states.
 Use **CSS Modules → Primitive comparisons** to compare the preview recipes
 with actual v9 components, including the v9 RangeSlider preview and compat
 DatePicker. The [comparison stories](./stories/src/PrimitiveComparisons.stories.tsx)
-use the same fixtures, theme, and direction on both sides. The drawer story
-lets you scroll all four bodies together.
+use the same fixtures and direction on both sides and compare light and dark
+modes. The drawer story lets you scroll all four bodies together.
 For the newer recipes, use **Input Appearances**, **Input Sizes And Actions**,
 **Selected Buttons**, **Choice Rows**, **Navigation Details**,
 **Focus And Clipped Content**, and **Feedback Details**. These include native
@@ -399,6 +429,8 @@ layout is not evidence that the copied runtime requires it.
 
 ### CSS source review
 
+This section records the level 1 source review, before the CSS simplification.
+
 The source review covers all 58 component folders, 130 CSS Modules and 169
 implementation files, plus shared icon and style-free exports. The 128
 modules with a corresponding headless example link to 58 actual story
@@ -453,14 +485,17 @@ remaining component families.
 
 Only reviewed story imports, the shared theme-variant helper and the visual
 preview's provider are redirected. Runtime dependency imports are not aliased.
-The test-only provider adapter removes `applyStylesToPortals`, which has no
-equivalent job for native top-layer surfaces. There is no old-component fallback.
+The [test-only provider adapter](./stories/.storybook/visual/provider.tsx) removes
+`applyStylesToPortals` and discards the stock `theme` prop. It selects light mode
+for the candidate, so a non-light stock theme is not a like-for-like comparison
+on this level. Use the dedicated Storybook comparisons to review both modes.
+There is no old-component fallback.
 The test-only component facade maps the stock button aggregate and the local
 fixture's umbrella imports to explicit candidate family entrypoints. Missing
 exports fail the build rather than producing a misleading runtime comparison.
 
-Playwright runs the original StoryWright steps in Chromium at the same viewport,
-theme and font environment. Each reference image is captured from stock v9 in
+Playwright runs the original StoryWright steps in Chromium at the same viewport
+and in the same font environment. Each reference image is captured from stock v9 in
 that run, rather than approved from a candidate image. Both sides must expose
 the same stories and steps. Browser errors and unsupported steps fail explicitly.
 Do not use `--update-snapshots`; candidate snapshot updates are rejected.
@@ -518,7 +553,9 @@ Both implementations focus the item, but stock v9 paints from Tabster's
 without setting the former. Keyboard focus is retained and tested; no legacy
 focus runtime or screenshot mask is added to hide this difference.
 
-#### Latest full comparison
+#### Recorded level 1 comparison
+
+These are parity baseline results, not results from the simplified CSS.
 
 | Check                | Scenarios within the check | Captures within the check |
 | -------------------- | -------------------------- | ------------------------- |
@@ -573,7 +610,7 @@ reversed import order. This fixture is for browser rendering, keyboard, forms,
 overlays, overrides and combined-state checks. Generated files are not source
 and are not committed.
 
-### Verified first-draft checks
+### Recorded level 1 consumer checks
 
 - 39 Jest suites / 165 tests; strict source/test types and ESLint.
 - 130 real CSS Modules and 358 static class-map accesses.
