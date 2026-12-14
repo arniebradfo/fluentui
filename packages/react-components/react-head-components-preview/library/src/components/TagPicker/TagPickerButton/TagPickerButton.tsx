@@ -4,10 +4,10 @@ import * as React from 'react';
 import {
   renderTagPickerButton,
   useTagPickerButton,
-  useTagPickerContext_unstable,
   type TagPickerButtonProps as HeadlessTagPickerButtonProps,
 } from '@fluentui/react-headless-components-preview/tag-picker';
 import type { ForwardRefComponent } from '@fluentui/react-utilities';
+import { useTagPickerContext } from '../useTagPickerContext.js';
 import styles from './TagPickerButton.module.css';
 
 export type {
@@ -24,7 +24,7 @@ export const TagPickerButton: ForwardRefComponent<TagPickerButtonProps> = React.
   HTMLButtonElement,
   TagPickerButtonProps
 >((props, ref) => {
-  const size = useTagPickerContext_unstable(context => context.size);
+  const size = useTagPickerContext(context => context.size);
   const state = useTagPickerButton(props, ref);
   Object.assign(state.root, {
     'data-size': size,

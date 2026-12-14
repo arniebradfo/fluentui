@@ -35,10 +35,6 @@ export type CardProps = HeadlessCardProps & {
   orientation?: CardOrientation;
 };
 
-/**
- * Selection follows the public headless contract. Unlike stock Card, nested controls
- * do not automatically block selection; supply `shouldRestrictTriggerAction` when needed.
- */
 export const Card: ForwardRefComponent<CardProps> = React.forwardRef<HTMLDivElement, CardProps>(
   ({ appearance = 'filled', size = 'medium', orientation = 'vertical', ...props }, ref) => {
     const checkbox = slot.resolveShorthand(props.checkbox);

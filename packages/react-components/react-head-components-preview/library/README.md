@@ -88,6 +88,10 @@ Calendar's day, month and year views are managed by `Calendar`; customize them
 through its slots and `renderCell`/`renderRow`/`renderWeekdayCell` callbacks.
 Import TimePicker from `src/time-picker` and use the headless `value`,
 `defaultValue` and `onChange` API.
+TagPicker exposes `useTagPickerContext` and retains
+`useTagPickerContext_unstable` as an alias. For nested controls in selectable
+Cards, the published headless pin still requires a caller-supplied
+`shouldRestrictTriggerAction` predicate.
 
 Use the current headless contracts, not assumptions about legacy v9 DOM.
 Focus indicators use native `:focus-visible`, not v9's Tabster visibility marker.

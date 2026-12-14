@@ -46,16 +46,23 @@ describe('Card visual wrapper', () => {
     expect(getByRole('button', { name: 'More' }).parentElement).toHaveClass('fui-CardFooter__action');
   });
 
-  it('deliberately leaves nested-control selection restrictions to the consumer', () => {
+  it('keeps nested controls operable without selecting the card', () => {
     const onSelectionChange = jest.fn();
     const { getByRole } = render(
       <Card onSelectionChange={onSelectionChange}>
         <button>Nested action</button>
       </Card>,
     );
-    fireEvent.click(getByRole('button'));
+    const button = getByRole('button', { name: 'Nested action' });
+    const card = getByRole('group');
+    expect(fireEvent.keyDown(button, { key: 'Enter' })).toBe(true);
+    fireEvent.click(button);
+    expect(onSelectionChange).not.toHaveBeenCalled();
+    expect(card).not.toHaveAttribute('data-selected');
+
+    fireEvent.click(card);
     expect(onSelectionChange).toHaveBeenCalledWith(expect.anything(), { selected: true });
-    expect(getByRole('group')).toHaveAttribute('data-selected', '');
+    expect(card).toHaveAttribute('data-selected', '');
   });
 
   it('preserves the public restriction predicate and native checkbox refs', () => {

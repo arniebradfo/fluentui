@@ -70,6 +70,8 @@ describe('Fluent TagPicker', () => {
     expect(getByRole('group', { name: 'Choices' })).toBeInTheDocument();
     expect(getByTestId('media')).toBeInTheDocument();
     expect(option).toHaveTextContent('First choice');
+    expect(option).not.toHaveAttribute('media');
+    expect(option).not.toHaveAttribute('secondarycontent');
     fireEvent.click(option);
     expect(onOptionSelect).toHaveBeenCalledWith(
       expect.anything(),

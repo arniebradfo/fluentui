@@ -1,5 +1,6 @@
 export {
   TagPicker,
+  useTagPickerContext,
   useTagPickerContext_unstable,
   useTagPickerContextValues,
   useTagPickerFilter,

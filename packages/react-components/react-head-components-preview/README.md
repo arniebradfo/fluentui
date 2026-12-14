@@ -176,10 +176,18 @@ Keep the current public headless APIs where they differ from v9. In particular:
 - Vertical Slider, RangeSlider and Toolbar styles read the new
   `data-orientation` attribute and the `0.5.0` `data-vertical` attribute.
   Inactive Avatar also supports both versions during this release gap.
+- TagPicker exposes `useTagPickerContext`. The previous
+  `useTagPickerContext_unstable` name still works.
+- `Drawer` accepts a root render function as `children`. It receives the
+  styled inline or overlay component, including the resolved class and ref.
 - Tree does not calculate hierarchical checked state or offer
   `defaultCheckedItems`. Mixed state is supported when supplied by the consumer.
-- Card's nested-control selection restriction remains consumer-owned through
-  `shouldRestrictTriggerAction`. No hidden Tabster-based default is added.
+- In the workspace, selectable Card ignores nested controls by default and
+  interactive Card is keyboard-focusable. Public npm `0.5.0` predates those
+  defaults; copied selectable Cards can supply `shouldRestrictTriggerAction`.
+- Workspace headless updates also cover inert closed inline drawers, custom
+  PopoverSurface IDs, scoped Tooltip Escape handling, and reuse of a dismissed
+  toast's ID. These fixes are not in the published `0.5.0` pin.
 
 ## Scope and known differences
 

@@ -8,6 +8,7 @@ import { DrawerFooter } from './DrawerFooter/DrawerFooter';
 import { DrawerHeader } from './DrawerHeader/DrawerHeader';
 import { DrawerHeaderNavigation } from './DrawerHeaderNavigation/DrawerHeaderNavigation';
 import { DrawerHeaderTitle } from './DrawerHeaderTitle/DrawerHeaderTitle';
+import { InlineDrawer } from './InlineDrawer/InlineDrawer';
 import { OverlayDrawer } from './OverlayDrawer/OverlayDrawer';
 
 describe('styled native Drawer', () => {
@@ -37,6 +38,48 @@ describe('styled native Drawer', () => {
     expect(headingRef.current).toBe(screen.getByRole('heading', { name: 'Panel heading' }));
     expect(bodyRef.current).toHaveStyle({ overflow: 'visible' });
     expect(drawer.querySelector('.fui-DrawerHeaderTitle__action')).toBeNull();
+  });
+
+  it('passes the styled inline variant and its ref to the root render function', () => {
+    const ref = React.createRef<HTMLElement>();
+    render(
+      <Drawer type="inline" ref={ref} open size="large" className="consumer-drawer">
+        {(Component, props) => {
+          expect(Component).toBe(InlineDrawer);
+          return (
+            <section aria-label="Custom wrapper">
+              <Component {...props}>Drawer content</Component>
+            </section>
+          );
+        }}
+      </Drawer>,
+    );
+
+    const drawer = screen.getByText('Drawer content');
+    expect(screen.getByRole('region', { name: 'Custom wrapper' })).toContainElement(drawer);
+    expect(ref.current).toBe(drawer);
+    expect(drawer).toHaveClass('fui-Drawer', 'fui-InlineDrawer', 'consumer-drawer');
+    expect(drawer).toHaveAttribute('data-size', 'large');
+  });
+
+  it('keeps a closed mounted inline drawer inert and restores it when opened', () => {
+    const { rerender } = render(
+      <Drawer type="inline" unmountOnClose={false}>
+        Drawer content
+      </Drawer>,
+    );
+    const drawer = screen.getByText('Drawer content');
+    expect(drawer).toHaveAttribute('inert');
+    expect(drawer).toHaveAttribute('aria-hidden', 'true');
+
+    rerender(
+      <Drawer type="inline" open unmountOnClose={false}>
+        Drawer content
+      </Drawer>,
+    );
+    expect(screen.getByText('Drawer content')).toBe(drawer);
+    expect(drawer).not.toHaveAttribute('inert');
+    expect(drawer).not.toHaveAttribute('aria-hidden');
   });
 
   it('marks a nested overlay backdrop without replacing its native dialog or event boundary', () => {
