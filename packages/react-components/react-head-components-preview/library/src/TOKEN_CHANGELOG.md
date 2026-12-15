@@ -37,7 +37,7 @@ Use the Level 3 names for CSS reads and theme overrides. The pixel values and th
 
 ### Level 3 shadow tokens
 
-Use the new names in CSS reads and theme overrides. Existing geometry, colors, and opacity are unchanged. Use `--shadowNone` for no box shadow and `--shadowKeyGeometryNone` for zero key offsets and blur.
+Use the new names in CSS reads and theme overrides. Existing geometry, colors, and opacity are unchanged. `--shadowNone` uses two transparent layers so the ambient and key layers can each transition from no visible shadow. Both use `--shadowKeyGeometryNone` for zero offsets and blur.
 
 | Previous CSS token            | Current CSS token             |
 | ----------------------------- | ----------------------------- |

@@ -192,8 +192,9 @@
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
 
     /* Shadows: combine inherited geometry with this mode's colors. Smaller
-       sizes lift controls or cards; larger sizes separate raised surfaces. */
-    --shadowNone: none; /* 0 reads, 0 files */
+       sizes lift controls or cards; larger sizes separate raised surfaces.
+       None keeps both layers for transitions. */
+    --shadowNone: var(--shadowKeyGeometryNone) transparent, var(--shadowKeyGeometryNone) transparent; /* 0 reads, 0 files */
     --shadowXS: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
       var(--shadowKeyGeometryXS) var(--colorNeutralShadowKey); /* 4 reads, 2 files */
     --shadowS: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
