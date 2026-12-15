@@ -2,6 +2,8 @@
 
 Working draft. Candidate values and open questions are not final.
 
+This is a prior art work for reference - https://github.com/coreai-microsoft/fluent-css
+
 ## Goals and scope
 
 - **Visual combinations:** Make as many useful combinations as possible with a small, predictable set of prop values and CSS custom properties. A primary button and an outlined input can share an intent and size while keeping their own appearance and behavior.
@@ -90,6 +92,7 @@ The same approach can derive an accent foreground on hover from its resting colo
 ### Naming and ramps
 
 - Consider Tailwind-style naming for primitives without bringing in its classes or tooling.
+- See the [token naming draft](./TOKEN_NAMING.md) for a before-and-after map of the current CSS theme. It proposes names without changing token values.
 - Compare numbered color ramps of roughly ten steps with t-shirt size names. Use familiar Fluent color names, such as `plum`, for the palettes. The final ramp count and step labels are open.
 
 ### Optional v9 compatibility
