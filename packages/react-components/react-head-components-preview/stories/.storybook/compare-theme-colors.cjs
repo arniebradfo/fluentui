@@ -9,7 +9,10 @@ const budget = 1; // 100 × Euclidean distance in OKLab, not a contrast threshol
 const modes = ['light', 'dark'];
 const themePath = path.resolve(__dirname, '../../library/src/tokens.css');
 const neutral = (role, level, state) => `--colorNeutral${role}${level}${state}`;
-const shadowRenames = new Map([
+const tokenRenames = new Map([
+  ['--colorCompoundBrandStroke', '--colorBrandStroke1'],
+  ['--colorCompoundBrandStrokeHover', '--colorBrandStroke1Hover'],
+  ['--colorCompoundBrandStrokePressed', '--colorBrandStroke1Pressed'],
   ['--colorNeutralShadowAmbient', '--colorShadowAmbient'],
   ['--colorNeutralShadowKey', '--colorShadowKey'],
   ['--shadow2', '--shadowXS'],
@@ -19,12 +22,12 @@ const shadowRenames = new Map([
   ['--shadow28', '--shadowXL'],
   ['--shadow64', '--shadow2XL'],
 ]);
-const shadowTokens = new Set(['--shadowNone', ...shadowRenames.values()]);
+const extraMeasuredTokens = new Set(['--shadowNone', ...tokenRenames.values()]);
 
 function measuredTokens(css) {
   const tokens = new Set();
   postcss.parse(css).walkDecls(({ prop }) => {
-    if (/^(--color|--shadow\d+(?:Brand)?$)/.test(prop) || shadowTokens.has(prop)) {
+    if (/^(--color|--shadow\d+(?:Brand)?$)/.test(prop) || extraMeasuredTokens.has(prop)) {
       tokens.add(prop);
     }
   });
@@ -128,13 +131,13 @@ async function main() {
   const names = measuredTokens(baseline);
   const candidateTokens = new Set(measuredTokens(candidate));
   const candidateNames = new Map(
-    names.map(name => [name, candidateTokens.has(name) ? name : (shadowRenames.get(name) ?? name)]),
+    names.map(name => [name, candidateTokens.has(name) ? name : (tokenRenames.get(name) ?? name)]),
   );
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
     const before = await renderTheme(page, baseline, names);
-    const after = await renderTheme(page, candidate, [...candidateNames.values()]);
+    const after = await renderTheme(page, candidate, [...new Set(candidateNames.values())]);
     const changes = [];
     const failures = [];
     let pairs = 0;

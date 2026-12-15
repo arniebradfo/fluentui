@@ -231,18 +231,18 @@
       }
 
       &::after {
-        background-color: var(--colorCompoundBrandStroke);
+        background-color: var(--colorBrandStroke1);
         border-radius: var(--borderRadiusCircular);
         content: '';
         position: absolute;
       }
 
       &[data-selected]:not([data-disabled]):hover::after {
-        background-color: var(--colorCompoundBrandStrokeHover);
+        background-color: var(--colorBrandStroke1Hover);
       }
 
       &[data-selected]:not([data-disabled]):active::after {
-        background-color: var(--colorCompoundBrandStrokePressed);
+        background-color: var(--colorBrandStroke1Pressed);
       }
 
       &[data-selected][data-disabled]::after {
@@ -311,18 +311,18 @@
 
         &[data-selected] {
           background-color: var(--colorBrandBackground2);
-          border-color: var(--colorCompoundBrandStroke);
+          border-color: var(--colorBrandStroke1);
           color: var(--colorBrandForeground2);
 
           &:hover {
             background-color: var(--colorBrandBackground2Hover);
-            border-color: var(--colorCompoundBrandStrokeHover);
+            border-color: var(--colorBrandStroke1Hover);
             color: var(--colorBrandForeground2Hover);
           }
 
           &:active {
             background-color: var(--colorBrandBackground2Pressed);
-            border-color: var(--colorCompoundBrandStrokePressed);
+            border-color: var(--colorBrandStroke1Pressed);
             color: var(--colorBrandForeground2Pressed);
           }
         }

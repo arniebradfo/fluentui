@@ -86,16 +86,16 @@
 
       &[data-checked='mixed'] {
         color: var(--colorNeutralForeground1);
-        --fui-Checkbox__indicator--borderColor: var(--colorCompoundBrandStroke);
+        --fui-Checkbox__indicator--borderColor: var(--colorBrandStroke1);
         --fui-Checkbox__indicator--color: var(--colorCompoundBrandForeground1);
 
         &:hover {
-          --fui-Checkbox__indicator--borderColor: var(--colorCompoundBrandStrokeHover);
+          --fui-Checkbox__indicator--borderColor: var(--colorBrandStroke1Hover);
           --fui-Checkbox__indicator--color: var(--colorCompoundBrandForeground1Hover);
         }
 
         &:active {
-          --fui-Checkbox__indicator--borderColor: var(--colorCompoundBrandStrokePressed);
+          --fui-Checkbox__indicator--borderColor: var(--colorBrandStroke1Pressed);
           --fui-Checkbox__indicator--color: var(--colorCompoundBrandForeground1Pressed);
         }
       }

@@ -58,7 +58,7 @@
 
       &:indeterminate {
         --fui-list-check-background: var(--fui-list-check-empty-background, var(--colorTransparentBackground));
-        --fui-list-check-border: var(--colorCompoundBrandStroke);
+        --fui-list-check-border: var(--colorBrandStroke1);
         --fui-list-check-glyph: var(--colorCompoundBrandForeground1);
 
         &::after {
@@ -67,7 +67,7 @@
         }
 
         &:hover {
-          --fui-list-check-border: var(--colorCompoundBrandStrokeHover);
+          --fui-list-check-border: var(--colorBrandStroke1Hover);
           --fui-list-check-glyph: var(--colorCompoundBrandForeground1Hover);
         }
       }

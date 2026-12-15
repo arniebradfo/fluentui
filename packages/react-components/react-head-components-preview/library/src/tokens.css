@@ -353,7 +353,7 @@
 
     /* Compound brand foreground: interactive accent for a mark or label on a
        control (Radio's selected dot, Tab text). It follows the same steps as
-       compound fills and strokes; do not use those as a text/background pair. */
+       compound fills and BrandStroke1; do not use those as a text/background pair. */
     --colorCompoundBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
     --colorCompoundBrandForeground1Hover: var(--colorBrandRamp70); /* 9 reads, 9 files */
     --colorCompoundBrandForeground1Pressed: var(--colorBrandRamp60); /* 10 reads, 9 files */
@@ -377,17 +377,13 @@
     --colorCompoundBrandBackgroundHover: var(--colorBrandRamp70); /* 7 reads, 5 files */
     --colorCompoundBrandBackgroundPressed: var(--colorBrandRamp60); /* 9 reads, 6 files */
 
-    /* Brand strokes: Stroke1 is a prominent accent (Avatar ring); Stroke2 is a
-       softer edge for tinted surfaces. These can also color non-border details
-       such as the two parts of a Spinner. */
-    --colorBrandStroke1: var(--colorBrandRamp80); /* 12 reads, 8 files */
+    /* Brand strokes: Stroke1 is a prominent accent for rings and control edges.
+       Stroke2 is a softer edge for tinted surfaces. Both can color details such
+       as the two parts of a Spinner. */
+    --colorBrandStroke1: var(--colorBrandRamp80); /* 20 reads, 15 files */
+    --colorBrandStroke1Hover: var(--colorBrandRamp70); /* 7 reads, 6 files */
+    --colorBrandStroke1Pressed: var(--colorBrandRamp60); /* 9 reads, 7 files */
     --colorBrandStroke2: var(--colorBrandRamp140); /* 3 reads, 3 files */
-
-    /* Compound brand strokes: interactive control edges and accents, such as
-       Input's focus underline. These follow the compound brand state steps. */
-    --colorCompoundBrandStroke: var(--colorBrandRamp80); /* 8 reads, 7 files */
-    --colorCompoundBrandStrokeHover: var(--colorBrandRamp70); /* 7 reads, 6 files */
-    --colorCompoundBrandStrokePressed: var(--colorBrandRamp60); /* 9 reads, 7 files */
 
     /* Modal backdrop: dim the content behind Dialog or a modal Drawer. */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.4); /* 3 reads, 3 files */
@@ -725,12 +721,9 @@
 
     /* Brand strokes */
     --colorBrandStroke1: var(--colorBrandRamp100);
+    --colorBrandStroke1Hover: var(--colorBrandRamp110);
+    --colorBrandStroke1Pressed: var(--colorBrandRamp90);
     --colorBrandStroke2: var(--colorBrandRamp50);
-
-    /* Compound brand strokes */
-    --colorCompoundBrandStroke: var(--colorBrandRamp100);
-    --colorCompoundBrandStrokeHover: var(--colorBrandRamp110);
-    --colorCompoundBrandStrokePressed: var(--colorBrandRamp90);
 
     /* Modal backdrop */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.5);

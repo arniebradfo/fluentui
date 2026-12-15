@@ -46,7 +46,7 @@
         /* Griffel orders the focus-within bucket before hover and active. */
         &:focus-within {
           border: var(--strokeWidth1) solid var(--colorNeutralStroke1Pressed);
-          border-bottom-color: var(--colorCompoundBrandStroke);
+          border-bottom-color: var(--colorBrandStroke1);
         }
 
         &:hover {

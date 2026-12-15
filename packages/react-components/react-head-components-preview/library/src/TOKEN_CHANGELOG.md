@@ -84,6 +84,9 @@ keep a separate app token for the role you still want to style independently.
 | `--curveEasyEase`                   | `--curveEasyEaseMin`               | Same curve, renamed to pair with `EasyEaseMax`.    |
 | `--colorNeutralForegroundInverted2` | `--colorNeutralForegroundInverted` | Use for inverted text outside a local theme scope. |
 | `--colorBrandStroke2Contrast`       | `--colorBrandStroke2`              | Spinner now uses the shared brand stroke color.    |
+| `--colorCompoundBrandStroke`        | `--colorBrandStroke1`              | Merged into the matching resting brand stroke.     |
+| `--colorCompoundBrandStrokeHover`   | `--colorBrandStroke1Hover`         | Same hover color under the shared brand stroke.    |
+| `--colorCompoundBrandStrokePressed` | `--colorBrandStroke1Pressed`       | Same pressed color under the shared brand stroke.  |
 
 For styles in the CSS theme scope, replace legacy `tokens.*` references to
 removed or renamed tokens with the corresponding CSS custom property reference.

@@ -38,7 +38,7 @@
       border-bottom-left-radius: var(--borderRadiusM);
       border-bottom-right-radius: var(--borderRadiusM);
       /* Clip the border to a flat line while keeping its color overridable. */
-      border-bottom: var(--strokeWidth2) solid var(--colorCompoundBrandStroke);
+      border-bottom: var(--strokeWidth2) solid var(--colorBrandStroke1);
       clip-path: inset(calc(100% - var(--strokeWidth2)) 0 0 0);
       transform: scaleX(0);
       transition-property: transform;
@@ -55,7 +55,7 @@
     }
 
     &:focus-within:active::after {
-      border-bottom-color: var(--colorCompoundBrandStrokePressed);
+      border-bottom-color: var(--colorBrandStroke1Pressed);
     }
 
     @media screen and (prefers-reduced-motion: reduce) {

@@ -179,7 +179,7 @@
       }
 
       &:indeterminate:hover:active {
-        --fui-list-check-border: var(--colorCompoundBrandStrokePressed);
+        --fui-list-check-border: var(--colorBrandStroke1Pressed);
         --fui-list-check-glyph: var(--colorCompoundBrandForeground1Pressed);
       }
     }
@@ -196,16 +196,16 @@
       }
 
       &:checked {
-        --fui-list-check-border: var(--colorCompoundBrandStroke);
+        --fui-list-check-border: var(--colorBrandStroke1);
         --fui-list-check-glyph: var(--colorCompoundBrandForeground1);
 
         &:hover {
-          --fui-list-check-border: var(--colorCompoundBrandStrokeHover);
+          --fui-list-check-border: var(--colorBrandStroke1Hover);
           --fui-list-check-glyph: var(--colorCompoundBrandForeground1Hover);
         }
 
         &:hover:active {
-          --fui-list-check-border: var(--colorCompoundBrandStrokePressed);
+          --fui-list-check-border: var(--colorBrandStroke1Pressed);
           --fui-list-check-glyph: var(--colorCompoundBrandForeground1Pressed);
         }
       }

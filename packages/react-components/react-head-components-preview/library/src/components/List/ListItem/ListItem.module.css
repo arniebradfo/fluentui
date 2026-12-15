@@ -62,7 +62,7 @@
     }
 
     &:indeterminate:active {
-      border-color: var(--colorCompoundBrandStrokePressed);
+      border-color: var(--colorBrandStroke1Pressed);
       color: var(--colorCompoundBrandForeground1Pressed);
     }
 
