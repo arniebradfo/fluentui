@@ -18,7 +18,7 @@
 
     --fui-Dialog--surface-padding: var(--spacing2XL);
     --fui-Dialog--gap: var(--spacingS);
-    --fui-overlay-box-shadow: var(--shadow64);
+    --fui-overlay-box-shadow: var(--shadow2XL);
 
     inset: 0;
     padding: var(--fui-Dialog--surface-padding);

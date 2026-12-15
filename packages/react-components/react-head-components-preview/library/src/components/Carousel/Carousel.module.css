@@ -147,7 +147,7 @@
 
     & > [data-carousel-page] > [data-carousel-slides] > .CarouselCard {
       border-radius: var(--borderRadiusXL);
-      box-shadow: var(--shadow16);
+      box-shadow: var(--shadowL);
       overflow: hidden;
     }
   }

@@ -264,26 +264,26 @@
         /* Show the ::after pseudo-element, which is the shadow. */
         &::after {
           content: '';
-          box-shadow: var(--shadow8);
+          box-shadow: var(--shadowM);
         }
 
         &[data-size='16']::after,
         &[data-size='20']::after,
         &[data-size='24']::after,
         &[data-size='28']::after {
-          box-shadow: var(--shadow4);
+          box-shadow: var(--shadowS);
         }
 
         &[data-size='56']::after,
         &[data-size='64']::after {
-          box-shadow: var(--shadow16);
+          box-shadow: var(--shadowL);
         }
 
         &[data-size='72']::after,
         &[data-size='96']::after,
         &[data-size='120']::after,
         &[data-size='128']::after {
-          box-shadow: var(--shadow28);
+          box-shadow: var(--shadowXL);
         }
       }
     }

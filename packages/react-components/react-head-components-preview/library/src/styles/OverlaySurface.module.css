@@ -24,7 +24,7 @@
   }
 
   :where(.OverlayBoxShadow) {
-    --fui-overlay-box-shadow: var(--shadow16);
+    --fui-overlay-box-shadow: var(--shadowL);
 
     box-shadow: var(--fui-overlay-box-shadow);
   }

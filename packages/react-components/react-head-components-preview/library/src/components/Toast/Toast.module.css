@@ -12,7 +12,7 @@
   .Toast {
     composes: OverlayFrame OverlayBoxShadow from '../../styles/OverlaySurface.module.css';
 
-    --fui-overlay-box-shadow: var(--shadow8);
+    --fui-overlay-box-shadow: var(--shadowM);
 
     display: grid;
     grid-template-columns: auto 1fr auto;

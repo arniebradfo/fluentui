@@ -151,17 +151,18 @@
     --curveEasyEaseMid: cubic-bezier(0.565, 0, 0.435, 1); /* 0 reads, 0 files */
     --curveEasyEaseMax: cubic-bezier(0.8, 0, 0.2, 1); /* 3 reads, 2 files */
 
-    /* Elevation: both modes share the OKLCH channels and geometry. Geometry
+    /* Shadows: both modes share the OKLCH channels and geometry. Geometry
        is x offset, y offset, then blur. The key layer is offset downward. */
     --shadowColorChannels: 0% 0 0;
-    --shadowAmbientNearGeometry: 0 0 2px;
-    --shadowAmbientWideGeometry: 0 0 8px;
-    --shadowKey2Geometry: 0 1px 2px;
-    --shadowKey4Geometry: 0 2px 4px;
-    --shadowKey8Geometry: 0 4px 8px;
-    --shadowKey16Geometry: 0 8px 16px;
-    --shadowKey28Geometry: 0 14px 28px;
-    --shadowKey64Geometry: 0 32px 64px;
+    --shadowAmbientGeometryNear: 0 0 2px;
+    --shadowAmbientGeometryWide: 0 0 8px;
+    --shadowKeyGeometryNone: 0 0 0;
+    --shadowKeyGeometryXS: 0 1px 2px;
+    --shadowKeyGeometryS: 0 2px 4px;
+    --shadowKeyGeometryM: 0 4px 8px;
+    --shadowKeyGeometryL: 0 8px 16px;
+    --shadowKeyGeometryXL: 0 14px 28px;
+    --shadowKeyGeometry2XL: 0 32px 64px;
 
     /* Brand ramp: shared inputs, 10 darkest to 160 lightest. These are explicit
        shades, not equal steps or a ramp calculated from one color. Each mode
@@ -186,25 +187,25 @@
 
   /* Resolve the palette at each scope so light mode can also nest inside dark mode. */
   :where(.fui-theme) {
-    /* Elevation: layer colors. Dark mode raises opacity, not the blur. */
+    /* Shadow layer colors. Dark mode raises opacity, not the blur. */
     --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.12); /* 1 read, 1 file */
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
 
-    /* Elevation: combine inherited geometry with this mode's shadow colors.
-       The number tracks the key blur, not stacking order. Lower levels lift
-       controls or cards; higher levels separate raised surfaces. */
-    --shadow2: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
-      var(--shadowKey2Geometry) var(--colorNeutralShadowKey); /* 4 reads, 2 files */
-    --shadow4: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
-      var(--shadowKey4Geometry) var(--colorNeutralShadowKey); /* 7 reads, 5 files */
-    --shadow8: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
-      var(--shadowKey8Geometry) var(--colorNeutralShadowKey); /* 4 reads, 3 files */
-    --shadow16: var(--shadowAmbientNearGeometry) var(--colorNeutralShadowAmbient),
-      var(--shadowKey16Geometry) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
-    --shadow28: var(--shadowAmbientWideGeometry) var(--colorNeutralShadowAmbient),
-      var(--shadowKey28Geometry) var(--colorNeutralShadowKey); /* 1 read, 1 file */
-    --shadow64: var(--shadowAmbientWideGeometry) var(--colorNeutralShadowAmbient),
-      var(--shadowKey64Geometry) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
+    /* Shadows: combine inherited geometry with this mode's colors. Smaller
+       sizes lift controls or cards; larger sizes separate raised surfaces. */
+    --shadowNone: none; /* 0 reads, 0 files */
+    --shadowXS: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
+      var(--shadowKeyGeometryXS) var(--colorNeutralShadowKey); /* 4 reads, 2 files */
+    --shadowS: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
+      var(--shadowKeyGeometryS) var(--colorNeutralShadowKey); /* 7 reads, 5 files */
+    --shadowM: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
+      var(--shadowKeyGeometryM) var(--colorNeutralShadowKey); /* 4 reads, 3 files */
+    --shadowL: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
+      var(--shadowKeyGeometryL) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
+    --shadowXL: var(--shadowAmbientGeometryWide) var(--colorNeutralShadowAmbient),
+      var(--shadowKeyGeometryXL) var(--colorNeutralShadowKey); /* 1 read, 1 file */
+    --shadow2XL: var(--shadowAmbientGeometryWide) var(--colorNeutralShadowAmbient),
+      var(--shadowKeyGeometry2XL) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
 
     /* Focus: keyboard focus colors. Focus2 is the usual visible mark.
        Focus1 is its opposite-color companion for two-color rings (SwatchPicker).

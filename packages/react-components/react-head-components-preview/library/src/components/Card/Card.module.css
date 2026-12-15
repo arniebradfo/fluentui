@@ -105,7 +105,7 @@
 
     &[data-appearance='filled'] {
       background-color: var(--colorNeutralBackground1);
-      box-shadow: var(--shadow4);
+      box-shadow: var(--shadowS);
 
       &[data-interactive] {
         cursor: pointer;
@@ -113,7 +113,7 @@
         &:hover {
           color: var(--colorNeutralForeground1Hover);
           background-color: var(--colorNeutralBackground1Hover);
-          box-shadow: var(--shadow8);
+          box-shadow: var(--shadowM);
         }
 
         &:active {
@@ -137,7 +137,7 @@
 
     &[data-appearance='filled-alternative'] {
       background-color: var(--colorNeutralBackground2);
-      box-shadow: var(--shadow4);
+      box-shadow: var(--shadowS);
 
       &[data-interactive] {
         cursor: pointer;
@@ -145,7 +145,7 @@
         &:hover {
           color: var(--colorNeutralForeground2Hover);
           background-color: var(--colorNeutralBackground2Hover);
-          box-shadow: var(--shadow8);
+          box-shadow: var(--shadowM);
         }
 
         &:active {
@@ -256,7 +256,7 @@
       user-select: none;
       color: var(--colorNeutralForegroundDisabled);
       background-color: var(--colorNeutralBackgroundDisabled);
-      box-shadow: var(--shadow2);
+      box-shadow: var(--shadowXS);
       border-color: var(--colorNeutralStrokeDisabled);
 
       &::before {
@@ -275,7 +275,7 @@
         cursor: not-allowed;
         color: var(--colorNeutralForegroundDisabled);
         background-color: var(--colorNeutralBackgroundDisabled);
-        box-shadow: var(--shadow2);
+        box-shadow: var(--shadowXS);
       }
 
       &[data-appearance='outline'] {

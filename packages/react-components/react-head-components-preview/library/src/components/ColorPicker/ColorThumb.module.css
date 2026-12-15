@@ -16,7 +16,7 @@
     forced-color-adjust: none;
     border-radius: var(--borderRadiusCircular);
     border: var(--strokeWidthThin) solid var(--colorNeutralForeground4);
-    box-shadow: var(--shadow4);
+    box-shadow: var(--shadowS);
 
     &::before {
       position: absolute;

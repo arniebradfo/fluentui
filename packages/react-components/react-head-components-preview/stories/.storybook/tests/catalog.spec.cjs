@@ -323,7 +323,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
     '--strokeWidthThin': 'var(--strokeWidthThick)',
     '--durationNormal': 'var(--durationSlow)',
     '--curveEasyEaseMin': 'var(--curveLinear)',
-    '--shadowKey16Geometry': 'var(--shadowKey8Geometry)',
+    '--shadowKeyGeometryL': 'var(--shadowKeyGeometryM)',
     '--colorBrandRamp70': 'var(--colorBrandRamp120)',
     '--colorBrandRamp80': 'var(--colorBrandRamp130)',
   };

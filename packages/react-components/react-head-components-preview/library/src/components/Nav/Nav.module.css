@@ -248,7 +248,7 @@
     }
 
     &[data-type='overlay'] {
-      --fui-overlay-box-shadow: var(--shadow64);
+      --fui-overlay-box-shadow: var(--shadow2XL);
 
       position: fixed;
       inset-block: 0;

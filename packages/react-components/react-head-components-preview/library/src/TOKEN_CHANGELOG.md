@@ -35,6 +35,29 @@ Use the Level 3 names for CSS reads and theme overrides. The pixel values and th
 | `--fontSizeHero900`  | `--fontSize900`  | `--fontSize5XL` |
 | `--fontSizeHero1000` | `--fontSize1000` | `--fontSize6XL` |
 
+### Level 3 shadow tokens
+
+Use the new names in CSS reads and theme overrides. Existing geometry, colors, and opacity are unchanged. Use `--shadowNone` for no box shadow and `--shadowKeyGeometryNone` for zero key offsets and blur.
+
+| Previous CSS token            | Current CSS token             |
+| ----------------------------- | ----------------------------- |
+| `--shadow2`                   | `--shadowXS`                  |
+| `--shadow4`                   | `--shadowS`                   |
+| `--shadow8`                   | `--shadowM`                   |
+| `--shadow16`                  | `--shadowL`                   |
+| `--shadow28`                  | `--shadowXL`                  |
+| `--shadow64`                  | `--shadow2XL`                 |
+| `--shadowKey2Geometry`        | `--shadowKeyGeometryXS`       |
+| `--shadowKey4Geometry`        | `--shadowKeyGeometryS`        |
+| `--shadowKey8Geometry`        | `--shadowKeyGeometryM`        |
+| `--shadowKey16Geometry`       | `--shadowKeyGeometryL`        |
+| `--shadowKey28Geometry`       | `--shadowKeyGeometryXL`       |
+| `--shadowKey64Geometry`       | `--shadowKeyGeometry2XL`      |
+| `--shadowAmbientNearGeometry` | `--shadowAmbientGeometryNear` |
+| `--shadowAmbientWideGeometry` | `--shadowAmbientGeometryWide` |
+
+Complete shadows share `--shadowColorChannels` and reuse the ambient and key layers. Override a complete shadow to change one size, or override a layer color to change all sizes that use it.
+
 ### Rename or replace these references
 
 Update both `var()` reads and any declarations that override the old name in
@@ -190,10 +213,6 @@ change only that role.
   For example, `--colorStatusDangerBorder1` reads
   `--colorStatusDangerBackground2` in light mode and
   `--colorStatusDangerBackground3` in dark mode.
-- **Shadows:** Keep using `--shadow2`, `--shadow4`, `--shadow8`, `--shadow16`,
-  `--shadow28`, and `--shadow64`. They share `--shadowColorChannels` and reuse
-  the ambient and key layers. Change a whole shadow token to customize one
-  level, or change a layer color to update the levels that share it.
 
 ### Theme settings and mode palettes
 

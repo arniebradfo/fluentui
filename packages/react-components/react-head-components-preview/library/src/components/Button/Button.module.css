@@ -284,11 +284,11 @@
 
     /* Primary focus styles */
     &[data-appearance='primary']:focus-visible {
-      box-shadow: var(--shadow2), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset,
+      box-shadow: var(--shadowXS), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset,
         0 0 0 var(--strokeWidthThick) var(--colorNeutralForegroundOnBrand) inset;
 
       &:hover {
-        box-shadow: var(--shadow2), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset;
+        box-shadow: var(--shadowXS), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset;
       }
     }
 
