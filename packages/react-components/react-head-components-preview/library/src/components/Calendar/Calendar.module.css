@@ -64,7 +64,7 @@
     grid-column: -2 / -1;
     justify-self: end;
     height: 30px;
-    margin-block: calc(var(--spacingXXS) + var(--strokeWidthThin)) 0;
+    margin-block: calc(var(--spacing2XS) + var(--strokeWidthThin)) 0;
     margin-inline-end: var(--spacingL);
     padding-block: 0;
     padding-inline: var(--spacingXS);
@@ -243,7 +243,7 @@
     text-align: center;
 
     & th[role='columnheader'] {
-      padding: var(--spacingXS) var(--spacingXXS);
+      padding: var(--spacingXS) var(--spacing2XS);
       color: var(--colorNeutralForeground1);
       font-size: var(--fontSize200);
       font-weight: var(--fontWeightRegular);
@@ -272,7 +272,7 @@
       position: relative;
       box-sizing: border-box;
       height: 28px;
-      padding: var(--spacingXXS) var(--spacingXXS);
+      padding: var(--spacing2XS) var(--spacing2XS);
       border-radius: var(--borderRadiusM);
       color: var(--colorNeutralForeground1);
       font-size: var(--fontSize200);

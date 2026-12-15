@@ -90,7 +90,7 @@
 
     &[data-size='16'],
     &[data-size='20'] {
-      --fui-AvatarGroup-stack-gap: var(--spacingXXS);
+      --fui-AvatarGroup-stack-gap: var(--spacing2XS);
     }
 
     &[data-size='20'],

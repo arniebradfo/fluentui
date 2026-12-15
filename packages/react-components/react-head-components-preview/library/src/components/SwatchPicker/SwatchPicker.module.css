@@ -21,7 +21,7 @@
     }
 
     &[data-spacing='small'] {
-      gap: var(--spacingXXS);
+      gap: var(--spacing2XS);
     }
   }
 }

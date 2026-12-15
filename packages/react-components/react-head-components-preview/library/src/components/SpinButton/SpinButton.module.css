@@ -241,12 +241,12 @@
   .SpinButton__incrementButton {
     grid-row-start: 1;
     border-start-end-radius: var(--borderRadiusM);
-    padding-block: var(--spacingXS) calc(var(--spacingXXS) / 2);
+    padding-block: var(--spacingXS) calc(var(--spacing2XS) / 2);
   }
 
   .SpinButton__decrementButton {
     grid-row-start: 2;
     border-end-end-radius: var(--borderRadiusM);
-    padding-block: calc(var(--spacingXXS) / 2) var(--spacingXS);
+    padding-block: calc(var(--spacing2XS) / 2) var(--spacingXS);
   }
 }

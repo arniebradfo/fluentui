@@ -51,7 +51,7 @@ export const CardComposition = () => (
         style={{
           backgroundColor: tokens.colorBrandBackground2,
           color: tokens.colorBrandForeground2,
-          padding: 'var(--spacingXXL)',
+          padding: 'var(--spacing2XL)',
         }}
       >
         <Text size={500} weight="semibold">

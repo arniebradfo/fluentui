@@ -31,7 +31,7 @@ const grid: React.CSSProperties = {
   display: 'grid',
   gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
   gap: 'var(--spacingS) var(--spacingL)',
-  minInlineSize: 'calc(var(--spacingXXXL) * 23)',
+  minInlineSize: 'calc(var(--spacing3XL) * 23)',
 };
 const panel: React.CSSProperties = {
   ...stack,
@@ -61,7 +61,7 @@ function Comparison({
       <p>{instructions}</p>
       {children}
       {/* Keep the columns in place when both examples switch to RTL. */}
-      <div dir="ltr" style={{ overflowX: 'auto', padding: 'var(--spacingXXS)' }}>
+      <div dir="ltr" style={{ overflowX: 'auto', padding: 'var(--spacing2XS)' }}>
         <div style={grid}>
           {columns.map(({ id, title }) => (
             <strong key={id}>{title}</strong>
@@ -128,7 +128,7 @@ function TypographyComparison({ globals }: { globals: Globals }) {
           render: ui =>
             typographySizes.map(size => (
               <div key={size} style={row}>
-                <ui.Text size={200} style={{ minInlineSize: 'var(--spacingXXXL)' }}>
+                <ui.Text size={200} style={{ minInlineSize: 'var(--spacing3XL)' }}>
                   {size}
                 </ui.Text>
                 <ui.Text block size={size}>
@@ -188,7 +188,7 @@ export const ResponsiveTypography: StoryObj = {
   render: (_, { globals }) => <TypographyComparison globals={globals} />,
 };
 
-const sliderWidth = { inlineSize: 'calc(var(--spacingXXXL) * 5)' };
+const sliderWidth = { inlineSize: 'calc(var(--spacing3XL) * 5)' };
 const rangeInputs = { startInput: { 'aria-label': 'Minimum' }, endInput: { 'aria-label': 'Maximum' } };
 
 function ColorSliders({ ui }: { ui: UI }) {
@@ -437,7 +437,7 @@ function DrawerComparison({ globals }: { globals: Globals }) {
     }
   };
   const drawerSize: React.CSSProperties = {
-    height: 'calc(var(--spacingXXXL) * 5)',
+    height: 'calc(var(--spacing3XL) * 5)',
     width: '100%',
   };
   const items = Array.from({ length: 12 }, (_, index) => `Page ${index + 1}`);
@@ -903,7 +903,7 @@ export const FocusAndClippedContent: StoryObj = {
           id: 'truncated-date',
           label: 'Constrained DatePicker value',
           render: ui => (
-            <div style={{ inlineSize: 'calc(var(--spacingXXXL) * 4)' }}>
+            <div style={{ inlineSize: 'calc(var(--spacing3XL) * 4)' }}>
               <ui.DatePicker
                 aria-label="Due date"
                 today={comparisonDate}
@@ -917,7 +917,7 @@ export const FocusAndClippedContent: StoryObj = {
           id: 'truncated-text',
           label: 'Text: truncation with and without wrapping',
           render: ui => (
-            <div style={{ inlineSize: 'calc(var(--spacingXXXL) * 4)' }}>
+            <div style={{ inlineSize: 'calc(var(--spacing3XL) * 4)' }}>
               <ui.Text block truncate wrap={false}>
                 A long project title that does not wrap
               </ui.Text>

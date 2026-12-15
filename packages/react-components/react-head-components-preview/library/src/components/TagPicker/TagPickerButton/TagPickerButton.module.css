@@ -19,7 +19,7 @@
     border: none;
     box-sizing: border-box;
     color: var(--colorNeutralForeground1);
-    column-gap: var(--spacingXXS);
+    column-gap: var(--spacing2XS);
     cursor: pointer;
     flex-grow: 1;
     font-family: var(--fontFamilyBase);
@@ -37,14 +37,14 @@
       font-size: var(--fontSize200);
       font-weight: var(--fontWeightRegular);
       padding-block: calc(var(--spacingSNudge) / 2);
-      padding-inline: calc(var(--spacingSNudge) + var(--spacingXXS)) var(--spacingSNudge);
+      padding-inline: calc(var(--spacingSNudge) + var(--spacing2XS)) var(--spacingSNudge);
     }
 
     &[data-size='large'] {
       font-size: var(--fontSize300);
       font-weight: var(--fontWeightRegular);
       padding-block: calc(var(--spacingMNudge) / 2);
-      padding-inline: calc(var(--spacingMNudge) + var(--spacingXXS)) var(--spacingMNudge);
+      padding-inline: calc(var(--spacingMNudge) + var(--spacing2XS)) var(--spacingMNudge);
     }
 
     &[data-size='extra-large'] {

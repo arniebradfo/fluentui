@@ -127,7 +127,7 @@
   }
 
   .DatePicker__errorMessage {
-    margin-block-start: var(--spacingXXS);
+    margin-block-start: var(--spacing2XS);
     color: var(--colorPaletteRedForeground1);
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSize200);

@@ -80,7 +80,7 @@
     }
 
     &[data-size='large'] {
-      padding: var(--spacingXXS) var(--spacingXXS);
+      padding: var(--spacing2XS) var(--spacing2XS);
     }
 
     @media (forced-colors: active) {

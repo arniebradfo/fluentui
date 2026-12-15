@@ -2,7 +2,7 @@
 
 **Status: Shelved.** This checkpoint preserves the Tailwind naming experiment for possible future use. The mappings were not implemented and are not the current Level 3 plan. See the [styling spec](./STYLING_SPEC.md) for the narrower scope and Fluent v9 compatibility goals.
 
-The tables cover all 367 distinct custom properties in [tokens.css](./library/src/tokens.css), counting dark-mode overrides once. A row can recommend a new name, reuse an existing value, or have no direct map. Component-local variables, headless properties, and v9 tokens the preview no longer defines are out of scope.
+The tables record the 367 distinct custom properties in the [Level 2 baseline](./CHANGELOG.md#level-2-css-simplification), counting dark-mode overrides once. A row can recommend a new name, reuse an existing value, or have no direct map. Component-local variables, headless properties, and v9 tokens the preview no longer defines are out of scope.
 
 ## Approach explored
 

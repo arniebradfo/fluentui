@@ -135,7 +135,7 @@ export const ToastPositionOffsets = () => {
   };
 
   return (
-    <div style={{ paddingBlock: 'calc(var(--spacingXXXL) * 3)' }}>
+    <div style={{ paddingBlock: 'calc(var(--spacing3XL) * 3)' }}>
       <label>
         <input type="checkbox" checked={rtl} onChange={event => setRtl(event.target.checked)} />
         Right-to-left
@@ -169,7 +169,7 @@ export const ToastPositionOffsets = () => {
             timeout={-1}
             limit={toastPositions.length}
             offset={mode === 'caller' ? { horizontal: 0, vertical: 0 } : offset}
-            style={mode === 'caller' ? { insetInlineStart: 'var(--spacingXXL)', top: 'var(--spacingXXXL)' } : undefined}
+            style={mode === 'caller' ? { insetInlineStart: 'var(--spacing2XL)', top: 'var(--spacing3XL)' } : undefined}
             data-testid="candidate-toast-stack"
           />
         </FluentProvider>

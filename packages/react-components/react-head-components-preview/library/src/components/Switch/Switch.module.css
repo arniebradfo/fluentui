@@ -25,7 +25,7 @@
     box-sizing: border-box;
     fill: currentColor;
     flex-shrink: 0;
-    font-size: calc(var(--fontSize500) - var(--spacingXXS));
+    font-size: calc(var(--fontSize500) - var(--spacing2XS));
     height: var(--fui-switch-track-height);
     width: var(--fui-switch-track-width);
     transition-duration: var(--durationNormal);

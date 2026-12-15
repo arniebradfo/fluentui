@@ -3,7 +3,7 @@
 import { tokens as stockTokens } from '../../library/src/theme';
 
 // The reused SpinButton story uses the stock key for its label margin.
-const tokens = { ...stockTokens, spacingVerticalXXS: 'var(--spacingXXS)' };
+const tokens = { ...stockTokens, spacingVerticalXXS: 'var(--spacing2XS)' };
 export { tokens };
 
 export {

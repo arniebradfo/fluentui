@@ -5,7 +5,7 @@
     --fui-input-font-size: var(--fontSize300);
     --fui-input-adornment-size: var(--fontSize500);
     --fui-input-inline-padding: var(--spacingMNudge);
-    --fui-input-slot-gap: var(--spacingXXS);
+    --fui-input-slot-gap: var(--spacing2XS);
 
     &[data-size='small'] {
       --fui-input-height: 24px;

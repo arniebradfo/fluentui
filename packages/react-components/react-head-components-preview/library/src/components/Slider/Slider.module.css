@@ -43,7 +43,7 @@
       &::after {
         content: '';
         inset-block: 0;
-        inset-inline: var(--spacingXXS);
+        inset-inline: var(--spacing2XS);
       }
 
       &:is([data-orientation='vertical'], [data-vertical])::after {

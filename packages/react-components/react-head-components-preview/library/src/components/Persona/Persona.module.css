@@ -189,6 +189,6 @@
   }
 
   .Persona__secondaryText {
-    margin-block-start: calc(-1 * var(--spacingXXS));
+    margin-block-start: calc(-1 * var(--spacing2XS));
   }
 }

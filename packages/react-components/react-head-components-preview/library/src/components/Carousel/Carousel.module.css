@@ -30,7 +30,7 @@
     }
 
     &[data-appearance='elevated'] {
-      --fui-carousel-slide-gap: var(--spacingXXL);
+      --fui-carousel-slide-gap: var(--spacing2XL);
 
       margin: var(--spacingL);
       padding: var(--spacingL);

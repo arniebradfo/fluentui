@@ -13,9 +13,9 @@
     /* The text content has additional horizontal padding, but there is no text slot.
      * Add padding to the root and a negative icon margin to remove it around the icon.
      */
-    --fui-badge-text-padding: var(--spacingXXS);
+    --fui-badge-text-padding: var(--spacing2XS);
     --fui-badge-icon-size: var(--fontSize200);
-    --fui-badge-icon-spacing: calc(var(--spacingXXS) + var(--fui-badge-text-padding));
+    --fui-badge-icon-spacing: calc(var(--spacing2XS) + var(--fui-badge-text-padding));
 
     display: inline-flex;
     box-sizing: border-box;
@@ -74,7 +74,7 @@
     &[data-size='small'] {
       min-width: 16px;
       height: 16px;
-      padding-inline: calc(var(--spacingXXS) + var(--fui-badge-text-padding));
+      padding-inline: calc(var(--spacing2XS) + var(--fui-badge-text-padding));
     }
 
     &[data-size='large'] {

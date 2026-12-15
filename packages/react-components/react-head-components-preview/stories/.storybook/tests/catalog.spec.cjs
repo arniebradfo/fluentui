@@ -318,7 +318,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
     '--fontFamilySans': 'var(--fontFamilySerif)',
     '--fontSize200': 'var(--fontSize300)',
     '--lineHeightScale': '1.125',
-    '--spacingL': 'var(--spacingXXXL)',
+    '--spacingL': 'var(--spacing3XL)',
     '--borderRadiusM': 'var(--borderRadiusXL)',
     '--strokeWidthThin': 'var(--strokeWidthThick)',
     '--durationNormal': 'var(--durationSlow)',

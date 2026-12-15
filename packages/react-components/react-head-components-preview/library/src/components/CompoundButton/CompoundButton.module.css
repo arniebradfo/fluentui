@@ -62,11 +62,11 @@
       }
 
       &[data-size='medium'] {
-        padding: calc(var(--spacingL) - var(--spacingXXS)) var(--spacingM) var(--spacingL);
+        padding: calc(var(--spacingL) - var(--spacing2XS)) var(--spacingM) var(--spacingL);
       }
 
       &[data-size='large'] {
-        padding: calc(var(--spacingXL) - var(--spacingXXS)) var(--spacingL) var(--spacingXL);
+        padding: calc(var(--spacingXL) - var(--spacing2XS)) var(--spacingL) var(--spacingXL);
       }
 
       .CompoundButton__icon {

@@ -97,7 +97,7 @@ export const InlineNavigationDrawer = () => (
     open
     aria-label="Inline workspace navigation"
     defaultSelectedValue="home"
-    style={{ minBlockSize: 'calc(var(--spacingXXXL) * 10)' }}
+    style={{ minBlockSize: 'calc(var(--spacing3XL) * 10)' }}
   >
     <NavDrawerHeader>
       <Text as="h2" size={500} weight="semibold">
@@ -148,7 +148,7 @@ const regressionLayout: React.CSSProperties = {
   fontWeight: tokens.fontWeightSemibold,
 };
 const regressionDrawer: React.CSSProperties = {
-  height: 'calc(var(--spacingXXXL) * 6)',
+  height: 'calc(var(--spacing3XL) * 6)',
 };
 
 export const StockStyleRegressions = () => (
@@ -156,7 +156,7 @@ export const StockStyleRegressions = () => (
     style={{
       display: 'grid',
       gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-      gap: 'var(--spacingXXL)',
+      gap: 'var(--spacing2XL)',
     }}
   >
     <StockProvider theme={webLightTheme} style={regressionLayout} data-testid="stock-navigation">

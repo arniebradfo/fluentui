@@ -16,7 +16,7 @@
     composes: OverlayFrame OverlayBoxShadow from '../../../styles/OverlaySurface.module.css';
     composes: InsetFocusOutline from '../../../styles/FocusOutlines.module.css';
 
-    --fui-Dialog--surface-padding: var(--spacingXXL);
+    --fui-Dialog--surface-padding: var(--spacing2XL);
     --fui-Dialog--gap: var(--spacingS);
     --fui-overlay-box-shadow: var(--shadow64);
 

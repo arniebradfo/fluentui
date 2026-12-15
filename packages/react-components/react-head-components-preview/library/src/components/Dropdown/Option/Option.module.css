@@ -57,8 +57,8 @@
   .Option__checkIcon {
     flex-shrink: 0;
     /* Shift icons to give text extra spacing, rather than spacing icon > icon with gap. */
-    margin-inline-start: calc(var(--spacingXXS) * -1);
-    margin-inline-end: var(--spacingXXS);
+    margin-inline-start: calc(var(--spacing2XS) * -1);
+    margin-inline-end: var(--spacing2XS);
     visibility: hidden;
 
     &:not([data-multiselect]) {

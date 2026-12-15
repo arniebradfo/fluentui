@@ -41,11 +41,11 @@
     }
 
     [data-item-type='leaf'] > & {
-      padding-inline-start: calc(var(--fui-TreeItem--level, 1) * var(--spacingXXL));
+      padding-inline-start: calc(var(--fui-TreeItem--level, 1) * var(--spacing2XL));
     }
 
     [data-item-type='branch'] > & {
-      padding-inline-start: calc((var(--fui-TreeItem--level, 1) - 1) * var(--spacingXXL));
+      padding-inline-start: calc((var(--fui-TreeItem--level, 1) - 1) * var(--spacing2XL));
     }
 
     &[data-size='small'] {
@@ -125,7 +125,7 @@
   }
 
   .TreeItemLayout__main {
-    padding: 0 var(--spacingXXS);
+    padding: 0 var(--spacing2XS);
   }
 
   .TreeItemLayout__iconBefore,
@@ -140,7 +140,7 @@
     padding-inline-end: var(--spacingXS);
 
     .TreeItemLayout[data-size='small'] > & {
-      padding-inline-end: var(--spacingXXS);
+      padding-inline-end: var(--spacing2XS);
     }
   }
 
@@ -148,7 +148,7 @@
     padding-inline-start: var(--spacingXS);
 
     .TreeItemLayout[data-size='small'] > & {
-      padding-inline-start: var(--spacingXXS);
+      padding-inline-start: var(--spacing2XS);
     }
   }
 

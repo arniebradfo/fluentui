@@ -86,7 +86,7 @@
     /* Spacing: one scale for both axes. None removes space. SNudge and
        MNudge are in-between steps just below S and M. */
     --spacingNone: 0; /* 4 reads, 3 files */
-    --spacingXXS: 2px; /* 69 reads, 31 files */
+    --spacing2XS: 2px; /* 69 reads, 31 files */
     --spacingXS: 4px; /* 88 reads, 43 files */
     --spacingSNudge: 6px; /* 51 reads, 28 files */
     --spacingS: 8px; /* 95 reads, 48 files */
@@ -94,8 +94,8 @@
     --spacingM: 12px; /* 59 reads, 34 files */
     --spacingL: 16px; /* 27 reads, 17 files */
     --spacingXL: 20px; /* 9 reads, 6 files */
-    --spacingXXL: 24px; /* 15 reads, 7 files */
-    --spacingXXXL: 32px; /* 0 reads, 0 files; read by Storybook */
+    --spacing2XL: 24px; /* 15 reads, 7 files */
+    --spacing3XL: 32px; /* 0 reads, 0 files; read by Storybook */
 
     /* Shape: None gives square corners; M is the common control and surface
        radius. Larger steps allow more rounding on bigger shapes. */
@@ -104,8 +104,8 @@
     --borderRadiusM: 4px; /* 64 reads, 38 files */
     --borderRadiusL: 6px; /* 3 reads, 3 files */
     --borderRadiusXL: 8px; /* 6 reads, 5 files */
-    --borderRadiusXXL: 12px; /* 0 reads, 0 files */
-    --borderRadiusXXXL: 16px; /* 0 reads, 0 files */
+    --borderRadius2XL: 12px; /* 0 reads, 0 files */
+    --borderRadius3XL: 16px; /* 0 reads, 0 files */
     --borderRadius4XL: 24px; /* 0 reads, 0 files */
     --borderRadius5XL: 32px; /* 0 reads, 0 files */
     --borderRadius6XL: 40px; /* 0 reads, 0 files */

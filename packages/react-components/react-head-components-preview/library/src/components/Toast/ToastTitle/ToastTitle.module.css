@@ -20,7 +20,7 @@
 
   .ToastTitle__media {
     display: flex;
-    padding-top: var(--spacingXXS);
+    padding-top: var(--spacing2XS);
     grid-column-end: 2;
     padding-inline-end: var(--spacingS);
     font-size: var(--fontSize400);

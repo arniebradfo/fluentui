@@ -134,13 +134,13 @@
   }
 
   .MenuItem__content {
-    padding-inline: var(--spacingXXS);
+    padding-inline: var(--spacing2XS);
     background-color: transparent;
     flex-grow: 1;
   }
 
   .MenuItem__secondaryContent {
-    padding-inline: var(--spacingXXS);
+    padding-inline: var(--spacing2XS);
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSize200);
     font-weight: var(--fontWeightRegular);
@@ -171,7 +171,7 @@
 
   /* Applies styles to a checkmark slot for selectable menu items. */
   .MenuItem__checkmark {
-    margin-top: var(--spacingXXS);
+    margin-top: var(--spacing2XS);
     width: 16px;
     height: 16px;
     font-size: var(--fontSize400);

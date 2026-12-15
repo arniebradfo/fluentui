@@ -80,7 +80,7 @@ const examples: React.CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'flex-start',
-  gap: 'var(--spacingL) var(--spacingXXL)',
+  gap: 'var(--spacingL) var(--spacing2XL)',
 };
 
 function Review({ title, instructions, children }: React.PropsWithChildren<{ title: string; instructions: string }>) {

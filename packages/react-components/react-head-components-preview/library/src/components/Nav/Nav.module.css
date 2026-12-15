@@ -118,7 +118,7 @@
   }
 
   .NavSubItem {
-    padding-inline-start: calc(var(--spacingMNudge) + var(--spacingXXL) + var(--spacingM));
+    padding-inline-start: calc(var(--spacingMNudge) + var(--spacing2XL) + var(--spacingM));
   }
 
   .NavItem__icon {
@@ -318,8 +318,8 @@
 
     margin: 0;
     gap: var(--spacingS);
-    padding-block: calc(var(--spacingXS) + var(--spacingXXS) / 2);
-    padding-inline: calc(var(--spacingM) + var(--spacingXXS)) var(--spacingXXL);
+    padding-block: calc(var(--spacingXS) + var(--spacing2XS) / 2);
+    padding-inline: calc(var(--spacingM) + var(--spacing2XS)) var(--spacing2XL);
   }
 
   .NavDrawerBody {
@@ -330,15 +330,15 @@
     z-index: 1;
     flex: 1;
     padding: 0 var(--spacingXS) 0 var(--spacingMNudge);
-    row-gap: var(--spacingXXS);
+    row-gap: var(--spacing2XS);
     overflow: auto;
 
     &:first-child {
-      padding-top: calc(var(--spacingXXL) + var(--strokeWidthThin));
+      padding-top: calc(var(--spacing2XL) + var(--strokeWidthThin));
     }
 
     &:last-child {
-      padding-bottom: calc(var(--spacingXXL) + var(--strokeWidthThin));
+      padding-bottom: calc(var(--spacing2XL) + var(--strokeWidthThin));
     }
   }
 
@@ -346,8 +346,8 @@
     composes: DrawerFooterSeparator from '../Drawer/DrawerScrollSeparators.module.css';
 
     align-items: center;
-    row-gap: var(--spacingXXS);
-    padding: var(--spacingXXS) var(--spacingXS) var(--spacingXXS) var(--spacingMNudge);
+    row-gap: var(--spacing2XS);
+    padding: var(--spacing2XS) var(--spacingXS) var(--spacing2XS) var(--spacingMNudge);
   }
 
   @keyframes navSelection {

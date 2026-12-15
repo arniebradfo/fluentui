@@ -27,7 +27,7 @@
 
     &:is([data-size='small'], [data-size='extra-small']) {
       --fui-tag-spacing: calc(var(--spacingSNudge) - var(--strokeWidthThin));
-      --fui-tag-icon-spacing: var(--spacingXXS);
+      --fui-tag-icon-spacing: var(--spacing2XS);
       --fui-tag-media-spacing: var(--spacingSNudge);
     }
 
@@ -51,7 +51,7 @@
       &::after {
         content: '';
         position: absolute;
-        height: var(--spacingXXS);
+        height: var(--spacing2XS);
         inset-inline-start: 0;
         width: 100%;
       }
@@ -85,14 +85,14 @@
 
   .TagLayout__primaryText {
     white-space: nowrap;
-    padding-inline: var(--spacingXXS);
+    padding-inline: var(--spacing2XS);
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSize300);
     font-weight: var(--fontWeightRegular);
     grid-column-start: primary;
     grid-row-start: primary;
     grid-row-end: secondary;
-    padding-bottom: var(--spacingXXS);
+    padding-bottom: var(--spacing2XS);
 
     &:is([data-size='small'], [data-size='extra-small']) {
       font-size: var(--fontSize200);
@@ -101,14 +101,14 @@
     &[data-has-secondary-text] {
       grid-area: primary;
       font-size: var(--fontSize200);
-      margin-top: calc(var(--spacingXXS) * -1);
+      margin-top: calc(var(--spacing2XS) * -1);
       padding-bottom: 0;
     }
   }
 
   .TagLayout__secondaryText {
     grid-area: secondary;
-    padding-inline: var(--spacingXXS);
+    padding-inline: var(--spacing2XS);
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSize100);
     font-weight: var(--fontWeightRegular);

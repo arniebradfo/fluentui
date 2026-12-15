@@ -15,7 +15,7 @@
     column-gap: var(--spacingXS);
 
     &[data-spacing='small'] {
-      column-gap: var(--spacingXXS);
+      column-gap: var(--spacing2XS);
     }
   }
 }

@@ -19,7 +19,7 @@
   .DrawerFooter[data-scroll-state] {
     width: 100%;
     max-width: 100%;
-    padding: var(--spacingL) var(--spacingXXL) var(--spacingXXL);
+    padding: var(--spacingL) var(--spacing2XL) var(--spacing2XL);
     display: flex;
     justify-content: flex-start;
     align-items: center;

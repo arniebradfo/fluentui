@@ -5,10 +5,9 @@ Each section records what that level adds to the one below it. See the
 
 ## Level 3: CSS rework
 
-Starts from `react-head-components-2-css-simplification` with no CSS, API,
-or behavior changes. Use level 2 as the comparison point for future changes.
-The scope of the rework and any adoption in other repositories are not part
-of this setup.
+Compared with `react-head-components-2-css-simplification`:
+
+- Renames spacing and radius token suffixes from `XXS`, `XXL`, and `XXXL` to `2XS`, `2XL`, and `3XL` without changing their values. See the [token changelog](./library/src/TOKEN_CHANGELOG.md#level-3-size-suffixes) for the full list.
 
 ## Level 2: CSS simplification
 

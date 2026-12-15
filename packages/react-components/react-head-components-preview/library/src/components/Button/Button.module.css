@@ -188,7 +188,7 @@
       font-weight: var(--fontWeightRegular);
 
       &[data-has-icon] {
-        padding-block: calc(var(--spacingXXS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacing2XS) - var(--strokeWidthThin));
       }
 
       .Button__icon {
@@ -295,7 +295,7 @@
     /* Icon-only size variations */
     &[data-icon-only] {
       &[data-size='small'] {
-        padding: calc(var(--spacingXXS) - var(--strokeWidthThin)) calc(var(--spacingXXS) - var(--strokeWidthThin));
+        padding: calc(var(--spacing2XS) - var(--strokeWidthThin)) calc(var(--spacing2XS) - var(--strokeWidthThin));
         min-width: 24px;
         max-width: 24px;
       }

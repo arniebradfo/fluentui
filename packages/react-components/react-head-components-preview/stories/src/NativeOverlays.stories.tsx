@@ -187,7 +187,7 @@ export const SplitSeparatorComparison = () => (
     style={{
       display: 'grid',
       gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-      gap: 'var(--spacingXXL)',
+      gap: 'var(--spacing2XL)',
     }}
   >
     <StockProvider theme={webLightTheme} dir="rtl" data-testid="stock-split">

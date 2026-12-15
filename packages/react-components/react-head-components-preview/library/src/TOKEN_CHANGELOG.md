@@ -6,6 +6,18 @@ stock token names and values. It does not change stock v9.
 
 ## Current preview
 
+### Level 3 size suffixes
+
+Level 3 replaces repeated `X`s with a count. Update both `var()` reads and custom theme overrides. Token values and stock v9 theme keys are unchanged. The preview does not supply aliases for the old names.
+
+| Level 2 token        | Level 3 token       |
+| -------------------- | ------------------- |
+| `--spacingXXS`       | `--spacing2XS`      |
+| `--spacingXXL`       | `--spacing2XL`      |
+| `--spacingXXXL`      | `--spacing3XL`      |
+| `--borderRadiusXXL`  | `--borderRadius2XL` |
+| `--borderRadiusXXXL` | `--borderRadius3XL` |
+
 ### Rename or replace these references
 
 Update both `var()` reads and any declarations that override the old name in
@@ -27,17 +39,11 @@ example, use `var(--curveEasyEaseMin)` in CSS; there is no
 The spacing, font size, and radius renames keep the same default values.
 The preview does not supply aliases for the old names.
 
-- **Spacing:** Drop `Horizontal` or `Vertical`, for example
-  `--spacingHorizontalS` and `--spacingVerticalS` both become `--spacingS`.
-  If a custom theme used different values per axis, use an app-owned token
-  for the difference.
+- **Spacing:** Drop `Horizontal` or `Vertical`. For example, `--spacingHorizontalS` and `--spacingVerticalS` both become `--spacingS`, and `--spacingVerticalXXS` becomes `--spacing2XS`. If a custom theme used different values per axis, use an app-owned token for the difference.
 - **Font size:** Drop `Base` or `Hero`, for example
   `--fontSizeBase300` becomes `--fontSize300` and `--fontSizeHero800` becomes
   `--fontSize800`.
-- **Radius:** Use the same size suffixes as spacing: `Small` / `Medium` /
-  `Large` become `S` / `M` / `L`, and `XLarge` / `2XLarge` / `3XLarge`
-  become `XL` / `XXL` / `XXXL`. Use `4XL` through `6XL` in place of
-  `4XLarge` through `6XLarge`. `None` and `Circular` stay the same.
+- **Radius:** Use the same size suffixes as spacing: `Small` / `Medium` / `Large` become `S` / `M` / `L`, and `XLarge` through `6XLarge` become `XL` through `6XL`. `None` and `Circular` stay the same.
 
 `--curveEasyEaseMid` adds a step between `Min` and `Max`. Existing transitions
 keep their easing curves.

@@ -44,7 +44,7 @@
       --fui-Tab__indicator-block-inset: var(--spacingXS);
       --fui-Tab__indicator-thickness: var(--strokeWidthThick);
 
-      column-gap: var(--spacingXXS);
+      column-gap: var(--spacing2XS);
       padding: var(--spacingSNudge) var(--spacingSNudge);
     }
 
@@ -59,7 +59,7 @@
       padding-block: var(--spacingSNudge);
 
       &[data-size='small'] {
-        padding-block: var(--spacingXXS);
+        padding-block: var(--spacing2XS);
       }
 
       &[data-size='large'] {
@@ -280,7 +280,7 @@
       }
 
       &[data-size='small'] {
-        padding-block: calc(var(--spacingXXS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacing2XS) - var(--strokeWidthThin));
       }
 
       &[data-size='large'] {
@@ -446,7 +446,7 @@
     font-weight: var(--fontWeightRegular);
     overflow: hidden;
     /* Content padding is the same for medium/small, horizontal/vertical. */
-    padding: var(--spacingNone) var(--spacingXXS);
+    padding: var(--spacingNone) var(--spacing2XS);
     grid-column-start: 1;
     grid-row-start: 1;
 

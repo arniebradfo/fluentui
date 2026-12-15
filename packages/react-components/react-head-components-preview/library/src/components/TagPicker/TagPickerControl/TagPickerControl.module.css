@@ -18,11 +18,11 @@
 
     --fui-tag-picker-control-min-height: 32px;
     --fui-input-adornment-size: var(--fontSize400);
-    --fui-tag-picker-icon-gap: var(--spacingXXS);
+    --fui-tag-picker-icon-gap: var(--spacing2XS);
 
     align-items: center;
     box-sizing: border-box;
-    column-gap: var(--spacingXXS);
+    column-gap: var(--spacing2XS);
     display: flex;
     flex-wrap: wrap;
     min-width: 250px;

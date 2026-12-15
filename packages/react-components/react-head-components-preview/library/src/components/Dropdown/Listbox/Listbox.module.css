@@ -21,7 +21,7 @@
     overflow-y: auto;
     outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
     padding: var(--spacingXS) var(--spacingXS);
-    row-gap: var(--spacingXXS);
+    row-gap: var(--spacing2XS);
 
     &:not([popover]),
     &:popover-open {

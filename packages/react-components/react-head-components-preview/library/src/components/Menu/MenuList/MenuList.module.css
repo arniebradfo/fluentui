@@ -12,7 +12,7 @@
   .MenuList {
     display: flex;
     flex-direction: column;
-    gap: var(--spacingXXS);
+    gap: var(--spacing2XS);
 
     &[data-menu-context] {
       height: 100%;
