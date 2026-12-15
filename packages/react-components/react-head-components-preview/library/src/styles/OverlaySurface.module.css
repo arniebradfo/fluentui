@@ -33,7 +33,7 @@
     --fui-overlay-drop-shadow: 0 var(--spacingS) var(--spacingL);
 
     /* A filter shadows the arrow along with the surface. */
-    filter: drop-shadow(0 0 var(--strokeWidth2) var(--colorNeutralShadowAmbient))
-      drop-shadow(var(--fui-overlay-drop-shadow) var(--colorNeutralShadowKey));
+    filter: drop-shadow(0 0 var(--strokeWidth2) var(--colorShadowAmbient))
+      drop-shadow(var(--fui-overlay-drop-shadow) var(--colorShadowKey));
   }
 }

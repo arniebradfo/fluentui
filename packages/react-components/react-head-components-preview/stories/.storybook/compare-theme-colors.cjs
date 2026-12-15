@@ -10,6 +10,8 @@ const modes = ['light', 'dark'];
 const themePath = path.resolve(__dirname, '../../library/src/tokens.css');
 const neutral = (role, level, state) => `--colorNeutral${role}${level}${state}`;
 const shadowRenames = new Map([
+  ['--colorNeutralShadowAmbient', '--colorShadowAmbient'],
+  ['--colorNeutralShadowKey', '--colorShadowKey'],
   ['--shadow2', '--shadowXS'],
   ['--shadow4', '--shadowS'],
   ['--shadow8', '--shadowM'],
@@ -17,12 +19,12 @@ const shadowRenames = new Map([
   ['--shadow28', '--shadowXL'],
   ['--shadow64', '--shadow2XL'],
 ]);
-const sizedShadows = new Set(['--shadowNone', ...shadowRenames.values()]);
+const shadowTokens = new Set(['--shadowNone', ...shadowRenames.values()]);
 
 function measuredTokens(css) {
   const tokens = new Set();
   postcss.parse(css).walkDecls(({ prop }) => {
-    if (/^(--color|--shadow\d+(?:Brand)?$)/.test(prop) || sizedShadows.has(prop)) {
+    if (/^(--color|--shadow\d+(?:Brand)?$)/.test(prop) || shadowTokens.has(prop)) {
       tokens.add(prop);
     }
   });

@@ -188,25 +188,25 @@
   /* Resolve the palette at each scope so light mode can also nest inside dark mode. */
   :where(.fui-theme) {
     /* Shadow layer colors. Dark mode raises opacity, not the blur. */
-    --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.12); /* 1 read, 1 file */
-    --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
+    --colorShadowAmbient: oklch(var(--shadowColorChannels) / 0.12); /* 1 read, 1 file */
+    --colorShadowKey: oklch(var(--shadowColorChannels) / 0.14); /* 1 read, 1 file */
 
     /* Shadows: combine inherited geometry with this mode's colors. Smaller
        sizes lift controls or cards; larger sizes separate raised surfaces.
        None keeps both layers for transitions. */
     --shadowNone: var(--shadowKeyGeometryNone) transparent, var(--shadowKeyGeometryNone) transparent; /* 0 reads, 0 files */
-    --shadowXS: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
-      var(--shadowKeyGeometryXS) var(--colorNeutralShadowKey); /* 4 reads, 2 files */
-    --shadowS: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
-      var(--shadowKeyGeometryS) var(--colorNeutralShadowKey); /* 7 reads, 5 files */
-    --shadowM: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
-      var(--shadowKeyGeometryM) var(--colorNeutralShadowKey); /* 4 reads, 3 files */
-    --shadowL: var(--shadowAmbientGeometryNear) var(--colorNeutralShadowAmbient),
-      var(--shadowKeyGeometryL) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
-    --shadowXL: var(--shadowAmbientGeometryWide) var(--colorNeutralShadowAmbient),
-      var(--shadowKeyGeometryXL) var(--colorNeutralShadowKey); /* 1 read, 1 file */
-    --shadow2XL: var(--shadowAmbientGeometryWide) var(--colorNeutralShadowAmbient),
-      var(--shadowKeyGeometry2XL) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
+    --shadowXS: var(--shadowAmbientGeometryNear) var(--colorShadowAmbient),
+      var(--shadowKeyGeometryXS) var(--colorShadowKey); /* 4 reads, 2 files */
+    --shadowS: var(--shadowAmbientGeometryNear) var(--colorShadowAmbient),
+      var(--shadowKeyGeometryS) var(--colorShadowKey); /* 7 reads, 5 files */
+    --shadowM: var(--shadowAmbientGeometryNear) var(--colorShadowAmbient),
+      var(--shadowKeyGeometryM) var(--colorShadowKey); /* 4 reads, 3 files */
+    --shadowL: var(--shadowAmbientGeometryNear) var(--colorShadowAmbient),
+      var(--shadowKeyGeometryL) var(--colorShadowKey); /* 2 reads, 2 files */
+    --shadowXL: var(--shadowAmbientGeometryWide) var(--colorShadowAmbient),
+      var(--shadowKeyGeometryXL) var(--colorShadowKey); /* 1 read, 1 file */
+    --shadow2XL: var(--shadowAmbientGeometryWide) var(--colorShadowAmbient),
+      var(--shadowKeyGeometry2XL) var(--colorShadowKey); /* 2 reads, 2 files */
 
     /* Focus: keyboard focus colors. Focus2 is the usual visible mark.
        Focus1 is its opposite-color companion for two-color rings (SwatchPicker).
@@ -629,8 +629,8 @@
   /* Dark overrides. Role descriptions are next to the default declarations. */
   :where(.fui-theme[data-fui-mode='dark']) {
     /* Elevation: layer colors */
-    --colorNeutralShadowAmbient: oklch(var(--shadowColorChannels) / 0.24);
-    --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.28);
+    --colorShadowAmbient: oklch(var(--shadowColorChannels) / 0.24);
+    --colorShadowKey: oklch(var(--shadowColorChannels) / 0.28);
 
     /* Focus */
     --colorStrokeFocus1: oklch(0% 0 0);

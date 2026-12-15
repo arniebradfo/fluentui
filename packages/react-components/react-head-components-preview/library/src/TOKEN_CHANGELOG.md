@@ -43,6 +43,8 @@ Use the new names in CSS reads and theme overrides. Existing geometry, colors, a
 
 | Previous CSS token            | Current CSS token             |
 | ----------------------------- | ----------------------------- |
+| `--colorNeutralShadowAmbient` | `--colorShadowAmbient`        |
+| `--colorNeutralShadowKey`     | `--colorShadowKey`            |
 | `--shadow2`                   | `--shadowXS`                  |
 | `--shadow4`                   | `--shadowS`                   |
 | `--shadow8`                   | `--shadowM`                   |
