@@ -9,6 +9,17 @@ const budget = 1; // 100 × Euclidean distance in OKLab, not a contrast threshol
 const modes = ['light', 'dark'];
 const themePath = path.resolve(__dirname, '../../library/src/tokens.css');
 const neutral = (role, level, state) => `--colorNeutral${role}${level}${state}`;
+const tokenRenames = new Map([
+  ['--colorCompoundBrandBackground', '--colorBrandCompound'],
+  ['--colorCompoundBrandBackgroundHover', '--colorBrandCompoundHover'],
+  ['--colorCompoundBrandBackgroundPressed', '--colorBrandCompoundPressed'],
+  ['--colorCompoundBrandForeground1', '--colorBrandCompound'],
+  ['--colorCompoundBrandForeground1Hover', '--colorBrandCompoundHover'],
+  ['--colorCompoundBrandForeground1Pressed', '--colorBrandCompoundPressed'],
+  ['--colorCompoundBrandStroke', '--colorBrandCompound'],
+  ['--colorCompoundBrandStrokeHover', '--colorBrandCompoundHover'],
+  ['--colorCompoundBrandStrokePressed', '--colorBrandCompoundPressed'],
+]);
 
 function measuredTokens(css) {
   const tokens = new Set();
@@ -111,11 +122,15 @@ async function main() {
   });
   const candidate = fs.readFileSync(candidateFile, 'utf8');
   const names = measuredTokens(baseline);
+  const candidateTokens = new Set(measuredTokens(candidate));
+  const candidateNames = new Map(
+    names.map(name => [name, candidateTokens.has(name) ? name : tokenRenames.get(name) ?? name]),
+  );
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
     const before = await renderTheme(page, baseline, names);
-    const after = await renderTheme(page, candidate, names);
+    const after = await renderTheme(page, candidate, [...new Set(candidateNames.values())]);
     const changes = [];
     const failures = [];
     let pairs = 0;
@@ -123,7 +138,7 @@ async function main() {
     for (const mode of modes) {
       for (const name of names) {
         const a = before[mode][name];
-        const b = after[mode][name];
+        const b = after[mode][candidateNames.get(name)];
         if (typeof a === 'string') {
           if (a !== b) {
             failures.push(`${mode} ${name}: ${a} -> ${b}`);

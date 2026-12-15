@@ -55,14 +55,14 @@
       --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThin));
 
       &:hover {
-        --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorCompoundBrandStrokeHover));
+        --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorBrandCompoundHover));
         --fui-swatch-ring-width: var(--strokeWidthThickest);
         --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThick));
       }
     }
 
     &:hover:active {
-      --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorCompoundBrandStrokePressed));
+      --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorBrandCompoundPressed));
       --fui-swatch-ring-width: var(--strokeWidthThicker);
       --fui-swatch-ring-companion-width: var(--strokeWidthThickest);
 

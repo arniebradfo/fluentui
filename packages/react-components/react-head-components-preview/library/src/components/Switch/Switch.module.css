@@ -199,18 +199,18 @@
     /* Enabled and checked */
     &:enabled:checked:not([aria-disabled='true']) {
       & ~ .Switch__indicator {
-        background-color: var(--colorCompoundBrandBackground);
+        background-color: var(--colorBrandCompound);
         color: var(--colorNeutralForegroundInverted);
         border-color: var(--colorTransparentStroke);
       }
 
       &:hover ~ .Switch__indicator {
-        background-color: var(--colorCompoundBrandBackgroundHover);
+        background-color: var(--colorBrandCompoundHover);
         border-color: var(--colorTransparentStroke);
       }
 
       &:hover:active ~ .Switch__indicator {
-        background-color: var(--colorCompoundBrandBackgroundPressed);
+        background-color: var(--colorBrandCompoundPressed);
         border-color: var(--colorTransparentStroke);
       }
     }

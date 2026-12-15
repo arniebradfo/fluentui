@@ -191,12 +191,12 @@
 
     &:not([data-disabled], [data-disabled-focusable]) {
       &:hover {
-        color: var(--colorCompoundBrandForeground1Hover);
+        color: var(--colorBrandCompoundHover);
       }
 
       &:hover:active,
       &:active:focus-visible {
-        color: var(--colorCompoundBrandForeground1Pressed);
+        color: var(--colorBrandCompoundPressed);
       }
 
       &[data-brand-background]:hover,

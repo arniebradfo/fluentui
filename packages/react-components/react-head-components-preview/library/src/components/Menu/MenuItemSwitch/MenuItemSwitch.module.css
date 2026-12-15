@@ -43,7 +43,7 @@
   }
 
   [data-menu-item][data-checked] > .MenuItemSwitch__switchIndicator {
-    background-color: var(--colorCompoundBrandBackground);
+    background-color: var(--colorBrandCompound);
     color: var(--colorNeutralForegroundInverted);
     border-color: var(--colorTransparentStroke);
 
@@ -54,13 +54,13 @@
 
     &:where(:hover) {
       color: var(--colorNeutralForegroundInverted);
-      background-color: var(--colorCompoundBrandBackgroundHover);
+      background-color: var(--colorBrandCompoundHover);
       border-color: var(--colorTransparentStroke);
     }
 
     &:where(:hover:active) {
       color: var(--colorNeutralForegroundInverted);
-      background-color: var(--colorCompoundBrandBackgroundPressed);
+      background-color: var(--colorBrandCompoundPressed);
       border-color: var(--colorTransparentStroke);
     }
   }

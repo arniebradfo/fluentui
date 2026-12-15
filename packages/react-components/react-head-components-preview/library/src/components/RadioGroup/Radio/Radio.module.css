@@ -114,8 +114,8 @@
       }
 
       & ~ .Radio__indicator {
-        border-color: var(--colorCompoundBrandStroke);
-        color: var(--colorCompoundBrandForeground1);
+        border-color: var(--colorBrandCompound);
+        color: var(--colorBrandCompound);
 
         @media (forced-colors: active) {
           border-color: Highlight;
@@ -129,15 +129,15 @@
 
       &:hover {
         & ~ .Radio__indicator {
-          border-color: var(--colorCompoundBrandStrokeHover);
-          color: var(--colorCompoundBrandForeground1Hover);
+          border-color: var(--colorBrandCompoundHover);
+          color: var(--colorBrandCompoundHover);
         }
       }
 
       &:hover:active {
         & ~ .Radio__indicator {
-          border-color: var(--colorCompoundBrandStrokePressed);
-          color: var(--colorCompoundBrandForeground1Pressed);
+          border-color: var(--colorBrandCompoundPressed);
+          color: var(--colorBrandCompoundPressed);
         }
       }
     }

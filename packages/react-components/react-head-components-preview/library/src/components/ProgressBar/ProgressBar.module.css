@@ -16,7 +16,7 @@
   /* Styles for the root slot. */
   .ProgressBar {
     --fui-ProgressBar--thickness: var(--strokeWidthThick);
-    --fui-ProgressBar--barColor: var(--colorCompoundBrandBackground);
+    --fui-ProgressBar--barColor: var(--colorBrandCompound);
     display: block;
     background-color: var(--colorNeutralBackground6);
     width: 100%;

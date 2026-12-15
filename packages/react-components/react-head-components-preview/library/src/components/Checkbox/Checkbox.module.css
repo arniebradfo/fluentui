@@ -14,17 +14,17 @@
 @layer fui-components {
   .CheckboxIndicatorColors {
     --fui-checkbox-unchecked-border: var(--colorNeutralStrokeAccessible);
-    --fui-checkbox-checked-fill: var(--colorCompoundBrandBackground);
+    --fui-checkbox-checked-fill: var(--colorBrandCompound);
 
     &:not([data-disabled]) {
       &:hover {
         --fui-checkbox-unchecked-border: var(--colorNeutralStrokeAccessibleHover);
-        --fui-checkbox-checked-fill: var(--colorCompoundBrandBackgroundHover);
+        --fui-checkbox-checked-fill: var(--colorBrandCompoundHover);
       }
 
       &:active {
         --fui-checkbox-unchecked-border: var(--colorNeutralStrokeAccessiblePressed);
-        --fui-checkbox-checked-fill: var(--colorCompoundBrandBackgroundPressed);
+        --fui-checkbox-checked-fill: var(--colorBrandCompoundPressed);
       }
     }
   }
@@ -86,17 +86,17 @@
 
       &[data-checked='mixed'] {
         color: var(--colorNeutralForeground1);
-        --fui-Checkbox__indicator--borderColor: var(--colorCompoundBrandStroke);
-        --fui-Checkbox__indicator--color: var(--colorCompoundBrandForeground1);
+        --fui-Checkbox__indicator--borderColor: var(--colorBrandCompound);
+        --fui-Checkbox__indicator--color: var(--colorBrandCompound);
 
         &:hover {
-          --fui-Checkbox__indicator--borderColor: var(--colorCompoundBrandStrokeHover);
-          --fui-Checkbox__indicator--color: var(--colorCompoundBrandForeground1Hover);
+          --fui-Checkbox__indicator--borderColor: var(--colorBrandCompoundHover);
+          --fui-Checkbox__indicator--color: var(--colorBrandCompoundHover);
         }
 
         &:active {
-          --fui-Checkbox__indicator--borderColor: var(--colorCompoundBrandStrokePressed);
-          --fui-Checkbox__indicator--color: var(--colorCompoundBrandForeground1Pressed);
+          --fui-Checkbox__indicator--borderColor: var(--colorBrandCompoundPressed);
+          --fui-Checkbox__indicator--color: var(--colorBrandCompoundPressed);
         }
       }
     }

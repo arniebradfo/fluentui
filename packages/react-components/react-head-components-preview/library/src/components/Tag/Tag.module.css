@@ -139,11 +139,11 @@
     &:not([data-disabled]) {
       &:hover {
         cursor: pointer;
-        color: var(--colorCompoundBrandForeground1Hover);
+        color: var(--colorBrandCompoundHover);
       }
 
       &:active {
-        color: var(--colorCompoundBrandForeground1Pressed);
+        color: var(--colorBrandCompoundPressed);
       }
 
       &[data-selected]:is(:hover, :active) {

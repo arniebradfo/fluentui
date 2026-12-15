@@ -57,13 +57,13 @@
     }
 
     &:checked:active {
-      background-color: var(--colorCompoundBrandBackgroundPressed);
-      border-color: var(--colorCompoundBrandBackgroundPressed);
+      background-color: var(--colorBrandCompoundPressed);
+      border-color: var(--colorBrandCompoundPressed);
     }
 
     &:indeterminate:active {
-      border-color: var(--colorCompoundBrandStrokePressed);
-      color: var(--colorCompoundBrandForeground1Pressed);
+      border-color: var(--colorBrandCompoundPressed);
+      color: var(--colorBrandCompoundPressed);
     }
 
     &:disabled,

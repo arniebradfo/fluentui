@@ -6,6 +6,22 @@ stock token names and values. It does not change stock v9.
 
 ## Current preview
 
+### Compound brand tokens
+
+The old compound foreground, background, and stroke tokens used the same colors. Use one token per state for CSS reads and theme overrides. The standalone `--colorBrandStroke1` and the primary and tinted brand fills are unchanged. If your theme gave the old compound roles different values, use app-owned tokens for the roles you still want to style independently.
+
+| Previous CSS token                       | Use instead                   |
+| ---------------------------------------- | ----------------------------- |
+| `--colorCompoundBrandBackground`         | `--colorBrandCompound`        |
+| `--colorCompoundBrandBackgroundHover`    | `--colorBrandCompoundHover`   |
+| `--colorCompoundBrandBackgroundPressed`  | `--colorBrandCompoundPressed` |
+| `--colorCompoundBrandForeground1`        | `--colorBrandCompound`        |
+| `--colorCompoundBrandForeground1Hover`   | `--colorBrandCompoundHover`   |
+| `--colorCompoundBrandForeground1Pressed` | `--colorBrandCompoundPressed` |
+| `--colorCompoundBrandStroke`             | `--colorBrandCompound`        |
+| `--colorCompoundBrandStrokeHover`        | `--colorBrandCompoundHover`   |
+| `--colorCompoundBrandStrokePressed`      | `--colorBrandCompoundPressed` |
+
 ### Rename or replace these references
 
 Update both `var()` reads and any declarations that override the old name in

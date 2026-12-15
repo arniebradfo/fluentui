@@ -36,17 +36,17 @@
 
     &:not([data-disabled]) {
       --fui-slider-rail-color: var(--colorNeutralStrokeAccessible);
-      --fui-slider-fill-color: var(--colorCompoundBrandBackground);
-      --fui-slider-thumb-color: var(--colorCompoundBrandBackground);
+      --fui-slider-fill-color: var(--colorBrandCompound);
+      --fui-slider-thumb-color: var(--colorBrandCompound);
 
       &:hover {
-        --fui-slider-fill-color: var(--colorCompoundBrandBackgroundHover);
-        --fui-slider-thumb-color: var(--colorCompoundBrandBackgroundHover);
+        --fui-slider-fill-color: var(--colorBrandCompoundHover);
+        --fui-slider-thumb-color: var(--colorBrandCompoundHover);
       }
 
       &:active {
-        --fui-slider-fill-color: var(--colorCompoundBrandBackgroundPressed);
-        --fui-slider-thumb-color: var(--colorCompoundBrandBackgroundPressed);
+        --fui-slider-fill-color: var(--colorBrandCompoundPressed);
+        --fui-slider-thumb-color: var(--colorBrandCompoundPressed);
       }
 
       @media (forced-colors: active) {

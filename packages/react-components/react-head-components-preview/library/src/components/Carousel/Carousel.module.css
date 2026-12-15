@@ -163,9 +163,9 @@
   }
 
   .CarouselNav[data-appearance='brand'] {
-    --fui-carousel-nav-selected: var(--colorCompoundBrandBackground);
-    --fui-carousel-nav-hover: var(--colorCompoundBrandBackgroundHover);
-    --fui-carousel-nav-pressed: var(--colorCompoundBrandBackgroundPressed);
+    --fui-carousel-nav-selected: var(--colorBrandCompound);
+    --fui-carousel-nav-hover: var(--colorBrandCompoundHover);
+    --fui-carousel-nav-pressed: var(--colorBrandCompoundPressed);
     --fui-carousel-nav-interactive-opacity: 1;
   }
 

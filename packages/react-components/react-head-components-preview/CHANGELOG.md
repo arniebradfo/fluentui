@@ -17,6 +17,7 @@ Compared with `react-head-components-1-css-modules-parity`:
   The new theme uses OKLCH colors, a shared brand ramp and shadow inputs, a
   single spacing scale, and typography spacing derived from font size. See the
   [token changelog](./library/src/TOKEN_CHANGELOG.md) for renames and replacements.
+- Unifies the compound brand background, foreground, and stroke colors under [`--colorBrandCompound`](./library/src/TOKEN_CHANGELOG.md#compound-brand-tokens), with hover and pressed variants. The standalone brand stroke and primary brand fill remain separate.
 - Replaces the preview `FluentProvider`'s `theme` prop with `mode` and drops
   the re-exported JS theme objects and factories. Skeleton and SkeletonItem
   are always translucent. Spinner and Link use the surrounding colors.
