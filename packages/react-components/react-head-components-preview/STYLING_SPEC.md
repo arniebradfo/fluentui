@@ -95,6 +95,7 @@ The same approach can derive an accent foreground on hover from its resting colo
 - Put size suffixes last. Use numeric counts for repeated `X`s, such as `2XS`, `2XL`, and `3XL`. Keep the existing spacing and radius values.
 - Use `XS` through `6XL` for font-size tokens. Keep the existing values and component props.
 - Use `None` and `XS` through `2XL` for complete shadows and key geometry. Use `Near` and `Wide` for ambient geometry.
+- Use the default pixel width as the suffix for stroke-width tokens: `--strokeWidth1` through `--strokeWidth4`.
 - Use the current color ramps as the starting point. Do not require a new shade count or numbering scheme. Keep familiar Fluent palette names such as `plum`.
 - The [Tailwind token naming study](./TAILWIND_TOKEN_NAMING.md) is shelved. Its before-and-after tables are a reference, not the current naming plan.
 

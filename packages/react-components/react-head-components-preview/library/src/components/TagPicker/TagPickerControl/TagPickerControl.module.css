@@ -33,7 +33,7 @@
 
     /* Windows high contrast mode focus indicator. */
     &:focus-within {
-      outline: var(--strokeWidthThick) solid transparent;
+      outline: var(--strokeWidth2) solid transparent;
     }
 
     &[data-size='large'] {

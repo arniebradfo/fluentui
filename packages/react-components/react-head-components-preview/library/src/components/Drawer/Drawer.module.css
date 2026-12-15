@@ -34,13 +34,13 @@
 
     /* Positioning */
     &[data-position='start'] {
-      border-inline-end: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+      border-inline-end: var(--strokeWidth1) solid var(--colorTransparentStroke);
       inset-inline-start: 0;
       inset-inline-end: auto;
     }
 
     &[data-position='end'] {
-      border-inline-start: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+      border-inline-start: var(--strokeWidth1) solid var(--colorTransparentStroke);
       inset-inline-end: 0;
       inset-inline-start: auto;
     }

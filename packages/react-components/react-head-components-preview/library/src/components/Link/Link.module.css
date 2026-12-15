@@ -31,7 +31,7 @@
     overflow: inherit;
     text-align: start;
     text-decoration-line: none;
-    text-decoration-thickness: var(--strokeWidthThin);
+    text-decoration-thickness: var(--strokeWidth1);
     text-overflow: inherit;
     user-select: text;
 

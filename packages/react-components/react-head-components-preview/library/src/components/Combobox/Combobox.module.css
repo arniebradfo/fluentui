@@ -31,7 +31,7 @@
 
     /* Windows high contrast mode focus indicator. */
     &:focus-within {
-      outline: var(--strokeWidthThick) solid transparent;
+      outline: var(--strokeWidth2) solid transparent;
     }
   }
 
@@ -97,7 +97,7 @@
   }
 
   .Combobox__expandIcon[data-clearable] {
-    margin: calc(-1 * var(--strokeWidthThin));
+    margin: calc(-1 * var(--strokeWidth1));
     padding: 0;
   }
 

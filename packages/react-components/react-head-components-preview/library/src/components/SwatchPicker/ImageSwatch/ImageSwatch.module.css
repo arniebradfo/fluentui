@@ -16,7 +16,7 @@
 
     display: inline-flex;
     box-sizing: border-box;
-    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border: var(--strokeWidth1) solid var(--colorTransparentStroke);
     background-size: cover;
     background-repeat: no-repeat;
     padding: 0;

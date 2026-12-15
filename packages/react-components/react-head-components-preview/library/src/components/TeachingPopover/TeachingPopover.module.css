@@ -60,7 +60,7 @@
   .TeachingPopoverHeader__dismissButton,
   .TeachingPopoverTitle__dismissButton {
     position: relative;
-    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border: var(--strokeWidth1) solid var(--colorTransparentStroke);
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -75,7 +75,7 @@
     margin-inline-start: auto;
 
     &:focus-visible {
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+      outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
       border-radius: var(--borderRadiusM);
       border-color: transparent;
     }
@@ -266,7 +266,7 @@
     justify-content: center;
 
     &:focus-visible {
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+      outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
       border-radius: var(--borderRadiusM);
       border-color: transparent;
     }
@@ -281,11 +281,11 @@
     border: none;
     border-radius: var(--borderRadiusCircular);
     padding: 0;
-    outline: var(--strokeWidthThin) solid transparent;
+    outline: var(--strokeWidth1) solid transparent;
     background-color: color-mix(in srgb, var(--colorBrandBackground) 30%, transparent);
 
     &:focus-visible {
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+      outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
       border-radius: var(--borderRadiusM);
       border-color: transparent;
     }

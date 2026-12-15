@@ -39,7 +39,7 @@
       inset: 0;
       border-style: solid;
       border-color: inherit;
-      border-width: var(--strokeWidthThin);
+      border-width: var(--strokeWidth1);
       border-radius: inherit;
     }
 

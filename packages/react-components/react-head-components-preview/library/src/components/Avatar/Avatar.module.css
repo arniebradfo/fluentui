@@ -187,32 +187,32 @@
 
       &[data-badge-size='tiny'] {
         --fui-Avatar-badgeRadius: 3px;
-        --fui-Avatar-badgeGap: var(--strokeWidthThin);
+        --fui-Avatar-badgeGap: var(--strokeWidth1);
       }
 
       &[data-badge-size='extra-small'] {
         --fui-Avatar-badgeRadius: 5px;
-        --fui-Avatar-badgeGap: var(--strokeWidthThin);
+        --fui-Avatar-badgeGap: var(--strokeWidth1);
       }
 
       &[data-badge-size='small'] {
         --fui-Avatar-badgeRadius: 6px;
-        --fui-Avatar-badgeGap: var(--strokeWidthThin);
+        --fui-Avatar-badgeGap: var(--strokeWidth1);
       }
 
       &[data-badge-size='medium'] {
         --fui-Avatar-badgeRadius: 8px;
-        --fui-Avatar-badgeGap: var(--strokeWidthThin);
+        --fui-Avatar-badgeGap: var(--strokeWidth1);
       }
 
       &[data-badge-size='large'] {
         --fui-Avatar-badgeRadius: 10px;
-        --fui-Avatar-badgeGap: var(--strokeWidthThick);
+        --fui-Avatar-badgeGap: var(--strokeWidth2);
       }
 
       &[data-badge-size='extra-large'] {
         --fui-Avatar-badgeRadius: 14px;
-        --fui-Avatar-badgeGap: var(--strokeWidthThick);
+        --fui-Avatar-badgeGap: var(--strokeWidth2);
       }
     }
 
@@ -228,18 +228,18 @@
 
       &[data-active-appearance='ring'],
       &[data-active-appearance='ring-shadow'] {
-        --fui-Avatar-ringWidth: var(--strokeWidthThick);
+        --fui-Avatar-ringWidth: var(--strokeWidth2);
 
         &[data-size='56'],
         &[data-size='64'] {
-          --fui-Avatar-ringWidth: var(--strokeWidthThicker);
+          --fui-Avatar-ringWidth: var(--strokeWidth3);
         }
 
         &[data-size='72'],
         &[data-size='96'],
         &[data-size='120'],
         &[data-size='128'] {
-          --fui-Avatar-ringWidth: var(--strokeWidthThickest);
+          --fui-Avatar-ringWidth: var(--strokeWidth4);
         }
 
         /* Show the ::before pseudo-element, which is the ring. */
@@ -512,7 +512,7 @@
     width: 100%;
     height: 100%;
     line-height: 1;
-    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border: var(--strokeWidth1) solid var(--colorTransparentStroke);
     display: flex;
     align-items: center;
     justify-content: center;

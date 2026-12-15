@@ -113,13 +113,13 @@
     /* Fully rounded: a circle on a square box, a pill on a rectangular one. */
     --borderRadiusCircular: 10000px; /* 38 reads, 24 files */
 
-    /* Shape: stroke widths. Thin is the usual border or separator. Thick is
-       common for focus outlines; Thicker and Thickest give marks more weight,
+    /* Shape: stroke widths. 1px is usual for borders and separators. 2px is
+       common for focus outlines; 3px and 4px give marks more weight,
        for example in SwatchPicker's selection and focus rings. */
-    --strokeWidthThin: 1px; /* 143 reads, 56 files */
-    --strokeWidthThick: 2px; /* 63 reads, 31 files */
-    --strokeWidthThicker: 3px; /* 21 reads, 10 files */
-    --strokeWidthThickest: 4px; /* 15 reads, 9 files */
+    --strokeWidth1: 1px; /* 143 reads, 56 files */
+    --strokeWidth2: 2px; /* 63 reads, 31 files */
+    --strokeWidth3: 3px; /* 21 reads, 10 files */
+    --strokeWidth4: 4px; /* 15 reads, 9 files */
 
     /* Motion: durations. Use short steps for quick state changes, Normal for
        transitions like rotating a disclosure chevron, and slower steps for

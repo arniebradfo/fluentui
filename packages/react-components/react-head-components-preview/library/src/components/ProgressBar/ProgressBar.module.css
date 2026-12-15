@@ -15,7 +15,7 @@
 @layer fui-components {
   /* Styles for the root slot. */
   .ProgressBar {
-    --fui-ProgressBar--thickness: var(--strokeWidthThick);
+    --fui-ProgressBar--thickness: var(--strokeWidth2);
     --fui-ProgressBar--barColor: var(--colorCompoundBrandBackground);
     display: block;
     background-color: var(--colorNeutralBackground6);
@@ -29,7 +29,7 @@
     }
 
     &[data-thickness='large'] {
-      --fui-ProgressBar--thickness: var(--strokeWidthThickest);
+      --fui-ProgressBar--thickness: var(--strokeWidth4);
     }
 
     /* Status foregrounds keep the fill distinct from the track in both modes. */

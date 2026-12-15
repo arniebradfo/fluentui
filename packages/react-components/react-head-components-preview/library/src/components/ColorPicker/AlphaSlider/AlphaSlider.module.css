@@ -34,7 +34,7 @@
 
     /* Both attributes are resolved by the wrapper. This outranks ColorSlider's channel gradients. */
     .AlphaSlider[data-orientation][data-shape] > & {
-      border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+      border: var(--strokeWidth1) solid var(--colorNeutralStroke1);
       background-color: var(--colorNeutralBackground1);
       /* Token-based checkerboard keeps source copies independent of remote assets. */
       background-image: linear-gradient(

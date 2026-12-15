@@ -33,7 +33,7 @@
     --fui-AvatarGroup-size: 32px;
     --fui-AvatarGroup-stack-gap: var(--spacingXS);
     --fui-AvatarGroup-spread-gap: var(--spacingL);
-    --fui-AvatarGroup-outline-width: var(--strokeWidthThick);
+    --fui-AvatarGroup-outline-width: var(--strokeWidth2);
 
     &[data-size='16'] {
       --fui-AvatarGroup-size: 16px;
@@ -108,14 +108,14 @@
 
     &[data-size='56'],
     &[data-size='64'] {
-      --fui-AvatarGroup-outline-width: var(--strokeWidthThicker);
+      --fui-AvatarGroup-outline-width: var(--strokeWidth3);
     }
 
     &[data-size='72'],
     &[data-size='96'],
     &[data-size='120'],
     &[data-size='128'] {
-      --fui-AvatarGroup-outline-width: var(--strokeWidthThickest);
+      --fui-AvatarGroup-outline-width: var(--strokeWidth4);
     }
 
     &[data-size='64'],

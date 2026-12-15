@@ -19,19 +19,19 @@
     box-sizing: border-box;
     position: relative;
     /* Reserve one stroke below the native resize handle for the InputFocus line. */
-    padding: 0 0 var(--strokeWidthThick);
+    padding: 0 0 var(--strokeWidth2);
     margin: 0;
     border-radius: var(--borderRadiusM);
     vertical-align: top;
 
     &:not([data-disabled]) {
       &:focus-within {
-        outline: var(--strokeWidthThick) solid transparent;
+        outline: var(--strokeWidth2) solid transparent;
       }
 
       &:is([data-appearance='outline'], [data-appearance='filled-darker'], [data-appearance='filled-lighter']) {
         background-color: var(--fui-input-background);
-        border: var(--strokeWidthThin) solid var(--fui-input-border-color);
+        border: var(--strokeWidth1) solid var(--fui-input-border-color);
         border-bottom-color: var(--fui-input-bottom-border-color);
       }
 
@@ -45,17 +45,17 @@
       &[data-appearance='outline'] {
         /* Griffel orders the focus-within bucket before hover and active. */
         &:focus-within {
-          border: var(--strokeWidthThin) solid var(--colorNeutralStroke1Pressed);
+          border: var(--strokeWidth1) solid var(--colorNeutralStroke1Pressed);
           border-bottom-color: var(--colorCompoundBrandStroke);
         }
 
         &:hover {
-          border: var(--strokeWidthThin) solid var(--colorNeutralStroke1Hover);
+          border: var(--strokeWidth1) solid var(--colorNeutralStroke1Hover);
           border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
         }
 
         &:active {
-          border: var(--strokeWidthThin) solid var(--colorNeutralStroke1Pressed);
+          border: var(--strokeWidth1) solid var(--colorNeutralStroke1Pressed);
           border-bottom-color: var(--colorNeutralStrokeAccessiblePressed);
         }
       }
@@ -68,7 +68,7 @@
 
     &[data-disabled] {
       background-color: var(--colorTransparentBackground);
-      border: var(--strokeWidthThin) solid var(--colorNeutralStrokeDisabled);
+      border: var(--strokeWidth1) solid var(--colorNeutralStrokeDisabled);
 
       /* Do not generate the shared focus line for a disabled field. */
       &::after {

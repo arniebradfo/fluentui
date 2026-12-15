@@ -30,11 +30,11 @@
     font-size: var(--fui-input-font-size);
     font-weight: var(--fontWeightRegular);
     background-color: var(--fui-input-background);
-    border: var(--strokeWidthThin) solid var(--fui-input-border-color);
+    border: var(--strokeWidth1) solid var(--fui-input-border-color);
     border-bottom-color: var(--fui-input-bottom-border-color);
 
     &:focus-within {
-      outline: var(--strokeWidthThick) solid transparent;
+      outline: var(--strokeWidth2) solid transparent;
     }
 
     &[data-appearance='underline'] {

@@ -32,7 +32,7 @@
     grid-template-areas:
       'media primary'
       'media secondary';
-    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border: var(--strokeWidth1) solid var(--colorTransparentStroke);
     border-radius: var(--borderRadiusM);
     padding-inline-end: var(--fui-tag-spacing);
 
@@ -131,15 +131,15 @@
 
       &::before {
         content: '';
-        border-top: var(--strokeWidthThin) solid;
+        border-top: var(--strokeWidth1) solid;
         position: absolute;
-        inset: calc(var(--strokeWidthThin) * -1);
+        inset: calc(var(--strokeWidth1) * -1);
         border-start-start-radius: var(--borderRadiusM);
         border-start-end-radius: var(--borderRadiusM);
       }
 
       &[data-shape='circular']::before {
-        border-inline-start: var(--strokeWidthThin) solid;
+        border-inline-start: var(--strokeWidth1) solid;
         border-start-start-radius: var(--borderRadiusCircular);
         border-end-start-radius: var(--borderRadiusCircular);
         border-start-end-radius: var(--borderRadiusNone);
@@ -147,7 +147,7 @@
 
       /* Circular primary actions without a secondary action keep a complete border. */
       &[data-shape='circular']:not([data-has-secondary-action])::before {
-        border-inline-end: var(--strokeWidthThin) solid transparent;
+        border-inline-end: var(--strokeWidth1) solid transparent;
         border-start-end-radius: var(--borderRadiusCircular);
         border-end-end-radius: var(--borderRadiusCircular);
       }

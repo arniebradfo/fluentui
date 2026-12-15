@@ -21,7 +21,7 @@
 
     &:is([data-appearance='outline'], [data-appearance='filled-lighter'], [data-appearance='filled-darker']) {
       background-color: var(--fui-input-background);
-      border: var(--strokeWidthThin) solid var(--fui-input-border-color);
+      border: var(--strokeWidth1) solid var(--fui-input-border-color);
       border-bottom-color: var(--fui-input-bottom-border-color);
     }
 
@@ -47,7 +47,7 @@
 
     &[data-appearance='underline'] {
       background-color: var(--fui-input-background);
-      border-bottom: var(--strokeWidthThin) solid var(--fui-input-bottom-border-color);
+      border-bottom: var(--strokeWidth1) solid var(--fui-input-bottom-border-color);
       border-radius: 0;
     }
   }

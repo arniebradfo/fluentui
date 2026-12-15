@@ -68,9 +68,9 @@
       /* Offset the scrollbar with transparent borders so it cannot conflict
        * with the border radius. Logical edges preserve the original RTL flip. */
       padding-inline-end: calc(var(--fui-Dialog--surface-padding) - var(--spacingXS));
-      border-inline-end-width: var(--strokeWidthThicker);
-      border-block-start-width: var(--strokeWidthThicker);
-      border-block-end-width: var(--strokeWidthThicker);
+      border-inline-end-width: var(--strokeWidth3);
+      border-block-start-width: var(--strokeWidth3);
+      border-block-end-width: var(--strokeWidth3);
       grid-template-rows: auto auto;
     }
   }

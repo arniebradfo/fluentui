@@ -12,7 +12,7 @@
   .MenuDivider {
     composes: ChoiceGroupSeparator from '../../../styles/ChoiceGroup.module.css';
 
-    margin: var(--spacingXS) calc(-1 * (var(--spacingXS) + var(--strokeWidthThin)));
+    margin: var(--spacingXS) calc(-1 * (var(--spacingXS) + var(--strokeWidth1)));
     width: auto;
   }
 }

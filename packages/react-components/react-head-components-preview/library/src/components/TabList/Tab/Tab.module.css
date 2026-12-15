@@ -19,7 +19,7 @@
   .Tab {
     --fui-Tab__indicator-inline-inset: var(--spacingM);
     --fui-Tab__indicator-block-inset: var(--spacingS);
-    --fui-Tab__indicator-thickness: var(--strokeWidthThicker);
+    --fui-Tab__indicator-thickness: var(--strokeWidth3);
 
     align-items: center;
     border: none;
@@ -42,7 +42,7 @@
     &[data-size='small'] {
       --fui-Tab__indicator-inline-inset: var(--spacingSNudge);
       --fui-Tab__indicator-block-inset: var(--spacingXS);
-      --fui-Tab__indicator-thickness: var(--strokeWidthThick);
+      --fui-Tab__indicator-thickness: var(--strokeWidth2);
 
       column-gap: var(--spacing2XS);
       padding: var(--spacingSNudge) var(--spacingSNudge);
@@ -70,8 +70,8 @@
     /* Tab needs a custom focus indicator because selection uses ::after. */
     &:focus-visible {
       border-color: transparent;
-      outline: var(--strokeWidthThick) solid transparent;
-      box-shadow: var(--shadowS), 0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2);
+      outline: var(--strokeWidth2) solid transparent;
+      box-shadow: var(--shadowS), 0 0 0 var(--strokeWidth2) var(--colorStrokeFocus2);
       z-index: 1;
     }
 
@@ -210,7 +210,7 @@
         inset-inline-start: 0;
         inset-inline-end: auto;
         height: auto;
-        width: var(--strokeWidthThicker);
+        width: var(--strokeWidth3);
       }
 
       &:hover::before,
@@ -270,8 +270,8 @@
 
     &:is([data-appearance='subtle-circular'], [data-appearance='filled-circular']) {
       border-radius: var(--borderRadiusCircular);
-      border: solid var(--strokeWidthThin) var(--colorTransparentStroke);
-      padding-block: calc(var(--spacingSNudge) - var(--strokeWidthThin));
+      border: solid var(--strokeWidth1) var(--colorTransparentStroke);
+      padding-block: calc(var(--spacingSNudge) - var(--strokeWidth1));
       color: var(--colorNeutralForeground2);
 
       & > .Tab__icon,
@@ -280,16 +280,16 @@
       }
 
       &[data-size='small'] {
-        padding-block: calc(var(--spacing2XS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacing2XS) - var(--strokeWidth1));
       }
 
       &[data-size='large'] {
-        padding-block: calc(var(--spacingS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacingS) - var(--strokeWidth1));
       }
 
       &:focus-visible {
-        box-shadow: var(--shadowS), 0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2),
-          0 0 0 var(--strokeWidthThin) var(--colorNeutralStrokeOnBrand) inset;
+        box-shadow: var(--shadowS), 0 0 0 var(--strokeWidth2) var(--colorStrokeFocus2),
+          0 0 0 var(--strokeWidth1) var(--colorNeutralStrokeOnBrand) inset;
       }
     }
 

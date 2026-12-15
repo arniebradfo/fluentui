@@ -30,49 +30,49 @@
     &[data-size='extra-tiny'] .Spinner__spinner {
       width: 16px;
       height: 16px;
-      --fui-Spinner--strokeWidth: var(--strokeWidthThick);
+      --fui-Spinner--strokeWidth: var(--strokeWidth2);
     }
 
     &[data-size='tiny'] .Spinner__spinner {
       width: 20px;
       height: 20px;
-      --fui-Spinner--strokeWidth: var(--strokeWidthThick);
+      --fui-Spinner--strokeWidth: var(--strokeWidth2);
     }
 
     &[data-size='extra-small'] .Spinner__spinner {
       width: 24px;
       height: 24px;
-      --fui-Spinner--strokeWidth: var(--strokeWidthThick);
+      --fui-Spinner--strokeWidth: var(--strokeWidth2);
     }
 
     &[data-size='small'] .Spinner__spinner {
       width: 28px;
       height: 28px;
-      --fui-Spinner--strokeWidth: var(--strokeWidthThick);
+      --fui-Spinner--strokeWidth: var(--strokeWidth2);
     }
 
     &[data-size='medium'] .Spinner__spinner {
       width: 32px;
       height: 32px;
-      --fui-Spinner--strokeWidth: var(--strokeWidthThicker);
+      --fui-Spinner--strokeWidth: var(--strokeWidth3);
     }
 
     &[data-size='large'] .Spinner__spinner {
       width: 36px;
       height: 36px;
-      --fui-Spinner--strokeWidth: var(--strokeWidthThicker);
+      --fui-Spinner--strokeWidth: var(--strokeWidth3);
     }
 
     &[data-size='extra-large'] .Spinner__spinner {
       width: 40px;
       height: 40px;
-      --fui-Spinner--strokeWidth: var(--strokeWidthThicker);
+      --fui-Spinner--strokeWidth: var(--strokeWidth3);
     }
 
     &[data-size='huge'] .Spinner__spinner {
       width: 44px;
       height: 44px;
-      --fui-Spinner--strokeWidth: var(--strokeWidthThickest);
+      --fui-Spinner--strokeWidth: var(--strokeWidth4);
     }
 
     &[data-size='extra-tiny'] .Spinner__label,
@@ -105,8 +105,8 @@
     /* Use a mask to create the ring shape of the spinner. */
     mask-image: radial-gradient(
       closest-side,
-      transparent calc(100% - var(--fui-Spinner--strokeWidth) - var(--strokeWidthThin)),
-      CanvasText calc(100% - var(--fui-Spinner--strokeWidth)) calc(100% - var(--strokeWidthThin)),
+      transparent calc(100% - var(--fui-Spinner--strokeWidth) - var(--strokeWidth1)),
+      CanvasText calc(100% - var(--fui-Spinner--strokeWidth)) calc(100% - var(--strokeWidth1)),
       transparent 100%
     );
     background-color: var(--colorBrandStroke2);

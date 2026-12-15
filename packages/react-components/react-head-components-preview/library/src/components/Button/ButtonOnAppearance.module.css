@@ -27,6 +27,6 @@
   .ButtonOnAppearance:is([data-open], [data-checked]:where(:not([data-accessible])))[data-appearance='outline']:not(
       :focus-visible
     ) {
-    border-width: var(--strokeWidthThicker);
+    border-width: var(--strokeWidth3);
   }
 }

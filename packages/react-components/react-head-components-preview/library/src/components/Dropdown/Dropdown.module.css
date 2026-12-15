@@ -25,7 +25,7 @@
 
     /* Windows high contrast mode focus indicator. */
     &:focus-within {
-      outline: var(--strokeWidthThick) solid transparent;
+      outline: var(--strokeWidth2) solid transparent;
     }
 
     /* Clear-button focus hides the line even when pressed and InputFocus loads later. */
@@ -67,7 +67,7 @@
     }
 
     &[data-size='large'] {
-      padding-block: calc(var(--spacingS) - var(--strokeWidthThin));
+      padding-block: calc(var(--spacingS) - var(--strokeWidth1));
     }
 
     &[data-placeholder] {

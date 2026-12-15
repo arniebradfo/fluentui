@@ -28,7 +28,7 @@
       inset: 0;
       content: '';
       pointer-events: none;
-      border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+      border: var(--strokeWidth1) solid var(--colorTransparentStroke);
       border-radius: var(--fui-Card--border-radius);
     }
 
@@ -247,8 +247,8 @@
 
     &:not([data-disabled]):focus-visible,
     &:not([data-disabled]):has(> .Card__checkbox:focus-visible) {
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-      outline-offset: calc(var(--strokeWidthThick) * -1);
+      outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
+      outline-offset: calc(var(--strokeWidth2) * -1);
     }
 
     &[data-appearance][data-disabled] {

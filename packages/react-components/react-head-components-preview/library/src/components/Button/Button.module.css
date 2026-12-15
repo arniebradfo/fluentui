@@ -14,7 +14,7 @@
 @layer fui-components {
   .Button {
     --fui-button-focus-radius: var(--borderRadiusM);
-    --fui-button-focus-stroke: var(--strokeWidthThin);
+    --fui-button-focus-stroke: var(--strokeWidth1);
 
     align-items: center;
     box-sizing: border-box;
@@ -26,10 +26,10 @@
     overflow: hidden;
     background-color: var(--colorNeutralBackground1);
     color: var(--colorNeutralForeground1);
-    border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    border: var(--strokeWidth1) solid var(--colorNeutralStroke1);
     font-family: var(--fontFamilyBase);
     outline-style: none;
-    padding: calc(var(--spacingSNudge) - var(--strokeWidthThin)) var(--spacingM);
+    padding: calc(var(--spacingSNudge) - var(--strokeWidth1)) var(--spacingM);
     min-width: 96px;
     border-radius: var(--borderRadiusM);
     font-size: var(--fontSizeM);
@@ -183,12 +183,12 @@
       --fui-button-focus-radius: var(--borderRadiusS);
 
       min-width: 64px;
-      padding: calc(var(--spacingXS) - var(--strokeWidthThin)) var(--spacingS);
+      padding: calc(var(--spacingXS) - var(--strokeWidth1)) var(--spacingS);
       font-size: var(--fontSizeS);
       font-weight: var(--fontWeightRegular);
 
       &[data-has-icon] {
-        padding-block: calc(var(--spacing2XS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacing2XS) - var(--strokeWidth1));
       }
 
       .Button__icon {
@@ -205,7 +205,7 @@
       font-weight: var(--fontWeightSemibold);
 
       &[data-has-icon] {
-        padding-block: calc(var(--spacingS) - var(--strokeWidthThin));
+        padding-block: calc(var(--spacingS) - var(--strokeWidth1));
       }
 
       .Button__icon {
@@ -272,8 +272,8 @@
     /* Focus styles */
     &:focus-visible {
       border-radius: var(--fui-button-focus-radius);
-      border-width: var(--strokeWidthThin);
-      outline: var(--strokeWidthThick) solid var(--colorTransparentStroke);
+      border-width: var(--strokeWidth1);
+      outline: var(--strokeWidth2) solid var(--colorTransparentStroke);
       box-shadow: 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset;
       z-index: 1;
     }
@@ -285,7 +285,7 @@
     /* Primary focus styles */
     &[data-appearance='primary']:focus-visible {
       box-shadow: var(--shadowXS), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset,
-        0 0 0 var(--strokeWidthThick) var(--colorNeutralForegroundOnBrand) inset;
+        0 0 0 var(--strokeWidth2) var(--colorNeutralForegroundOnBrand) inset;
 
       &:hover {
         box-shadow: var(--shadowXS), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset;
@@ -295,19 +295,19 @@
     /* Icon-only size variations */
     &[data-icon-only] {
       &[data-size='small'] {
-        padding: calc(var(--spacing2XS) - var(--strokeWidthThin)) calc(var(--spacing2XS) - var(--strokeWidthThin));
+        padding: calc(var(--spacing2XS) - var(--strokeWidth1)) calc(var(--spacing2XS) - var(--strokeWidth1));
         min-width: 24px;
         max-width: 24px;
       }
 
       &[data-size='medium'] {
-        padding: calc(var(--spacingSNudge) - var(--strokeWidthThin)) calc(var(--spacingSNudge) - var(--strokeWidthThin));
+        padding: calc(var(--spacingSNudge) - var(--strokeWidth1)) calc(var(--spacingSNudge) - var(--strokeWidth1));
         min-width: 32px;
         max-width: 32px;
       }
 
       &[data-size='large'] {
-        padding: calc(var(--spacingS) - var(--strokeWidthThin)) calc(var(--spacingS) - var(--strokeWidthThin));
+        padding: calc(var(--spacingS) - var(--strokeWidth1)) calc(var(--spacingS) - var(--strokeWidth1));
         min-width: 40px;
         max-width: 40px;
       }
@@ -331,7 +331,7 @@
      * This ensures the inset box-shadow is uniform without affecting other browsers.
      */
     @supports (-moz-appearance: button) {
-      --fui-button-focus-stroke: calc(var(--strokeWidthThin) + 0.25px);
+      --fui-button-focus-stroke: calc(var(--strokeWidth1) + 0.25px);
     }
   }
 

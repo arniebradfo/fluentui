@@ -89,7 +89,7 @@
     /* Zero line-height prevents vertical-align from affecting the text's line height. */
     line-height: 0;
     /* Shift the inline icon down to align with the text (effectively top padding). */
-    vertical-align: calc(-1 * var(--strokeWidthThin));
+    vertical-align: calc(-1 * var(--strokeWidth1));
 
     &[data-validation-state='error'] {
       color: var(--colorPaletteRedForeground1);

@@ -25,7 +25,7 @@
     cursor: pointer;
 
     &:not(:focus-visible) {
-      outline: var(--strokeWidthThin) solid transparent;
+      outline: var(--strokeWidth1) solid transparent;
     }
 
     &:focus-visible {

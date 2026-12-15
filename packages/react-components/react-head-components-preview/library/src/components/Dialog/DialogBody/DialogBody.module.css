@@ -12,8 +12,8 @@
 
 @layer fui-components {
   .DialogBody {
-    padding: var(--strokeWidthThick);
-    margin: calc(var(--strokeWidthThick) * -1);
+    padding: var(--strokeWidth2);
+    margin: calc(var(--strokeWidth2) * -1);
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeM);
     font-weight: var(--fontWeightRegular);

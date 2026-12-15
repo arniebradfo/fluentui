@@ -75,7 +75,11 @@ function Comparison({
               <FluentProvider
                 mode={globals.theme === 'dark' ? 'dark' : 'light'}
                 dir={dir}
-                style={{ ...panel, ...candidateStyle }}
+                style={{
+                  ...panel,
+                  border: `var(--strokeWidth1) solid ${tokens.colorNeutralStroke2}`,
+                  ...candidateStyle,
+                }}
                 data-testid={`${id}-candidate`}
               >
                 {render(Preview, 'candidate')}

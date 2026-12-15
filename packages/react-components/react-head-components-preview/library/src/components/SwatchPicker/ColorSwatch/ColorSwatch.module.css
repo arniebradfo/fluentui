@@ -22,27 +22,27 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    border: var(--strokeWidthThin) solid var(--fui-SwatchPicker--borderColor, var(--colorTransparentStroke));
+    border: var(--strokeWidth1) solid var(--fui-SwatchPicker--borderColor, var(--colorTransparentStroke));
     background: var(--fui-SwatchPicker--color);
     overflow: hidden;
     padding: 0;
 
     &[data-size='extra-small']:hover:not([data-selected]) {
-      --fui-swatch-ring-width: var(--strokeWidthThin);
-      --fui-swatch-ring-companion-width: var(--strokeWidthThick);
+      --fui-swatch-ring-width: var(--strokeWidth1);
+      --fui-swatch-ring-companion-width: var(--strokeWidth2);
     }
 
     &:is([data-size='extra-small'], [data-size='small']) {
       &[data-selected],
       &[data-selected]:hover,
       &:hover:active:not([data-selected]) {
-        --fui-swatch-ring-width: var(--strokeWidthThick);
-        --fui-swatch-ring-companion-width: var(--strokeWidthThicker);
+        --fui-swatch-ring-width: var(--strokeWidth2);
+        --fui-swatch-ring-companion-width: var(--strokeWidth3);
       }
 
       &[data-selected]:hover:active {
-        --fui-swatch-ring-width: var(--strokeWidthThicker);
-        --fui-swatch-ring-companion-width: var(--strokeWidthThickest);
+        --fui-swatch-ring-width: var(--strokeWidth3);
+        --fui-swatch-ring-companion-width: var(--strokeWidth4);
       }
     }
 
@@ -71,7 +71,7 @@
 
   .ColorSwatch__disabledIcon {
     color: var(--colorNeutralForegroundInverted);
-    filter: drop-shadow(0 var(--strokeWidthThin) var(--strokeWidthThin) var(--colorNeutralForeground1Static));
+    filter: drop-shadow(0 var(--strokeWidth1) var(--strokeWidth1) var(--colorNeutralForeground1Static));
   }
 
   .ColorSwatch__glyph {

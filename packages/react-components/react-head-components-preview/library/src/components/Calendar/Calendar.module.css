@@ -53,7 +53,7 @@
 
   .Calendar__divider {
     align-self: stretch;
-    border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+    border-inline-end: var(--strokeWidth1) solid var(--colorNeutralStroke2);
   }
 
   .Calendar__goToTodayButton {
@@ -64,7 +64,7 @@
     grid-column: -2 / -1;
     justify-self: end;
     height: 30px;
-    margin-block: calc(var(--spacing2XS) + var(--strokeWidthThin)) 0;
+    margin-block: calc(var(--spacing2XS) + var(--strokeWidth1)) 0;
     margin-inline-end: var(--spacingL);
     padding-block: 0;
     padding-inline: var(--spacingXS);
@@ -155,17 +155,17 @@
       &:hover {
         background-color: var(--colorBrandBackground2Hover);
         color: var(--colorBrandForeground2Hover);
-        outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+        outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
 
       &:hover:active {
         background-color: var(--colorBrandBackground2Pressed);
         color: var(--colorBrandForeground2Pressed);
-        outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+        outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
 
       &:focus-visible {
-        outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+        outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
       }
     }
   }
@@ -207,7 +207,7 @@
     }
 
     &:hover:not(:focus-visible) {
-      outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+      outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
     }
 
     &:hover:active {
@@ -261,7 +261,7 @@
       box-sizing: border-box;
       height: 28px;
       padding: 0;
-      border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+      border-inline-end: var(--strokeWidth1) solid var(--colorNeutralStroke2);
       background-color: transparent;
       color: var(--colorNeutralForeground4);
       font-size: var(--fontSizeS);
@@ -279,8 +279,8 @@
       cursor: pointer;
 
       &:focus-visible {
-        outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-        outline-offset: calc(-1 * var(--strokeWidthThick));
+        outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
+        outline-offset: calc(-1 * var(--strokeWidth2));
       }
 
       & > button {
@@ -292,7 +292,7 @@
         width: 24px;
         height: 24px;
         padding: 0;
-        border: var(--strokeWidthThin) solid transparent;
+        border: var(--strokeWidth1) solid transparent;
         border-radius: var(--borderRadiusM);
         background-color: transparent;
         color: inherit;
@@ -370,7 +370,7 @@
       /* The marker is the second span; the first carries the day number. */
       & > button > span[aria-hidden] {
         position: absolute;
-        inset-block-end: var(--strokeWidthThin);
+        inset-block-end: var(--strokeWidth1);
         inset-inline-start: 0;
         inset-inline-end: 0;
         margin-inline: auto;
@@ -386,7 +386,7 @@
 
       @media (forced-colors: active) {
         &[data-range-hovered]:not([data-outside-bounds]) {
-          outline: var(--strokeWidthThin) solid Highlight;
+          outline: var(--strokeWidth1) solid Highlight;
           z-index: 3;
 
           &[data-today] > button::before {
@@ -458,7 +458,7 @@
         position: absolute;
         inset: 0;
         pointer-events: none;
-        border-block: var(--strokeWidthThin) solid var(--colorBrandStroke1);
+        border-block: var(--strokeWidth1) solid var(--colorBrandStroke1);
         border-radius: inherit;
       }
 
@@ -467,7 +467,7 @@
         border-end-end-radius: var(--borderRadiusM);
 
         &::after {
-          border-inline-end: var(--strokeWidthThin) solid var(--colorBrandStroke1);
+          border-inline-end: var(--strokeWidth1) solid var(--colorBrandStroke1);
         }
       }
     }
@@ -478,7 +478,7 @@
       border-end-start-radius: var(--borderRadiusM);
 
       &::after {
-        border-inline-start: var(--strokeWidthThin) solid var(--colorBrandStroke1);
+        border-inline-start: var(--strokeWidth1) solid var(--colorBrandStroke1);
       }
     }
 
@@ -535,17 +535,17 @@
       &:hover {
         background-color: var(--colorBrandBackground2Hover);
         color: var(--colorBrandForeground2Hover);
-        outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+        outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
 
       &:hover:active {
         background-color: var(--colorBrandBackground2Pressed);
         color: var(--colorBrandForeground2Pressed);
-        outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+        outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
 
       &:focus-visible {
-        outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+        outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
       }
     }
   }
@@ -582,7 +582,7 @@
       cursor: pointer;
 
       &:focus-visible {
-        outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+        outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
       }
 
       & > button {
@@ -603,7 +603,7 @@
       &:hover > button {
         background-color: var(--colorBrandBackground2Hover);
         color: var(--colorBrandForeground2Hover);
-        outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+        outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
 
         @media (forced-colors: active) {
           background-color: Window;
@@ -663,7 +663,7 @@
 
   .CalendarPicker[data-highlight-selected] > .CalendarPicker__grid [data-selected]:not([data-outside-bounds]) > button {
     background-color: var(--colorBrandBackground2);
-    border: var(--strokeWidthThin) solid var(--colorBrandStroke1);
+    border: var(--strokeWidth1) solid var(--colorBrandStroke1);
     color: var(--colorBrandForeground2);
     font-weight: var(--fontWeightSemibold);
 

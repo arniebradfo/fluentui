@@ -19,13 +19,13 @@
 
     /* Reset default button style. */
     font-family: inherit;
-    padding: 0 calc(var(--spacingSNudge) - var(--strokeWidthThin));
+    padding: 0 calc(var(--spacingSNudge) - var(--strokeWidth1));
     appearance: button;
     text-align: unset;
     display: flex;
     height: 100%;
     align-items: center;
-    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border: var(--strokeWidth1) solid var(--colorTransparentStroke);
     /* Divider. */
     border-inline-start-color: var(--colorNeutralStroke1);
     border-start-start-radius: var(--borderRadiusNone);
@@ -43,7 +43,7 @@
 
     &[data-size='small'] {
       font-size: var(--fontSizeL);
-      padding-inline: calc(var(--spacingXS) - var(--strokeWidthThin));
+      padding-inline: calc(var(--spacingXS) - var(--strokeWidth1));
     }
 
     &[data-size='extra-small'] {
@@ -133,8 +133,8 @@
     @media (forced-colors: active) {
       &:not([data-disabled]) {
         &:is([data-appearance='filled'], [data-appearance='brand']) {
-          border-top-width: var(--strokeWidthThin);
-          border-bottom-width: var(--strokeWidthThin);
+          border-top-width: var(--strokeWidth1);
+          border-bottom-width: var(--strokeWidth1);
         }
 
         &[data-appearance]:is(:hover, :active) {

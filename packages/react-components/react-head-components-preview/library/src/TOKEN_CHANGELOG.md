@@ -58,6 +58,17 @@ Use the new names in CSS reads and theme overrides. Existing geometry, colors, a
 
 Complete shadows share `--shadowColorChannels` and reuse the ambient and key layers. Override a complete shadow to change one size, or override a layer color to change all sizes that use it.
 
+### Level 3 stroke-width tokens
+
+The numeric suffix gives the default width in pixels. Use the new names in CSS reads and theme overrides. Stock v9 theme keys are unchanged.
+
+| Previous CSS token      | Level 3 token    | Default |
+| ----------------------- | ---------------- | ------- |
+| `--strokeWidthThin`     | `--strokeWidth1` | 1px     |
+| `--strokeWidthThick`    | `--strokeWidth2` | 2px     |
+| `--strokeWidthThicker`  | `--strokeWidth3` | 3px     |
+| `--strokeWidthThickest` | `--strokeWidth4` | 4px     |
+
 ### Rename or replace these references
 
 Update both `var()` reads and any declarations that override the old name in

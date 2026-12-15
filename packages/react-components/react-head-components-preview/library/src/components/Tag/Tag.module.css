@@ -30,7 +30,7 @@
       'media secondary dismissIcon';
     box-sizing: border-box;
     width: fit-content;
-    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border: var(--strokeWidth1) solid var(--colorTransparentStroke);
     border-radius: var(--borderRadiusM);
     height: 32px;
     background-color: var(--colorNeutralBackground3);
@@ -99,15 +99,15 @@
 
       &::before {
         content: '';
-        border-top: var(--strokeWidthThin) solid;
+        border-top: var(--strokeWidth1) solid;
         position: absolute;
-        inset: calc(var(--strokeWidthThin) * -1);
+        inset: calc(var(--strokeWidth1) * -1);
         border-start-start-radius: var(--borderRadiusM);
         border-start-end-radius: var(--borderRadiusM);
       }
 
       &[data-shape='circular']::before {
-        border-inline: var(--strokeWidthThin) solid;
+        border-inline: var(--strokeWidth1) solid;
         border-radius: var(--borderRadiusCircular);
       }
     }

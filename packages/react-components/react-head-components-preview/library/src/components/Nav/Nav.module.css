@@ -83,7 +83,7 @@
         content: '';
         position: absolute;
         inset-inline-start: calc(var(--spacingMNudge) - var(--spacingL));
-        width: var(--strokeWidthThickest);
+        width: var(--strokeWidth4);
         height: 1lh;
         border-radius: var(--borderRadiusCircular);
         background-color: var(--colorCompoundBrandForeground1);
@@ -107,8 +107,8 @@
     @media (forced-colors: active) {
       &[data-selected]::after {
         background-color: Highlight;
-        outline: var(--strokeWidthThick) solid CanvasText;
-        outline-offset: calc(-1 * var(--strokeWidthThick));
+        outline: var(--strokeWidth2) solid CanvasText;
+        outline-offset: calc(-1 * var(--strokeWidth2));
       }
 
       &[data-disabled] {
@@ -193,7 +193,7 @@
     &::after {
       content: '';
       flex: 1;
-      border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+      border-block-start: var(--strokeWidth1) solid var(--colorNeutralStroke1);
     }
   }
 
@@ -235,14 +235,14 @@
     &[data-type='inline'] {
       position: relative;
       align-self: stretch;
-      border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+      border-inline-end: var(--strokeWidth1) solid var(--colorNeutralStroke1);
 
       &:not([data-open]) {
         display: none;
       }
 
       &[data-position='end'] {
-        border-inline-start: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+        border-inline-start: var(--strokeWidth1) solid var(--colorNeutralStroke1);
         border-inline-end: 0;
       }
     }
@@ -293,7 +293,7 @@
     }
 
     @media (forced-colors: active) {
-      border: var(--strokeWidthThin) solid CanvasText;
+      border: var(--strokeWidth1) solid CanvasText;
 
       &::backdrop {
         background-color: Canvas;
@@ -334,11 +334,11 @@
     overflow: auto;
 
     &:first-child {
-      padding-top: calc(var(--spacing2XL) + var(--strokeWidthThin));
+      padding-top: calc(var(--spacing2XL) + var(--strokeWidth1));
     }
 
     &:last-child {
-      padding-bottom: calc(var(--spacing2XL) + var(--strokeWidthThin));
+      padding-bottom: calc(var(--spacing2XL) + var(--strokeWidth1));
     }
   }
 

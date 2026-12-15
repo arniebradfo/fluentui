@@ -9,7 +9,7 @@
     height: 16px;
     padding: 0;
     cursor: pointer;
-    border: var(--strokeWidthThin) solid var(--fui-list-check-border, var(--colorNeutralStrokeAccessible));
+    border: var(--strokeWidth1) solid var(--fui-list-check-border, var(--colorNeutralStrokeAccessible));
     border-radius: var(--borderRadiusS);
     background-color: var(
       --fui-list-check-background,
@@ -30,8 +30,8 @@
     }
 
     &:focus-visible {
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
-      outline-offset: var(--strokeWidthThick);
+      outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
+      outline-offset: var(--strokeWidth2);
 
       @media (forced-colors: active) {
         outline-color: Highlight;

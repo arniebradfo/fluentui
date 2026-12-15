@@ -320,7 +320,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
     '--lineHeightScale': '1.125',
     '--spacingL': 'var(--spacing3XL)',
     '--borderRadiusM': 'var(--borderRadiusXL)',
-    '--strokeWidthThin': 'var(--strokeWidthThick)',
+    '--strokeWidth1': 'var(--strokeWidth2)',
     '--durationNormal': 'var(--durationSlow)',
     '--curveEasyEaseMin': 'var(--curveLinear)',
     '--shadowKeyGeometryL': 'var(--shadowKeyGeometryM)',
@@ -374,7 +374,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
     await expect(tooltip).toHaveCSS('font-size', settings['--fontSizeS']);
     await expect(tooltip).toHaveCSS('line-height', '22.5px');
     await expect(tooltip).toHaveCSS('border-top-left-radius', settings['--borderRadiusM']);
-    await expect(tooltip).toHaveCSS('border-top-width', settings['--strokeWidthThin']);
+    await expect(tooltip).toHaveCSS('border-top-width', settings['--strokeWidth1']);
     await page.mouse.move(0, 0);
     await expect(tooltip).toBeHidden();
   }

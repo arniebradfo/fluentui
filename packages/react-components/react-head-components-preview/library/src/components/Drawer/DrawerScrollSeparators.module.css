@@ -25,7 +25,7 @@
 
   .DrawerHeaderSeparator:not([data-scroll-state='none'])::after,
   .DrawerFooterSeparator:not([data-scroll-state='none'])::before {
-    height: var(--strokeWidthThin);
+    height: var(--strokeWidth1);
     position: absolute;
     inset-inline: 0;
     opacity: 0;

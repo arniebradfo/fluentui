@@ -7,6 +7,6 @@
 
   .ChoiceGroupSeparator,
   .ChoiceGroupSeparatorAfter::after {
-    border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+    border-bottom: var(--strokeWidth1) solid var(--colorNeutralStroke2);
   }
 }

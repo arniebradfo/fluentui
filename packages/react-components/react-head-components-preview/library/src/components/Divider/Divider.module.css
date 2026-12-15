@@ -85,7 +85,7 @@
       &::before,
       &::after {
         border-top-style: solid;
-        border-top-width: var(--strokeWidthThin);
+        border-top-width: var(--strokeWidth1);
         min-width: var(--fui-divider-start-end-length);
       }
 
@@ -148,7 +148,7 @@
       &::before,
       &::after {
         border-inline-end-style: solid;
-        border-inline-end-width: var(--strokeWidthThin);
+        border-inline-end-width: var(--strokeWidth1);
         min-height: var(--fui-divider-start-end-length);
       }
 

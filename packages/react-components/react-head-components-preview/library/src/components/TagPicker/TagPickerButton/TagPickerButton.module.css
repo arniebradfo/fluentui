@@ -51,12 +51,12 @@
       column-gap: var(--spacingSNudge);
       font-size: var(--fontSizeL);
       font-weight: var(--fontWeightRegular);
-      padding-block: calc(var(--spacingS) - var(--strokeWidthThin));
+      padding-block: calc(var(--spacingS) - var(--strokeWidth1));
       padding-inline: calc(var(--spacingM) + var(--spacingSNudge)) var(--spacingM);
     }
 
     &[data-has-selected-option] {
-      margin: calc(-1 * var(--strokeWidthThin));
+      margin: calc(-1 * var(--strokeWidth1));
       padding: 0;
     }
   }

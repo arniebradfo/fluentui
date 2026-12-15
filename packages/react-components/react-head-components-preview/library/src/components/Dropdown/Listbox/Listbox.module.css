@@ -19,7 +19,7 @@
     flex-direction: column;
     min-width: 160px;
     overflow-y: auto;
-    outline: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
     padding: var(--spacingXS) var(--spacingXS);
     row-gap: var(--spacing2XS);
 

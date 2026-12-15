@@ -20,13 +20,13 @@
 @layer fui-components {
   .TagLayout {
     /* Inner horizontal space left and right of Tag. */
-    --fui-tag-spacing: calc(var(--spacingS) - var(--strokeWidthThin));
+    --fui-tag-spacing: calc(var(--spacingS) - var(--strokeWidth1));
     --fui-tag-icon-size: var(--fontSizeXL);
     --fui-tag-icon-spacing: var(--spacingXS);
     --fui-tag-media-spacing: var(--spacingS);
 
     &:is([data-size='small'], [data-size='extra-small']) {
-      --fui-tag-spacing: calc(var(--spacingSNudge) - var(--strokeWidthThin));
+      --fui-tag-spacing: calc(var(--spacingSNudge) - var(--strokeWidth1));
       --fui-tag-icon-spacing: var(--spacing2XS);
       --fui-tag-media-spacing: var(--spacingSNudge);
     }
@@ -79,7 +79,7 @@
   .TagLayout__media {
     grid-area: media;
     display: flex;
-    padding-inline-start: var(--strokeWidthThin);
+    padding-inline-start: var(--strokeWidth1);
     padding-inline-end: var(--fui-tag-media-spacing);
   }
 

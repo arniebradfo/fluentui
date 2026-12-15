@@ -21,7 +21,7 @@
     --fui-Slider__thumb--size: 20px;
 
     position: relative;
-    border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    border: var(--strokeWidth1) solid var(--colorNeutralStroke1);
     background: linear-gradient(to bottom, transparent, #000), linear-gradient(to right, #fff, transparent),
       var(--fui-Area--main-color);
     forced-color-adjust: none;

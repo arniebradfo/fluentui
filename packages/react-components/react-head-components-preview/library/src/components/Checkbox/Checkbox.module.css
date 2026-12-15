@@ -42,7 +42,7 @@
       var(--fui-checkbox-checked-background, var(--fui-checkbox-unchecked-border))
     );
     border-style: solid;
-    border-width: var(--strokeWidthThin);
+    border-width: var(--strokeWidth1);
     border-radius: var(--borderRadiusS);
     fill: currentColor;
     font-size: var(--fontSizeS);

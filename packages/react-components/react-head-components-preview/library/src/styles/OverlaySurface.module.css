@@ -19,7 +19,7 @@
   }
 
   :where(.OverlayFrame) {
-    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border: var(--strokeWidth1) solid var(--colorTransparentStroke);
     border-radius: var(--borderRadiusM);
   }
 
@@ -33,7 +33,7 @@
     --fui-overlay-drop-shadow: 0 var(--spacingS) var(--spacingL);
 
     /* A filter shadows the arrow along with the surface. */
-    filter: drop-shadow(0 0 var(--strokeWidthThick) var(--colorNeutralShadowAmbient))
+    filter: drop-shadow(0 0 var(--strokeWidth2) var(--colorNeutralShadowAmbient))
       drop-shadow(var(--fui-overlay-drop-shadow) var(--colorNeutralShadowKey));
   }
 }

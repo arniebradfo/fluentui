@@ -14,9 +14,9 @@
     position: absolute;
     pointer-events: none;
     z-index: 1;
-    border: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    border: var(--strokeWidth2) solid var(--colorStrokeFocus2);
     border-radius: var(--borderRadiusM);
-    inset: calc(-1 * var(--strokeWidthThick));
+    inset: calc(-1 * var(--strokeWidth2));
 
     @media (forced-colors: active) {
       border-color: Highlight;
@@ -46,7 +46,7 @@
   }
 
   :where(.FocusOutline):focus-visible {
-    outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+    outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
 
     @media (forced-colors: active) {
       outline-color: Highlight;
@@ -62,6 +62,6 @@
   }
 
   :where(.InsetFocusOutline):focus-visible {
-    outline-offset: calc(-1 * var(--strokeWidthThick));
+    outline-offset: calc(-1 * var(--strokeWidth2));
   }
 }

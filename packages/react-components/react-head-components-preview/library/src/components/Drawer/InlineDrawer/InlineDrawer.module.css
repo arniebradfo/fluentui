@@ -24,15 +24,15 @@
 
     /* Separator */
     &[data-position='start'][data-separator] {
-      border-inline-end: var(--strokeWidthThin) solid var(--colorNeutralBackground3);
+      border-inline-end: var(--strokeWidth1) solid var(--colorNeutralBackground3);
     }
 
     &[data-position='end'][data-separator] {
-      border-inline-start: var(--strokeWidthThin) solid var(--colorNeutralBackground3);
+      border-inline-start: var(--strokeWidth1) solid var(--colorNeutralBackground3);
     }
 
     &[data-position='bottom'][data-separator] {
-      border-block-start: var(--strokeWidthThin) solid var(--colorNeutralBackground3);
+      border-block-start: var(--strokeWidth1) solid var(--colorNeutralBackground3);
     }
 
     /* Positioning */

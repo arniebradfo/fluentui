@@ -47,7 +47,7 @@
     }
 
     &[data-appearance='underline'] .Select__select {
-      border-bottom: var(--strokeWidthThin) solid var(--fui-input-bottom-border-color);
+      border-bottom: var(--strokeWidth1) solid var(--fui-input-bottom-border-color);
       border-radius: 0;
 
       & option {
@@ -116,7 +116,7 @@
 
   .Select__select {
     appearance: none;
-    border: var(--strokeWidthThin) solid transparent;
+    border: var(--strokeWidth1) solid transparent;
     border-radius: var(--borderRadiusM);
     box-shadow: none;
     box-sizing: border-box;
@@ -145,7 +145,7 @@
     font-weight: var(--fontWeightRegular);
 
     &:focus {
-      outline: var(--strokeWidthThick) solid transparent;
+      outline: var(--strokeWidth2) solid transparent;
     }
   }
 

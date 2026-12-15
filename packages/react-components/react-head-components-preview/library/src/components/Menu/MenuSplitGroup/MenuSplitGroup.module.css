@@ -25,7 +25,7 @@
 
       &::before {
         content: '';
-        width: var(--strokeWidthThin);
+        width: var(--strokeWidth1);
         height: var(--spacingXL);
         background-color: var(--colorNeutralStroke1);
       }

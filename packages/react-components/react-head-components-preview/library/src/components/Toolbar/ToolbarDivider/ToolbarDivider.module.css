@@ -17,7 +17,7 @@
     composes: Divider from '../../Divider/Divider.module.css';
 
     /* Base styles. Delegated Divider wins display:flex in the actual merge order. */
-    max-width: var(--strokeWidthThin);
+    max-width: var(--strokeWidth1);
     padding: 0 var(--spacingM);
 
     &[data-orientation='horizontal'] {

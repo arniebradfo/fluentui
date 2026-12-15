@@ -16,7 +16,7 @@
     grid-template-rows: 1fr;
     grid-template-areas: 'icon body secondaryActions actions';
     padding-inline-start: var(--spacingM);
-    border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+    border: var(--strokeWidth1) solid var(--colorNeutralStroke1);
     border-radius: var(--borderRadiusM);
     align-items: center;
     min-height: 36px;

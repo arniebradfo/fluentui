@@ -44,7 +44,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 10;
-      border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+      border: var(--strokeWidth1) solid var(--colorNeutralStroke1);
       border-bottom-color: var(--colorNeutralStrokeAccessible);
       border-radius: var(--borderRadiusM);
     }
@@ -57,7 +57,7 @@
     }
 
     &:focus-within {
-      outline: var(--strokeWidthThick) solid transparent;
+      outline: var(--strokeWidth2) solid transparent;
     }
 
     &[data-size='small'] {
@@ -84,14 +84,14 @@
     }
 
     &[data-appearance='underline']::before {
-      border-width: 0 0 var(--strokeWidthThin);
+      border-width: 0 0 var(--strokeWidth1);
       border-radius: var(--borderRadiusNone);
     }
 
     &[data-appearance='filled-darker'],
     &[data-appearance='filled-lighter'] {
       &::before {
-        border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+        border: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
     }
 

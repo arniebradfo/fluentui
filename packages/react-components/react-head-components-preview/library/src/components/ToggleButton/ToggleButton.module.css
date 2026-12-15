@@ -152,13 +152,13 @@
 
       &[data-accessible][data-appearance='primary'] {
         /* Primary has an inner stroke for the checked style. */
-        outline: var(--strokeWidthThin) solid var(--colorNeutralForegroundOnBrand);
-        outline-offset: calc(var(--strokeWidthThicker) * -1);
+        outline: var(--strokeWidth1) solid var(--colorNeutralForegroundOnBrand);
+        outline-offset: calc(var(--strokeWidth3) * -1);
 
         /* Keep the checked outline when the focus indicator is visible. */
         &:focus-visible {
-          outline: var(--strokeWidthThin) solid var(--colorNeutralForegroundOnBrand);
-          outline-offset: calc(var(--strokeWidthThickest) * -1);
+          outline: var(--strokeWidth1) solid var(--colorNeutralForegroundOnBrand);
+          outline-offset: calc(var(--strokeWidth4) * -1);
         }
       }
     }
@@ -213,7 +213,7 @@
         }
 
         &:focus-visible:not(:active) {
-          border: var(--strokeWidthThin) solid HighlightText;
+          border: var(--strokeWidth1) solid HighlightText;
           outline-color: Highlight;
         }
 

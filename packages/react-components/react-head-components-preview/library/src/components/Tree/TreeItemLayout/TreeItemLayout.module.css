@@ -33,7 +33,7 @@
 
     &:has(> .TreeItemLayout__selector:focus-visible) {
       border-radius: var(--borderRadiusM);
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+      outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
 
       @media (forced-colors: active) {
         outline-color: Highlight;

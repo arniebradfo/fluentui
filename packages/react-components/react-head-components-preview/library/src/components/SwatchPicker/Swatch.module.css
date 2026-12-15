@@ -30,8 +30,8 @@
   /* Filled swatches draw state with inset shadows. EmptySwatch keeps its dashed border and native outline. */
   .SwatchInsetShadows {
     --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorBrandStroke1));
-    --fui-swatch-ring-width: var(--strokeWidthThick);
-    --fui-swatch-ring-companion-width: var(--strokeWidthThicker);
+    --fui-swatch-ring-width: var(--strokeWidth2);
+    --fui-swatch-ring-companion-width: var(--strokeWidth3);
     --fui-swatch-ring-shadow: inset 0 0 0 var(--fui-swatch-ring-width) var(--fui-swatch-ring-color),
       inset 0 0 0 var(--fui-swatch-ring-companion-width) var(--colorStrokeFocus1);
 
@@ -51,36 +51,36 @@
     }
 
     &[data-selected] {
-      --fui-swatch-ring-width: var(--strokeWidthThicker);
-      --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThin));
+      --fui-swatch-ring-width: var(--strokeWidth3);
+      --fui-swatch-ring-companion-width: calc(var(--strokeWidth4) + var(--strokeWidth1));
 
       &:hover {
         --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorCompoundBrandStrokeHover));
-        --fui-swatch-ring-width: var(--strokeWidthThickest);
-        --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThick));
+        --fui-swatch-ring-width: var(--strokeWidth4);
+        --fui-swatch-ring-companion-width: calc(var(--strokeWidth4) + var(--strokeWidth2));
       }
     }
 
     &:hover:active {
       --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorCompoundBrandStrokePressed));
-      --fui-swatch-ring-width: var(--strokeWidthThicker);
-      --fui-swatch-ring-companion-width: var(--strokeWidthThickest);
+      --fui-swatch-ring-width: var(--strokeWidth3);
+      --fui-swatch-ring-companion-width: var(--strokeWidth4);
 
       &[data-selected] {
-        --fui-swatch-ring-width: var(--strokeWidthThickest);
-        --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThicker));
+        --fui-swatch-ring-width: var(--strokeWidth4);
+        --fui-swatch-ring-companion-width: calc(var(--strokeWidth4) + var(--strokeWidth3));
       }
     }
 
     /* A selected, hovered swatch keeps its hover shadow even with keyboard focus. */
     &[data-size]:focus-visible:not([data-selected]:hover) {
       --fui-swatch-ring-color: var(--colorStrokeFocus2);
-      --fui-swatch-ring-width: var(--strokeWidthThick);
-      --fui-swatch-ring-companion-width: var(--strokeWidthThicker);
+      --fui-swatch-ring-width: var(--strokeWidth2);
+      --fui-swatch-ring-companion-width: var(--strokeWidth3);
 
       &[data-selected] {
-        --fui-swatch-ring-width: var(--strokeWidthThicker);
-        --fui-swatch-ring-companion-width: calc(var(--strokeWidthThickest) + var(--strokeWidthThin));
+        --fui-swatch-ring-width: var(--strokeWidth3);
+        --fui-swatch-ring-companion-width: calc(var(--strokeWidth4) + var(--strokeWidth1));
       }
     }
 

@@ -15,6 +15,6 @@
     composes: SwatchFrame from '../Swatch.module.css';
 
     background-color: var(--colorTransparentBackground);
-    border: var(--strokeWidthThin) dashed var(--colorNeutralForeground4);
+    border: var(--strokeWidth1) dashed var(--colorNeutralForeground4);
   }
 }

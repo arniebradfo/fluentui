@@ -34,11 +34,11 @@
 
     /* The derived selectors must beat repeated composed foundation sheets. */
     &[data-position='start'] {
-      border-inline-end: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+      border-inline-end: var(--strokeWidth1) solid var(--colorTransparentStroke);
     }
 
     &[data-position='end'] {
-      border-inline-start: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+      border-inline-start: var(--strokeWidth1) solid var(--colorTransparentStroke);
     }
 
     &[data-position='bottom'] {

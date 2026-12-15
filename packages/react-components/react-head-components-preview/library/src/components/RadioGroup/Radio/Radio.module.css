@@ -180,7 +180,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: var(--strokeWidthThin) solid;
+    border: var(--strokeWidth1) solid;
     border-radius: var(--borderRadiusCircular);
     margin: var(--spacingS) var(--spacingS);
     fill: currentColor;

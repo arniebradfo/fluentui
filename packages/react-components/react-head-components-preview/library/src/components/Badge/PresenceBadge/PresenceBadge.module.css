@@ -23,7 +23,7 @@
      * Every presence icon has at least a 1px border, except size="tiny".
      * Inset the background with padding and background-clip; the icon offsets the padding.
      */
-    padding: var(--strokeWidthThin);
+    padding: var(--strokeWidth1);
     background-clip: content-box;
 
     &[data-status='busy'],
@@ -122,7 +122,7 @@
 
   .PresenceBadge__icon {
     display: flex;
-    margin: calc(-1 * var(--strokeWidthThin));
+    margin: calc(-1 * var(--strokeWidth1));
   }
 
   .PresenceBadge__glyph {

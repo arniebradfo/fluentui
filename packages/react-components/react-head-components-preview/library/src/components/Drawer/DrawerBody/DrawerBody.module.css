@@ -19,11 +19,11 @@
     overflow: auto;
 
     &:last-child {
-      padding-bottom: calc(var(--spacing2XL) + var(--strokeWidthThin));
+      padding-bottom: calc(var(--spacing2XL) + var(--strokeWidth1));
     }
 
     &:first-child {
-      padding-top: calc(var(--spacing2XL) + var(--strokeWidthThin));
+      padding-top: calc(var(--spacing2XL) + var(--strokeWidth1));
     }
   }
 }
