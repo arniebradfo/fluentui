@@ -1,31 +1,32 @@
-# Level 3 requirements: visual dimensions
+# Level 3 styling spec
 
 Working draft. Candidate values and open questions are not final.
 
-## Goal
+## Goals and scope
 
-A **dimension** is a shared choice about one aspect of a component's visuals. Make many useful combinations possible with a small, predictable set of prop values and CSS custom properties. A primary button and an outlined input should be able to use the same intent and size without looking or behaving alike.
-
-This work is for the Level 3 CSS Modules preview. Use [Level 2](./CHANGELOG.md#level-2-css-simplification) as the comparison point. Keep the React components and their existing behavior, including keyboard interaction, focus, and accessibility. Do not port the reference library's HTML API or Tailwind classes.
+- **Visual combinations:** Make as many useful combinations as possible with a small, predictable set of prop values and CSS custom properties. A primary button and an outlined input can share an intent and size while keeping their own appearance and behavior.
+- **Fluent v9 compatibility:** Stay reasonably compatible with Fluent React v9. Keep familiar props, values, and defaults where they still mean the same thing. Preserve component behavior, including keyboard interaction, focus, and accessibility. Document intentional differences rather than promising a drop-in replacement or pixel parity.
+- **Scope:** This work is for the Level 3 CSS Modules preview. Use [Level 2](./CHANGELOG.md#level-2-css-simplification) as the comparison point. Do not port the reference library's HTML API or Tailwind classes.
 
 ## Dimensions
 
+A **dimension** is a shared choice about one aspect of a component's visuals.
+
 - **Intent** (`intent`): Chooses the semantic palette. Use the same top-level prop across components, including MessageBar. Setting an intent creates a scoped palette, or **sub-theme**. Descendants inherit the nearest intent unless they set their own. Without a scoped intent, use the base theme.
-  - `info`: Grayscle Informational.
-  - `brand`: Accent Uses the theme's brand palette.
-  - `success`: Green Positive result or confirmation.
-  - `caution`: Yellow (maybe not)
-  - `warning`: Orange Caution or attention needed.
-  - `danger`: Red (not `error`): Error or destructive action.
-- **Appearance** (`appearance`): Chooses how a component uses the palette, not its hue or size. The following values are candidates for the shared vocabulary unless marked as the default. Maybe there are different appearances for different components
-  - `secondary` (default): The component's standard look. There is no value named `default`. Its possible that we have a lot of appearances or combos of them because each component may not be able to uniformly support all or even a subset.
+  - `info`: Grayscale for informational content.
+  - `brand`: Uses the theme's brand accent.
+  - `success`: Green for a positive result or confirmation.
+  - `caution` (candidate): Yellow for caution. Decide whether this needs to be separate from `warning`.
+  - `warning`: Orange for situations that need attention.
+  - `danger`: Red for errors and destructive actions. `danger` is the shared name; whether to accept v9's `error` as an alias is open.
+- **Appearance** (`appearance`): Chooses how a component uses the palette, not the hue or size. Components support the values that make sense for them. The list is provisional except for the `secondary` default.
+  - `secondary` (default): The component's standard look. There is no value named `default`.
   - `primary`: Strong emphasis.
   - `outline`: Emphasis through a visible border.
   - `subtle`: Low emphasis.
   - `transparent`: No background fill at rest.
-  - `tint`: Lightly colored background.
-  - `filled-ligher` - inputs, cards? (or should it just be a bg color setting manually?)
-  - `filled-darker` - same
+  - `tint`: A softly colored background.
+  - `filled-lighter`, `filled-darker`: Candidate fills for inputs or cards. Decide whether to keep them as appearances or let a theme or caller set the surface color directly.
 - **Size** (`size`): Sets component scale, such as height, padding, text, and icon size. Whether size inherits is open.
   - `small`
   - `medium`
@@ -35,13 +36,10 @@ This work is for the Level 3 CSS Modules preview. Use [Level 2](./CHANGELOG.md#l
   - **Hover**: While the pointer is over the component.
   - **Pressed**: While the component is being activated, not a persistent toggle state.
   - **Selected**: Persistent selection where the component supports it. A selected item can still be hovered, pressed, or focused.
-  - `selected` boolean
-- Shape
-  - `square`
-  - `round`
-  - `circular` (maybe `pill` is better - research industry convention?)
-- Inverted - `inverted` mode from light to dark?
-- Primary / On Intent / Solid / Knockout - another "sub-theme" but may not be worth it - like a primary button, but the whole UI from that point downwards - would be like white foreground (or dark depending on the primary color contrast) This would be for teaching Popover and other Button like elements only. Teaching Popover could just use the intent="primary" sub-theme. A **solid intent surface** is a possible shared pattern, also called a knockout or primary surface. It uses a strong intent background and a contrasting foreground, often white or black. A primary Button may only need the colors for itself. A solid TeachingPopover may need text, icons, and nested controls to adapt to the surface. Decide whether this is an appearance recipe, an inheritable surface setting, or both. It is not a new intent or a switch to the opposite mode. Check contrast in both modes, including focus and controls on the solid surface.
+- **Shape** (`shape`, candidate): Controls the outline of the component. Use the same names for the same geometry where possible.
+  - `square`: Square corners.
+  - `round`: Rounded corners. Compare the name with v9's `rounded`.
+  - `circular` or `pill`: Fully rounded. Check current usage before choosing a name, especially for controls that are not as wide as they are tall.
 
 ### Shared requirements
 
@@ -52,41 +50,47 @@ This work is for the Level 3 CSS Modules preview. Use [Level 2](./CHANGELOG.md#l
 
 ### Open design questions
 
-- **Intent vocabulary:** Choose between `error` and `danger`. Map existing values such as Badge's `informative`, `severe`, and `warning` without silently changing their meaning.
+- **Intent compatibility:** Decide whether to accept `error` as an alias for `danger` on components that use `error` in v9. Map existing values such as Badge's `informative`, `severe`, and `warning` without silently changing their meaning.
 - **Intent scopes:** Decide how to set intent on a layout container and how a nested scope returns to the base palette. A closer intent should win without affecting siblings or switching light and dark modes. Check overlays whose DOM placement differs from their React parent.
 - **MessageBar:** Decide what happens when MessageBar has no local `intent` inside a sub-theme. An inherited palette must not accidentally change announcement priority or make a message look like a different severity from its icon.
 - **Size inheritance:** If size inherits, an explicit `medium` should override an inherited `small`. Decide how this interacts with family defaults, such as Field size for Input.
 - **Selection API:** Where selection is part of a component's behavior, decide whether it needs a public `selected` boolean or already gets selection from its parent.
 
-### Default Props
+### Theme defaults
 
-- we should be able to set the default prop value for some of these appearances
-- button.shape as circular by default for example
+Let a theme set selected defaults per component. For example, a theme could make Button's default `shape` `circular`. An explicit prop still takes precedence. Decide which props a theme can set.
+
+## Surface treatments
+
+- **Translucent interaction fills:** Consider translucent colors for states such as hover and press on appearances with no resting fill, such as `outline` and `transparent`. Decide whether `tint` can use the same treatment. Keep interactive Card state fills opaque so their colors do not depend on what is behind the card.
+- **Inverted mode:** Consider an explicit way for a surface to use the opposite light or dark mode. Decide whether this stays a mode override or needs a shared prop across components.
+- **Solid intent surface:** A candidate treatment, also called **on-intent**, **primary**, or **knockout**, that pairs a strong intent fill with a contrasting foreground. A primary Button may only need that pair for itself; a solid TeachingPopover may need its text, icons, and controls to adapt. Decide whether a shared appearance or an inheritable surface treatment is worth adding. Check foreground and focus contrast in both modes.
+- **TeachingPopover alternative:** Try `intent="primary"` as a simpler sub-theme for reproducing its current Fluent styling. Treat this as an alternative to a general solid-surface API, not a decision to add `primary` to the shared intent vocabulary.
 
 ## Tokens
 
-### Token Primitives
+### Primitives and semantic tokens
 
-Okay, another goal here is to use the smallest number of tokens to produce the full suite of necessary variables. So we'll have primitive tokens that mix together in different ways to modify a final variable setting. Similarly to the primary goal of the dimensions for these appearance or visual properties of components, we want the smallest number of variables to produce the full set of required tokens. There could be that we're still setting required tokens at a base level, though, so you can override them if necessary with more specific colors. (We're going to try to make it work this way. However, it's possible that we might give up on this and just have or do it partially.)
+- **Primitives** are inputs a theme can set, such as color ramps, resting surface steps, and adjustments for hover, press, and selection. Reuse these inputs instead of maintaining an independent value for every combination.
+- **Semantic tokens** are the final values components use, such as a neutral surface fill or an accent foreground on hover. Derive them from primitives where the result works across the supported uses. Keep direct defaults and overrides where a recipe would make it harder to get the intended color or contrast. The design can use both derived and explicit values.
 
-**Example**
-BG or other color and step vars are combined to make
-BG1
-BG1hover = BG1 + stepHover
-BG2hover = BG2 + stepHover
-FGAccent
-FGAccentHover = FGAccent + stepHover
+#### Example: derive state colors from resting steps
 
-and other colors could be made ad-hoc by combining semantic primitives
+Suppose `BG1` and `BG2` start at 12 and 10 on an example dark-mode lightness scale. Shared adjustments could produce these outputs:
 
-### loosly tailwind naming conventions
+| Output        | Inputs                       | Example lightness |
+| ------------- | ---------------------------- | ----------------- |
+| `BG1Hover`    | `BG1` + hover step (`+6`)    | 18                |
+| `BG2Hover`    | `BG2` + hover step (`+6`)    | 16                |
+| `BG1Pressed`  | `BG1` + pressed step (`-3`)  | 9                 |
+| `BG1Selected` | `BG1` + selected step (`+3`) | 15                |
 
-... Maybe ...
+The same approach can derive an accent foreground on hover from its resting color and a state adjustment. The example does not set the final values, select a color space, or require the same offset for every role. Compare the separation of stacked surfaces and the contrast of their text in both modes. A gap of two ramp steps is a candidate to test, not a guarantee of contrast.
 
-### var ramps
+### Naming and ramps
 
-sets of 10? or tshirt sizes? maybe copy tailwind again?
-10 for all colors - based on tailwind, but named to fluent color names like plum or whatever
+- Consider Tailwind-style naming for primitives without bringing in its classes or tooling.
+- Compare numbered color ramps of roughly ten steps with t-shirt size names. Use familiar Fluent color names, such as `plum`, for the palettes. The final ramp count and step labels are open.
 
 ### Nested corner radii
 
@@ -100,9 +104,8 @@ For regular circular corners with a uniform inset, a starting rule is `inner rad
 - Set intent on MessageBar and let its action buttons inherit it. Check the message icon and announcement as well as the colors.
 - Compare a hovered selected Tab with a checked or mixed Checkbox. Keep their different behavior and semantics even if they reuse some state colors.
 - Compare a primary Button and a solid TeachingPopover with a nested action in light and dark modes. If size inheritance is adopted, also check a `medium` override in a `small` scope.
+- Compare translucent hover on an outlined control with the opaque hover fill of an interactive Card. Check readability on the surfaces each supports.
 
-## Then a "themer" app will help define a theme
+## Theme editor
 
-- update color primitives
-- update component default props
-- show examples of most common components
+A future theme editor should let people adjust color primitives and component prop defaults, then see the results on common components and the docs as a whole, and save/export the theme
