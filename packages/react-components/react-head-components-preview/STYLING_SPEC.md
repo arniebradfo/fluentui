@@ -92,6 +92,13 @@ The same approach can derive an accent foreground on hover from its resting colo
 - Consider Tailwind-style naming for primitives without bringing in its classes or tooling.
 - Compare numbered color ramps of roughly ten steps with t-shirt size names. Use familiar Fluent color names, such as `plum`, for the palettes. The final ramp count and step labels are open.
 
+### Optional v9 compatibility
+
+Explore two opt-in ways to reuse existing Fluent v9 styles and themes. Keep both separate from the default Level 3 theme.
+
+- **Legacy token map:** Map old v9 token names to equivalent Level 3 tokens, using the [CSS token changelog](./library/src/TOKEN_CHANGELOG.md) as a starting point. Consider CSS aliases for styles that read the old names. Document tokens with no safe equivalent.
+- **Theme conversion utility:** Try converting a v9 JavaScript `Theme` object into CSS custom property overrides for a Level 3 theme. Reuse the token map where possible and report values the utility cannot carry over.
+
 ### Nested corner radii
 
 Make the corner radius of an inset child predictable from the parent's radius and the space between their edges. Treat this as a geometry rule, not a new public dimension for now.
