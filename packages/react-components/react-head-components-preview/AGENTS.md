@@ -41,6 +41,10 @@ branch names to review a level's changes. Run the relevant
 [verification checks](./README.md#development-and-verification) for each affected
 level before moving on.
 
+## Level 3 guidance
+
+Use the [styling spec](./STYLING_SPEC.md) for current decisions. The [Tailwind token naming study](./TAILWIND_TOKEN_NAMING.md) is shelved. Do not use its tables as a migration plan.
+
 ## Level 2 guidance
 
 See [theme setup](./README.md#theme-and-mode-setup) for how the styles load and

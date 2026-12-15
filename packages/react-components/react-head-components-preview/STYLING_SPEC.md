@@ -91,9 +91,9 @@ The same approach can derive an accent foreground on hover from its resting colo
 
 ### Naming and ramps
 
-- Consider Tailwind-style naming for primitives without bringing in its classes or tooling.
-- See the [token naming draft](./TOKEN_NAMING.md) for a before-and-after map of the current CSS theme. It proposes names without changing token values.
-- Compare numbered color ramps of roughly ten steps with t-shirt size names. Use familiar Fluent color names, such as `plum`, for the palettes. The final ramp count and step labels are open.
+- Prefer existing Fluent token names and meanings, especially where the preview still shares them with v9. Keep theme overrides working where practical. Change tokens only as needed for a specific Level 3 goal and document how to migrate.
+- Use the current color ramps as the starting point. Do not require a new shade count or numbering scheme. Keep familiar Fluent palette names such as `plum`.
+- The [Tailwind token naming study](./TAILWIND_TOKEN_NAMING.md) is shelved. Its before-and-after tables are a reference, not the current naming plan.
 
 ### Optional v9 compatibility
 
