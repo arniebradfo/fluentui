@@ -74,65 +74,65 @@
 
     &[data-indicator='count'] {
       font-family: var(--fontFamilyBase);
-      font-size: var(--fontSize300);
+      font-size: var(--fontSizeM);
       font-weight: var(--fontWeightSemibold);
 
       &[data-size='16'],
       &[data-size='20'],
       &[data-size='24'] {
-        font-size: var(--fontSize100);
+        font-size: var(--fontSizeXS);
       }
 
       &[data-size='28'] {
-        font-size: var(--fontSize200);
+        font-size: var(--fontSizeS);
       }
 
       &[data-size='48'],
       &[data-size='56'] {
-        font-size: var(--fontSize400);
+        font-size: var(--fontSizeL);
       }
 
       &[data-size='64'],
       &[data-size='72'],
       &[data-size='96'] {
-        font-size: var(--fontSize500);
+        font-size: var(--fontSizeXL);
       }
 
       &[data-size='120'],
       &[data-size='128'] {
-        font-size: var(--fontSize600);
+        font-size: var(--fontSize2XL);
       }
     }
 
     &[data-indicator='icon'] {
-      font-size: var(--fontSize500);
+      font-size: var(--fontSizeXL);
 
       &[data-size='16'] {
-        font-size: var(--fontSize200);
+        font-size: var(--fontSizeS);
       }
 
       &[data-size='20'],
       &[data-size='24'] {
-        font-size: var(--fontSize400);
+        font-size: var(--fontSizeL);
       }
 
       &[data-size='48'] {
-        font-size: var(--fontSize600);
+        font-size: var(--fontSize2XL);
       }
 
       &[data-size='56'] {
-        font-size: var(--fontSize700);
+        font-size: var(--fontSize3XL);
       }
 
       &[data-size='64'],
       &[data-size='72'] {
-        font-size: var(--fontSize800);
+        font-size: var(--fontSize4XL);
       }
 
       &[data-size='96'],
       &[data-size='120'],
       &[data-size='128'] {
-        font-size: calc(var(--fontSize800) * 1.5);
+        font-size: calc(var(--fontSize4XL) * 1.5);
       }
     }
 

@@ -46,7 +46,7 @@
     flex-direction: row;
     color: var(--colorNeutralForeground3);
     font-weight: var(--fontWeightSemibold);
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
     padding-bottom: var(--spacingXS);
     align-items: center;
     margin-top: 0;
@@ -65,7 +65,7 @@
     align-items: center;
     cursor: pointer;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
     font-weight: var(--fontWeightRegular);
     background-color: var(--colorTransparentBackground);
     box-sizing: border-box;
@@ -96,9 +96,9 @@
   }
 
   .TeachingPopoverHeader__icon {
-    height: var(--fontSize200);
-    width: var(--fontSize200);
-    font-size: var(--fontSize200);
+    height: var(--fontSizeS);
+    width: var(--fontSizeS);
+    font-size: var(--fontSizeS);
     align-items: center;
     box-sizing: content-box;
     display: inline-flex;
@@ -119,7 +119,7 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    font-size: var(--fontSize400);
+    font-size: var(--fontSizeL);
     font-weight: var(--fontWeightSemibold);
     color: var(--colorNeutralForeground1);
     padding-bottom: var(--spacingS);

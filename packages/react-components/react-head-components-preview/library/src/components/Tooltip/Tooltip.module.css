@@ -25,7 +25,7 @@
       box-sizing: border-box;
       max-width: 240px;
       cursor: default;
-      font-size: var(--fontSize200);
+      font-size: var(--fontSizeS);
       overflow-wrap: break-word;
       padding: var(--spacingXS) calc(var(--spacingM) - var(--strokeWidthThin)) var(--spacingSNudge);
     }

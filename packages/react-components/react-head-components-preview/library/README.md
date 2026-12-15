@@ -116,9 +116,9 @@ foreground colors, and light and dark brand roles select steps from one
 brand ramp. Shadows share geometry and color channels, with separate opacity
 for each layer.
 
-Use `--spacing*` for gap, padding, or margin on either axis. For typography,
-use the `--fontSize100` through `--fontSize1000` scale. The default
-`--fontFamilyBase` reads `--fontFamilySans`; set
+Use `--spacing*` for gap, padding, or margin on either axis. For typography, use `--fontSizeXS` through `--fontSize6XL`.
+
+The default `--fontFamilyBase` reads `--fontFamilySans`; set
 `--fontFamilyBase: var(--fontFamilySerif)` on the theme wrapper to switch stacks.
 Set shared inputs such as `--fontFamilySans` on the outermost theme wrapper.
 A descendant override does not recompute an inherited alias. Override the

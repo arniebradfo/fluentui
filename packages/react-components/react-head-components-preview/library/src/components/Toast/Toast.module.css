@@ -18,7 +18,7 @@
     grid-template-columns: auto 1fr auto;
     padding: var(--spacingM) var(--spacingM);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
     font-weight: var(--fontWeightSemibold);
   }
 }

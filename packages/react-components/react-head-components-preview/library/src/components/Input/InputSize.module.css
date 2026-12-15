@@ -2,22 +2,22 @@
   /* These are single-line input metrics, not a component-wide size scale. */
   .InputSize {
     --fui-input-height: 32px;
-    --fui-input-font-size: var(--fontSize300);
-    --fui-input-adornment-size: var(--fontSize500);
+    --fui-input-font-size: var(--fontSizeM);
+    --fui-input-adornment-size: var(--fontSizeXL);
     --fui-input-inline-padding: var(--spacingMNudge);
     --fui-input-slot-gap: var(--spacing2XS);
 
     &[data-size='small'] {
       --fui-input-height: 24px;
-      --fui-input-font-size: var(--fontSize200);
-      --fui-input-adornment-size: var(--fontSize400);
+      --fui-input-font-size: var(--fontSizeS);
+      --fui-input-adornment-size: var(--fontSizeL);
       --fui-input-inline-padding: var(--spacingSNudge);
     }
 
     &[data-size='large'] {
       --fui-input-height: 40px;
-      --fui-input-font-size: var(--fontSize400);
-      --fui-input-adornment-size: var(--fontSize600);
+      --fui-input-font-size: var(--fontSizeL);
+      --fui-input-adornment-size: var(--fontSize2XL);
       --fui-input-inline-padding: var(--spacingM);
       --fui-input-slot-gap: var(--spacingSNudge);
     }

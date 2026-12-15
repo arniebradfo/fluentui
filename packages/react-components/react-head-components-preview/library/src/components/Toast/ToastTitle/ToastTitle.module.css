@@ -23,7 +23,7 @@
     padding-top: var(--spacing2XS);
     grid-column-end: 2;
     padding-inline-end: var(--spacingS);
-    font-size: var(--fontSize400);
+    font-size: var(--fontSizeL);
     color: var(--colorNeutralForeground1);
 
     &[data-intent='info'] {

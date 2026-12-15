@@ -14,7 +14,7 @@
      * Add padding to the root and a negative icon margin to remove it around the icon.
      */
     --fui-badge-text-padding: var(--spacing2XS);
-    --fui-badge-icon-size: var(--fontSize200);
+    --fui-badge-icon-size: var(--fontSizeS);
     --fui-badge-icon-spacing: calc(var(--spacing2XS) + var(--fui-badge-text-padding));
 
     display: inline-flex;
@@ -23,7 +23,7 @@
     justify-content: center;
     position: relative;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
     font-weight: var(--fontWeightSemibold);
     height: 20px;
     min-width: 20px;
@@ -46,26 +46,26 @@
     &[data-size='tiny'],
     &[data-size='extra-small'],
     &[data-size='small'] {
-      font-size: var(--fontSize100);
+      font-size: var(--fontSizeXS);
     }
 
     &[data-size='tiny'] {
-      --fui-badge-icon-size: calc(var(--fontSize100) * 0.6);
+      --fui-badge-icon-size: calc(var(--fontSizeXS) * 0.6);
 
       width: 6px;
       height: 6px;
-      font-size: calc(var(--fontSize100) * 0.4);
+      font-size: calc(var(--fontSizeXS) * 0.4);
       line-height: 1;
       min-width: unset;
       padding: unset;
     }
 
     &[data-size='extra-small'] {
-      --fui-badge-icon-size: var(--fontSize100);
+      --fui-badge-icon-size: var(--fontSizeXS);
 
       width: 10px;
       height: 10px;
-      font-size: calc(var(--fontSize100) * 0.6);
+      font-size: calc(var(--fontSizeXS) * 0.6);
       line-height: 1;
       min-width: unset;
       padding: unset;
@@ -78,14 +78,14 @@
     }
 
     &[data-size='large'] {
-      --fui-badge-icon-size: var(--fontSize400);
+      --fui-badge-icon-size: var(--fontSizeL);
 
       min-width: 24px;
       height: 24px;
     }
 
     &[data-size='extra-large'] {
-      --fui-badge-icon-size: var(--fontSize500);
+      --fui-badge-icon-size: var(--fontSizeXL);
       --fui-badge-icon-spacing: calc(var(--spacingXS) + var(--fui-badge-text-padding));
 
       min-width: 32px;

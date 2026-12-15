@@ -87,7 +87,7 @@ function Review({ title, instructions, children }: React.PropsWithChildren<{ tit
   return (
     <div style={{ ...stack, gap: 'var(--spacingL)' }}>
       <header>
-        <h1 style={{ margin: 0, fontSize: 'var(--fontSize600)' }}>{title}</h1>
+        <h1 style={{ margin: 0, fontSize: 'var(--fontSize2XL)' }}>{title}</h1>
         <p style={{ marginBlock: 'var(--spacingS) 0' }}>{instructions}</p>
       </header>
       <div style={examples}>{children}</div>
@@ -99,7 +99,7 @@ function ExampleGroup({ label, children }: React.PropsWithChildren<{ label: stri
   const headingId = React.useId();
   return (
     <section aria-labelledby={headingId} style={stack}>
-      <h2 id={headingId} style={{ margin: 0, fontSize: 'var(--fontSize400)' }}>
+      <h2 id={headingId} style={{ margin: 0, fontSize: 'var(--fontSizeL)' }}>
         {label}
       </h2>
       {children}

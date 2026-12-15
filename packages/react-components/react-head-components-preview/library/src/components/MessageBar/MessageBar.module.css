@@ -55,7 +55,7 @@
 
   .MessageBar__icon {
     grid-area: icon;
-    font-size: var(--fontSize500);
+    font-size: var(--fontSizeXL);
     margin-inline-end: var(--spacingS);
     color: var(--colorNeutralForeground3);
     display: flex;

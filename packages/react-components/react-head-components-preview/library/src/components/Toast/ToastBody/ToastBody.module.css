@@ -12,7 +12,7 @@
   .ToastBody {
     grid-column: 2 / 3;
     padding-top: var(--spacingSNudge);
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground1);
     word-break: break-word;
@@ -21,8 +21,8 @@
   .ToastBody__subtitle {
     padding-top: var(--spacingXS);
     grid-column: 2 / 3;
-    font-size: var(--fontSize200);
-    line-height: var(--fontSize200);
+    font-size: var(--fontSizeS);
+    line-height: var(--fontSizeS);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground2);
   }

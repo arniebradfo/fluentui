@@ -32,7 +32,7 @@ const panelStyle: React.CSSProperties = {
   padding: 'var(--spacingL)',
   backgroundColor: tokens.colorNeutralBackground2,
   color: tokens.colorNeutralForeground1,
-  fontSize: 'var(--fontSize400)',
+  fontSize: 'var(--fontSizeL)',
   fontWeight: tokens.fontWeightSemibold,
 };
 const fixtureStyle: React.CSSProperties = { inlineSize: '22rem', maxInlineSize: '100%' };

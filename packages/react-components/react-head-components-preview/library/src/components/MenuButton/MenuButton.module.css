@@ -55,7 +55,7 @@
     }
 
     &[data-size='large'] .MenuButton__menuIcon {
-      font-size: var(--fontSize400);
+      font-size: var(--fontSizeL);
       height: 16px;
       width: 16px;
     }
@@ -74,7 +74,7 @@
 
   .MenuButton__menuIcon {
     /* Base and size styles */
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
     height: 12px;
     width: 12px;
   }

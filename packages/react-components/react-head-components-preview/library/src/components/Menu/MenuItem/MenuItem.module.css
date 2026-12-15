@@ -142,7 +142,7 @@
   .MenuItem__secondaryContent {
     padding-inline: var(--spacing2XS);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
     font-weight: var(--fontWeightRegular);
     /* Keep the shortcut aligned with the main text. */
     line-height: inherit;
@@ -158,7 +158,7 @@
   .MenuItem__submenuIndicator {
     width: 20px;
     height: 20px;
-    font-size: var(--fontSize500);
+    font-size: var(--fontSizeXL);
     line-height: 0;
     align-items: center;
     display: inline-flex;
@@ -174,7 +174,7 @@
     margin-top: var(--spacing2XS);
     width: 16px;
     height: 16px;
-    font-size: var(--fontSize400);
+    font-size: var(--fontSizeL);
     line-height: 0;
     visibility: hidden;
     flex-shrink: 0;
@@ -182,7 +182,7 @@
 
   .MenuItem__subText {
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize100);
+    font-size: var(--fontSizeXS);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground3);
   }

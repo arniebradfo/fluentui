@@ -87,7 +87,7 @@
       }
 
       & :global(.fui-Icon-font) {
-        font-size: calc(var(--fontSize100) * 0.6) !important;
+        font-size: calc(var(--fontSizeXS) * 0.6) !important;
       }
     }
 
@@ -101,7 +101,7 @@
       }
 
       & :global(.fui-Icon-font) {
-        font-size: var(--fontSize500) !important;
+        font-size: var(--fontSizeXL) !important;
       }
     }
 
@@ -115,7 +115,7 @@
       }
 
       & :global(.fui-Icon-font) {
-        font-size: var(--fontSize700) !important;
+        font-size: var(--fontSize3XL) !important;
       }
     }
   }

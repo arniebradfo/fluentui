@@ -64,7 +64,7 @@
     text-transform: none;
     text-decoration: none;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
     font-weight: var(--fontWeightRegular);
     transition: background-color var(--durationFaster) var(--curveLinear);
 
@@ -130,7 +130,7 @@
     min-width: 1em;
     min-height: 1em;
     justify-content: center;
-    font-size: var(--fontSize500);
+    font-size: var(--fontSizeXL);
     line-height: 1;
     overflow: hidden;
 
@@ -155,7 +155,7 @@
     flex-shrink: 0;
     margin-inline-start: auto;
     height: 1em;
-    font-size: var(--fontSize500);
+    font-size: var(--fontSizeXL);
     transform: none;
   }
 
@@ -186,7 +186,7 @@
     margin-block: var(--spacingXS);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
     font-weight: var(--fontWeightRegular);
 
     &::before,
@@ -206,7 +206,7 @@
     margin-inline: var(--spacingMNudge) 0;
     color: var(--colorNeutralForeground2);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
     font-weight: var(--fontWeightSemibold);
   }
 
@@ -230,7 +230,7 @@
     background-color: var(--colorNeutralBackground4);
     color: var(--colorNeutralForeground1);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
 
     &[data-type='inline'] {
       position: relative;

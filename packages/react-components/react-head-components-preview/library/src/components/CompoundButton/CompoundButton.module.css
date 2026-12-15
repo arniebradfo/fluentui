@@ -58,7 +58,7 @@
     &[data-size][data-appearance] {
       &[data-size='small'] {
         padding: var(--spacingS) var(--spacingS) var(--spacingMNudge);
-        font-size: var(--fontSize300);
+        font-size: var(--fontSizeM);
       }
 
       &[data-size='medium'] {
@@ -70,7 +70,7 @@
       }
 
       .CompoundButton__icon {
-        font-size: var(--fontSize900);
+        font-size: var(--fontSize5XL);
         height: 40px;
         width: 40px;
       }
@@ -150,10 +150,10 @@
   .CompoundButton__secondaryContent {
     line-height: 100%;
     font-weight: var(--fontWeightRegular);
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
   }
 
   .CompoundButton[data-size='large'] .CompoundButton__secondaryContent {
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
   }
 }

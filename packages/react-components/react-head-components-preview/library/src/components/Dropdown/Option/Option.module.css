@@ -62,7 +62,7 @@
     visibility: hidden;
 
     &:not([data-multiselect]) {
-      font-size: var(--fontSize400);
+      font-size: var(--fontSizeL);
     }
 
     & svg,

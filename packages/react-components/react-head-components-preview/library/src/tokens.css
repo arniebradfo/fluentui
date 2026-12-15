@@ -55,19 +55,19 @@
     --fontFamilyMonospace: Consolas, 'Courier New', Courier, monospace; /* 1 read, 1 file */
     --fontFamilyNumeric: Bahnschrift, var(--fontFamilyBase); /* 1 read, 1 file */
 
-    /* Typography: size scale. 100-200 are caption sizes, 300 is Body1,
-       400-600 cover larger body text, subtitles, and smaller titles,
-       and 700-1000 are for large titles and display text. */
-    --fontSize100: 10px; /* 11 reads, 7 files */
-    --fontSize200: 12px; /* 57 reads, 36 files */
-    --fontSize300: 14px; /* 42 reads, 36 files */
-    --fontSize400: 16px; /* 32 reads, 27 files */
-    --fontSize500: 20px; /* 29 reads, 23 files */
-    --fontSize600: 24px; /* 13 reads, 9 files */
-    --fontSize700: 28px; /* 5 reads, 5 files */
-    --fontSize800: 32px; /* 8 reads, 3 files */
-    --fontSize900: 40px; /* 2 reads, 2 files */
-    --fontSize1000: 68px; /* 1 read, 1 file */
+    /* Typography: XS and S are caption sizes. M is Body1.
+       L through 2XL cover larger body text, subtitles, and smaller titles.
+       3XL through 6XL are for large titles and display text. */
+    --fontSizeXS: 10px; /* 11 reads, 7 files */
+    --fontSizeS: 12px; /* 57 reads, 36 files */
+    --fontSizeM: 14px; /* 42 reads, 36 files */
+    --fontSizeL: 16px; /* 32 reads, 27 files */
+    --fontSizeXL: 20px; /* 29 reads, 23 files */
+    --fontSize2XL: 24px; /* 13 reads, 9 files */
+    --fontSize3XL: 28px; /* 5 reads, 5 files */
+    --fontSize4XL: 32px; /* 8 reads, 3 files */
+    --fontSize5XL: 40px; /* 2 reads, 2 files */
+    --fontSize6XL: 68px; /* 1 read, 1 file */
 
     /* Typography: responsive spacing. Both scales are unitless; 1 keeps the
        default spacing. Set the small-text ramp to 0 to remove the extra

@@ -173,7 +173,7 @@
     position: relative;
     width: 16px;
     height: 16px;
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
     box-sizing: border-box;
     flex-shrink: 0;
     display: flex;

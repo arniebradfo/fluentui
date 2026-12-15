@@ -25,7 +25,7 @@
     box-sizing: border-box;
     fill: currentColor;
     flex-shrink: 0;
-    font-size: calc(var(--fontSize500) - var(--spacing2XS));
+    font-size: calc(var(--fontSizeXL) - var(--spacing2XS));
     height: var(--fui-switch-track-height);
     width: var(--fui-switch-track-width);
     transition-duration: var(--durationNormal);
@@ -99,7 +99,7 @@
         --fui-switch-track-width: 32px;
         --fui-switch-track-height: 16px;
 
-        font-size: var(--fontSize300);
+        font-size: var(--fontSizeM);
       }
 
       /* Size is merged after label placement in the source, including label-above width. */
@@ -108,7 +108,7 @@
       }
 
       > .Switch__label {
-        font-size: var(--fontSize200);
+        font-size: var(--fontSizeS);
         margin-bottom: calc((16px - 1lh) / 2);
         margin-top: calc((16px - 1lh) / 2);
       }

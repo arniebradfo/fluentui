@@ -94,14 +94,14 @@
       min-height: 40px;
       max-height: 200px;
       padding: var(--spacingXS) calc(var(--spacingSNudge) + var(--spacing2XS));
-      font-size: var(--fontSize200);
+      font-size: var(--fontSizeS);
     }
 
     &[data-size='large'] .Textarea__textarea {
       min-height: 64px;
       max-height: 320px;
       padding: var(--spacingS) calc(var(--spacingM) + var(--spacing2XS));
-      font-size: var(--fontSize400);
+      font-size: var(--fontSizeL);
     }
 
     /* Styles for the textarea's resize property. */
@@ -126,7 +126,7 @@
     box-sizing: border-box;
     flex-grow: 1;
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
     font-weight: var(--fontWeightRegular);
     height: 100%;
     min-height: 52px;

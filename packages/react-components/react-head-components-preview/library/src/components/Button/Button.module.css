@@ -32,7 +32,7 @@
     padding: calc(var(--spacingSNudge) - var(--strokeWidthThin)) var(--spacingM);
     min-width: 96px;
     border-radius: var(--borderRadiusM);
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
     font-weight: var(--fontWeightSemibold);
     /* Transition styles */
     transition-duration: var(--durationFaster);
@@ -184,7 +184,7 @@
 
       min-width: 64px;
       padding: calc(var(--spacingXS) - var(--strokeWidthThin)) var(--spacingS);
-      font-size: var(--fontSize200);
+      font-size: var(--fontSizeS);
       font-weight: var(--fontWeightRegular);
 
       &[data-has-icon] {
@@ -201,7 +201,7 @@
 
       min-width: 96px;
       padding: var(--spacingS) var(--spacingL);
-      font-size: var(--fontSize400);
+      font-size: var(--fontSizeL);
       font-weight: var(--fontWeightSemibold);
 
       &[data-has-icon] {
@@ -209,7 +209,7 @@
       }
 
       .Button__icon {
-        font-size: var(--fontSize600);
+        font-size: var(--fontSize2XL);
         height: 24px;
         width: 24px;
       }
@@ -341,7 +341,7 @@
     align-items: center;
     display: inline-flex;
     justify-content: center;
-    font-size: var(--fontSize500);
+    font-size: var(--fontSizeXL);
     height: 20px;
     width: 20px;
   }

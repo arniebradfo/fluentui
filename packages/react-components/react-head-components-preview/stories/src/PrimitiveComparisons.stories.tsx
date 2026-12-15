@@ -68,7 +68,7 @@ function Comparison({
           ))}
           {examples.map(({ id, label, render }) => (
             <React.Fragment key={id}>
-              <h2 style={{ gridColumn: '1 / -1', marginBlockEnd: 0, fontSize: 'var(--fontSize400)' }}>{label}</h2>
+              <h2 style={{ gridColumn: '1 / -1', marginBlockEnd: 0, fontSize: 'var(--fontSizeL)' }}>{label}</h2>
               <V9.FluentProvider theme={theme} dir={dir} style={panel} data-testid={`${id}-stock`}>
                 {render(stock, 'stock')}
               </V9.FluentProvider>

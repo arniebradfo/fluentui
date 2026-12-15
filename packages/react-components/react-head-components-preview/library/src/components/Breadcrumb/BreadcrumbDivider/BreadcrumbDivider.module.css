@@ -12,14 +12,14 @@
   /* Styles for the root slot */
   .BreadcrumbDivider {
     display: flex;
-    font-size: var(--fontSize400);
+    font-size: var(--fontSizeL);
 
     &[data-size='small'] {
-      font-size: var(--fontSize200);
+      font-size: var(--fontSizeS);
     }
 
     &[data-size='large'] {
-      font-size: var(--fontSize500);
+      font-size: var(--fontSizeXL);
     }
   }
 }

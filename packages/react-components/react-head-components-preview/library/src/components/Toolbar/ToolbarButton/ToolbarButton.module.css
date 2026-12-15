@@ -22,7 +22,7 @@
 
     /* Retain the resolved-state priority over later composed Button sheets. */
     &:is([data-orientation='vertical'], [data-vertical])[data-has-icon][data-icon-position] .ToolbarButton__icon {
-      font-size: var(--fontSize600);
+      font-size: var(--fontSize2XL);
       margin: 0;
     }
   }

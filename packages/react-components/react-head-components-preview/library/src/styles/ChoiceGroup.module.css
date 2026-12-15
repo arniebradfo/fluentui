@@ -1,7 +1,7 @@
 @layer fui-components {
   .ChoiceGroupLabel {
     color: var(--colorNeutralForeground3);
-    font-size: var(--fontSize200);
+    font-size: var(--fontSizeS);
     font-weight: var(--fontWeightSemibold);
   }
 

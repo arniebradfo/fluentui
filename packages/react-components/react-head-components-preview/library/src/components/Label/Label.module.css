@@ -17,15 +17,15 @@
     color: var(--colorNeutralForeground1);
 
     &[data-size='small'] {
-      font-size: var(--fontSize200);
+      font-size: var(--fontSizeS);
     }
 
     &[data-size='medium'] {
-      font-size: var(--fontSize300);
+      font-size: var(--fontSizeM);
     }
 
     &[data-size='large'] {
-      font-size: var(--fontSize400);
+      font-size: var(--fontSizeL);
       font-weight: var(--fontWeightSemibold);
     }
 

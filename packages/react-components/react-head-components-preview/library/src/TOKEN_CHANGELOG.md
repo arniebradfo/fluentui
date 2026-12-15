@@ -18,6 +18,23 @@ Level 3 replaces repeated `X`s with a count. Update both `var()` reads and custo
 | `--borderRadiusXXL`  | `--borderRadius2XL` |
 | `--borderRadiusXXXL` | `--borderRadius3XL` |
 
+### Level 3 font-size tokens
+
+Use the Level 3 names for CSS reads and theme overrides. The pixel values and the numeric `Text` size prop are unchanged.
+
+| Stock v9 CSS token   | Level 2 token    | Level 3 token   |
+| -------------------- | ---------------- | --------------- |
+| `--fontSizeBase100`  | `--fontSize100`  | `--fontSizeXS`  |
+| `--fontSizeBase200`  | `--fontSize200`  | `--fontSizeS`   |
+| `--fontSizeBase300`  | `--fontSize300`  | `--fontSizeM`   |
+| `--fontSizeBase400`  | `--fontSize400`  | `--fontSizeL`   |
+| `--fontSizeBase500`  | `--fontSize500`  | `--fontSizeXL`  |
+| `--fontSizeBase600`  | `--fontSize600`  | `--fontSize2XL` |
+| `--fontSizeHero700`  | `--fontSize700`  | `--fontSize3XL` |
+| `--fontSizeHero800`  | `--fontSize800`  | `--fontSize4XL` |
+| `--fontSizeHero900`  | `--fontSize900`  | `--fontSize5XL` |
+| `--fontSizeHero1000` | `--fontSize1000` | `--fontSize6XL` |
+
 ### Rename or replace these references
 
 Update both `var()` reads and any declarations that override the old name in
@@ -40,9 +57,6 @@ The spacing, font size, and radius renames keep the same default values.
 The preview does not supply aliases for the old names.
 
 - **Spacing:** Drop `Horizontal` or `Vertical`. For example, `--spacingHorizontalS` and `--spacingVerticalS` both become `--spacingS`, and `--spacingVerticalXXS` becomes `--spacing2XS`. If a custom theme used different values per axis, use an app-owned token for the difference.
-- **Font size:** Drop `Base` or `Hero`, for example
-  `--fontSizeBase300` becomes `--fontSize300` and `--fontSizeHero800` becomes
-  `--fontSize800`.
 - **Radius:** Use the same size suffixes as spacing: `Small` / `Medium` / `Large` become `S` / `M` / `L`, and `XLarge` through `6XLarge` become `XL` through `6XL`. `None` and `Circular` stay the same.
 
 `--curveEasyEaseMid` adds a step between `Min` and `Max`. Existing transitions

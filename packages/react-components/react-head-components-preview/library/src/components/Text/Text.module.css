@@ -11,7 +11,7 @@
   /* Styles for the root slot */
   .Text {
     --fui-text-font-family: var(--fontFamilyBase);
-    --fui-text-font-size: var(--fontSize300);
+    --fui-text-font-size: var(--fontSizeM);
     --fui-text-font-weight: var(--fontWeightRegular);
 
     font-family: var(--fui-text-font-family);
@@ -53,39 +53,39 @@
     }
 
     &[data-size='100'] {
-      --fui-text-font-size: var(--fontSize100);
+      --fui-text-font-size: var(--fontSizeXS);
     }
 
     &[data-size='200'] {
-      --fui-text-font-size: var(--fontSize200);
+      --fui-text-font-size: var(--fontSizeS);
     }
 
     &[data-size='400'] {
-      --fui-text-font-size: var(--fontSize400);
+      --fui-text-font-size: var(--fontSizeL);
     }
 
     &[data-size='500'] {
-      --fui-text-font-size: var(--fontSize500);
+      --fui-text-font-size: var(--fontSizeXL);
     }
 
     &[data-size='600'] {
-      --fui-text-font-size: var(--fontSize600);
+      --fui-text-font-size: var(--fontSize2XL);
     }
 
     &[data-size='700'] {
-      --fui-text-font-size: var(--fontSize700);
+      --fui-text-font-size: var(--fontSize3XL);
     }
 
     &[data-size='800'] {
-      --fui-text-font-size: var(--fontSize800);
+      --fui-text-font-size: var(--fontSize4XL);
     }
 
     &[data-size='900'] {
-      --fui-text-font-size: var(--fontSize900);
+      --fui-text-font-size: var(--fontSize5XL);
     }
 
     &[data-size='1000'] {
-      --fui-text-font-size: var(--fontSize1000);
+      --fui-text-font-size: var(--fontSize6XL);
     }
 
     &[data-font='monospace'] {

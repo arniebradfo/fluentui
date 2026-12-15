@@ -32,7 +32,7 @@
     border-end-start-radius: var(--borderRadiusNone);
     border-start-end-radius: var(--borderRadiusM);
     border-end-end-radius: var(--borderRadiusM);
-    font-size: var(--fontSize500);
+    font-size: var(--fontSizeXL);
     background-color: var(--colorNeutralBackground3);
     color: var(--colorNeutralForeground2);
 
@@ -42,12 +42,12 @@
     }
 
     &[data-size='small'] {
-      font-size: var(--fontSize400);
+      font-size: var(--fontSizeL);
       padding-inline: calc(var(--spacingXS) - var(--strokeWidthThin));
     }
 
     &[data-size='extra-small'] {
-      font-size: var(--fontSize200);
+      font-size: var(--fontSizeS);
     }
 
     &:not([data-disabled]) {

@@ -266,7 +266,7 @@ test('inverted overlays switch surface modes without changing their triggers', a
         expect(await readStyles(surface.getByRole('textbox'), ['color'])).toEqual([{ color: surfaceColors.color }]);
       }
       if (surface === tip) {
-        const fontSize = await surface.evaluate(node => getComputedStyle(node).getPropertyValue('--fontSize200'));
+        const fontSize = await surface.evaluate(node => getComputedStyle(node).getPropertyValue('--fontSizeS'));
         await expect(surface).toHaveCSS('font-size', fontSize.trim());
         await expect(surface).toHaveCSS('line-height', '16px');
         await page.mouse.move(0, 0);
@@ -316,7 +316,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
   const tooltip = page.getByRole('tooltip', { name: 'Locally themed tooltip' });
   const overrides = {
     '--fontFamilySans': 'var(--fontFamilySerif)',
-    '--fontSize200': 'var(--fontSize300)',
+    '--fontSizeS': 'var(--fontSizeM)',
     '--lineHeightScale': '1.125',
     '--spacingL': 'var(--spacing3XL)',
     '--borderRadiusM': 'var(--borderRadiusXL)',
@@ -371,7 +371,7 @@ test('nested mode scopes and inverted overlays keep the theme settings', async (
     await expect(nested).toHaveCSS('font-weight', fontWeight);
     await expect(nested).toHaveCSS('padding-top', settings['--spacingL']);
     await expect(tooltip).toHaveCSS('font-family', fontFamily);
-    await expect(tooltip).toHaveCSS('font-size', settings['--fontSize200']);
+    await expect(tooltip).toHaveCSS('font-size', settings['--fontSizeS']);
     await expect(tooltip).toHaveCSS('line-height', '22.5px');
     await expect(tooltip).toHaveCSS('border-top-left-radius', settings['--borderRadiusM']);
     await expect(tooltip).toHaveCSS('border-top-width', settings['--strokeWidthThin']);

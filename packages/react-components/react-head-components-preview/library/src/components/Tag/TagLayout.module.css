@@ -21,7 +21,7 @@
   .TagLayout {
     /* Inner horizontal space left and right of Tag. */
     --fui-tag-spacing: calc(var(--spacingS) - var(--strokeWidthThin));
-    --fui-tag-icon-size: var(--fontSize500);
+    --fui-tag-icon-size: var(--fontSizeXL);
     --fui-tag-icon-spacing: var(--spacingXS);
     --fui-tag-media-spacing: var(--spacingS);
 
@@ -32,11 +32,11 @@
     }
 
     &[data-size='small'] {
-      --fui-tag-icon-size: var(--fontSize400);
+      --fui-tag-icon-size: var(--fontSizeL);
     }
 
     &[data-size='extra-small'] {
-      --fui-tag-icon-size: var(--fontSize200);
+      --fui-tag-icon-size: var(--fontSizeS);
     }
   }
 
@@ -87,7 +87,7 @@
     white-space: nowrap;
     padding-inline: var(--spacing2XS);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize300);
+    font-size: var(--fontSizeM);
     font-weight: var(--fontWeightRegular);
     grid-column-start: primary;
     grid-row-start: primary;
@@ -95,12 +95,12 @@
     padding-bottom: var(--spacing2XS);
 
     &:is([data-size='small'], [data-size='extra-small']) {
-      font-size: var(--fontSize200);
+      font-size: var(--fontSizeS);
     }
 
     &[data-has-secondary-text] {
       grid-area: primary;
-      font-size: var(--fontSize200);
+      font-size: var(--fontSizeS);
       margin-top: calc(var(--spacing2XS) * -1);
       padding-bottom: 0;
     }
@@ -110,7 +110,7 @@
     grid-area: secondary;
     padding-inline: var(--spacing2XS);
     font-family: var(--fontFamilyBase);
-    font-size: var(--fontSize100);
+    font-size: var(--fontSizeXS);
     font-weight: var(--fontWeightRegular);
     white-space: nowrap;
   }

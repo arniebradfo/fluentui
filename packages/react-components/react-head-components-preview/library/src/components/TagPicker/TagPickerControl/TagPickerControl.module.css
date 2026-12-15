@@ -17,7 +17,7 @@
     composes: InputFocus from '../../Input/InputFocus.module.css';
 
     --fui-tag-picker-control-min-height: 32px;
-    --fui-input-adornment-size: var(--fontSize400);
+    --fui-input-adornment-size: var(--fontSizeL);
     --fui-tag-picker-icon-gap: var(--spacing2XS);
 
     align-items: center;
@@ -38,12 +38,12 @@
 
     &[data-size='large'] {
       --fui-tag-picker-control-min-height: 40px;
-      --fui-input-adornment-size: var(--fontSize500);
+      --fui-input-adornment-size: var(--fontSizeXL);
     }
 
     &[data-size='extra-large'] {
       --fui-tag-picker-control-min-height: 44px;
-      --fui-input-adornment-size: var(--fontSize600);
+      --fui-input-adornment-size: var(--fontSize2XL);
       --fui-tag-picker-icon-gap: var(--spacingSNudge);
     }
 
