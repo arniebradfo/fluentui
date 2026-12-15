@@ -11,7 +11,7 @@
 @layer fui-components {
   .ToastBody {
     grid-column: 2 / 3;
-    padding-top: var(--spacingSNudge);
+    padding-top: var(--spacingSMinus);
     font-size: var(--fontSizeM);
     font-weight: var(--fontWeightRegular);
     color: var(--colorNeutralForeground1);

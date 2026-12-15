@@ -34,7 +34,7 @@
 
         height: 24px;
         font-size: var(--fontSizeS);
-        padding: var(--spacingSNudge);
+        padding: var(--spacingSMinus);
       }
 
       &[data-size='medium'] {
@@ -42,7 +42,7 @@
 
         height: 32px;
         font-size: var(--fontSizeM);
-        padding: var(--spacingSNudge);
+        padding: var(--spacingSMinus);
       }
 
       &[data-size='large'] {

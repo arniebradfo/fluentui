@@ -31,6 +31,6 @@
 
     border-radius: var(--borderRadiusM);
     display: block;
-    padding: var(--spacingS) var(--spacingSNudge);
+    padding: var(--spacingS) var(--spacingSMinus);
   }
 }

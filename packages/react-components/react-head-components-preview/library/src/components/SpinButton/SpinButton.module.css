@@ -29,7 +29,7 @@
     background-color: var(--colorNeutralBackground1);
     min-height: 32px;
     padding-block: 0;
-    padding-inline: var(--spacingMNudge) 0;
+    padding-inline: var(--spacingMMinus) 0;
     border-radius: var(--borderRadiusM);
 
     /* Apply the border on ::before; ::after is used for selection.
@@ -71,14 +71,14 @@
        * The 16px artwork is inset, and fractional design values are rounded by hand.
        */
       & > .SpinButton__incrementButton {
-        padding-block: calc(var(--spacingSNudge) / 2) 0;
-        padding-inline: var(--spacingXS) var(--spacingSNudge);
+        padding-block: calc(var(--spacingSMinus) / 2) 0;
+        padding-inline: var(--spacingXS) var(--spacingSMinus);
         height: 12px;
       }
 
       & > .SpinButton__decrementButton {
-        padding-block: 0 calc(var(--spacingSNudge) / 2);
-        padding-inline: var(--spacingXS) var(--spacingSNudge);
+        padding-block: 0 calc(var(--spacingSMinus) / 2);
+        padding-inline: var(--spacingXS) var(--spacingSMinus);
         height: 12px;
       }
     }
@@ -207,7 +207,7 @@
     color: var(--colorNeutralForeground3);
     grid-column-start: 2;
     border-radius: 0;
-    padding: 0 calc(var(--spacingMNudge) / 2);
+    padding: 0 calc(var(--spacingMMinus) / 2);
 
     &:active {
       outline-style: none;

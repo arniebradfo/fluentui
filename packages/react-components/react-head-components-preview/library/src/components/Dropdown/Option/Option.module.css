@@ -21,7 +21,7 @@
 
     align-items: center;
     color: var(--colorNeutralForeground1);
-    padding: var(--spacingSNudge) var(--spacingS);
+    padding: var(--spacingSMinus) var(--spacingS);
 
     &:not([data-disabled]) {
       &:hover {

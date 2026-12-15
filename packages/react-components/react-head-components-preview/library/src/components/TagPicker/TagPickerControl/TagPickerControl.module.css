@@ -44,7 +44,7 @@
     &[data-size='extra-large'] {
       --fui-tag-picker-control-min-height: 44px;
       --fui-input-adornment-size: var(--fontSize2XL);
-      --fui-tag-picker-icon-gap: var(--spacingSNudge);
+      --fui-tag-picker-icon-gap: var(--spacingSMinus);
     }
 
     &[data-invalid]:not([data-appearance='underline']):not(:focus-within),

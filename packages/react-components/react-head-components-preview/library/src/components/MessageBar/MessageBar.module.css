@@ -26,7 +26,7 @@
     &[data-layout='multiline'] {
       white-space: normal;
       align-items: start;
-      padding-top: var(--spacingMNudge);
+      padding-top: var(--spacingMMinus);
       grid-template-columns: auto 1fr auto;
       grid-template-areas:
         'icon body actions'

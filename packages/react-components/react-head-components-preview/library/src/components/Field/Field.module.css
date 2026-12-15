@@ -30,7 +30,7 @@
       }
 
       & > .Field__label {
-        padding-block: var(--spacingSNudge);
+        padding-block: var(--spacingSMinus);
         margin-inline-end: var(--spacingM);
         grid-row: 1 / -1;
       }

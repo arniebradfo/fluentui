@@ -23,7 +23,7 @@
     font-weight: var(--fontWeightRegular);
     max-width: 100%;
     min-width: 24px;
-    padding-block: var(--spacingSNudge);
+    padding-block: var(--spacingSMinus);
     padding-inline: 0;
     /* By default width is 0. The current hook stretches it when text overflows;
      * see upstream setTagPickerInputStretchStyle for the measurement contract. */
@@ -39,7 +39,7 @@
     }
 
     &[data-size='large'] {
-      padding-block: var(--spacingMNudge);
+      padding-block: var(--spacingMMinus);
     }
 
     &[data-size='extra-large'] {

@@ -20,11 +20,11 @@
     max-width: 468px;
 
     &[data-size='small'] {
-      --fui-searchbox-padding: var(--spacingSNudge);
+      --fui-searchbox-padding: var(--spacingSMinus);
     }
 
     &[data-size='large'] {
-      --fui-searchbox-padding: var(--spacingMNudge);
+      --fui-searchbox-padding: var(--spacingMMinus);
     }
 
     &[data-size] {
@@ -34,7 +34,7 @@
       padding-inline: var(--fui-searchbox-padding);
 
       & > .SearchBox__input {
-        padding-inline: var(--spacingSNudge) 0;
+        padding-inline: var(--spacingSMinus) 0;
       }
 
       &:not([data-focused]) {

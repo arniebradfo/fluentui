@@ -57,7 +57,7 @@
      */
     &[data-size][data-appearance] {
       &[data-size='small'] {
-        padding: var(--spacingS) var(--spacingS) var(--spacingMNudge);
+        padding: var(--spacingS) var(--spacingS) var(--spacingMMinus);
         font-size: var(--fontSizeM);
       }
 
@@ -85,7 +85,7 @@
       }
 
       &[data-size='medium'] {
-        padding: var(--spacingSNudge) var(--spacingSNudge);
+        padding: var(--spacingSMinus) var(--spacingSMinus);
         min-width: 52px;
         max-width: 52px;
       }

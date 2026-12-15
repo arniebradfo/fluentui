@@ -4,14 +4,14 @@
     --fui-input-height: 32px;
     --fui-input-font-size: var(--fontSizeM);
     --fui-input-adornment-size: var(--fontSizeXL);
-    --fui-input-inline-padding: var(--spacingMNudge);
+    --fui-input-inline-padding: var(--spacingMMinus);
     --fui-input-slot-gap: var(--spacing2XS);
 
     &[data-size='small'] {
       --fui-input-height: 24px;
       --fui-input-font-size: var(--fontSizeS);
       --fui-input-adornment-size: var(--fontSizeL);
-      --fui-input-inline-padding: var(--spacingSNudge);
+      --fui-input-inline-padding: var(--spacingSMinus);
     }
 
     &[data-size='large'] {
@@ -19,7 +19,7 @@
       --fui-input-font-size: var(--fontSizeL);
       --fui-input-adornment-size: var(--fontSize2XL);
       --fui-input-inline-padding: var(--spacingM);
-      --fui-input-slot-gap: var(--spacingSNudge);
+      --fui-input-slot-gap: var(--spacingSMinus);
     }
   }
 }

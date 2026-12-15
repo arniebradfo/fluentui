@@ -8,11 +8,13 @@ stock token names and values. It does not change stock v9.
 
 ### Level 3 size suffixes
 
-Level 3 replaces repeated `X`s with a count. Update both `var()` reads and custom theme overrides. Token values and stock v9 theme keys are unchanged. The preview does not supply aliases for the old names.
+Level 3 replaces repeated `X`s with a count and uses `Minus` for spacing steps just below a named size. Update both `var()` reads and custom theme overrides. Token values and stock v9 theme keys are unchanged. The preview does not supply aliases for the old names.
 
 | Level 2 token        | Level 3 token       |
 | -------------------- | ------------------- |
 | `--spacingXXS`       | `--spacing2XS`      |
+| `--spacingSNudge`    | `--spacingSMinus`   |
+| `--spacingMNudge`    | `--spacingMMinus`   |
 | `--spacingXXL`       | `--spacing2XL`      |
 | `--spacingXXXL`      | `--spacing3XL`      |
 | `--borderRadiusXXL`  | `--borderRadius2XL` |

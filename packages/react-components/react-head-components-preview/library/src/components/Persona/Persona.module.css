@@ -26,12 +26,12 @@
     grid-template-columns: max-content [middle] auto;
 
     &[data-size='extra-small'] {
-      --fui-Persona__avatar--spacing: var(--spacingSNudge);
+      --fui-Persona__avatar--spacing: var(--spacingSMinus);
     }
 
     &[data-size='large'],
     &[data-size='extra-large'] {
-      --fui-Persona__avatar--spacing: var(--spacingMNudge);
+      --fui-Persona__avatar--spacing: var(--spacingMMinus);
     }
 
     &[data-size='huge'] {
@@ -39,7 +39,7 @@
     }
 
     &[data-presence-only][data-size='small'] {
-      --fui-Persona__avatar--spacing: var(--spacingSNudge);
+      --fui-Persona__avatar--spacing: var(--spacingSMinus);
     }
 
     &[data-text-position='before'] {

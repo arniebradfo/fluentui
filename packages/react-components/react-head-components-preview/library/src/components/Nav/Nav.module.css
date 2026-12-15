@@ -54,7 +54,7 @@
     justify-content: start;
     align-items: flex-start;
     gap: var(--spacingL);
-    padding: var(--spacingMNudge) var(--spacingS) var(--spacingMNudge) var(--spacingMNudge);
+    padding: var(--spacingMMinus) var(--spacingS) var(--spacingMMinus) var(--spacingMMinus);
     border: 0;
     border-radius: var(--borderRadiusM);
     background-color: var(--colorNeutralBackground4);
@@ -82,7 +82,7 @@
       &::after {
         content: '';
         position: absolute;
-        inset-inline-start: calc(var(--spacingMNudge) - var(--spacingL));
+        inset-inline-start: calc(var(--spacingMMinus) - var(--spacingL));
         width: var(--strokeWidth4);
         height: 1lh;
         border-radius: var(--borderRadiusCircular);
@@ -118,7 +118,7 @@
   }
 
   .NavSubItem {
-    padding-inline-start: calc(var(--spacingMNudge) + var(--spacing2XL) + var(--spacingM));
+    padding-inline-start: calc(var(--spacingMMinus) + var(--spacing2XL) + var(--spacingM));
   }
 
   .NavItem__icon {
@@ -203,7 +203,7 @@
 
   .NavSectionHeader {
     margin-block: var(--spacingS);
-    margin-inline: var(--spacingMNudge) 0;
+    margin-inline: var(--spacingMMinus) 0;
     color: var(--colorNeutralForeground2);
     font-family: var(--fontFamilyBase);
     font-size: var(--fontSizeS);
@@ -329,7 +329,7 @@
     position: relative;
     z-index: 1;
     flex: 1;
-    padding: 0 var(--spacingXS) 0 var(--spacingMNudge);
+    padding: 0 var(--spacingXS) 0 var(--spacingMMinus);
     row-gap: var(--spacing2XS);
     overflow: auto;
 
@@ -347,7 +347,7 @@
 
     align-items: center;
     row-gap: var(--spacing2XS);
-    padding: var(--spacing2XS) var(--spacingXS) var(--spacing2XS) var(--spacingMNudge);
+    padding: var(--spacing2XS) var(--spacingXS) var(--spacing2XS) var(--spacingMMinus);
   }
 
   @keyframes navSelection {

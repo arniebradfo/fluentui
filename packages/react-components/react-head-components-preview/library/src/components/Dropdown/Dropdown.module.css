@@ -51,7 +51,7 @@
     justify-content: space-between;
     text-align: left;
     width: 100%;
-    padding-block: calc(var(--spacingMNudge) / 2);
+    padding-block: calc(var(--spacingMMinus) / 2);
     padding-inline: calc(var(--fui-input-inline-padding) + var(--fui-input-slot-gap)) var(--fui-input-inline-padding);
 
     &:focus {
@@ -63,7 +63,7 @@
     }
 
     &[data-size='small'] {
-      padding-block: calc(var(--spacingSNudge) / 2);
+      padding-block: calc(var(--spacingSMinus) / 2);
     }
 
     &[data-size='large'] {
@@ -94,7 +94,7 @@
     cursor: pointer;
     height: fit-content;
     margin-block: 0;
-    margin-inline-end: var(--spacingMNudge);
+    margin-inline-end: var(--spacingMMinus);
     padding: 0;
     position: relative;
 

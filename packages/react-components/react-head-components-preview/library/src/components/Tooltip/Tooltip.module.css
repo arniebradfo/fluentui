@@ -27,7 +27,7 @@
       cursor: default;
       font-size: var(--fontSizeS);
       overflow-wrap: break-word;
-      padding: var(--spacingXS) calc(var(--spacingM) - var(--strokeWidth1)) var(--spacingSNudge);
+      padding: var(--spacingXS) calc(var(--spacingM) - var(--strokeWidth1)) var(--spacingSMinus);
     }
   }
 }

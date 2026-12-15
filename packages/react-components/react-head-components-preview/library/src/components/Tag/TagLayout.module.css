@@ -26,9 +26,9 @@
     --fui-tag-media-spacing: var(--spacingS);
 
     &:is([data-size='small'], [data-size='extra-small']) {
-      --fui-tag-spacing: calc(var(--spacingSNudge) - var(--strokeWidth1));
+      --fui-tag-spacing: calc(var(--spacingSMinus) - var(--strokeWidth1));
       --fui-tag-icon-spacing: var(--spacing2XS);
-      --fui-tag-media-spacing: var(--spacingSNudge);
+      --fui-tag-media-spacing: var(--spacingSMinus);
     }
 
     &[data-size='small'] {

@@ -96,7 +96,7 @@
     &[data-size='20'],
     &[data-size='24'],
     &[data-size='28'] {
-      --fui-AvatarGroup-spread-gap: var(--spacingMNudge);
+      --fui-AvatarGroup-spread-gap: var(--spacingMMinus);
     }
 
     &[data-size='48'],

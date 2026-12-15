@@ -93,7 +93,7 @@
     &[data-size='small'] .Textarea__textarea {
       min-height: 40px;
       max-height: 200px;
-      padding: var(--spacingXS) calc(var(--spacingSNudge) + var(--spacing2XS));
+      padding: var(--spacingXS) calc(var(--spacingSMinus) + var(--spacing2XS));
       font-size: var(--fontSizeS);
     }
 
@@ -131,7 +131,7 @@
     height: 100%;
     min-height: 52px;
     max-height: 260px;
-    padding: var(--spacingSNudge) calc(var(--spacingMNudge) + var(--spacing2XS));
+    padding: var(--spacingSMinus) calc(var(--spacingMMinus) + var(--spacing2XS));
     outline-style: none;
     resize: none;
   }

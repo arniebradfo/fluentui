@@ -36,27 +36,27 @@
     overflow: hidden;
     text-transform: none;
     justify-content: center;
-    column-gap: var(--spacingSNudge);
-    padding: var(--spacingM) var(--spacingMNudge);
+    column-gap: var(--spacingSMinus);
+    padding: var(--spacingM) var(--spacingMMinus);
 
     &[data-size='small'] {
-      --fui-Tab__indicator-inline-inset: var(--spacingSNudge);
+      --fui-Tab__indicator-inline-inset: var(--spacingSMinus);
       --fui-Tab__indicator-block-inset: var(--spacingXS);
       --fui-Tab__indicator-thickness: var(--strokeWidth2);
 
       column-gap: var(--spacing2XS);
-      padding: var(--spacingSNudge) var(--spacingSNudge);
+      padding: var(--spacingSMinus) var(--spacingSMinus);
     }
 
     &[data-size='large'] {
-      --fui-Tab__indicator-block-inset: var(--spacingMNudge);
+      --fui-Tab__indicator-block-inset: var(--spacingMMinus);
 
       padding-block: var(--spacingL);
     }
 
     &[data-orientation='vertical'] {
       justify-content: start;
-      padding-block: var(--spacingSNudge);
+      padding-block: var(--spacingSMinus);
 
       &[data-size='small'] {
         padding-block: var(--spacing2XS);
@@ -271,7 +271,7 @@
     &:is([data-appearance='subtle-circular'], [data-appearance='filled-circular']) {
       border-radius: var(--borderRadiusCircular);
       border: solid var(--strokeWidth1) var(--colorTransparentStroke);
-      padding-block: calc(var(--spacingSNudge) - var(--strokeWidth1));
+      padding-block: calc(var(--spacingSMinus) - var(--strokeWidth1));
       color: var(--colorNeutralForeground2);
 
       & > .Tab__icon,

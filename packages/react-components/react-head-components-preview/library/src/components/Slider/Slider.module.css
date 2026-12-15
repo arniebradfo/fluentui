@@ -47,7 +47,7 @@
       }
 
       &:is([data-orientation='vertical'], [data-vertical])::after {
-        inset-inline: calc(-1 * var(--spacingSNudge));
+        inset-inline: calc(-1 * var(--spacingSMinus));
       }
     }
   }

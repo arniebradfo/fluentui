@@ -19,7 +19,7 @@
 
     &[data-layout='multiline'] {
       justify-content: end;
-      margin-top: var(--spacingMNudge);
+      margin-top: var(--spacingMMinus);
       margin-bottom: var(--spacingS);
       margin-inline-end: 0;
       padding-inline-end: var(--spacingM);

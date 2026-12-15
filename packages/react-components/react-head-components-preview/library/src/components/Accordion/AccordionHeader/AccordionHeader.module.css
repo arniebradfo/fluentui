@@ -55,7 +55,7 @@
 
     &[data-expand-icon-position='end'] {
       .AccordionHeader__button {
-        padding-inline-end: var(--spacingMNudge);
+        padding-inline-end: var(--spacingMMinus);
       }
 
       &:not([data-has-icon]) .AccordionHeader__button {
@@ -97,7 +97,7 @@
     width: 100%;
     border-width: 0;
     padding-block: 0;
-    padding-inline: var(--spacingMNudge) var(--spacingM);
+    padding-inline: var(--spacingMMinus) var(--spacingM);
     min-height: 44px;
     display: flex;
     align-items: center;

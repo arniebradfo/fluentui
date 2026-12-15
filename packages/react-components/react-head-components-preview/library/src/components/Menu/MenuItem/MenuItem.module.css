@@ -17,7 +17,7 @@
 
     color: var(--colorNeutralForeground2);
     background-color: var(--colorNeutralBackground1);
-    padding: var(--spacingSNudge);
+    padding: var(--spacingSMinus);
     box-sizing: border-box;
     max-width: 290px;
     min-height: 32px;

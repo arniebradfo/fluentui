@@ -132,7 +132,7 @@
     flex-grow: 1;
     min-width: 0;
     padding-block: 0;
-    padding-inline: var(--spacingMNudge) var(--spacingXS);
+    padding-inline: var(--spacingMMinus) var(--spacingXS);
     border: none;
     border-radius: var(--borderRadiusM);
     background-color: transparent;
@@ -519,7 +519,7 @@
     flex-grow: 1;
     min-width: 0;
     padding-block: 0;
-    padding-inline: var(--spacingMNudge) var(--spacingXS);
+    padding-inline: var(--spacingMMinus) var(--spacingXS);
     border: none;
     border-radius: var(--borderRadiusM);
     background-color: transparent;

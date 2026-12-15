@@ -19,7 +19,7 @@
 
     /* Reset default button style. */
     font-family: inherit;
-    padding: 0 calc(var(--spacingSNudge) - var(--strokeWidth1));
+    padding: 0 calc(var(--spacingSMinus) - var(--strokeWidth1));
     appearance: button;
     text-align: unset;
     display: flex;

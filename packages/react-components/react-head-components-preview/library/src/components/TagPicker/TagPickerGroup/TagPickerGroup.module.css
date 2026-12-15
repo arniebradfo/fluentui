@@ -25,12 +25,12 @@
     flex-wrap: wrap;
     /* TagGroup's column-gap survives the upstream TagPicker gap shorthand. */
     row-gap: var(--spacingXS);
-    padding-block: var(--spacingSNudge);
+    padding-block: var(--spacingSMinus);
     padding-inline: 0;
 
     &[data-picker-size='large'],
     &[data-picker-size='extra-large'] {
-      row-gap: var(--spacingSNudge);
+      row-gap: var(--spacingSMinus);
       padding-block: var(--spacingS);
     }
   }

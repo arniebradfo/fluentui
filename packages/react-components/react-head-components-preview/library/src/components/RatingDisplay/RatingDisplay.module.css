@@ -22,7 +22,7 @@
       .RatingDisplay__valueText,
       .RatingDisplay__countText {
         font-size: var(--fontSizeM);
-        margin-inline-start: var(--spacingSNudge);
+        margin-inline-start: var(--spacingSMinus);
       }
     }
 

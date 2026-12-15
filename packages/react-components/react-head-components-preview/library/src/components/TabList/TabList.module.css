@@ -29,7 +29,7 @@
       gap: var(--spacingS);
 
       &[data-size='small'] {
-        gap: var(--spacingSNudge);
+        gap: var(--spacingSMinus);
       }
     }
   }

@@ -32,7 +32,7 @@
     min-width: 300px;
     min-height: 300px;
     box-sizing: border-box;
-    margin-bottom: var(--spacingSNudge);
+    margin-bottom: var(--spacingSMinus);
     border-radius: var(--borderRadiusM);
 
     &[data-shape='square'] {

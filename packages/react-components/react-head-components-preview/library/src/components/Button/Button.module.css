@@ -29,7 +29,7 @@
     border: var(--strokeWidth1) solid var(--colorNeutralStroke1);
     font-family: var(--fontFamilyBase);
     outline-style: none;
-    padding: calc(var(--spacingSNudge) - var(--strokeWidth1)) var(--spacingM);
+    padding: calc(var(--spacingSMinus) - var(--strokeWidth1)) var(--spacingM);
     min-width: 96px;
     border-radius: var(--borderRadiusM);
     font-size: var(--fontSizeM);
@@ -301,7 +301,7 @@
       }
 
       &[data-size='medium'] {
-        padding: calc(var(--spacingSNudge) - var(--strokeWidth1)) calc(var(--spacingSNudge) - var(--strokeWidth1));
+        padding: calc(var(--spacingSMinus) - var(--strokeWidth1)) calc(var(--spacingSMinus) - var(--strokeWidth1));
         min-width: 32px;
         max-width: 32px;
       }
@@ -336,7 +336,7 @@
   }
 
   .Button__icon {
-    --fui-button-icon-spacing: var(--spacingSNudge);
+    --fui-button-icon-spacing: var(--spacingSMinus);
 
     align-items: center;
     display: inline-flex;

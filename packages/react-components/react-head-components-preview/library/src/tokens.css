@@ -83,14 +83,14 @@
     --fontWeightSemibold: 600; /* 27 reads, 18 files */
     --fontWeightBold: 700; /* 1 read, 1 file */
 
-    /* Spacing: one scale for both axes. None removes space. SNudge and
-       MNudge are in-between steps just below S and M. */
+    /* Spacing: one scale for both axes. None removes space. Minus marks
+       the step just below the named size. */
     --spacingNone: 0; /* 4 reads, 3 files */
     --spacing2XS: 2px; /* 69 reads, 31 files */
     --spacingXS: 4px; /* 88 reads, 43 files */
-    --spacingSNudge: 6px; /* 51 reads, 28 files */
+    --spacingSMinus: 6px; /* 51 reads, 28 files */
     --spacingS: 8px; /* 95 reads, 48 files */
-    --spacingMNudge: 10px; /* 30 reads, 16 files */
+    --spacingMMinus: 10px; /* 30 reads, 16 files */
     --spacingM: 12px; /* 59 reads, 34 files */
     --spacingL: 16px; /* 27 reads, 17 files */
     --spacingXL: 20px; /* 9 reads, 6 files */
