@@ -62,23 +62,23 @@
       &:hover {
         cursor: pointer;
         background-color: var(--colorNeutralBackground3Hover);
-        color: var(--colorNeutralForeground2Hover);
+        color: var(--colorNeutralForeground1);
       }
 
       &:active {
         background-color: var(--colorNeutralBackground3Pressed);
-        color: var(--colorNeutralForeground2Pressed);
+        color: var(--colorNeutralForeground1);
       }
 
       &[data-appearance='outline'] {
         &:hover {
           background-color: var(--colorSubtleBackgroundHover);
-          color: var(--colorNeutralForeground2Hover);
+          color: var(--colorNeutralForeground1);
         }
 
         &:active {
           background-color: var(--colorSubtleBackgroundPressed);
-          color: var(--colorNeutralForeground2Pressed);
+          color: var(--colorNeutralForeground1);
         }
       }
 

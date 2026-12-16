@@ -29,23 +29,23 @@
 
     &:not([data-disabled]):is(:hover, [data-submenu-open]) {
       background-color: var(--colorNeutralBackground1Hover);
-      color: var(--colorNeutralForeground2Hover);
+      color: var(--colorNeutralForeground1);
 
       & > .MenuItem__icon {
         color: var(--colorNeutralForeground2BrandSelected);
       }
 
       & > .MenuItem__content > .MenuItem__subText {
-        color: var(--colorNeutralForeground3Hover);
+        color: var(--colorNeutralForeground2);
       }
     }
 
     &:not([data-disabled]):hover:active {
       background-color: var(--colorNeutralBackground1Pressed);
-      color: var(--colorNeutralForeground2Pressed);
+      color: var(--colorNeutralForeground1);
 
       & > .MenuItem__content > .MenuItem__subText {
-        color: var(--colorNeutralForeground3Pressed);
+        color: var(--colorNeutralForeground2);
       }
     }
 
@@ -150,7 +150,7 @@
 
     &:hover,
     &:focus {
-      color: var(--colorNeutralForeground3Hover);
+      color: var(--colorNeutralForeground2);
     }
   }
 

@@ -87,19 +87,31 @@ override one of these roles independently.
 
 | Removed CSS token                        | Matching CSS token                       |
 | ---------------------------------------- | ---------------------------------------- |
+| `--colorNeutralForeground1Hover`         | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground1Pressed`       | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground1Selected`      | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground2Hover`         | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground2Pressed`       | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground2Selected`      | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground3Hover`         | `--colorNeutralForeground2`              |
+| `--colorNeutralForeground3Pressed`       | `--colorNeutralForeground2`              |
+| `--colorNeutralForeground3Selected`      | `--colorNeutralForeground2`              |
 | `--colorNeutralForeground2Link`          | `--colorNeutralForeground2`              |
-| `--colorNeutralForeground2LinkHover`     | `--colorNeutralForeground2Hover`         |
-| `--colorNeutralForeground2LinkPressed`   | `--colorNeutralForeground2Pressed`       |
-| `--colorNeutralForeground2LinkSelected`  | `--colorNeutralForeground2Selected`      |
+| `--colorNeutralForeground2LinkHover`     | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground2LinkPressed`   | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground2LinkSelected`  | `--colorNeutralForeground1`              |
 | `--colorNeutralForeground3BrandHover`    | `--colorNeutralForeground2BrandHover`    |
 | `--colorNeutralForeground3BrandPressed`  | `--colorNeutralForeground2BrandPressed`  |
 | `--colorNeutralForeground3BrandSelected` | `--colorNeutralForeground2BrandSelected` |
 | `--colorNeutralForeground5`              | `--colorNeutralForeground3`              |
-| `--colorNeutralForeground5Hover`         | `--colorNeutralForeground2Hover`         |
-| `--colorNeutralForeground5Pressed`       | `--colorNeutralForeground2Pressed`       |
-| `--colorNeutralForeground5Selected`      | `--colorNeutralForeground2Selected`      |
+| `--colorNeutralForeground5Hover`         | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground5Pressed`       | `--colorNeutralForeground1`              |
+| `--colorNeutralForeground5Selected`      | `--colorNeutralForeground1`              |
 | `--colorBrandBackground3Static`          | `--colorBrandRamp60`                     |
 | `--colorBrandBackground4Static`          | `--colorBrandRamp40`                     |
+
+For neutral foreground levels 1–3, hover moves one emphasis step up, capped at
+Foreground1. Use the mapped static roles for pressed and selected as well.
 
 Subtle Link uses the shared foreground colors at rest, on hover, and while
 pressed. It has no selected style. Brand Link colors are unchanged.

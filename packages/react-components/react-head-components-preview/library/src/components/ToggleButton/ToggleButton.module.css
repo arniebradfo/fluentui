@@ -32,13 +32,13 @@
         &:hover {
           background-color: var(--colorNeutralBackground1Hover);
           border-color: var(--colorNeutralStroke1Hover);
-          color: var(--colorNeutralForeground1Hover);
+          color: var(--colorNeutralForeground1);
         }
 
         &:is(:hover:active, :active:focus-visible) {
           background-color: var(--colorNeutralBackground1Pressed);
           border-color: var(--colorNeutralStroke1Pressed);
-          color: var(--colorNeutralForeground1Pressed);
+          color: var(--colorNeutralForeground1);
         }
 
         &[data-appearance='outline'] {
@@ -81,12 +81,12 @@
 
           &:hover {
             background-color: var(--colorSubtleBackgroundHover);
-            color: var(--colorNeutralForeground2Hover);
+            color: var(--colorNeutralForeground1);
           }
 
           &:is(:hover:active, :active:focus-visible) {
             background-color: var(--colorSubtleBackgroundPressed);
-            color: var(--colorNeutralForeground2Pressed);
+            color: var(--colorNeutralForeground1);
           }
 
           &:is(:hover, :active:focus-visible) {

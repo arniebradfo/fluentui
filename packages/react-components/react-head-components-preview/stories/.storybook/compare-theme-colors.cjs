@@ -19,10 +19,16 @@ const tokenRenames = new Map([
   ['--colorCompoundBrandStroke', '--colorBrandCompound'],
   ['--colorCompoundBrandStrokeHover', '--colorBrandCompoundHover'],
   ['--colorCompoundBrandStrokePressed', '--colorBrandCompoundPressed'],
+  ...[1, 2, 3].flatMap(level =>
+    ['Hover', 'Pressed', 'Selected'].map(state => [
+      neutral('Foreground', level, state),
+      neutral('Foreground', Math.max(1, level - 1), ''),
+    ]),
+  ),
   ['--colorNeutralForeground2Link', '--colorNeutralForeground2'],
-  ['--colorNeutralForeground2LinkHover', '--colorNeutralForeground2Hover'],
-  ['--colorNeutralForeground2LinkPressed', '--colorNeutralForeground2Pressed'],
-  ['--colorNeutralForeground2LinkSelected', '--colorNeutralForeground2Selected'],
+  ['--colorNeutralForeground2LinkHover', '--colorNeutralForeground1'],
+  ['--colorNeutralForeground2LinkPressed', '--colorNeutralForeground1'],
+  ['--colorNeutralForeground2LinkSelected', '--colorNeutralForeground1'],
   ['--colorNeutralForegroundOnBrand', '--colorContrastForegroundFallback'],
 ]);
 const removedSurfaceTokens = new Set([
@@ -183,7 +189,7 @@ async function main() {
               continue;
             }
             const a = contrast(before[mode][fg], before[mode][bg]);
-            const b = contrast(after[mode][fg], after[mode][bg]);
+            const b = contrast(after[mode][candidateNames.get(fg)], after[mode][candidateNames.get(bg)]);
             greatestContrastDrop = Math.max(greatestContrastDrop, a - b);
             if (a >= 4.5 && b < 4.5) {
               failures.push(`${mode} ${fg} on ${bg}: contrast dropped from ${a.toFixed(2)} to ${b.toFixed(2)}:1`);

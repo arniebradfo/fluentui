@@ -2,7 +2,7 @@
   /* The consumers choose when to use the resting colors instead of hover or press. */
   .ButtonOnAppearance {
     --fui-button-on-background: var(--colorNeutralBackground1Selected);
-    --fui-button-on-foreground: var(--colorNeutralForeground1Selected);
+    --fui-button-on-foreground: var(--colorNeutralForeground1);
 
     &[data-appearance='outline'] {
       --fui-button-on-background: var(--colorTransparentBackgroundSelected);
@@ -18,7 +18,7 @@
 
     &[data-appearance='subtle'] {
       --fui-button-on-background: var(--colorSubtleBackgroundSelected);
-      --fui-button-on-foreground: var(--colorNeutralForeground2Selected);
+      --fui-button-on-foreground: var(--colorNeutralForeground1);
     }
 
     &[data-appearance='transparent'] {

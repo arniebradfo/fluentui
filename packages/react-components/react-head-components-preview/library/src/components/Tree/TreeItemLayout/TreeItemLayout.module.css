@@ -54,20 +54,20 @@
     }
 
     &:hover {
-      color: var(--colorNeutralForeground2Hover);
+      color: var(--colorNeutralForeground1);
       background-color: var(--colorSubtleBackgroundHover);
 
       .TreeItemLayout__expandIcon {
-        color: var(--colorNeutralForeground3Hover);
+        color: var(--colorNeutralForeground2);
       }
     }
 
     &:active {
-      color: var(--colorNeutralForeground2Pressed);
+      color: var(--colorNeutralForeground1);
       background-color: var(--colorSubtleBackgroundPressed);
 
       .TreeItemLayout__expandIcon {
-        color: var(--colorNeutralForeground3Pressed);
+        color: var(--colorNeutralForeground2);
       }
     }
 
