@@ -85,12 +85,12 @@
       &[data-appearance='brand'] {
         &:hover {
           background-color: var(--colorBrandBackground2Hover);
-          color: var(--colorCompoundBrandForeground1Hover);
+          color: var(--colorBrandCompoundHover);
         }
 
         &:active {
           background-color: var(--colorBrandBackground2Pressed);
-          color: var(--colorCompoundBrandForeground1Pressed);
+          color: var(--colorBrandCompoundPressed);
         }
       }
 

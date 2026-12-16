@@ -10,9 +10,17 @@ const modes = ['light', 'dark'];
 const themePath = path.resolve(__dirname, '../../library/src/tokens.css');
 const neutral = (role, level, state) => `--colorNeutral${role}${level}${state}`;
 const tokenRenames = new Map([
-  ['--colorCompoundBrandStroke', '--colorBrandStroke1'],
-  ['--colorCompoundBrandStrokeHover', '--colorBrandStroke1Hover'],
-  ['--colorCompoundBrandStrokePressed', '--colorBrandStroke1Pressed'],
+  ['--colorCompoundBrandBackground', '--colorBrandCompound'],
+  ['--colorCompoundBrandBackgroundHover', '--colorBrandCompoundHover'],
+  ['--colorCompoundBrandBackgroundPressed', '--colorBrandCompoundPressed'],
+  ['--colorCompoundBrandForeground1', '--colorBrandCompound'],
+  ['--colorCompoundBrandForeground1Hover', '--colorBrandCompoundHover'],
+  ['--colorCompoundBrandForeground1Pressed', '--colorBrandCompoundPressed'],
+  ['--colorCompoundBrandStroke', '--colorBrandCompound'],
+  ['--colorCompoundBrandStrokeHover', '--colorBrandCompoundHover'],
+  ['--colorCompoundBrandStrokePressed', '--colorBrandCompoundPressed'],
+  ['--colorBrandStroke1Hover', '--colorBrandCompoundHover'],
+  ['--colorBrandStroke1Pressed', '--colorBrandCompoundPressed'],
   ['--colorNeutralShadowAmbient', '--colorShadowAmbient'],
   ['--colorNeutralShadowKey', '--colorShadowKey'],
   ['--shadow2', '--shadowXS'],
@@ -131,7 +139,7 @@ async function main() {
   const names = measuredTokens(baseline);
   const candidateTokens = new Set(measuredTokens(candidate));
   const candidateNames = new Map(
-    names.map(name => [name, candidateTokens.has(name) ? name : (tokenRenames.get(name) ?? name)]),
+    names.map(name => [name, candidateTokens.has(name) ? name : tokenRenames.get(name) ?? name]),
   );
   const browser = await chromium.launch();
   try {

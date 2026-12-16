@@ -86,7 +86,7 @@
         width: var(--strokeWidth4);
         height: 1lh;
         border-radius: var(--borderRadiusCircular);
-        background-color: var(--colorCompoundBrandForeground1);
+        background-color: var(--colorBrandCompound);
         animation: navSelection var(--durationFaster) var(--curveLinear);
       }
     }

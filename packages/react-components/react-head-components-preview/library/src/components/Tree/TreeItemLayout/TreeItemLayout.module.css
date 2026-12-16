@@ -174,13 +174,13 @@
 
     &[type='checkbox'] {
       &:checked:hover:active {
-        --fui-list-check-background: var(--colorCompoundBrandBackgroundPressed);
-        --fui-list-check-border: var(--colorCompoundBrandBackgroundPressed);
+        --fui-list-check-background: var(--colorBrandCompoundPressed);
+        --fui-list-check-border: var(--colorBrandCompoundPressed);
       }
 
       &:indeterminate:hover:active {
-        --fui-list-check-border: var(--colorBrandStroke1Pressed);
-        --fui-list-check-glyph: var(--colorCompoundBrandForeground1Pressed);
+        --fui-list-check-border: var(--colorBrandCompoundPressed);
+        --fui-list-check-glyph: var(--colorBrandCompoundPressed);
       }
     }
 
@@ -196,17 +196,17 @@
       }
 
       &:checked {
-        --fui-list-check-border: var(--colorBrandStroke1);
-        --fui-list-check-glyph: var(--colorCompoundBrandForeground1);
+        --fui-list-check-border: var(--colorBrandCompound);
+        --fui-list-check-glyph: var(--colorBrandCompound);
 
         &:hover {
-          --fui-list-check-border: var(--colorBrandStroke1Hover);
-          --fui-list-check-glyph: var(--colorCompoundBrandForeground1Hover);
+          --fui-list-check-border: var(--colorBrandCompoundHover);
+          --fui-list-check-glyph: var(--colorBrandCompoundHover);
         }
 
         &:hover:active {
-          --fui-list-check-border: var(--colorBrandStroke1Pressed);
-          --fui-list-check-glyph: var(--colorCompoundBrandForeground1Pressed);
+          --fui-list-check-border: var(--colorBrandCompoundPressed);
+          --fui-list-check-glyph: var(--colorBrandCompoundPressed);
         }
       }
     }

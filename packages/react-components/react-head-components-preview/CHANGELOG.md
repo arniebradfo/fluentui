@@ -11,7 +11,7 @@ Compared with `react-head-components-2-css-simplification`:
 - Renames the ten [font-size tokens](./library/src/TOKEN_CHANGELOG.md#level-3-font-size-tokens) to use `XS` through `6XL`, without changing their values or component props.
 - Renames [shadow tokens](./library/src/TOKEN_CHANGELOG.md#level-3-shadow-tokens) to use `XS` through `2XL` and adds `None`. Ambient shadow sizes remain `Near` and `Wide`. The layer colors are `--colorShadowAmbient` and `--colorShadowKey`.
 - Renames [stroke-width tokens](./library/src/TOKEN_CHANGELOG.md#level-3-stroke-width-tokens) to `--strokeWidth1` through `--strokeWidth4` without changing their values.
-- Merges the compound brand stroke colors into `--colorBrandStroke1` and its hover and pressed variants, without changing their values.
+- Unifies the compound brand background, foreground, and stroke colors under [`--colorBrandCompound`](./library/src/TOKEN_CHANGELOG.md#level-3-compound-brand-tokens), with hover and pressed variants. The standalone brand stroke and primary brand fill remain separate.
 
 ## Level 2: CSS simplification
 

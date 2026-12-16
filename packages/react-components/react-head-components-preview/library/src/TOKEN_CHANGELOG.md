@@ -73,6 +73,22 @@ The numeric suffix gives the default width in pixels. Use the new names in CSS r
 | `--strokeWidthThicker`  | `--strokeWidth3` | 3px     |
 | `--strokeWidthThickest` | `--strokeWidth4` | 4px     |
 
+### Level 3 compound brand tokens
+
+The old compound foreground, background, and stroke tokens used the same colors. Use one token per state for CSS reads and theme overrides. The standalone `--colorBrandStroke1` and the primary and tinted brand fills are unchanged. If your theme gave the old compound roles different values, use app-owned tokens for the roles you still want to style independently.
+
+| Previous CSS token                       | Level 3 token                 |
+| ---------------------------------------- | ----------------------------- |
+| `--colorCompoundBrandBackground`         | `--colorBrandCompound`        |
+| `--colorCompoundBrandBackgroundHover`    | `--colorBrandCompoundHover`   |
+| `--colorCompoundBrandBackgroundPressed`  | `--colorBrandCompoundPressed` |
+| `--colorCompoundBrandForeground1`        | `--colorBrandCompound`        |
+| `--colorCompoundBrandForeground1Hover`   | `--colorBrandCompoundHover`   |
+| `--colorCompoundBrandForeground1Pressed` | `--colorBrandCompoundPressed` |
+| `--colorCompoundBrandStroke`             | `--colorBrandCompound`        |
+| `--colorCompoundBrandStrokeHover`        | `--colorBrandCompoundHover`   |
+| `--colorCompoundBrandStrokePressed`      | `--colorBrandCompoundPressed` |
+
 ### Rename or replace these references
 
 Update both `var()` reads and any declarations that override the old name in
@@ -84,9 +100,6 @@ keep a separate app token for the role you still want to style independently.
 | `--curveEasyEase`                   | `--curveEasyEaseMin`               | Same curve, renamed to pair with `EasyEaseMax`.    |
 | `--colorNeutralForegroundInverted2` | `--colorNeutralForegroundInverted` | Use for inverted text outside a local theme scope. |
 | `--colorBrandStroke2Contrast`       | `--colorBrandStroke2`              | Spinner now uses the shared brand stroke color.    |
-| `--colorCompoundBrandStroke`        | `--colorBrandStroke1`              | Merged into the matching resting brand stroke.     |
-| `--colorCompoundBrandStrokeHover`   | `--colorBrandStroke1Hover`         | Same hover color under the shared brand stroke.    |
-| `--colorCompoundBrandStrokePressed` | `--colorBrandStroke1Pressed`       | Same pressed color under the shared brand stroke.  |
 
 For styles in the CSS theme scope, replace legacy `tokens.*` references to
 removed or renamed tokens with the corresponding CSS custom property reference.

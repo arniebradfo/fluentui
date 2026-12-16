@@ -351,13 +351,6 @@
     --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 6 reads, 2 files */
     --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 5 reads, 2 files */
 
-    /* Compound brand foreground: interactive accent for a mark or label on a
-       control (Radio's selected dot, Tab text). It follows the same steps as
-       compound fills and BrandStroke1; do not use those as a text/background pair. */
-    --colorCompoundBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
-    --colorCompoundBrandForeground1Hover: var(--colorBrandRamp70); /* 9 reads, 9 files */
-    --colorCompoundBrandForeground1Pressed: var(--colorBrandRamp60); /* 10 reads, 9 files */
-
     /* Brand backgrounds: the unnumbered role is the strong fill for primary
        actions. Pair it with NeutralForegroundOnBrand, as in primary Button. */
     --colorBrandBackground: var(--colorBrandRamp80); /* 15 reads, 11 files */
@@ -371,18 +364,16 @@
     --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 9 reads, 4 files */
     --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 10 reads, 4 files */
 
-    /* Compound brand backgrounds: fill for interactive parts such as a checked
-       Checkbox or Slider thumb, not the primary Button fill. */
-    --colorCompoundBrandBackground: var(--colorBrandRamp80); /* 8 reads, 6 files */
-    --colorCompoundBrandBackgroundHover: var(--colorBrandRamp70); /* 7 reads, 5 files */
-    --colorCompoundBrandBackgroundPressed: var(--colorBrandRamp60); /* 9 reads, 6 files */
+    /* Compound brand: shared accent for control fills, edges, and marks.
+       Use a contrasting foreground on compound fills. */
+    --colorBrandCompound: var(--colorBrandRamp80); /* 23 reads, 13 files */
+    --colorBrandCompoundHover: var(--colorBrandRamp70); /* 24 reads, 14 files */
+    --colorBrandCompoundPressed: var(--colorBrandRamp60); /* 29 reads, 15 files */
 
-    /* Brand strokes: Stroke1 is a prominent accent for rings and control edges.
-       Stroke2 is a softer edge for tinted surfaces. Both can color details such
-       as the two parts of a Spinner. */
-    --colorBrandStroke1: var(--colorBrandRamp80); /* 20 reads, 15 files */
-    --colorBrandStroke1Hover: var(--colorBrandRamp70); /* 7 reads, 6 files */
-    --colorBrandStroke1Pressed: var(--colorBrandRamp60); /* 9 reads, 7 files */
+    /* Brand strokes: Stroke1 is a prominent accent (Avatar ring); Stroke2 is a
+       softer edge for tinted surfaces. These can also color non-border details
+       such as the two parts of a Spinner. */
+    --colorBrandStroke1: var(--colorBrandRamp80); /* 12 reads, 8 files */
     --colorBrandStroke2: var(--colorBrandRamp140); /* 3 reads, 3 files */
 
     /* Modal backdrop: dim the content behind Dialog or a modal Drawer. */
@@ -701,11 +692,6 @@
     --colorBrandForeground2Hover: var(--colorBrandRamp130);
     --colorBrandForeground2Pressed: var(--colorBrandRamp160);
 
-    /* Compound brand foreground */
-    --colorCompoundBrandForeground1: var(--colorBrandRamp100);
-    --colorCompoundBrandForeground1Hover: var(--colorBrandRamp110);
-    --colorCompoundBrandForeground1Pressed: var(--colorBrandRamp90);
-
     /* Brand backgrounds */
     --colorBrandBackground: var(--colorBrandRamp70);
     --colorBrandBackgroundHover: var(--colorBrandRamp80);
@@ -714,15 +700,13 @@
     --colorBrandBackground2Hover: var(--colorBrandRamp40);
     --colorBrandBackground2Pressed: var(--colorBrandRamp10);
 
-    /* Compound brand backgrounds */
-    --colorCompoundBrandBackground: var(--colorBrandRamp100);
-    --colorCompoundBrandBackgroundHover: var(--colorBrandRamp110);
-    --colorCompoundBrandBackgroundPressed: var(--colorBrandRamp90);
+    /* Compound brand */
+    --colorBrandCompound: var(--colorBrandRamp100);
+    --colorBrandCompoundHover: var(--colorBrandRamp110);
+    --colorBrandCompoundPressed: var(--colorBrandRamp90);
 
     /* Brand strokes */
     --colorBrandStroke1: var(--colorBrandRamp100);
-    --colorBrandStroke1Hover: var(--colorBrandRamp110);
-    --colorBrandStroke1Pressed: var(--colorBrandRamp90);
     --colorBrandStroke2: var(--colorBrandRamp50);
 
     /* Modal backdrop */

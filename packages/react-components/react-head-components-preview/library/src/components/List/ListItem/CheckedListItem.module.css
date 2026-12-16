@@ -41,8 +41,8 @@
     /* Tree can also render a radio. Only checkboxes get these glyphs and colors. */
     &:where([type='checkbox']) {
       &:checked {
-        --fui-list-check-background: var(--colorCompoundBrandBackground);
-        --fui-list-check-border: var(--colorCompoundBrandBackground);
+        --fui-list-check-background: var(--colorBrandCompound);
+        --fui-list-check-border: var(--colorBrandCompound);
         --fui-list-check-glyph: var(--colorNeutralForegroundInverted);
 
         &::after {
@@ -51,15 +51,15 @@
         }
 
         &:hover {
-          --fui-list-check-background: var(--colorCompoundBrandBackgroundHover);
-          --fui-list-check-border: var(--colorCompoundBrandBackgroundHover);
+          --fui-list-check-background: var(--colorBrandCompoundHover);
+          --fui-list-check-border: var(--colorBrandCompoundHover);
         }
       }
 
       &:indeterminate {
         --fui-list-check-background: var(--fui-list-check-empty-background, var(--colorTransparentBackground));
-        --fui-list-check-border: var(--colorBrandStroke1);
-        --fui-list-check-glyph: var(--colorCompoundBrandForeground1);
+        --fui-list-check-border: var(--colorBrandCompound);
+        --fui-list-check-glyph: var(--colorBrandCompound);
 
         &::after {
           /* Square12Filled from @fluentui/react-icons. */
@@ -67,8 +67,8 @@
         }
 
         &:hover {
-          --fui-list-check-border: var(--colorBrandStroke1Hover);
-          --fui-list-check-glyph: var(--colorCompoundBrandForeground1Hover);
+          --fui-list-check-border: var(--colorBrandCompoundHover);
+          --fui-list-check-glyph: var(--colorBrandCompoundHover);
         }
       }
     }

@@ -160,7 +160,7 @@
 
         &[data-selected] {
           & > .Tab__icon {
-            color: var(--colorCompoundBrandForeground1);
+            color: var(--colorBrandCompound);
           }
 
           & > .Tab__content {
@@ -169,7 +169,7 @@
 
           &:hover {
             & > .Tab__icon {
-              color: var(--colorCompoundBrandForeground1Hover);
+              color: var(--colorBrandCompoundHover);
             }
 
             & > .Tab__content {
@@ -179,7 +179,7 @@
 
           &:active {
             & > .Tab__icon {
-              color: var(--colorCompoundBrandForeground1Pressed);
+              color: var(--colorBrandCompoundPressed);
             }
 
             & > .Tab__content {
@@ -231,18 +231,18 @@
       }
 
       &::after {
-        background-color: var(--colorBrandStroke1);
+        background-color: var(--colorBrandCompound);
         border-radius: var(--borderRadiusCircular);
         content: '';
         position: absolute;
       }
 
       &[data-selected]:not([data-disabled]):hover::after {
-        background-color: var(--colorBrandStroke1Hover);
+        background-color: var(--colorBrandCompoundHover);
       }
 
       &[data-selected]:not([data-disabled]):active::after {
-        background-color: var(--colorBrandStroke1Pressed);
+        background-color: var(--colorBrandCompoundPressed);
       }
 
       &[data-selected][data-disabled]::after {
@@ -311,18 +311,18 @@
 
         &[data-selected] {
           background-color: var(--colorBrandBackground2);
-          border-color: var(--colorBrandStroke1);
+          border-color: var(--colorBrandCompound);
           color: var(--colorBrandForeground2);
 
           &:hover {
             background-color: var(--colorBrandBackground2Hover);
-            border-color: var(--colorBrandStroke1Hover);
+            border-color: var(--colorBrandCompoundHover);
             color: var(--colorBrandForeground2Hover);
           }
 
           &:active {
             background-color: var(--colorBrandBackground2Pressed);
-            border-color: var(--colorBrandStroke1Pressed);
+            border-color: var(--colorBrandCompoundPressed);
             color: var(--colorBrandForeground2Pressed);
           }
         }
