@@ -73,6 +73,10 @@ The numeric suffix gives the default width in pixels. Use the new names in CSS r
 | `--strokeWidthThicker`  | `--strokeWidth3` | 3px     |
 | `--strokeWidthThickest` | `--strokeWidth4` | 4px     |
 
+### Level 3 color precision
+
+Literal OKLCH colors use at most one decimal place for lightness and hue and four for chroma. Alpha is unchanged.
+
 ### Level 3 muted background
 
 Rename `--colorNeutralBackground6` to `--colorNeutralBackgroundMuted` in preview styles and theme overrides. This is a muted fill, not a step in the numbered surface scale. The light value is unchanged; dark lightness increases from about 32% to 36% to separate muted fills from the canvas.
