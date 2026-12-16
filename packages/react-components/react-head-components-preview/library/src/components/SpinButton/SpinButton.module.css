@@ -177,7 +177,7 @@
 
     &[data-spin-state='up'] > .SpinButton__incrementButton:enabled,
     &[data-spin-state='down'] > .SpinButton__decrementButton:enabled {
-      color: var(--colorNeutralForeground3Pressed);
+      color: var(--colorNeutralForeground2);
       background-color: var(--fui-spinbutton-button-pressed-background);
     }
   }
@@ -216,12 +216,12 @@
     &:enabled {
       &:hover {
         cursor: pointer;
-        color: var(--colorNeutralForeground3Hover);
+        color: var(--colorNeutralForeground2);
         background-color: var(--fui-spinbutton-button-hover-background);
       }
 
       &:active {
-        color: var(--colorNeutralForeground3Pressed);
+        color: var(--colorNeutralForeground2);
         background-color: var(--fui-spinbutton-button-pressed-background);
       }
     }

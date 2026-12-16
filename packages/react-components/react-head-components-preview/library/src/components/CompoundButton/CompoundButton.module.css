@@ -25,11 +25,11 @@
 
     &:not([data-disabled], [data-disabled-focusable]) {
       &:hover .CompoundButton__secondaryContent {
-        color: var(--colorNeutralForeground2Hover);
+        color: var(--colorNeutralForeground1);
       }
 
       &:is(:hover:active, :active:focus-visible) .CompoundButton__secondaryContent {
-        color: var(--colorNeutralForeground2Pressed);
+        color: var(--colorNeutralForeground1);
       }
 
       /* Appearance variations */

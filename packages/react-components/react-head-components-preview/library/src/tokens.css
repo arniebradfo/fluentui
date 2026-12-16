@@ -226,31 +226,22 @@
     /* Neutral foreground: text and icons on unavailable controls. */
     --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
 
-    /* Neutral foreground: primary text and icons. Foreground1 keeps the same
-       color across its states. */
-    --colorNeutralForeground1: oklch(26.032% 0 0); /* 42 reads, 27 files */
-    --colorNeutralForeground1Hover: var(--colorNeutralForeground1); /* 8 reads, 6 files */
-    --colorNeutralForeground1Pressed: var(--colorNeutralForeground1); /* 5 reads, 5 files */
-    --colorNeutralForeground1Selected: var(--colorNeutralForeground1); /* 5 reads, 3 files */
+    /* Neutral foreground: primary text and icons. Hover moves one emphasis step
+       up, capped at Foreground1. Use the same roles for pressed and selected. */
+    --colorNeutralForeground1: oklch(26.032% 0 0); /* 91 reads, 37 files */
 
     /* Neutral foreground: secondary text and icons, such as a CompoundButton
-       description. Its neutral states take Foreground1; the Brand states use
-       the accent instead, for example on a selected toolbar toggle. */
-    --colorNeutralForeground2: oklch(37.909% 0 0); /* 26 reads, 22 files */
-    --colorNeutralForeground2Hover: var(--colorNeutralForeground1); /* 12 reads, 9 files */
-    --colorNeutralForeground2Pressed: var(--colorNeutralForeground1); /* 11 reads, 8 files */
-    --colorNeutralForeground2Selected: var(--colorNeutralForeground1); /* 3 reads, 3 files */
+       description. Brand states use the accent, for example on a selected
+       toolbar toggle. */
+    --colorNeutralForeground2: oklch(37.909% 0 0); /* 34 reads, 23 files */
     --colorNeutralForeground2BrandHover: var(--colorBrandRamp80); /* 8 reads, 6 files */
     --colorNeutralForeground2BrandPressed: var(--colorBrandRamp70); /* 8 reads, 6 files */
     --colorNeutralForeground2BrandSelected: var(--colorNeutralForeground2BrandHover); /* 6 reads, 6 files */
 
     /* Neutral foreground: low-emphasis content. Foreground3 is for supporting
-       text and icons (Field hints); its states take Foreground2. Foreground4
-       is quieter still (Input placeholders and Calendar days outside the month). */
+       text and icons (Field hints). Foreground4 is quieter still (Input
+       placeholders and Calendar days outside the month). */
     --colorNeutralForeground3: oklch(49.261% 0 0); /* 24 reads, 17 files */
-    --colorNeutralForeground3Hover: var(--colorNeutralForeground2); /* 4 reads, 3 files */
-    --colorNeutralForeground3Pressed: var(--colorNeutralForeground2); /* 4 reads, 3 files */
-    --colorNeutralForeground3Selected: var(--colorNeutralForeground2); /* 0 reads, 0 files */
     --colorNeutralForeground4: oklch(54.517% 0 0); /* 7 reads, 6 files */
 
     /* Contrast fallback: fixed foreground for strong backgrounds and control

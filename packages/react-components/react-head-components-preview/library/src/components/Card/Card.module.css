@@ -111,7 +111,7 @@
         cursor: pointer;
 
         &:hover {
-          color: var(--colorNeutralForeground1Hover);
+          color: var(--colorNeutralForeground1);
           background-color: var(--colorNeutralBackground1Hover);
           box-shadow: var(--shadowM);
         }
@@ -125,7 +125,7 @@
         background-color: var(--colorNeutralBackground1Selected);
 
         &:hover {
-          color: var(--colorNeutralForeground1Selected);
+          color: var(--colorNeutralForeground1);
           background-color: var(--colorNeutralBackground1Selected);
         }
 
@@ -143,7 +143,7 @@
         cursor: pointer;
 
         &:hover {
-          color: var(--colorNeutralForeground2Hover);
+          color: var(--colorNeutralForeground1);
           background-color: var(--colorNeutralBackground2Hover);
           box-shadow: var(--shadowM);
         }
@@ -157,7 +157,7 @@
         background-color: var(--colorNeutralBackground2Selected);
 
         &:hover {
-          color: var(--colorNeutralForeground2Selected);
+          color: var(--colorNeutralForeground1);
           background-color: var(--colorNeutralBackground2Selected);
         }
 
@@ -179,7 +179,7 @@
         cursor: pointer;
 
         &:hover {
-          color: var(--colorNeutralForeground1Hover);
+          color: var(--colorNeutralForeground1);
           background-color: var(--colorTransparentBackgroundHover);
 
           &::after {
@@ -200,7 +200,7 @@
         background-color: var(--colorTransparentBackgroundSelected);
 
         &:hover {
-          color: var(--colorNeutralForeground1Selected);
+          color: var(--colorNeutralForeground1);
           background-color: var(--colorTransparentBackgroundSelected);
         }
 
@@ -218,7 +218,7 @@
         cursor: pointer;
 
         &:hover {
-          color: var(--colorNeutralForeground1Hover);
+          color: var(--colorNeutralForeground1);
           background-color: var(--colorSubtleBackgroundHover);
         }
 
@@ -231,7 +231,7 @@
         background-color: var(--colorSubtleBackgroundSelected);
 
         &:hover {
-          color: var(--colorNeutralForeground1Selected);
+          color: var(--colorNeutralForeground1);
           background-color: var(--colorSubtleBackgroundSelected);
         }
 

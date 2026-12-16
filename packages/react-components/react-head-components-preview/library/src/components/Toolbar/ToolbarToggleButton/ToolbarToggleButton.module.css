@@ -28,7 +28,7 @@
         :active:focus-visible
       ) {
       background-color: var(--colorSubtleBackgroundSelected);
-      color: var(--colorNeutralForeground2Selected);
+      color: var(--colorNeutralForeground1);
 
       @media (forced-colors: active) {
         background-color: Highlight;

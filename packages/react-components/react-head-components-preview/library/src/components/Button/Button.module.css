@@ -47,14 +47,14 @@
       &:hover {
         background-color: var(--colorNeutralBackground1Hover);
         border-color: var(--colorNeutralStroke1Hover);
-        color: var(--colorNeutralForeground1Hover);
+        color: var(--colorNeutralForeground1);
         cursor: pointer;
       }
 
       &:is(:hover:active, :active:focus-visible) {
         background-color: var(--colorNeutralBackground1Pressed);
         border-color: var(--colorNeutralStroke1Pressed);
-        color: var(--colorNeutralForeground1Pressed);
+        color: var(--colorNeutralForeground1);
         outline-style: none;
       }
 
@@ -109,7 +109,7 @@
         &:hover {
           background-color: var(--colorSubtleBackgroundHover);
           border-color: transparent;
-          color: var(--colorNeutralForeground2Hover);
+          color: var(--colorNeutralForeground1);
 
           .Button__icon {
             color: var(--colorNeutralForeground2BrandHover);
@@ -119,7 +119,7 @@
         &:is(:hover:active, :active:focus-visible) {
           background-color: var(--colorSubtleBackgroundPressed);
           border-color: transparent;
-          color: var(--colorNeutralForeground2Pressed);
+          color: var(--colorNeutralForeground1);
 
           .Button__icon {
             color: var(--colorNeutralForeground2BrandPressed);

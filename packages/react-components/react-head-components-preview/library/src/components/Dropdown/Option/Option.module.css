@@ -26,12 +26,12 @@
     &:not([data-disabled]) {
       &:hover {
         background-color: var(--colorNeutralBackground1Hover);
-        color: var(--colorNeutralForeground1Hover);
+        color: var(--colorNeutralForeground1);
       }
 
       &:active {
         background-color: var(--colorNeutralBackground1Pressed);
-        color: var(--colorNeutralForeground1Pressed);
+        color: var(--colorNeutralForeground1);
       }
     }
 
