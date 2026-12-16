@@ -124,7 +124,7 @@
     --fui-slider-input-thumb-size: var(--fui-Slider__thumb--size);
 
     &:focus-visible ~ .ColorSlider__thumb {
-      border: var(--strokeWidth2) solid var(--colorStrokeFocus2);
+      border: var(--strokeWidth2) solid var(--colorFocusStroke);
       outline: var(--strokeWidth2) solid var(--colorTransparentStroke);
       border-radius: var(--borderRadiusCircular);
     }

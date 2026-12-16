@@ -21,7 +21,7 @@
     outline-style: none;
 
     &:focus-visible {
-      outline: var(--strokeWidth2) solid var(--colorStrokeFocus2);
+      outline: var(--strokeWidth2) solid var(--colorFocusStroke);
     }
   }
 }

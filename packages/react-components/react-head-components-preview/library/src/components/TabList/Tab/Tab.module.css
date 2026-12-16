@@ -17,6 +17,8 @@
 @layer fui-components {
   /* Styles for the root slot. */
   .Tab {
+    composes: FocusOutline from '../../../styles/FocusOutlines.module.css';
+
     --fui-Tab__indicator-inline-inset: var(--spacingM);
     --fui-Tab__indicator-block-inset: var(--spacingS);
     --fui-Tab__indicator-thickness: var(--strokeWidth3);
@@ -31,7 +33,6 @@
     grid-template-columns: auto;
     grid-template-rows: auto;
     font-family: var(--fontFamilyBase);
-    outline-style: none;
     position: relative;
     overflow: hidden;
     text-transform: none;
@@ -67,11 +68,7 @@
       }
     }
 
-    /* Tab needs a custom focus indicator because selection uses ::after. */
     &:focus-visible {
-      border-color: transparent;
-      outline: var(--strokeWidth2) solid transparent;
-      box-shadow: var(--shadowS), 0 0 0 var(--strokeWidth2) var(--colorStrokeFocus2);
       z-index: 1;
     }
 
@@ -109,13 +106,6 @@
     @media (prefers-reduced-motion: reduce) {
       &::after {
         transition: none;
-      }
-    }
-
-    @media (forced-colors: active) {
-      &:focus-visible {
-        outline-color: Highlight;
-        box-shadow: none;
       }
     }
 
@@ -286,11 +276,6 @@
       &[data-size='large'] {
         padding-block: calc(var(--spacingS) - var(--strokeWidth1));
       }
-
-      &:focus-visible {
-        box-shadow: var(--shadowS), 0 0 0 var(--strokeWidth2) var(--colorStrokeFocus2),
-          0 0 0 var(--strokeWidth1) var(--colorStrokeFocus1) inset;
-      }
     }
 
     &[data-appearance='subtle-circular'] {
@@ -365,6 +350,10 @@
           color: var(--colorContrastForegroundFallback);
           @supports (color: contrast-color(white)) {
             color: contrast-color(var(--colorBrandBackground));
+          }
+
+          &:focus-visible {
+            outline-offset: var(--strokeWidth1);
           }
 
           &:hover {

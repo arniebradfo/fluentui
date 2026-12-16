@@ -10,6 +10,7 @@ const modes = ['light', 'dark'];
 const themePath = path.resolve(__dirname, '../../library/src/tokens.css');
 const neutral = (role, level, state) => `--colorNeutral${role}${level}${state}`;
 const tokenRenames = new Map([
+  ['--colorStrokeFocus2', '--colorFocusStroke'],
   ['--colorTransparentBackgroundHover', '--colorTransparentBackground'],
   ['--colorTransparentBackgroundPressed', '--colorTransparentBackground'],
   ['--colorTransparentBackgroundSelected', '--colorTransparentBackground'],
@@ -45,7 +46,8 @@ const tokenRenames = new Map([
   ['--shadow64', '--shadow2XL'],
 ]);
 const extraMeasuredTokens = new Set(['--shadowNone', ...tokenRenames.values()]);
-const removedSurfaceTokens = new Set([
+const removedColorTokens = new Set([
+  '--colorStrokeFocus1',
   '--colorNeutralForeground1Static',
   '--colorNeutralForegroundInverted',
   '--colorNeutralForegroundStaticInverted',
@@ -160,7 +162,7 @@ async function main() {
   const candidateTokens = new Set(measuredTokens(candidate));
   const removed = [];
   const names = measuredTokens(baseline).filter(name => {
-    if (removedSurfaceTokens.has(name) && !candidateTokens.has(name)) {
+    if (removedColorTokens.has(name) && !candidateTokens.has(name)) {
       removed.push(name);
       return false;
     }
@@ -226,7 +228,7 @@ async function main() {
       console.log(`${mode},${token},${a},${b},${delta.toFixed(3)}`);
     }
     for (const name of removed) {
-      console.log(`Removed surface token with no direct replacement: ${name}`);
+      console.log(`Removed color token with no direct replacement: ${name}`);
     }
     console.log(`${names.length * modes.length} color and shadow checks; ${changes.length} rendered color changes.`);
     console.log(`${pairs} neutral contrast pairs; largest contrast loss ${greatestContrastDrop.toFixed(3)}.`);

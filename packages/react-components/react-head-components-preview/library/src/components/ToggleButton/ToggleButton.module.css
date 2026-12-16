@@ -18,9 +18,11 @@
     composes: Button from '../Button/Button.module.css';
     composes: ButtonOnAppearance from '../Button/ButtonOnAppearance.module.css';
 
+    --fui-toggle-checked-background: var(--colorBrandBackground);
+    --fui-toggle-checked-background-hover: var(--colorBrandBackgroundHover);
     --fui-toggle-checked-foreground: var(--colorContrastForegroundFallback);
     @supports (color: contrast-color(white)) {
-      --fui-toggle-checked-foreground: contrast-color(var(--colorBrandBackground));
+      --fui-toggle-checked-foreground: contrast-color(var(--fui-toggle-checked-background));
     }
 
     &[data-checked] {
@@ -112,11 +114,6 @@
           }
         }
 
-        &:not([data-appearance='outline'], :hover):focus-visible:not(:active),
-        &[data-appearance='primary']:focus-visible:not(:active) {
-          border-color: var(--colorStrokeFocus2);
-        }
-
         &:where(
             [data-appearance='transparent']:not([data-accessible]),
             [data-appearance='subtle']:not([data-accessible], :hover, :active:focus-visible)
@@ -127,12 +124,12 @@
 
         /* Opt-in accessible checked styles */
         &[data-accessible] {
-          background-color: var(--colorBrandBackground);
+          background-color: var(--fui-toggle-checked-background);
           border-color: transparent;
           color: var(--fui-toggle-checked-foreground);
 
           &:hover {
-            background-color: var(--colorBrandBackgroundHover);
+            background-color: var(--fui-toggle-checked-background-hover);
           }
 
           &:is(:hover:active, :active:focus-visible) {
@@ -144,10 +141,6 @@
             color: var(--fui-toggle-checked-foreground);
           }
 
-          &:focus-visible:not(:active) {
-            border-color: var(--colorStrokeFocus2);
-          }
-
           /* Override subtle-appearance-specific icon color on hover. */
           &[data-appearance='subtle']:hover .ToggleButton__icon {
             color: var(--fui-toggle-checked-foreground);
@@ -156,15 +149,8 @@
       }
 
       &[data-accessible][data-appearance='primary'] {
-        /* Primary has an inner stroke for the checked style. */
-        outline: var(--strokeWidth1) solid var(--fui-toggle-checked-foreground);
-        outline-offset: calc(var(--strokeWidth3) * -1);
-
-        /* Keep the checked outline when the focus indicator is visible. */
-        &:focus-visible {
-          outline: var(--strokeWidth1) solid var(--fui-toggle-checked-foreground);
-          outline-offset: calc(var(--strokeWidth4) * -1);
-        }
+        --fui-toggle-checked-background: var(--fui-button-on-background);
+        --fui-toggle-checked-background-hover: var(--fui-toggle-checked-background);
       }
     }
 
@@ -223,12 +209,12 @@
         }
 
         &[data-accessible] {
-          background-color: var(--colorBrandBackground);
+          background-color: var(--fui-toggle-checked-background);
           border-color: transparent;
           color: var(--fui-toggle-checked-foreground);
 
           &:hover {
-            background-color: var(--colorBrandBackgroundHover);
+            background-color: var(--fui-toggle-checked-background-hover);
           }
 
           &:is(:hover:active, :active:focus-visible) {

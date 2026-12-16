@@ -208,12 +208,8 @@
     --shadow2XL: var(--shadowAmbientGeometryWide) var(--colorShadowAmbient),
       var(--shadowKeyGeometry2XL) var(--colorShadowKey); /* 2 reads, 2 files */
 
-    /* Focus: keyboard focus colors. Focus2 is the usual visible mark.
-       Focus1 is its opposite-color companion for two-color rings (SwatchPicker).
-       These roles can color a border, outline, or inset shadow. */
-    /* TODO - should be renamed to colorFocusStroke - for the consistent naming convention */
-    --colorStrokeFocus1: oklch(100% 0 0); /* 2 reads, 2 files */
-    --colorStrokeFocus2: oklch(0% 0 0); /* 29 reads, 17 files */
+    /* Focus: the main stroke for visible keyboard focus. */
+    --colorFocusStroke: oklch(0% 0 0); /* 20 reads, 14 files */
 
     /* Disabled: for unavailable controls. */
     --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
@@ -234,13 +230,11 @@
        up, capped at Foreground1. Use the same roles for pressed and selected. */
     --colorNeutralForeground1: oklch(26.032% 0 0); /* 91 reads, 37 files */
 
-    /* Neutral foreground: secondary text and icons, such as a CompoundButton
-       description. Brand states use the accent, for example on a selected
-       toolbar toggle. */
+    /* Neutral foreground: secondary text and icons, such as a CompoundButton description.
+       Brand states use the accent, for example on a selected toolbar toggle. */
     --colorNeutralForeground2: oklch(37.909% 0 0); /* 34 reads, 23 files */
 
-    /* Neutral foreground: low-emphasis content. Foreground3 is for supporting
-       text and icons (Field hints). */
+    /* Neutral foreground: low-emphasis content. Foreground3 is for supporting text and icons (Field hints). */
     --colorNeutralForeground3: oklch(49.261% 0 0); /* 24 reads, 17 files */
 
     /* Foreground4 quieter still (Input placeholders and Calendar days outside the month). */
@@ -255,7 +249,7 @@
        uniform lightness adjustments. */
 
     /* Background1: theme canvas and default control surface. */
-    --colorNeutralBackground1: oklch(100% 0 0); /* 25 reads, 16 files */
+    --colorNeutralBackground1: oklch(100% 0 0); /* 27 reads, 18 files */
     --colorNeutralBackground1Hover: oklch(97% 0 0); /* 7 reads, 7 files */
     --colorNeutralBackground1Pressed: oklch(90.6% 0 0); /* 8 reads, 7 files */
     --colorNeutralBackground1Selected: oklch(93.8% 0 0); /* 4 reads, 3 files */
@@ -602,8 +596,7 @@
     --colorShadowKey: oklch(var(--shadowColorChannels) / 0.28);
 
     /* Focus */
-    --colorStrokeFocus1: oklch(0% 0 0);
-    --colorStrokeFocus2: oklch(100% 0 0);
+    --colorFocusStroke: oklch(100% 0 0);
 
     /* Links */
     --colorBrandForegroundLink: var(--colorBrandRamp100);

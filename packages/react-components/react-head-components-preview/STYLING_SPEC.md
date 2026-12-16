@@ -58,6 +58,11 @@ A **dimension** is a shared choice about one aspect of a component's visuals.
 - **Size inheritance:** If size inherits, an explicit `medium` should override an inherited `small`. Decide how this interacts with family defaults, such as Field size for Input.
 - **Selection API:** Where selection is part of a component's behavior, decide whether it needs a public `selected` boolean or already gets selection from its parent.
 
+### ToggleButton: primary checked appearance
+
+- Rename `isAccessible` to `primaryToggle`. The boolean requests a primary visual treatment when the toggle is checked; it does not change checked behavior or accessibility semantics.
+- Make `primaryToggle={true}` mutually exclusive with `appearance="primary"`. Use `appearance="primary"` for a control that is primary at rest, or `primaryToggle` for one that becomes primary when checked.
+
 ### Theme defaults
 
 Let a theme set selected defaults per component. For example, a theme could make Button's default `shape` `circular`. An explicit prop still takes precedence. Decide which props a theme can set.
@@ -106,6 +111,7 @@ The trial was reverted. Keep the existing foreground roles for now. Check text a
 - Use `None` and `XS` through `2XL` for complete shadows and key geometry. Use `Near` and `Wide` for ambient geometry.
 - Use the default pixel width as the suffix for stroke-width tokens: `--strokeWidth1` through `--strokeWidth4`.
 - Use the current color ramps as the starting point. Do not require a new shade count or numbering scheme. Keep familiar Fluent palette names such as `plum`.
+- Target `--colorBrandBackgroundSelected` for removal. Audit the checked ToggleButton and open MenuButton treatments that share [ButtonOnAppearance](./library/src/components/Button/ButtonOnAppearance.module.css), and settle their replacement colors before deleting the token.
 - The [Tailwind token naming study](./TAILWIND_TOKEN_NAMING.md) is shelved. Its before-and-after tables are a reference, not the current naming plan.
 
 ### Optional v9 compatibility

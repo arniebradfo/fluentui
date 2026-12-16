@@ -218,9 +218,11 @@ the owning component family for specialized recipes.
   visible focus. AccordionHeader and MenuItem use self-focus; Switch,
   sliders, and Option keep their own input or active-option selectors.
   Dialog and overlay Drawer surfaces, Carousel cards, Nav rows, and the
-  Dropdown clear button use `InsetFocusOutline`.
-  Carousel navigation buttons use `FocusOutline`. Both recipes use `Highlight`
-  in forced colors.
+  Dropdown clear button use `InsetFocusOutline`. Buttons use the inset outline
+  by default, but primary buttons leave a gap outside the edge. Tabs and
+  Carousel navigation buttons use `FocusOutline`. Both outline recipes use
+  `Highlight` in forced colors. Filled swatches keep their inset rings for
+  hover, selection, and focus.
 - [TagLayout](./library/src/components/Tag/TagLayout.module.css) shares tag
   spacing, text and media slots, and the extra-small hit target. This lets
   InteractionTag reuse those styles without importing Tag's root styles.
@@ -293,6 +295,8 @@ DatePicker. The [comparison stories](./stories/src/PrimitiveComparisons.stories.
 use the same fixtures and direction on both sides and compare light and dark
 modes. The drawer story lets you scroll all four bodies together.
 Use **Badge Colors** to compare each `color` value in all four appearances.
+Use **Focus Rings** to compare keyboard focus on buttons and tabs, including
+pill shapes and controls that are already checked or selected.
 For the newer recipes, use **Input Appearances**, **Input Sizes And Actions**,
 **Selected Buttons**, **Choice Rows**, **Navigation Details**,
 **Focus And Clipped Content**, and **Feedback Details**. These include native

@@ -32,8 +32,13 @@
     --fui-swatch-ring-color: var(--fui-swatch-system-ring-color, var(--colorBrandStroke1));
     --fui-swatch-ring-width: var(--strokeWidth2);
     --fui-swatch-ring-companion-width: var(--strokeWidth3);
+    --fui-swatch-ring-companion-color: var(--colorNeutralBackground1);
+    @supports (color: contrast-color(white)) {
+      --fui-swatch-ring-companion-color: contrast-color(var(--fui-swatch-ring-color));
+    }
+
     --fui-swatch-ring-shadow: inset 0 0 0 var(--fui-swatch-ring-width) var(--fui-swatch-ring-color),
-      inset 0 0 0 var(--fui-swatch-ring-companion-width) var(--colorStrokeFocus1);
+      inset 0 0 0 var(--fui-swatch-ring-companion-width) var(--fui-swatch-ring-companion-color);
 
     &:hover {
       cursor: pointer;
@@ -74,7 +79,7 @@
 
     /* A selected, hovered swatch keeps its hover shadow even with keyboard focus. */
     &[data-size]:focus-visible:not([data-selected]:hover) {
-      --fui-swatch-ring-color: var(--colorStrokeFocus2);
+      --fui-swatch-ring-color: var(--colorFocusStroke);
       --fui-swatch-ring-width: var(--strokeWidth2);
       --fui-swatch-ring-companion-width: var(--strokeWidth3);
 
