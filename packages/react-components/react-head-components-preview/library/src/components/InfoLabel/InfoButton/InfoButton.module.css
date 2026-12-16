@@ -39,7 +39,7 @@
     }
 
     &[data-open] {
-      background-color: var(--colorTransparentBackgroundSelected);
+      background-color: var(--colorTransparentBackground);
       color: var(--colorNeutralForeground2BrandSelected);
 
       & [data-info-glyph='filled'] {
@@ -52,7 +52,7 @@
     }
 
     &:hover {
-      background-color: var(--colorTransparentBackgroundHover);
+      background-color: var(--colorTransparentBackground);
       color: var(--colorNeutralForeground2BrandHover);
       cursor: pointer;
 
@@ -66,7 +66,7 @@
     }
 
     &:hover:active {
-      background-color: var(--colorTransparentBackgroundPressed);
+      background-color: var(--colorTransparentBackground);
       color: var(--colorNeutralForeground2BrandPressed);
     }
 

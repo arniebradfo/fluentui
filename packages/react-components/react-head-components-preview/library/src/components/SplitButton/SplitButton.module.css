@@ -53,7 +53,7 @@
         [data-disabled-focusable]
       ):hover
       > .SplitButton__primaryActionButton[data-size][data-shape] {
-      border-inline-end-color: var(--colorTransparentBackgroundHover);
+      border-inline-end-color: var(--colorTransparentBackground);
     }
 
     &:is([data-appearance='subtle'], [data-appearance='transparent']):not(
@@ -61,7 +61,7 @@
         [data-disabled-focusable]
       ):is(:hover:active, :active:focus-visible)
       > .SplitButton__primaryActionButton[data-size][data-shape] {
-      border-inline-end-color: var(--colorTransparentBackgroundPressed);
+      border-inline-end-color: var(--colorTransparentBackground);
     }
 
     /* Disabled styles */
