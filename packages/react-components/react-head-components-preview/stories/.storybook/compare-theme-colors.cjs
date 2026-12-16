@@ -33,6 +33,7 @@ const tokenRenames = new Map([
   ['--colorNeutralForeground2LinkHover', '--colorNeutralForeground1'],
   ['--colorNeutralForeground2LinkPressed', '--colorNeutralForeground1'],
   ['--colorNeutralForeground2LinkSelected', '--colorNeutralForeground1'],
+  ['--colorBrandForegroundLinkSelected', '--colorBrandForegroundLink'],
   ['--colorNeutralForegroundOnBrand', '--colorContrastForegroundFallback'],
 ]);
 const removedColorTokens = new Set([

@@ -209,14 +209,10 @@
     /* Focus: the main stroke for visible keyboard focus. */
     --colorFocusStroke: oklch(0% 0 0); /* 20 reads, 14 files */
 
-    /* Preview Link uses only resting, hover, and pressed colors.
-       Selected does not mean visited. */
-
-    /* Brand links: the default accent color. */
+    /* Brand links use resting, hover, and pressed colors. */
     --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
     --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
-    --colorBrandForegroundLinkSelected: var(--colorBrandForegroundLink); /* 0 reads, 0 files */
 
     /* Neutral foreground: text and icons on unavailable controls. */
     --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
