@@ -394,6 +394,6 @@
   --fui-icon-filled-display: inline;
 
   & :global(.fui-Icon-filled) {
-    color: var(--colorBrandForegroundSelected);
+    color: var(--colorNeutralForeground2BrandSelected);
   }
 }

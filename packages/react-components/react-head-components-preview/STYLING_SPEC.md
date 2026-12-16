@@ -89,6 +89,14 @@ Suppose `BG1` and `BG2` start at 12 and 10 on an example dark-mode lightness sca
 
 The same approach can derive an accent foreground on hover from its resting color and a state adjustment. The example does not set the final values, select a color space, or require the same offset for every role. Compare the separation of stacked surfaces and the contrast of their text in both modes. A gap of two ramp steps is a candidate to test, not a guarantee of contrast.
 
+### Rejected trial: shared brand foreground states
+
+Experiment `9904c3c8c35291316fc377cb4e637635e7dbfc76` tried one brand foreground for each of rest, hover, pressed, and selected. The goal was to replace the numbered and neutral-to-brand foreground roles without changing the existing fills. The trial used brand ramp steps 70/80/40/60 in light mode and 110/120/110/120 in dark mode.
+
+The light hover pair failed for normal text in Calendar and the selected subtle-circular Tab: ramp 80 on tint 150 gave **4.14:1**, below the **4.5:1** minimum. The revised pressed pair, ramp 40 on tint 130, passed at **6.52:1**. The hover color still passed for icons, so the trial kept resting ink on the labels and used the shared hover ink only on the icons. That exception defeated the goal of one foreground per state across surfaces.
+
+The trial was reverted. Keep the existing foreground roles for now. Check text and icon contrast on the actual fill for every state in both modes before combining roles again.
+
 ### Naming and ramps
 
 - Prefer existing Fluent token names and meanings, especially where the preview still shares them with v9. Keep theme overrides working where practical. Change tokens only as needed for a specific Level 3 goal and document how to migrate.

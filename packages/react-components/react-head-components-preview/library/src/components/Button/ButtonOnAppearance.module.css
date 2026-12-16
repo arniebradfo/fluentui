@@ -23,7 +23,7 @@
 
     &[data-appearance='transparent'] {
       --fui-button-on-background: var(--colorTransparentBackgroundSelected);
-      --fui-button-on-foreground: var(--colorBrandForegroundSelected);
+      --fui-button-on-foreground: var(--colorNeutralForeground2BrandSelected);
     }
   }
 

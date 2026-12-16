@@ -191,7 +191,7 @@
   }
 
   .TeachingPopoverCarouselFooterButton[data-brand-nav='next']:not([aria-disabled='true']) {
-    color: var(--fui-teaching-nav-foreground, var(--colorBrandForeground));
+    color: var(--fui-teaching-nav-foreground, var(--colorBrandForeground1));
     border-color: var(--colorTransparentBackground);
 
     &[data-brand-background] {

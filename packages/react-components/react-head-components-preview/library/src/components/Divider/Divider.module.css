@@ -43,7 +43,7 @@
 
     /* Appearance variations */
     &[data-appearance='brand'] {
-      color: var(--colorBrandForeground);
+      color: var(--colorBrandForeground1);
 
       &::before,
       &::after {

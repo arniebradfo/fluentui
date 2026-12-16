@@ -79,11 +79,11 @@
     white-space: nowrap;
 
     &:hover {
-      color: var(--colorBrandForegroundHover);
+      color: var(--colorBrandForeground1);
     }
 
     &:hover:active {
-      color: var(--colorBrandForegroundPressed);
+      color: var(--colorBrandForeground2);
     }
 
     &:disabled,
@@ -154,13 +154,13 @@
 
       &:hover {
         background-color: var(--colorBrandBackground2Hover);
-        color: var(--colorBrandForeground);
+        color: var(--colorBrandForeground2Hover);
         outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
 
       &:hover:active {
         background-color: var(--colorBrandBackground2Pressed);
-        color: var(--colorBrandForegroundPressed);
+        color: var(--colorBrandForeground2Pressed);
         outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
 
@@ -203,7 +203,7 @@
 
     &:hover {
       background-color: var(--colorBrandBackground2Hover);
-      color: var(--colorBrandForegroundHover);
+      color: var(--colorBrandForeground2Hover);
     }
 
     &:hover:not(:focus-visible) {
@@ -212,7 +212,7 @@
 
     &:hover:active {
       background-color: var(--colorBrandBackground2Pressed);
-      color: var(--colorBrandForegroundPressed);
+      color: var(--colorBrandForeground2Pressed);
     }
 
     &:disabled,
@@ -309,12 +309,12 @@
 
       &:hover > button {
         background-color: var(--colorBrandBackground2Hover);
-        color: var(--colorBrandForeground);
+        color: var(--colorBrandForeground2Hover);
       }
 
       &:hover:active > button {
         background-color: var(--colorBrandBackground2Pressed);
-        color: var(--colorBrandForegroundPressed);
+        color: var(--colorBrandForeground2Pressed);
       }
 
       &[data-outside-month] {
@@ -323,18 +323,18 @@
 
       &[data-range-hovered]:not([data-outside-bounds]) {
         background-color: var(--colorBrandBackground2Hover);
-        color: var(--colorBrandForeground);
+        color: var(--colorBrandForeground2Hover);
       }
 
       &[data-range-pressed]:not([data-outside-bounds]) {
         background-color: var(--colorBrandBackground2Pressed);
-        color: var(--colorBrandForegroundPressed);
+        color: var(--colorBrandForeground2Pressed);
       }
 
       &[data-selected] > button {
         background-color: var(--colorBrandBackground2);
         border-color: var(--colorBrandStroke1);
-        color: var(--colorBrandForeground);
+        color: var(--colorBrandForeground2);
       }
 
       &[data-today] {
@@ -382,7 +382,7 @@
         width: 4px;
         height: 4px;
         border-radius: var(--borderRadiusCircular);
-        background-color: var(--colorBrandForeground);
+        background-color: var(--colorBrandForeground2);
       }
 
       &[data-today] > button > span[aria-hidden] {
@@ -451,7 +451,7 @@
     &[data-selected] {
       border-radius: 0;
       background-color: var(--colorBrandBackground2);
-      color: var(--colorBrandForeground);
+      color: var(--colorBrandForeground2);
 
       & > button {
         background-color: transparent;
@@ -539,13 +539,13 @@
 
       &:hover {
         background-color: var(--colorBrandBackground2Hover);
-        color: var(--colorBrandForeground);
+        color: var(--colorBrandForeground2Hover);
         outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
 
       &:hover:active {
         background-color: var(--colorBrandBackground2Pressed);
-        color: var(--colorBrandForegroundPressed);
+        color: var(--colorBrandForeground2Pressed);
         outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
       }
 
@@ -607,7 +607,7 @@
 
       &:hover > button {
         background-color: var(--colorBrandBackground2Hover);
-        color: var(--colorBrandForeground);
+        color: var(--colorBrandForeground2Hover);
         outline: var(--strokeWidth1) solid var(--colorTransparentStroke);
 
         @media (forced-colors: active) {
@@ -620,7 +620,7 @@
 
       &:hover:active > button {
         background-color: var(--colorBrandBackground2Pressed);
-        color: var(--colorBrandForegroundPressed);
+        color: var(--colorBrandForeground2Pressed);
 
         @media (forced-colors: active) {
           background-color: Window;
@@ -672,12 +672,12 @@
   .CalendarPicker[data-highlight-selected] > .CalendarPicker__grid [data-selected]:not([data-outside-bounds]) > button {
     background-color: var(--colorBrandBackground2);
     border: var(--strokeWidth1) solid var(--colorBrandStroke1);
-    color: var(--colorBrandForeground);
+    color: var(--colorBrandForeground2);
     font-weight: var(--fontWeightSemibold);
 
     &:hover:active {
       background-color: var(--colorBrandBackground2Pressed);
-      color: var(--colorBrandForegroundPressed);
+      color: var(--colorBrandForeground2Pressed);
     }
 
     @media (forced-colors: active) {

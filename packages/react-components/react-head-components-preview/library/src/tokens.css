@@ -240,6 +240,9 @@
     --colorNeutralForeground2Hover: var(--colorNeutralForeground1); /* 12 reads, 9 files */
     --colorNeutralForeground2Pressed: var(--colorNeutralForeground1); /* 11 reads, 8 files */
     --colorNeutralForeground2Selected: var(--colorNeutralForeground1); /* 3 reads, 3 files */
+    --colorNeutralForeground2BrandHover: var(--colorBrandRamp80); /* 8 reads, 6 files */
+    --colorNeutralForeground2BrandPressed: var(--colorBrandRamp70); /* 8 reads, 6 files */
+    --colorNeutralForeground2BrandSelected: var(--colorNeutralForeground2BrandHover); /* 6 reads, 6 files */
 
     /* Neutral foreground: low-emphasis content. Foreground3 is for supporting
        text and icons (Field hints); its states take Foreground2. Foreground4
@@ -325,11 +328,13 @@
     /* Transparent strokes: keep the border or outline without a visible color. */
     --colorTransparentStroke: oklch(0% 0 0 / 0); /* 50 reads, 30 files */
 
-    /* Brand foreground: shared accent ink, with one role per state. */
-    --colorBrandForeground: var(--colorBrandRamp70); /* 20 reads, 10 files */
-    --colorBrandForegroundHover: var(--colorBrandRamp80); /* 11 reads, 8 files */
-    --colorBrandForegroundPressed: var(--colorBrandRamp40); /* 17 reads, 8 files */
-    --colorBrandForegroundSelected: var(--colorBrandRamp60); /* 6 reads, 6 files */
+    /* Brand foreground: accents on ordinary or tinted surfaces. Foreground1
+       colors text or icons on neutral surfaces. Foreground2 also pairs with
+       BrandBackground2 (tinted Badge and Tag) and has hover and pressed roles. */
+    --colorBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
+    --colorBrandForeground2: var(--colorBrandRamp70); /* 10 reads, 6 files */
+    --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 6 reads, 2 files */
+    --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 5 reads, 2 files */
 
     /* Brand backgrounds: the unnumbered role is the strong fill for primary
        actions. Use a contrasting foreground, as in primary Button. */
@@ -339,7 +344,7 @@
     --colorBrandBackgroundSelected: var(--colorBrandRamp60); /* 1 read, 1 file */
 
     /* Brand backgrounds: Background2 is the softer tint, with hover and
-       pressed fills but no selected fill. Pair it with BrandForeground at rest. */
+       pressed fills but no selected fill. Pair it with BrandForeground2. */
     --colorBrandBackground2: var(--colorBrandRamp160); /* 9 reads, 7 files */
     --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 9 reads, 4 files */
     --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 10 reads, 4 files */
@@ -613,6 +618,8 @@
     --colorNeutralForeground1: oklch(100% 0 0);
 
     --colorNeutralForeground2: oklch(87.61% 0 0);
+    --colorNeutralForeground2BrandHover: var(--colorBrandRamp100);
+    --colorNeutralForeground2BrandPressed: var(--colorBrandRamp90);
 
     --colorNeutralForeground3: oklch(74.763% 0 0);
     --colorNeutralForeground4: oklch(68.295% 0 0);
@@ -662,10 +669,10 @@
     --colorNeutralStrokeAccessibleSelected: var(--colorBrandRamp100);
 
     /* Brand foreground */
-    --colorBrandForeground: var(--colorBrandRamp110);
-    --colorBrandForegroundHover: var(--colorBrandRamp120);
-    --colorBrandForegroundPressed: var(--colorBrandRamp110);
-    --colorBrandForegroundSelected: var(--colorBrandRamp120);
+    --colorBrandForeground1: var(--colorBrandRamp100);
+    --colorBrandForeground2: var(--colorBrandRamp110);
+    --colorBrandForeground2Hover: var(--colorBrandRamp130);
+    --colorBrandForeground2Pressed: var(--colorBrandRamp160);
 
     /* Brand backgrounds */
     --colorBrandBackground: var(--colorBrandRamp70);

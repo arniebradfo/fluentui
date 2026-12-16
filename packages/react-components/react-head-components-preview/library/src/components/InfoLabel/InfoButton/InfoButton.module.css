@@ -40,7 +40,7 @@
 
     &[data-open] {
       background-color: var(--colorTransparentBackgroundSelected);
-      color: var(--colorBrandForegroundSelected);
+      color: var(--colorNeutralForeground2BrandSelected);
 
       & [data-info-glyph='filled'] {
         display: inline-flex;
@@ -53,7 +53,7 @@
 
     &:hover {
       background-color: var(--colorTransparentBackgroundHover);
-      color: var(--colorBrandForegroundHover);
+      color: var(--colorNeutralForeground2BrandHover);
       cursor: pointer;
 
       & [data-info-glyph='filled'] {
@@ -67,7 +67,7 @@
 
     &:hover:active {
       background-color: var(--colorTransparentBackgroundPressed);
-      color: var(--colorBrandForegroundPressed);
+      color: var(--colorNeutralForeground2BrandPressed);
     }
 
     &:focus,

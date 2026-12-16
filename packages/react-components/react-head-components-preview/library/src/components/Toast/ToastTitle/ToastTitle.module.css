@@ -48,6 +48,6 @@
     align-items: start;
     padding-inline-start: var(--spacingM);
     grid-column-end: -1;
-    color: var(--colorBrandForeground);
+    color: var(--colorBrandForeground1);
   }
 }

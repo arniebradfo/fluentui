@@ -163,10 +163,6 @@ export const CalendarBrandTintComparison = () => {
         </StockProvider>
         <FluentProvider mode={dark ? 'dark' : 'light'} style={comparisonPanel}>
           <Text weight="semibold">CSS Modules: theme-aware brand tint</Text>
-          <Text>
-            Tinted text keeps its resting brand ink on hover and uses the shared pressed color. Navigation icons use the
-            shared hover and pressed colors.
-          </Text>
           <Calendar
             key={String(week)}
             today={calendarToday}

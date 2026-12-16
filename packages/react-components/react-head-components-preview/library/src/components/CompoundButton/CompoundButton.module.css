@@ -43,11 +43,11 @@
 
       &[data-appearance='transparent'] {
         &:hover .CompoundButton__secondaryContent {
-          color: var(--colorBrandForegroundHover);
+          color: var(--colorNeutralForeground2BrandHover);
         }
 
         &:is(:hover:active, :active:focus-visible) .CompoundButton__secondaryContent {
-          color: var(--colorBrandForegroundPressed);
+          color: var(--colorNeutralForeground2BrandPressed);
         }
       }
     }

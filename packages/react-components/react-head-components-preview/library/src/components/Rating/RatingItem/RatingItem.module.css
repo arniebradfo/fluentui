@@ -70,7 +70,7 @@
     &[data-color='brand'] {
       .RatingItem__selectedIcon,
       .RatingItem__unselectedIcon {
-        color: var(--colorBrandForeground);
+        color: var(--colorBrandForeground1);
       }
     }
 

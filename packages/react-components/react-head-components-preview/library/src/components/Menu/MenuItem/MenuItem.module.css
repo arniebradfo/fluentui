@@ -32,7 +32,7 @@
       color: var(--colorNeutralForeground2Hover);
 
       & > .MenuItem__icon {
-        color: var(--colorBrandForegroundSelected);
+        color: var(--colorNeutralForeground2BrandSelected);
       }
 
       & > .MenuItem__content > .MenuItem__subText {

@@ -73,15 +73,6 @@ The numeric suffix gives the default width in pixels. Use the new names in CSS r
 | `--strokeWidthThicker`  | `--strokeWidth3` | 3px     |
 | `--strokeWidthThickest` | `--strokeWidth4` | 4px     |
 
-### Level 3 brand foreground tokens
-
-- Replace `--colorBrandForeground1` and `--colorBrandForeground2` with `--colorBrandForeground`.
-- Replace `--colorNeutralForeground2BrandHover` and `--colorBrandForeground2Hover` with `--colorBrandForegroundHover` for general brand ink.
-- Replace `--colorNeutralForeground2BrandPressed` and `--colorBrandForeground2Pressed` with `--colorBrandForegroundPressed` for general brand ink.
-- Replace `--colorNeutralForeground2BrandSelected` with `--colorBrandForegroundSelected`.
-
-The shared roles use brand ramp steps 70, 80, 40, and 60 in light mode and 110, 120, 110, and 120 in dark mode (rest, hover, pressed, selected). Brand link, solid background, and compound tokens are unchanged. On the existing tints, Calendar and subtle-circular Tab use resting brand ink for hover text and shared pressed ink on press. Icons can use the shared hover ink because it meets icon contrast on the hover tint. The **Brand Foreground Colors** and **Brand Foreground Tint Trial** stories under **CSS Modules → Primitive comparisons** show the differences.
-
 ### Compound brand tokens
 
 The old compound foreground, background, and stroke tokens used the same colors. Use one token per state for CSS reads and theme overrides. The standalone `--colorBrandStroke1` and the primary and tinted brand fills are unchanged. If your theme gave the old compound roles different values, use app-owned tokens for the roles you still want to style independently.
@@ -152,21 +143,21 @@ These are optional substitutions, not aliases in the preview. The listed
 defaults match in light and dark. Keep an app-owned token if you need to
 override one of these roles independently.
 
-| Removed CSS token                        | Matching CSS token                  |
-| ---------------------------------------- | ----------------------------------- |
-| `--colorNeutralForeground2Link`          | `--colorNeutralForeground2`         |
-| `--colorNeutralForeground2LinkHover`     | `--colorNeutralForeground2Hover`    |
-| `--colorNeutralForeground2LinkPressed`   | `--colorNeutralForeground2Pressed`  |
-| `--colorNeutralForeground2LinkSelected`  | `--colorNeutralForeground2Selected` |
-| `--colorNeutralForeground3BrandHover`    | `--colorBrandForegroundHover`       |
-| `--colorNeutralForeground3BrandPressed`  | `--colorBrandForegroundPressed`     |
-| `--colorNeutralForeground3BrandSelected` | `--colorBrandForegroundSelected`    |
-| `--colorNeutralForeground5`              | `--colorNeutralForeground3`         |
-| `--colorNeutralForeground5Hover`         | `--colorNeutralForeground2Hover`    |
-| `--colorNeutralForeground5Pressed`       | `--colorNeutralForeground2Pressed`  |
-| `--colorNeutralForeground5Selected`      | `--colorNeutralForeground2Selected` |
-| `--colorBrandBackground3Static`          | `--colorBrandRamp60`                |
-| `--colorBrandBackground4Static`          | `--colorBrandRamp40`                |
+| Removed CSS token                        | Matching CSS token                       |
+| ---------------------------------------- | ---------------------------------------- |
+| `--colorNeutralForeground2Link`          | `--colorNeutralForeground2`              |
+| `--colorNeutralForeground2LinkHover`     | `--colorNeutralForeground2Hover`         |
+| `--colorNeutralForeground2LinkPressed`   | `--colorNeutralForeground2Pressed`       |
+| `--colorNeutralForeground2LinkSelected`  | `--colorNeutralForeground2Selected`      |
+| `--colorNeutralForeground3BrandHover`    | `--colorNeutralForeground2BrandHover`    |
+| `--colorNeutralForeground3BrandPressed`  | `--colorNeutralForeground2BrandPressed`  |
+| `--colorNeutralForeground3BrandSelected` | `--colorNeutralForeground2BrandSelected` |
+| `--colorNeutralForeground5`              | `--colorNeutralForeground3`              |
+| `--colorNeutralForeground5Hover`         | `--colorNeutralForeground2Hover`         |
+| `--colorNeutralForeground5Pressed`       | `--colorNeutralForeground2Pressed`       |
+| `--colorNeutralForeground5Selected`      | `--colorNeutralForeground2Selected`      |
+| `--colorBrandBackground3Static`          | `--colorBrandRamp60`                     |
+| `--colorBrandBackground4Static`          | `--colorBrandRamp40`                     |
 
 Subtle Link uses the shared foreground colors at rest, on hover, and while
 pressed. It has no selected style. Brand Link colors are unchanged.
@@ -387,5 +378,5 @@ The `wave` and `pulse` animations are still available.
 | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `--colorTransparentStrokeDisabled`, `--colorTransparentStrokeInteractive`                                                         | `--colorTransparentStroke`                                                                                                      |
 | `--colorBrandBackgroundInverted` and its states                                                                                   | `--colorBrandBackground2` and its Hover/Pressed variants. Calendar uses the resting tint for selection.                         |
-| `--colorBrandForegroundOnLight` and its states                                                                                    | See [brand foreground tokens](#level-3-brand-foreground-tokens). Tint text follows the current mode, not a fixed light palette. |
+| `--colorBrandForegroundOnLight` and its states                                                                                    | `--colorBrandForeground2` and its Hover/Pressed variants. These follow the theme; they are not fixed colors on a light surface. |
 | `--colorSubtleBackgroundLightAlphaHover`, `--colorSubtleBackgroundLightAlphaPressed`, `--colorSubtleBackgroundLightAlphaSelected` | The matching `--colorSubtleBackground` states. Tree still accepts `subtle-alpha`, but now renders it like `subtle`.             |
