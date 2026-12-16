@@ -216,12 +216,6 @@
     --colorNeutralBackgroundDisabled: oklch(95.514% 0 0); /* 11 reads, 9 files */
     --colorNeutralStrokeDisabled: oklch(90.67% 0 0); /* 22 reads, 18 files */
 
-    /* Brand links use resting, hover, and pressed colors. */
-    /* TODO - rename to colorLinkForeground - links might not be "brand" in some themes? */
-    --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
-    --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
-    --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
-
     /* Neutral foreground: primary text and icons. Hover moves one emphasis step
        up, capped at Foreground1. Use the same roles for pressed and selected. */
     --colorNeutralForeground1: oklch(26.032% 0 0); /* 91 reads, 37 files */
@@ -307,14 +301,19 @@
     /* Transparent strokes: keep the border or outline without a visible color. */
     --colorTransparentStroke: oklch(0% 0 0 / 0); /* 50 reads, 30 files */
 
-    /* Brand foreground: accents on ordinary or tinted surfaces. Foreground1
-       colors text or icons on neutral surfaces. Foreground2 also pairs with
-       BrandBackground2 (tinted Badge and Tag) and has hover and pressed roles. */
+    /* Brand links use resting, hover, and pressed colors. */
+    --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
+    --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
+    --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
+
+    /* Brand foreground: accents on ordinary or tinted surfaces.
+       Foreground1 colors text or icons on neutral surfaces.  */
     --colorBrandForeground1: var(--colorBrandRamp80); /* 6 reads, 6 files */
+
+    /* Foreground2 also pairs with BrandBackground2 (tinted Badge and Tag) and has hover and pressed roles. */
     --colorBrandForeground2: var(--colorBrandRamp70); /* 10 reads, 6 files */
     --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 6 reads, 2 files */
     --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 5 reads, 2 files */
-    /* TODO add selected for consistency */
 
     --colorNeutralForeground2BrandHover: var(--colorBrandRamp80); /* 8 reads, 6 files */
     --colorNeutralForeground2BrandPressed: var(--colorBrandRamp70); /* 8 reads, 6 files */
@@ -333,7 +332,6 @@
     --colorBrandBackground2: var(--colorBrandRamp160); /* 9 reads, 7 files */
     --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 9 reads, 4 files */
     --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 10 reads, 4 files */
-    /* TODO add selected for consistency */
 
     /* Compound brand: shared accent for control fills, edges, and marks.
        Use a contrasting foreground on compound fills. */
