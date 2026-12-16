@@ -362,7 +362,7 @@
 
         &[data-selected] {
           background-color: var(--colorBrandBackground);
-          color: var(--colorNeutralForegroundOnBrand);
+          color: var(--colorContrastForegroundFallback);
           @supports (color: contrast-color(white)) {
             color: contrast-color(var(--colorBrandBackground));
           }

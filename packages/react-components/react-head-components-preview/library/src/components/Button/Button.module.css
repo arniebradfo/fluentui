@@ -15,7 +15,7 @@
   .Button {
     --fui-button-focus-radius: var(--borderRadiusM);
     --fui-button-focus-stroke: var(--strokeWidthThin);
-    --fui-button-primary-foreground: var(--colorNeutralForegroundOnBrand);
+    --fui-button-primary-foreground: var(--colorContrastForegroundFallback);
     @supports (color: contrast-color(white)) {
       --fui-button-primary-foreground: contrast-color(var(--colorBrandBackground));
     }

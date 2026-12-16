@@ -70,7 +70,7 @@
   }
 
   .ColorSwatch__disabledIcon {
-    color: var(--colorNeutralForegroundOnBrand);
+    color: var(--colorContrastForegroundFallback);
     @supports (color: contrast-color(white)) {
       .ColorSwatch__glyph {
         color: contrast-color(var(--fui-SwatchPicker--color));

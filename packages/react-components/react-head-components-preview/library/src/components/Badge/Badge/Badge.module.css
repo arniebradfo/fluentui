@@ -156,7 +156,7 @@
           [data-color='danger']
         ) {
         background-color: var(--fui-badge-solid-background);
-        color: var(--colorNeutralForegroundOnBrand);
+        color: var(--colorContrastForegroundFallback);
         @supports (color: contrast-color(white)) {
           color: contrast-color(var(--fui-badge-solid-background));
         }

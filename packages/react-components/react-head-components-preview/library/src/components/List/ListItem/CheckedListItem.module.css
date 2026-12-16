@@ -43,7 +43,7 @@
       &:checked {
         --fui-list-check-background: var(--colorBrandCompound);
         --fui-list-check-border: var(--colorBrandCompound);
-        --fui-list-check-glyph: var(--colorNeutralForegroundOnBrand);
+        --fui-list-check-glyph: var(--colorContrastForegroundFallback);
         @supports (color: contrast-color(white)) {
           --fui-list-check-glyph: contrast-color(var(--colorBrandCompound));
         }

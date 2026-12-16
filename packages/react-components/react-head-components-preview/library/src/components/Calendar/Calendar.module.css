@@ -338,7 +338,7 @@
       }
 
       &[data-today] {
-        --fui-calendar-today-foreground: var(--colorNeutralForegroundOnBrand);
+        --fui-calendar-today-foreground: var(--colorContrastForegroundFallback);
         @supports (color: contrast-color(white)) {
           --fui-calendar-today-foreground: contrast-color(var(--colorBrandBackground));
         }
@@ -657,7 +657,7 @@
   .CalendarPicker[data-highlight-current] > .CalendarPicker__grid [data-current]:not([data-outside-bounds]) > button {
     background-color: var(--colorBrandBackground);
     font-weight: var(--fontWeightSemibold);
-    color: var(--colorNeutralForegroundOnBrand);
+    color: var(--colorContrastForegroundFallback);
     @supports (color: contrast-color(white)) {
       color: contrast-color(var(--colorBrandBackground));
     }

@@ -18,7 +18,7 @@
     composes: Button from '../Button/Button.module.css';
     composes: ButtonOnAppearance from '../Button/ButtonOnAppearance.module.css';
 
-    --fui-toggle-checked-foreground: var(--colorNeutralForegroundOnBrand);
+    --fui-toggle-checked-foreground: var(--colorContrastForegroundFallback);
     @supports (color: contrast-color(white)) {
       --fui-toggle-checked-foreground: contrast-color(var(--colorBrandBackground));
     }

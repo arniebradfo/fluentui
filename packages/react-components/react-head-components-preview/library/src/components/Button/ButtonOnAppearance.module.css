@@ -10,7 +10,7 @@
 
     &[data-appearance='primary'] {
       --fui-button-on-background: var(--colorBrandBackgroundSelected);
-      --fui-button-on-foreground: var(--colorNeutralForegroundOnBrand);
+      --fui-button-on-foreground: var(--colorContrastForegroundFallback);
       @supports (color: contrast-color(white)) {
         --fui-button-on-foreground: contrast-color(var(--fui-button-on-background));
       }

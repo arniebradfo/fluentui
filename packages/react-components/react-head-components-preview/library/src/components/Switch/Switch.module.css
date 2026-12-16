@@ -18,7 +18,7 @@
     --fui-switch-thumb-travel: calc(
       (var(--fui-switch-track-width) - var(--fui-switch-track-height)) * var(--fui-switch-inline-direction)
     );
-    --fui-switch-checked-foreground: var(--colorNeutralForegroundOnBrand);
+    --fui-switch-checked-foreground: var(--colorContrastForegroundFallback);
     @supports (color: contrast-color(white)) {
       --fui-switch-checked-foreground: contrast-color(var(--colorBrandCompound));
     }

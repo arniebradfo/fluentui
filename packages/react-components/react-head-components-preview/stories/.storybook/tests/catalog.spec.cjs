@@ -197,7 +197,7 @@ test('plain CSS mode scopes only paint a canvas when opted in', async ({ page })
 test('brand popover navigation uses system colors instead of the brand fallback in forced colors', async ({ page }) => {
   await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.setContent(`
-    <div class="fui-theme" style="--colorBrandBackground: #eee; --colorNeutralForegroundOnBrand: orange">
+    <div class="fui-theme" style="--colorBrandBackground: #eee; --colorContrastForegroundFallback: orange">
       <div class="PopoverSurface" data-appearance="brand" data-testid="brand-surface">
         <button class="Button TeachingPopoverCarouselFooterButton" data-appearance="secondary" data-brand-nav="next" data-brand-background>Next</button>
         <button class="Button TeachingPopoverCarouselFooterButton" data-appearance="secondary" data-brand-nav="prev" data-brand-background>Previous</button>
@@ -501,7 +501,7 @@ for (const mode of ['light', 'dark']) {
     await expect(candidate.locator(slots)).toHaveCount(2);
     const brand = {
       backgroundColor: await sampleColor(candidate, 'var(--colorBrandBackground)'),
-      color: await sampleColor(candidate, 'var(--colorNeutralForegroundOnBrand)'),
+      color: await sampleColor(candidate, 'var(--colorContrastForegroundFallback)'),
     };
     const properties = ['backgroundColor', 'color'];
     expect(await readStyles(candidate.locator(slots), properties)).toEqual([brand, brand]);
@@ -600,7 +600,7 @@ test('the default disabled swatch glyph contrasts with opaque colors and has an 
   await expect(glyph).toHaveCSS('color', 'rgb(255, 255, 255)');
 
   await setFill('linear-gradient(black, white)');
-  const fallbackColor = await sampleColor(swatch, 'var(--colorNeutralForegroundOnBrand)');
+  const fallbackColor = await sampleColor(swatch, 'var(--colorContrastForegroundFallback)');
   await expect.poll(() => readStyles(glyph, ['color'])).toEqual([{ color: fallbackColor }]);
   await expect(glyph).toHaveCSS('stroke', 'rgb(0, 0, 0)');
 
@@ -722,7 +722,7 @@ test('checked Checkbox and option marks keep their resting foreground through ho
       --colorBrandCompound: #fff;
       --colorBrandCompoundHover: #121212;
       --colorBrandCompoundPressed: #eee;
-      --colorNeutralForegroundOnBrand: orange;
+      --colorContrastForegroundFallback: orange;
     }`,
   });
   const checkbox = page

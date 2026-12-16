@@ -24,21 +24,23 @@ The old compound foreground, background, and stroke tokens used the same colors.
 
 ### Surface contrast
 
+Rename `--colorNeutralForegroundOnBrand` to `--colorContrastForegroundFallback` in preview styles and theme overrides. The default color is unchanged.
+
 These tokens are removed. If you overrode one of them, customize the affected component or its surrounding surface instead.
 
-| Removed CSS token                        | What to use instead                                                                                                                               |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--colorNeutralForeground1Static`        | Use `--colorNeutralForegroundOnBrand` on the filled warning Badge. The disabled color swatch shadow uses `--shadowColorChannels` at full opacity. |
-| `--colorNeutralForegroundInverted`       | Use `--colorNeutralForegroundOnBrand` as the fixed fallback. It no longer flips to dark ink in dark mode.                                         |
-| `--colorNeutralForegroundStaticInverted` | Inherit the surface foreground for subtle ghost and outline Badges.                                                                               |
-| `--colorNeutralStrokeOnBrand`            | Use `currentColor` for the primary SplitButton seam and `--colorStrokeFocus1` for the circular Tab's inset focus line.                            |
-| `--colorNeutralStrokeOnBrand2`           | Use `currentColor` for the selected InteractionTag seam, including its interaction states.                                                        |
+| Removed CSS token                        | What to use instead                                                                                                                                 |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--colorNeutralForeground1Static`        | Use `--colorContrastForegroundFallback` on the filled warning Badge. The disabled color swatch shadow uses `--shadowColorChannels` at full opacity. |
+| `--colorNeutralForegroundInverted`       | Use `--colorContrastForegroundFallback` as the fixed fallback. It no longer flips to dark ink in dark mode.                                         |
+| `--colorNeutralForegroundStaticInverted` | Inherit the surface foreground for subtle ghost and outline Badges.                                                                                 |
+| `--colorNeutralStrokeOnBrand`            | Use `currentColor` for the primary SplitButton seam and `--colorStrokeFocus1` for the circular Tab's inset focus line.                              |
+| `--colorNeutralStrokeOnBrand2`           | Use `currentColor` for the selected InteractionTag seam, including its interaction states.                                                          |
 
-`--colorNeutralForegroundOnBrand` is the fixed fallback for solid fills and checked marks. Keep the [`contrast-color()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color) support check next to the fallback. Compute the foreground from the resting background and keep it through hover and press. Transparent content and marks on a popover use the surface foreground instead of computing contrast against transparency. Lighter fills, including the warning Badge and the compound fills in dark mode, rely on `contrast-color()` for readable marks. In forced colors, match the system foreground to the system background instead of returning to the theme fallback.
+`--colorContrastForegroundFallback` is the fixed fallback for solid fills and checked marks. Keep the [`contrast-color()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color) support check next to the fallback. Compute the foreground from the resting background and keep it through hover and press. Transparent content and marks on a popover use the surface foreground instead of computing contrast against transparency. Lighter fills, including the warning Badge and the compound fills in dark mode, rely on `contrast-color()` for readable marks. In forced colors, match the system foreground to the system background instead of returning to the theme fallback.
 
 Success, warning, and danger Badges use the status palette for filled, ghost, outline, and tint appearances. Severe keeps the named dark-orange palette because it has no dedicated status tokens.
 
-The default disabled ColorSwatch glyph also uses the supplied color and draws a contrasting edge for swatches without a known opaque backdrop. If the supplied value is not a CSS color, the glyph inherits `--colorNeutralForegroundOnBrand`. Custom disabled glyphs do not get the automatic foreground or stroke.
+The default disabled ColorSwatch glyph also uses the supplied color and draws a contrasting edge for swatches without a known opaque backdrop. If the supplied value is not a CSS color, the glyph inherits `--colorContrastForegroundFallback`. Custom disabled glyphs do not get the automatic foreground or stroke.
 
 The same migration applies to the old `--colorNeutralForegroundInverted2`, `--colorNeutralForegroundInvertedHover`, `--colorNeutralForegroundInvertedPressed`, and `--colorNeutralForegroundInvertedSelected` names. For ordinary text inside an inverted overlay, use the normal foreground roles from its local mode. Inverted overlay modes are unchanged.
 
@@ -250,7 +252,7 @@ default. The React `mode` prop is unchanged.
 ## Avatar, SwatchPicker, and Spinner colors
 
 - Replace `--colorBrandBackgroundStatic` with `--colorBrandBackground` for a
-  theme-aware brand fill. Brand Avatar pairs it with `--colorNeutralForegroundOnBrand`.
+  theme-aware brand fill. Brand Avatar derives its foreground from that fill and uses `--colorContrastForegroundFallback` when needed.
   The CSS light fill is unchanged; dark now uses ramp step 70 instead of 80.
 - `--colorBrandStroke2Hover` and `--colorBrandStroke2Pressed` are removed.
   SwatchPicker uses the system `Highlight` for hover, press, and selection rings

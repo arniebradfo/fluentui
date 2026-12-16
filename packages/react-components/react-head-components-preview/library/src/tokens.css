@@ -257,10 +257,10 @@
     --colorNeutralForeground3Selected: var(--colorNeutralForeground2); /* 0 reads, 0 files */
     --colorNeutralForeground4: oklch(54.517% 0 0); /* 7 reads, 6 files */
 
-    /* Neutral foreground: OnBrand is the fixed fallback for strong fills
-       and control marks. Derive their foreground from the resting background
-       where contrast-color() is supported. */
-    --colorNeutralForegroundOnBrand: oklch(100% 0 0); /* 14 reads, 13 files */
+    /* Contrast fallback: fixed foreground for strong backgrounds and control
+       marks. Derive their foreground from the resting background where
+       contrast-color() is supported. */
+    --colorContrastForegroundFallback: oklch(100% 0 0); /* 14 reads, 13 files */
 
     /* Neutral backgrounds 1-4 use explicit colors for each state, not
        uniform lightness adjustments. */

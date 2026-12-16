@@ -35,7 +35,7 @@
 
     &[data-appearance='brand'] {
       --fui-popover-brand-background: var(--colorBrandBackground);
-      --fui-popover-brand-foreground: var(--colorNeutralForegroundOnBrand);
+      --fui-popover-brand-foreground: var(--colorContrastForegroundFallback);
       @supports (color: contrast-color(white)) {
         --fui-popover-brand-foreground: contrast-color(var(--fui-popover-brand-background));
       }

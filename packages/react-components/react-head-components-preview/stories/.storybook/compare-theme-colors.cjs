@@ -19,6 +19,7 @@ const tokenRenames = new Map([
   ['--colorCompoundBrandStroke', '--colorBrandCompound'],
   ['--colorCompoundBrandStrokeHover', '--colorBrandCompoundHover'],
   ['--colorCompoundBrandStrokePressed', '--colorBrandCompoundPressed'],
+  ['--colorNeutralForegroundOnBrand', '--colorContrastForegroundFallback'],
 ]);
 const removedSurfaceTokens = new Set([
   '--colorNeutralForeground1Static',

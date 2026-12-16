@@ -305,7 +305,7 @@
 
     &[data-color='brand'] {
       --fui-Avatar-background: var(--colorBrandBackground);
-      --fui-Avatar-foreground: var(--colorNeutralForegroundOnBrand);
+      --fui-Avatar-foreground: var(--colorContrastForegroundFallback);
       @supports (color: contrast-color(white)) {
         --fui-Avatar-foreground: contrast-color(var(--fui-Avatar-background));
       }

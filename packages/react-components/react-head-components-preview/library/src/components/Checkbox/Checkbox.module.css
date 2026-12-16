@@ -54,7 +54,7 @@
   .Checkbox:not([data-disabled])[data-checked=''] > .CheckboxIndicator,
   .CheckboxIndicator[data-selected] {
     --fui-checkbox-indicator-background: var(--fui-checkbox-background-checked);
-    --fui-checkbox-foreground-checked: var(--colorNeutralForegroundOnBrand);
+    --fui-checkbox-foreground-checked: var(--colorContrastForegroundFallback);
     @supports (color: contrast-color(white)) {
       --fui-checkbox-foreground-checked: contrast-color(
         var(--fui-Checkbox__indicator--backgroundColor, var(--colorBrandCompound))
