@@ -466,7 +466,7 @@
        colors the activity ring. The same groups can label people or categories
        in app styles. Those uses are not included in the one-read counts. */
     --colorPaletteAnchorBackground2: oklch(81.3% 0.0096 232.4); /* 1 read, 1 file */
-    --colorPaletteAnchorForeground2: oklch(25.8% 0.0081 240.2); /* 1 read, 1 file */
+    --colorPaletteAnchorForeground2: oklch(32.6% 0.0722 246.4); /* 1 read, 1 file */
     --colorPaletteAnchorBorderActive: oklch(37% 0.0137 235.2); /* 1 read, 1 file */
 
     --colorPaletteBeigeBackground2: oklch(87.2% 0.0033 17.2); /* 1 read, 1 file */
