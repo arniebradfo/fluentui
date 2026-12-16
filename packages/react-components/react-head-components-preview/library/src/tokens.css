@@ -270,6 +270,9 @@
     /* TODO - rename to --colorNeutralBackgroundMuted because its not part of the ramp. */
     --colorNeutralBackground6: oklch(92.494% 0 0); /* 7 reads, 3 files */
 
+    /* Modal backdrop: dim the content behind Dialog or a modal Drawer. */
+    --colorBackgroundOverlay: oklch(0% 0 0 / 0.4); /* 3 reads, 3 files */
+
     /* Subtle backgrounds: no resting fill; a visible fill on interaction. */
     --colorSubtleBackground: oklch(0% 0 0 / 0); /* 11 reads, 7 files */
     --colorSubtleBackgroundHover: oklch(97.015% 0 0); /* 9 reads, 8 files */
@@ -345,9 +348,6 @@
        such as the two parts of a Spinner. */
     --colorBrandStroke1: var(--colorBrandRamp80); /* 12 reads, 8 files */
     --colorBrandStroke2: var(--colorBrandRamp140); /* 3 reads, 3 files */
-
-    /* Modal backdrop: dim the content behind Dialog or a modal Drawer. */
-    --colorBackgroundOverlay: oklch(0% 0 0 / 0.4); /* 3 reads, 3 files */
 
     /*
      * Status: choose by meaning, not hue. Success is for a positive result,
