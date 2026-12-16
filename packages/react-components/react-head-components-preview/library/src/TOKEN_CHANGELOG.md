@@ -111,6 +111,12 @@ The default disabled ColorSwatch glyph also uses the supplied color and draws a 
 
 The same migration applies to the old `--colorNeutralForegroundInverted2`, `--colorNeutralForegroundInvertedHover`, `--colorNeutralForegroundInvertedPressed`, and `--colorNeutralForegroundInvertedSelected` names. For ordinary text inside an inverted overlay, use the normal foreground roles from its local mode. Inverted overlay modes are unchanged.
 
+### Transparent background states
+
+Replace `--colorTransparentBackgroundHover`, `--colorTransparentBackgroundPressed`,
+and `--colorTransparentBackgroundSelected` with `--colorTransparentBackground`.
+The default color is unchanged in every state.
+
 ### Rename or replace these references
 
 Update both `var()` reads and any declarations that override the old name in

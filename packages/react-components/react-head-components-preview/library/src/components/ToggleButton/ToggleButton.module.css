@@ -45,12 +45,12 @@
           border-color: var(--colorNeutralStroke1);
 
           &:hover {
-            background-color: var(--colorTransparentBackgroundHover);
+            background-color: var(--colorTransparentBackground);
             border-color: var(--colorNeutralStroke1Hover);
           }
 
           &:is(:hover:active, :active:focus-visible) {
-            background-color: var(--colorTransparentBackgroundPressed);
+            background-color: var(--colorTransparentBackground);
             border-color: var(--colorNeutralStroke1Pressed);
           }
 
@@ -98,12 +98,12 @@
           border-color: transparent;
 
           &:hover {
-            background-color: var(--colorTransparentBackgroundHover);
+            background-color: var(--colorTransparentBackground);
             color: var(--colorNeutralForeground2BrandHover);
           }
 
           &:is(:hover:active, :active:focus-visible) {
-            background-color: var(--colorTransparentBackgroundPressed);
+            background-color: var(--colorTransparentBackground);
             color: var(--colorNeutralForeground2BrandPressed);
           }
 
@@ -171,11 +171,11 @@
     /* Disabled styles. Toggle's subtle/transparent hover backgrounds are intentional upstream rules. */
     &:is([data-disabled], [data-disabled-focusable]):is([data-appearance='subtle'], [data-appearance='transparent']) {
       &:hover {
-        background-color: var(--colorTransparentBackgroundHover);
+        background-color: var(--colorTransparentBackground);
       }
 
       &:is(:hover:active, :active:focus-visible) {
-        background-color: var(--colorTransparentBackgroundPressed);
+        background-color: var(--colorTransparentBackground);
       }
     }
 

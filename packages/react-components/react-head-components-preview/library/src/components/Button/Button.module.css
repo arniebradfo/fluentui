@@ -63,11 +63,11 @@
         background-color: var(--colorTransparentBackground);
 
         &:hover {
-          background-color: var(--colorTransparentBackgroundHover);
+          background-color: var(--colorTransparentBackground);
         }
 
         &:is(:hover:active, :active:focus-visible) {
-          background-color: var(--colorTransparentBackgroundPressed);
+          background-color: var(--colorTransparentBackground);
         }
       }
 

@@ -75,11 +75,11 @@
       background-color: var(--colorTransparentBackground);
 
       &:hover {
-        background-color: var(--colorTransparentBackgroundHover);
+        background-color: var(--colorTransparentBackground);
       }
 
       &:active {
-        background-color: var(--colorTransparentBackgroundPressed);
+        background-color: var(--colorTransparentBackground);
       }
     }
   }

@@ -291,11 +291,8 @@
     --colorSubtleBackgroundPressed: oklch(90.67% 0 0); /* 10 reads, 8 files */
     --colorSubtleBackgroundSelected: oklch(94.007% 0 0); /* 4 reads, 3 files */
 
-    /* Transparent backgrounds: no fill in any state by default, unlike Subtle. */
-    --colorTransparentBackground: oklch(0% 0 0 / 0); /* 49 reads, 32 files */
-    --colorTransparentBackgroundHover: var(--colorTransparentBackground); /* 9 reads, 7 files */
-    --colorTransparentBackgroundPressed: var(--colorTransparentBackground); /* 10 reads, 7 files */
-    --colorTransparentBackgroundSelected: var(--colorTransparentBackground); /* 5 reads, 3 files */
+    /* Transparent background: use the same token in every state, unlike Subtle. */
+    --colorTransparentBackground: oklch(0% 0 0 / 0); /* 69 reads, 34 files */
 
     /* Neutral strokes: everyday borders and separators. Disabled is for
        unavailable controls. Stroke1 is the usual control border, with state

@@ -180,7 +180,7 @@
 
         &:hover {
           color: var(--colorNeutralForeground1);
-          background-color: var(--colorTransparentBackgroundHover);
+          background-color: var(--colorTransparentBackground);
 
           &::after {
             border-color: var(--colorNeutralStroke1Hover);
@@ -188,7 +188,7 @@
         }
 
         &:active {
-          background-color: var(--colorTransparentBackgroundPressed);
+          background-color: var(--colorTransparentBackground);
 
           &::after {
             border-color: var(--colorNeutralStroke1Pressed);
@@ -197,15 +197,15 @@
       }
 
       &[data-selected] {
-        background-color: var(--colorTransparentBackgroundSelected);
+        background-color: var(--colorTransparentBackground);
 
         &:hover {
           color: var(--colorNeutralForeground1);
-          background-color: var(--colorTransparentBackgroundSelected);
+          background-color: var(--colorTransparentBackground);
         }
 
         &[data-interactive]:active {
-          background-color: var(--colorTransparentBackgroundPressed);
+          background-color: var(--colorTransparentBackground);
         }
       }
     }

@@ -5,7 +5,7 @@
     --fui-button-on-foreground: var(--colorNeutralForeground1);
 
     &[data-appearance='outline'] {
-      --fui-button-on-background: var(--colorTransparentBackgroundSelected);
+      --fui-button-on-background: var(--colorTransparentBackground);
     }
 
     &[data-appearance='primary'] {
@@ -22,7 +22,7 @@
     }
 
     &[data-appearance='transparent'] {
-      --fui-button-on-background: var(--colorTransparentBackgroundSelected);
+      --fui-button-on-background: var(--colorTransparentBackground);
       --fui-button-on-foreground: var(--colorNeutralForeground2BrandSelected);
     }
   }
