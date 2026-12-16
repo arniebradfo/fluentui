@@ -211,20 +211,24 @@
     /* Focus: keyboard focus colors. Focus2 is the usual visible mark.
        Focus1 is its opposite-color companion for two-color rings (SwatchPicker).
        These roles can color a border, outline, or inset shadow. */
+    /* TODO - should be renamed to colorFocusStroke - for the consistent naming convention */
     --colorStrokeFocus1: oklch(100% 0 0); /* 2 reads, 2 files */
     --colorStrokeFocus2: oklch(0% 0 0); /* 29 reads, 17 files */
 
+    /* Disabled: for unavailable controls. */
+    --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
+    --colorNeutralBackgroundDisabled: oklch(95.514% 0 0); /* 11 reads, 9 files */
+    --colorNeutralStrokeDisabled: oklch(90.67% 0 0); /* 22 reads, 18 files */
+
     /* Preview Link uses only resting, hover, and pressed colors.
        Selected does not mean visited. */
-
+    /* TODO - delete Selected then? not ever going to be used? */
     /* Brand links: the default accent color. */
+    /* TODO - rename to colorLinkForeground - links might not be "brand" in some themes? */
     --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
     --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
     --colorBrandForegroundLinkSelected: var(--colorBrandForegroundLink); /* 0 reads, 0 files */
-
-    /* Neutral foreground: text and icons on unavailable controls. */
-    --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
 
     /* Neutral foreground: primary text and icons. Hover moves one emphasis step
        up, capped at Foreground1. Use the same roles for pressed and selected. */
@@ -234,14 +238,12 @@
        description. Brand states use the accent, for example on a selected
        toolbar toggle. */
     --colorNeutralForeground2: oklch(37.909% 0 0); /* 34 reads, 23 files */
-    --colorNeutralForeground2BrandHover: var(--colorBrandRamp80); /* 8 reads, 6 files */
-    --colorNeutralForeground2BrandPressed: var(--colorBrandRamp70); /* 8 reads, 6 files */
-    --colorNeutralForeground2BrandSelected: var(--colorNeutralForeground2BrandHover); /* 6 reads, 6 files */
 
     /* Neutral foreground: low-emphasis content. Foreground3 is for supporting
-       text and icons (Field hints). Foreground4 is quieter still (Input
-       placeholders and Calendar days outside the month). */
+       text and icons (Field hints). */
     --colorNeutralForeground3: oklch(49.261% 0 0); /* 24 reads, 17 files */
+
+    /* Foreground4 quieter still (Input placeholders and Calendar days outside the month). */
     --colorNeutralForeground4: oklch(54.517% 0 0); /* 7 reads, 6 files */
 
     /* Contrast fallback: fixed foreground for strong backgrounds and control
@@ -276,13 +278,12 @@
     --colorNeutralBackground4Pressed: oklch(97.015% 0 0); /* 1 read, 1 file */
     --colorNeutralBackground4Selected: oklch(100% 0 0); /* 0 reads, 0 files */
 
-    /* Disabled: fill for unavailable controls. */
-    --colorNeutralBackgroundDisabled: oklch(95.514% 0 0); /* 11 reads, 9 files */
-
-    /* Neutral backgrounds: extra resting fills. Background5 can tint a quiet
-       badge; Background6 fills tracks and neutral Avatars. 6 is lighter than
-       1 in dark mode, so these are not evenly ordered surface levels. */
+    /* Background5 can tint a quiet badge;  */
     --colorNeutralBackground5: oklch(94.007% 0 0); /* 2 reads, 2 files */
+
+    /* Background6 fills tracks and neutral Avatars. 6 is lighter than
+       1 in dark mode, so these are not evenly ordered surface levels. */
+    /* TODO - rename to --colorNeutralBackgroundMuted because its not part of the ramp. */
     --colorNeutralBackground6: oklch(92.494% 0 0); /* 7 reads, 3 files */
 
     /* Subtle backgrounds: no resting fill; a visible fill on interaction. */
@@ -294,10 +295,9 @@
     /* Transparent background: use the same token in every state, unlike Subtle. */
     --colorTransparentBackground: oklch(0% 0 0 / 0); /* 69 reads, 34 files */
 
-    /* Neutral strokes: everyday borders and separators. Disabled is for
-       unavailable controls. Stroke1 is the usual control border, with state
-       colors. Stroke2 and Stroke3 are quieter separators, as in Divider. */
-    --colorNeutralStrokeDisabled: oklch(90.67% 0 0); /* 22 reads, 18 files */
+    /* Neutral strokes: everyday borders and separators.
+       Stroke1 is the usual control border, with state colors.
+       Stroke2 and Stroke3 are quieter separators, as in Divider. */
     --colorNeutralStroke1: oklch(86.069% 0 0); /* 23 reads, 18 files */
     --colorNeutralStroke1Hover: oklch(82.968% 0 0); /* 12 reads, 10 files */
     --colorNeutralStroke1Pressed: oklch(76.676% 0 0); /* 14 reads, 10 files */
@@ -308,6 +308,7 @@
     /* Neutral strokes: stronger edges for controls that need to stand out,
        e.g. the Input bottom border and unchecked Checkbox. Selected is brand
        colored. Accessible is the role name, not a contrast guarantee. */
+    /* TODO this needs a better name - Accessible means something else */
     --colorNeutralStrokeAccessible: oklch(49.261% 0 0); /* 13 reads, 11 files */
     --colorNeutralStrokeAccessibleHover: oklch(45.678% 0 0); /* 13 reads, 9 files */
     --colorNeutralStrokeAccessiblePressed: oklch(42.024% 0 0); /* 15 reads, 10 files */
@@ -323,9 +324,15 @@
     --colorBrandForeground2: var(--colorBrandRamp70); /* 10 reads, 6 files */
     --colorBrandForeground2Hover: var(--colorBrandRamp60); /* 6 reads, 2 files */
     --colorBrandForeground2Pressed: var(--colorBrandRamp30); /* 5 reads, 2 files */
+    /* TODO add selected for consistency */
+
+    --colorNeutralForeground2BrandHover: var(--colorBrandRamp80); /* 8 reads, 6 files */
+    --colorNeutralForeground2BrandPressed: var(--colorBrandRamp70); /* 8 reads, 6 files */
+    --colorNeutralForeground2BrandSelected: var(--colorNeutralForeground2BrandHover); /* 6 reads, 6 files */
 
     /* Brand backgrounds: the unnumbered role is the strong fill for primary
        actions. Use a contrasting foreground, as in primary Button. */
+    /* TODO - should be renamed Background1 if there is a 2 */
     --colorBrandBackground: var(--colorBrandRamp80); /* 22 reads, 12 files */
     --colorBrandBackgroundHover: var(--colorBrandRamp70); /* 8 reads, 6 files */
     --colorBrandBackgroundPressed: var(--colorBrandRamp40); /* 8 reads, 6 files */
@@ -336,9 +343,11 @@
     --colorBrandBackground2: var(--colorBrandRamp160); /* 9 reads, 7 files */
     --colorBrandBackground2Hover: var(--colorBrandRamp150); /* 9 reads, 4 files */
     --colorBrandBackground2Pressed: var(--colorBrandRamp130); /* 10 reads, 4 files */
+    /* TODO add selected for consistency */
 
     /* Compound brand: shared accent for control fills, edges, and marks.
        Use a contrasting foreground on compound fills. */
+    /* TODO? - these should just be replaced with colorBrandBackground everywhere? */
     --colorBrandCompound: var(--colorBrandRamp80); /* 26 reads, 13 files */
     --colorBrandCompoundHover: var(--colorBrandRamp70); /* 24 reads, 14 files */
     --colorBrandCompoundPressed: var(--colorBrandRamp60); /* 29 reads, 15 files */
