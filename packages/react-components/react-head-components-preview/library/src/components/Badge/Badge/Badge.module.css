@@ -119,7 +119,7 @@
       }
 
       &[data-color='informative'] {
-        background-color: var(--colorNeutralBackground5);
+        background-color: var(--colorNeutralBackgroundMuted);
         color: var(--colorNeutralForeground3);
       }
 

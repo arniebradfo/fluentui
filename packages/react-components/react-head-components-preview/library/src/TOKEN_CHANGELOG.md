@@ -75,7 +75,9 @@ The numeric suffix gives the default width in pixels. Use the new names in CSS r
 
 ### Level 3 muted background
 
-Rename `--colorNeutralBackground6` to `--colorNeutralBackgroundMuted` in preview styles and theme overrides. The light and dark values are unchanged. This is a muted fill, not a step in the numbered surface scale.
+Rename `--colorNeutralBackground6` to `--colorNeutralBackgroundMuted` in preview styles and theme overrides. This is a muted fill, not a step in the numbered surface scale. The light value is unchanged; dark lightness increases from about 32% to 36% to separate muted fills from the canvas.
+
+`--colorNeutralBackground5` is removed. Filled informative Badges use `--colorNeutralBackgroundMuted`. The AlphaSlider checkerboard uses `--colorNeutralBackground4` to keep its darker squares distinct from the canvas in dark mode. Review **Muted Backgrounds** in the [comparison stories](../../stories/src/PrimitiveComparisons.stories.tsx).
 
 ### Focus strokes
 

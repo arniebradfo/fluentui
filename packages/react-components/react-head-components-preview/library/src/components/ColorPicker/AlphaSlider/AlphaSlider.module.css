@@ -42,7 +42,7 @@
           transparent,
           var(--fui-AlphaSlider__rail--color)
         ),
-        repeating-conic-gradient(var(--colorNeutralBackground5) 0% 25%, transparent 0% 50%);
+        repeating-conic-gradient(var(--colorNeutralBackground4) 0% 25%, transparent 0% 50%);
       background-size: 100% 100%, var(--spacingM) var(--spacingM);
     }
   }

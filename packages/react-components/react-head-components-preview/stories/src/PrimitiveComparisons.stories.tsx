@@ -1075,6 +1075,58 @@ export const BadgeColors: StoryObj = {
   ),
 };
 
+export const MutedBackgrounds: StoryObj = {
+  render: (_, { globals }) => {
+    const mode = globals.theme === 'dark' ? 'dark' : 'light';
+    const dir = globals.direction === 'rtl' ? 'rtl' : 'ltr';
+    const stockTheme = mode === 'dark' ? V9.webDarkTheme : V9.webLightTheme;
+    const oldBackground = stockTheme.colorNeutralBackground5;
+    const oldAvatarStyle: React.CSSProperties & Record<'--colorNeutralBackgroundMuted', string> = {
+      '--colorNeutralBackgroundMuted': stockTheme.colorNeutralBackground6,
+    };
+
+    return (
+      <>
+        <p>Switch to dark mode to compare the avatar, badge, and checkerboard at the transparent end of the slider.</p>
+        <div dir="ltr" style={{ overflowX: 'auto', padding: 'var(--spacing2XS)' }}>
+          <div style={grid}>
+            {(['before', 'after'] as const).map(side => (
+              <FluentProvider
+                key={side}
+                mode={mode}
+                dir={dir}
+                data-testid={`muted-backgrounds-${side}`}
+                style={{
+                  ...panel,
+                  border: `var(--strokeWidth1) solid ${tokens.colorNeutralStroke2}`,
+                  ...(side === 'before'
+                    ? { '--colorNeutralBackgroundMuted': oldBackground, '--colorNeutralBackground4': oldBackground }
+                    : {}),
+                }}
+              >
+                <strong>{side === 'before' ? 'Before' : 'After'}</strong>
+                <Preview.Avatar
+                  name="Ada Lovelace"
+                  color="neutral"
+                  style={side === 'before' ? oldAvatarStyle : undefined}
+                />
+                <Preview.Badge appearance="filled" color="informative">
+                  Informative
+                </Preview.Badge>
+                <Preview.AlphaSlider
+                  aria-label="Opacity"
+                  style={sliderWidth}
+                  defaultColor={{ h: 320, s: 0.7, v: 0.8, a: 0 }}
+                />
+              </FluentProvider>
+            ))}
+          </div>
+        </div>
+      </>
+    );
+  },
+};
+
 export const ThemedSpinner: StoryObj = {
   render: (_, { globals }) => (
     <Comparison

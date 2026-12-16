@@ -49,6 +49,7 @@ const tokenRenames = new Map([
 ]);
 const extraMeasuredTokens = new Set(['--shadowNone', ...tokenRenames.values()]);
 const removedColorTokens = new Set([
+  '--colorNeutralBackground5',
   '--colorStrokeFocus1',
   '--colorNeutralForeground1Static',
   '--colorNeutralForegroundInverted',

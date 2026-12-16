@@ -705,6 +705,35 @@ test('the primary SplitButton keeps its resting ink and seam on hover and press'
   }
 });
 
+for (const mode of ['light', 'dark']) {
+  test(`compares muted fills and the opacity checker in ${mode} mode`, async ({ page }) => {
+    await page.goto(
+      `/iframe.html?id=css-modules-primitive-comparisons--muted-backgrounds&viewMode=story&globals=theme:${mode}`,
+    );
+    const before = page.getByTestId('muted-backgrounds-before');
+    const after = page.getByTestId('muted-backgrounds-after');
+    const oldColor = await sampleColor(before, 'var(--colorNeutralBackgroundMuted)');
+    const newColor = await sampleColor(after, 'var(--colorNeutralBackgroundMuted)');
+    expect(newColor).not.toBe(oldColor);
+    for (const [panel, color] of [
+      [before, oldColor],
+      [after, newColor],
+    ]) {
+      expect(await readStyles(panel.getByText('Informative'), ['backgroundColor'])).toEqual([
+        { backgroundColor: color },
+      ]);
+      const [{ backgroundImage }] = await readStyles(panel.locator('.fui-AlphaSlider__rail'), ['backgroundImage']);
+      const checkerColor = await sampleColor(panel, 'var(--colorNeutralBackground4)');
+      expect(backgroundImage).toContain(`repeating-conic-gradient(${checkerColor}`);
+    }
+    expect(await sampleColor(after, 'var(--colorNeutralBackground4)')).not.toBe(newColor);
+    const [oldAvatar] = await readStyles(before.locator('.fui-Avatar__initials'), ['backgroundColor']);
+    const [newAvatar] = await readStyles(after.locator('.fui-Avatar__initials'), ['backgroundColor']);
+    expect(newAvatar.backgroundColor).toBe(newColor);
+    expect(newAvatar.backgroundColor === oldAvatar.backgroundColor).toBe(mode === 'light');
+  });
+}
+
 test('the filled warning Badge uses dark ink without changing its status fill', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-identity-and-status--warning-badge&viewMode=story');
   const badge = page.getByText('Warning', { exact: true });
