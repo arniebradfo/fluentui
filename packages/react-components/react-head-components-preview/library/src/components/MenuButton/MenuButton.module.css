@@ -17,6 +17,10 @@
     composes: Button from '../Button/Button.module.css';
     composes: ButtonOnAppearance from '../Button/ButtonOnAppearance.module.css';
 
+    &[data-open][data-appearance='primary'] {
+      --fui-button-primary-foreground: var(--fui-button-on-foreground);
+    }
+
     /* Appearance variations. Hover/press continue to use the delegated Button rules. */
     &[data-open][data-appearance]:not(:hover, :active:focus-visible) {
       background-color: var(--fui-button-on-background);

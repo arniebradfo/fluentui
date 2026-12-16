@@ -289,7 +289,7 @@
 
       &:focus-visible {
         box-shadow: var(--shadowS), 0 0 0 var(--strokeWidth2) var(--colorStrokeFocus2),
-          0 0 0 var(--strokeWidth1) var(--colorNeutralStrokeOnBrand) inset;
+          0 0 0 var(--strokeWidth1) var(--colorStrokeFocus1) inset;
       }
     }
 
@@ -362,7 +362,10 @@
 
         &[data-selected] {
           background-color: var(--colorBrandBackground);
-          color: var(--colorNeutralForegroundOnBrand);
+          color: var(--colorContrastForegroundFallback);
+          @supports (color: contrast-color(white)) {
+            color: contrast-color(var(--colorBrandBackground));
+          }
 
           &:hover {
             background-color: var(--colorBrandBackgroundHover);

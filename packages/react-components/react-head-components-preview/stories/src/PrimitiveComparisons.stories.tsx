@@ -406,6 +406,12 @@ const swatchExample = ({ size, shape }: (typeof swatchVariants)[number]): Exampl
     <ui.SwatchPicker aria-label={`${size} ${shape} swatches`} defaultSelectedValue="color" size={size} shape={shape}>
       <ui.ColorSwatch aria-label="Brand color" color={V9.webLightTheme.colorBrandBackground} value="color" />
       <ui.ImageSwatch aria-label="Checker image" src={swatchImage} value="image" />
+      <ui.ColorSwatch
+        aria-label="Unavailable color"
+        color={V9.webLightTheme.colorNeutralBackground1}
+        value="unavailable"
+        disabled
+      />
       <ui.EmptySwatch aria-label="Empty swatch" disabled />
     </ui.SwatchPicker>
   ),
@@ -415,7 +421,7 @@ export const Swatches: StoryObj = {
   render: (_, { globals }) => (
     <Comparison
       globals={globals}
-      instructions="Select a color or image swatch. Use Tab and the arrow keys to compare focus and selection rings. The empty swatch is disabled in this fixture."
+      instructions="Select a color or image swatch. Use Tab and the arrow keys to compare focus and selection rings. Compare the disabled mark on the unavailable color."
       examples={swatchVariants.map(swatchExample)}
     />
   ),
@@ -995,6 +1001,40 @@ export const BrandAvatar: StoryObj = {
           ),
         },
       ]}
+    />
+  ),
+};
+
+const badgeColors = ['subtle', 'informative', 'important', 'brand', 'success', 'warning', 'severe', 'danger'] as const;
+const badgeAppearances = ['filled', 'ghost', 'outline', 'tint'] as const;
+
+export const BadgeColors: StoryObj = {
+  render: (_, { globals }) => (
+    <Comparison
+      globals={globals}
+      instructions="Each label shows the color prop passed to both versions. The preview uses status colors for success, warning, and danger. Switch between light and dark to compare all four appearances."
+      examples={badgeAppearances.map(appearance => ({
+        id: `badge-colors-${appearance}`,
+        label: `appearance="${appearance}"`,
+        render: ui => (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, max-content)',
+              gap: 'var(--spacingS) var(--spacingL)',
+            }}
+          >
+            {badgeColors.map(color => (
+              <div key={color} style={stack}>
+                <span>{color}</span>
+                <ui.Badge appearance={appearance} color={color}>
+                  Badge
+                </ui.Badge>
+              </div>
+            ))}
+          </div>
+        ),
+      }))}
     />
   ),
 };

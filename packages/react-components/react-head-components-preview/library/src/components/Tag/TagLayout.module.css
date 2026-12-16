@@ -40,6 +40,13 @@
     }
   }
 
+  .TagSelectedColors {
+    --fui-tag-selected-foreground: var(--colorContrastForegroundFallback);
+    @supports (color: contrast-color(white)) {
+      --fui-tag-selected-foreground: contrast-color(var(--colorBrandBackground));
+    }
+  }
+
   .TagExtraSmallHitTarget[data-size='extra-small'] {
     position: relative;
 

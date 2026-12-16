@@ -11,7 +11,6 @@ Compared with `react-head-components-2-css-simplification`:
 - Renames the ten [font-size tokens](./library/src/TOKEN_CHANGELOG.md#level-3-font-size-tokens) to use `XS` through `6XL`, without changing their values or component props.
 - Renames [shadow tokens](./library/src/TOKEN_CHANGELOG.md#level-3-shadow-tokens) to use `XS` through `2XL` and adds `None`. Ambient shadow sizes remain `Near` and `Wide`. The layer colors are `--colorShadowAmbient` and `--colorShadowKey`.
 - Renames [stroke-width tokens](./library/src/TOKEN_CHANGELOG.md#level-3-stroke-width-tokens) to `--strokeWidth1` through `--strokeWidth4` without changing their values.
-- Unifies the compound brand background, foreground, and stroke colors under [`--colorBrandCompound`](./library/src/TOKEN_CHANGELOG.md#level-3-compound-brand-tokens), with hover and pressed variants. The standalone brand stroke and primary brand fill remain separate.
 
 ## Level 2: CSS simplification
 
@@ -27,6 +26,9 @@ Compared with `react-head-components-1-css-modules-parity`:
   The new theme uses OKLCH colors, a shared brand ramp and shadow inputs, a
   single spacing scale, and typography spacing derived from font size. See the
   [token changelog](./library/src/TOKEN_CHANGELOG.md) for renames and replacements.
+- Unifies the compound brand background, foreground, and stroke colors under [`--colorBrandCompound`](./library/src/TOKEN_CHANGELOG.md#compound-brand-tokens), with hover and pressed variants. The standalone brand stroke and primary brand fill remain separate.
+- Removes five [foreground and stroke tokens](./library/src/TOKEN_CHANGELOG.md#surface-contrast). Joined seams follow their action's foreground, circular Tabs use the shared focus colors, and subtle ghost and outline Badges inherit the surrounding text color. Success, warning, and danger Badges use status colors in every appearance. Severe Badges keep the dark-orange palette. The disabled color swatch shadow uses the shared shadow channels.
+- Solid surfaces, checked marks, and the default disabled color swatch glyph use `contrast-color()` with `--colorContrastForegroundFallback` as the fixed fallback. The support check stays next to the fallback and reads the resting background, not the hover or pressed background.
 - Replaces the preview `FluentProvider`'s `theme` prop with `mode` and drops
   the re-exported JS theme objects and factories. Skeleton and SkeletonItem
   are always translucent. Spinner and Link use the surrounding colors.

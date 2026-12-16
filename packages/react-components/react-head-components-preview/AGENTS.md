@@ -67,6 +67,8 @@ styles forward from level 1.
 - Use `fui-` for preview-owned cascade layers and global CSS classes, and
   `--fui-` for internal component properties. Keep shared design token names
   and properties supplied by headless unchanged.
+- Use `background` in names for background colors. Reserve `fill` for SVG paint
+  and non-color uses such as sizing.
 
 ### Public props
 

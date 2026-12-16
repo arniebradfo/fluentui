@@ -37,7 +37,7 @@
         .CompoundButton__secondaryContent,
         &:hover .CompoundButton__secondaryContent,
         &:is(:hover:active, :active:focus-visible) .CompoundButton__secondaryContent {
-          color: var(--colorNeutralForegroundOnBrand);
+          color: inherit;
         }
       }
 

@@ -70,16 +70,32 @@
   }
 
   .ColorSwatch__disabledIcon {
-    color: var(--colorNeutralForegroundInverted);
-    filter: drop-shadow(0 var(--strokeWidth1) var(--strokeWidth1) var(--colorNeutralForeground1Static));
-  }
+    color: var(--colorContrastForegroundFallback);
+    @supports (color: contrast-color(white)) {
+      .ColorSwatch__glyph {
+        color: contrast-color(var(--fui-SwatchPicker--color));
+        /* Give the mark an edge even if the swatch does not have a solid fill. */
+        stroke: contrast-color(currentColor);
+        stroke-width: var(--strokeWidth1);
+        paint-order: stroke;
+      }
+    }
 
-  .ColorSwatch__glyph {
-    display: inline;
-    line-height: 0;
+    filter: drop-shadow(0 var(--strokeWidth1) var(--strokeWidth1) oklch(var(--shadowColorChannels)));
+
+    .ColorSwatch__glyph {
+      display: inline;
+      line-height: 0;
+    }
 
     @media (forced-colors: active) {
-      forced-color-adjust: auto;
+      color: GrayText;
+
+      .ColorSwatch__glyph {
+        color: inherit;
+        stroke: none;
+        forced-color-adjust: auto;
+      }
     }
   }
 }

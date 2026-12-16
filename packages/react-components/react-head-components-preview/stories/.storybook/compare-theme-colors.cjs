@@ -21,6 +21,7 @@ const tokenRenames = new Map([
   ['--colorCompoundBrandStrokePressed', '--colorBrandCompoundPressed'],
   ['--colorBrandStroke1Hover', '--colorBrandCompoundHover'],
   ['--colorBrandStroke1Pressed', '--colorBrandCompoundPressed'],
+  ['--colorNeutralForegroundOnBrand', '--colorContrastForegroundFallback'],
   ['--colorNeutralShadowAmbient', '--colorShadowAmbient'],
   ['--colorNeutralShadowKey', '--colorShadowKey'],
   ['--shadow2', '--shadowXS'],
@@ -31,6 +32,13 @@ const tokenRenames = new Map([
   ['--shadow64', '--shadow2XL'],
 ]);
 const extraMeasuredTokens = new Set(['--shadowNone', ...tokenRenames.values()]);
+const removedSurfaceTokens = new Set([
+  '--colorNeutralForeground1Static',
+  '--colorNeutralForegroundInverted',
+  '--colorNeutralForegroundStaticInverted',
+  '--colorNeutralStrokeOnBrand',
+  '--colorNeutralStrokeOnBrand2',
+]);
 
 function measuredTokens(css) {
   const tokens = new Set();
@@ -136,8 +144,15 @@ async function main() {
     encoding: 'utf8',
   });
   const candidate = fs.readFileSync(candidateFile, 'utf8');
-  const names = measuredTokens(baseline);
   const candidateTokens = new Set(measuredTokens(candidate));
+  const removed = [];
+  const names = measuredTokens(baseline).filter(name => {
+    if (removedSurfaceTokens.has(name) && !candidateTokens.has(name)) {
+      removed.push(name);
+      return false;
+    }
+    return true;
+  });
   const candidateNames = new Map(
     names.map(name => [name, candidateTokens.has(name) ? name : tokenRenames.get(name) ?? name]),
   );
@@ -196,6 +211,9 @@ async function main() {
     console.log('mode,token,before,after,deltaEok_times_100');
     for (const { mode, token, before: a, after: b, delta } of changes.sort((a, b) => b.delta - a.delta)) {
       console.log(`${mode},${token},${a},${b},${delta.toFixed(3)}`);
+    }
+    for (const name of removed) {
+      console.log(`Removed surface token with no direct replacement: ${name}`);
     }
     console.log(`${names.length * modes.length} color and shadow checks; ${changes.length} rendered color changes.`);
     console.log(`${pairs} neutral contrast pairs; largest contrast loss ${greatestContrastDrop.toFixed(3)}.`);
