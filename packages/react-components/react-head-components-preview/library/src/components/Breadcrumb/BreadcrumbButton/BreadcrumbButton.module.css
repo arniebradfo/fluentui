@@ -11,8 +11,7 @@
  * Composed CSS: [Button.module.css](../../Button/Button.module.css).
  *
  * Inherited baseline: @fluentui/react-button,
- * Native :focus-visible, logical RTL spacing, forced-colors, reduced-motion, and the Firefox focus fix
- * come from the reused Button foundation.
+ * The shared Button styles supply keyboard focus, logical RTL spacing, forced colors, and reduced motion.
  */
 
 @layer fui-components {

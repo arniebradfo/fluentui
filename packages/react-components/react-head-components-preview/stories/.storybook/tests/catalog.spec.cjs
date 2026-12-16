@@ -541,6 +541,67 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
+for (const [mode, forcedColors] of [
+  ['light', 'none'],
+  ['dark', 'none'],
+  ['dark', 'active'],
+]) {
+  test(`button and tab focus uses a single outline in ${mode} mode, forced colors ${forcedColors}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: mode, forcedColors, reducedMotion: 'reduce' });
+    await page.goto(
+      `/iframe.html?id=css-modules-primitive-comparisons--focus-rings&viewMode=story&globals=theme:${mode}`,
+    );
+
+    const buttons = page.getByTestId('focus-buttons-candidate');
+    const checkedToggle = buttons.getByRole('button', { name: 'Checked toggle' });
+    const selectedTab = page.getByTestId('focus-tabs-transparent-candidate').getByRole('tab', { name: 'Overview' });
+    const circularTabs = page.getByTestId('focus-tabs-filled-circular-candidate');
+    const outlineColor = await sampleColor(
+      buttons,
+      forcedColors === 'active' ? 'Highlight' : 'var(--colorStrokeFocus2)',
+    );
+
+    await page.keyboard.press('Tab');
+    for (const [control, outlineOffset] of [
+      [buttons.getByRole('button', { name: 'Default button' }), '-2px'],
+      [buttons.getByRole('button', { name: 'Primary pill' }), '1px'],
+      [checkedToggle, '1px'],
+      [selectedTab, '0px'],
+      [circularTabs.getByRole('tab', { name: 'Overview' }), '1px'],
+      [circularTabs.getByRole('tab', { name: 'Activity' }), '0px'],
+    ]) {
+      await control.focus();
+      expect(await control.evaluate(element => element.matches(':focus-visible'))).toBe(true);
+      expect(await readStyles(control, ['outlineColor', 'outlineStyle', 'outlineWidth', 'boxShadow'])).toEqual([
+        { outlineColor, outlineStyle: 'solid', outlineWidth: '2px', boxShadow: 'none' },
+      ]);
+      await expect(control).toHaveCSS('outline-offset', outlineOffset);
+    }
+
+    await checkedToggle.focus();
+    await expect(checkedToggle).toHaveAttribute('aria-pressed', 'true');
+    const selectedBackground = await sampleColor(buttons, 'var(--colorBrandBackgroundSelected)');
+    expect(await readStyles(checkedToggle, ['backgroundColor'])).toEqual([{ backgroundColor: selectedBackground }]);
+    expect(
+      await checkedToggle.evaluate(
+        element => element.ownerDocument.defaultView.getComputedStyle(element, '::after').content,
+      ),
+    ).toBe('none');
+    await checkedToggle.hover();
+    expect(await readStyles(checkedToggle, ['backgroundColor'])).toEqual([{ backgroundColor: selectedBackground }]);
+
+    await selectedTab.focus();
+    await expect(selectedTab).toHaveAttribute('aria-selected', 'true');
+    await expect
+      .poll(() =>
+        selectedTab.evaluate(element => element.ownerDocument.defaultView.getComputedStyle(element, '::after').opacity),
+      )
+      .toBe('1');
+  });
+}
+
 test('token review: filled swatches use the system highlight in forced colors and keep keyboard focus distinct', async ({
   page,
 }) => {

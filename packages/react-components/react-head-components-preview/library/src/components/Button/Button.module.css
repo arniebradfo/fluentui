@@ -13,8 +13,8 @@
 
 @layer fui-components {
   .Button {
-    --fui-button-focus-radius: var(--borderRadiusM);
-    --fui-button-focus-stroke: var(--strokeWidthThin);
+    composes: InsetFocusOutline from '../../styles/FocusOutlines.module.css';
+
     --fui-button-primary-foreground: var(--colorContrastForegroundFallback);
     @supports (color: contrast-color(white)) {
       --fui-button-primary-foreground: contrast-color(var(--colorBrandBackground));
@@ -32,7 +32,6 @@
     color: var(--colorNeutralForeground1);
     border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
     font-family: var(--fontFamilyBase);
-    outline-style: none;
     padding: calc(var(--spacingSNudge) - var(--strokeWidthThin)) var(--spacingM);
     min-width: 96px;
     border-radius: var(--borderRadiusM);
@@ -55,7 +54,6 @@
         background-color: var(--colorNeutralBackground1Pressed);
         border-color: var(--colorNeutralStroke1Pressed);
         color: var(--colorNeutralForeground1);
-        outline-style: none;
       }
 
       /* Appearance variations */
@@ -88,16 +86,6 @@
         &:is(:hover:active, :active:focus-visible) {
           border-color: transparent;
           color: var(--fui-button-primary-foreground);
-        }
-      }
-
-      /* Keep this before subtle/transparent so their hover borders win during keyboard focus. */
-      &:focus-visible:not(:active) {
-        border-color: var(--colorStrokeFocus2);
-
-        /* High contrast styles */
-        @media (forced-colors: active) {
-          border-color: ButtonText;
         }
       }
 
@@ -184,8 +172,6 @@
 
     /* Size variations */
     &[data-size='small'] {
-      --fui-button-focus-radius: var(--borderRadiusS);
-
       min-width: 64px;
       padding: calc(var(--spacingXS) - var(--strokeWidthThin)) var(--spacingS);
       font-size: var(--fontSize200);
@@ -201,8 +187,6 @@
     }
 
     &[data-size='large'] {
-      --fui-button-focus-radius: var(--borderRadiusL);
-
       min-width: 96px;
       padding: var(--spacingS) var(--spacingL);
       font-size: var(--fontSize400);
@@ -221,14 +205,10 @@
 
     /* Shape variations */
     &[data-shape='circular'] {
-      --fui-button-focus-radius: var(--borderRadiusCircular);
-
       border-radius: var(--borderRadiusCircular);
     }
 
     &[data-shape='square'] {
-      --fui-button-focus-radius: var(--borderRadiusNone);
-
       border-radius: var(--borderRadiusNone);
     }
 
@@ -251,10 +231,6 @@
         border-color: transparent;
       }
 
-      &:focus-visible:not(:active) {
-        border-color: var(--colorStrokeFocus2);
-      }
-
       /* High contrast styles */
       @media (forced-colors: active) {
         &[data-appearance] {
@@ -273,26 +249,11 @@
       }
     }
 
-    /* Focus styles */
     &:focus-visible {
-      border-radius: var(--fui-button-focus-radius);
-      border-width: var(--strokeWidthThin);
-      outline: var(--strokeWidthThick) solid var(--colorTransparentStroke);
-      box-shadow: 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset;
       z-index: 1;
-    }
 
-    &:active:focus-visible {
-      outline-style: none;
-    }
-
-    /* Primary focus styles */
-    &[data-appearance='primary']:focus-visible {
-      box-shadow: var(--shadow2), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset,
-        0 0 0 var(--strokeWidthThick) var(--fui-button-primary-foreground) inset;
-
-      &:hover {
-        box-shadow: var(--shadow2), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset;
+      &[data-appearance='primary'] {
+        outline-offset: var(--strokeWidthThin);
       }
     }
 
@@ -328,14 +289,6 @@
 
     @media screen and (prefers-reduced-motion: reduce) {
       transition-duration: 0.01ms;
-    }
-
-    /* BUGFIX: Mozilla specific styles (Mozilla BugID: 1857642).
-     * Firefox has a box-shadow sizing issue at some zoom levels.
-     * This ensures the inset box-shadow is uniform without affecting other browsers.
-     */
-    @supports (-moz-appearance: button) {
-      --fui-button-focus-stroke: calc(var(--strokeWidthThin) + 0.25px);
     }
   }
 

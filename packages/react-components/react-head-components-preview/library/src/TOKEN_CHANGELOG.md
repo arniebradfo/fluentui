@@ -6,6 +6,12 @@ stock token names and values. It does not change stock v9.
 
 ## Current preview
 
+### Focus strokes
+
+Buttons use a single inset outline by default, and tabs use an outer outline. Primary buttons and selected filled-circular tabs offset the outline by one thin stroke to separate it from the brand background. The secondary `--colorStrokeFocus1` is removed. Filled swatches still use inset rings for their states, with a companion color derived from the ring where `contrast-color()` is supported and the neutral canvas as a fallback.
+
+Accessible primary toggles use the selected brand background while checked, including on hover, instead of drawing an inset checked stroke.
+
 ### Compound brand tokens
 
 The old compound foreground, background, and stroke tokens used the same colors. Use one token per state for CSS reads and theme overrides. The standalone `--colorBrandStroke1` and the primary and tinted brand fills are unchanged. If your theme gave the old compound roles different values, use app-owned tokens for the roles you still want to style independently.
@@ -33,7 +39,7 @@ These tokens are removed. If you overrode one of them, customize the affected co
 | `--colorNeutralForeground1Static`        | Use `--colorContrastForegroundFallback` on the filled warning Badge. The disabled color swatch shadow uses `--shadowColorChannels` at full opacity. |
 | `--colorNeutralForegroundInverted`       | Use `--colorContrastForegroundFallback` as the fixed fallback. It no longer flips to dark ink in dark mode.                                         |
 | `--colorNeutralForegroundStaticInverted` | Inherit the surface foreground for subtle ghost and outline Badges.                                                                                 |
-| `--colorNeutralStrokeOnBrand`            | Use `currentColor` for the primary SplitButton seam and `--colorStrokeFocus1` for the circular Tab's inset focus line.                              |
+| `--colorNeutralStrokeOnBrand`            | Use `currentColor` for the primary SplitButton seam. Circular Tab now uses the shared focus outline.                                                |
 | `--colorNeutralStrokeOnBrand2`           | Use `currentColor` for the selected InteractionTag seam, including its interaction states.                                                          |
 
 `--colorContrastForegroundFallback` is the fixed fallback for solid fills and checked marks. Keep the [`contrast-color()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/contrast-color) support check next to the fallback. Compute the foreground from the resting background and keep it through hover and press. Transparent content and marks on a popover use the surface foreground instead of computing contrast against transparency. Lighter fills, including the warning Badge and the compound fills in dark mode, rely on `contrast-color()` for readable marks. In forced colors, match the system foreground to the system background instead of returning to the theme fallback.

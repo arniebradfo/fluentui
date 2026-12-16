@@ -878,6 +878,42 @@ export const NavigationDetails: StoryObj = {
   ),
 };
 
+export const FocusRings: StoryObj = {
+  render: (_, { globals }) => (
+    <Comparison
+      globals={globals}
+      instructions="Press Tab to focus controls in both columns. Use the arrow keys inside each tab list. Compare the pill outlines and look for the selection marks while focused. Switch the theme toolbar to compare light and dark."
+      examples={[
+        {
+          id: 'focus-buttons',
+          label: 'Buttons',
+          render: ui => (
+            <div style={{ ...row, flexWrap: 'wrap' }}>
+              <ui.Button>Default button</ui.Button>
+              <ui.Button appearance="primary" shape="circular">
+                Primary pill
+              </ui.Button>
+              <ui.ToggleButton appearance="primary" isAccessible defaultChecked>
+                Checked toggle
+              </ui.ToggleButton>
+            </div>
+          ),
+        },
+        ...(['transparent', 'filled-circular'] as const).map(appearance => ({
+          id: `focus-tabs-${appearance}`,
+          label: appearance === 'transparent' ? 'Underlined tabs' : 'Circular tabs',
+          render: (ui: UI) => (
+            <ui.TabList appearance={appearance} defaultSelectedValue="overview" aria-label="Project views">
+              <ui.Tab value="overview">Overview</ui.Tab>
+              <ui.Tab value="activity">Activity</ui.Tab>
+            </ui.TabList>
+          ),
+        })),
+      ]}
+    />
+  ),
+};
+
 const comparisonDate = new Date(2026, 10, 13);
 const formatLongDate = () => 'Friday, November 13, 2026';
 export const FocusAndClippedContent: StoryObj = {

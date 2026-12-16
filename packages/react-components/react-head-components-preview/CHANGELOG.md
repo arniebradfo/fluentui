@@ -11,6 +11,7 @@ Compared with `react-head-components-1-css-modules-parity`:
   field frames and appearances, overlays, selection markers, and other repeated
   styles. Components still own their slots, positioning rules, and selectors
   that depend on their specific markup.
+- Uses the shared keyboard focus outline for buttons and tabs and removes the separate [focus companion token](./library/src/TOKEN_CHANGELOG.md#focus-strokes).
 - Moves token values from provider-written variables to
   [CSS theme scopes](./README.md#theme-and-mode-setup). Only the palette changes
   when a nested scope changes mode. The shared design settings still inherit.

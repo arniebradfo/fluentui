@@ -34,7 +34,8 @@ const tokenRenames = new Map([
   ['--colorNeutralForeground2LinkSelected', '--colorNeutralForeground1'],
   ['--colorNeutralForegroundOnBrand', '--colorContrastForegroundFallback'],
 ]);
-const removedSurfaceTokens = new Set([
+const removedColorTokens = new Set([
+  '--colorStrokeFocus1',
   '--colorNeutralForeground1Static',
   '--colorNeutralForegroundInverted',
   '--colorNeutralForegroundStaticInverted',
@@ -145,7 +146,7 @@ async function main() {
   const candidateTokens = new Set(measuredTokens(candidate));
   const removed = [];
   const names = measuredTokens(baseline).filter(name => {
-    if (removedSurfaceTokens.has(name) && !candidateTokens.has(name)) {
+    if (removedColorTokens.has(name) && !candidateTokens.has(name)) {
       removed.push(name);
       return false;
     }
@@ -211,7 +212,7 @@ async function main() {
       console.log(`${mode},${token},${a},${b},${delta.toFixed(3)}`);
     }
     for (const name of removed) {
-      console.log(`Removed surface token with no direct replacement: ${name}`);
+      console.log(`Removed color token with no direct replacement: ${name}`);
     }
     console.log(`${names.length * modes.length} color and shadow checks; ${changes.length} rendered color changes.`);
     console.log(`${pairs} neutral contrast pairs; largest contrast loss ${greatestContrastDrop.toFixed(3)}.`);

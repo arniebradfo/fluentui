@@ -206,11 +206,8 @@
     --shadow64: var(--shadowAmbientWideGeometry) var(--colorNeutralShadowAmbient),
       var(--shadowKey64Geometry) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
 
-    /* Focus: keyboard focus colors. Focus2 is the usual visible mark.
-       Focus1 is its opposite-color companion for two-color rings (SwatchPicker).
-       These roles can color a border, outline, or inset shadow. */
-    --colorStrokeFocus1: oklch(100% 0 0); /* 2 reads, 2 files */
-    --colorStrokeFocus2: oklch(0% 0 0); /* 29 reads, 17 files */
+    /* Focus: the main stroke for visible keyboard focus. */
+    --colorStrokeFocus2: oklch(0% 0 0); /* 20 reads, 14 files */
 
     /* Preview Link uses only resting, hover, and pressed colors.
        Selected does not mean visited. */
@@ -251,7 +248,7 @@
        uniform lightness adjustments. */
 
     /* Background1: theme canvas and default control surface. */
-    --colorNeutralBackground1: oklch(100% 0 0); /* 25 reads, 16 files */
+    --colorNeutralBackground1: oklch(100% 0 0); /* 27 reads, 18 files */
     --colorNeutralBackground1Hover: oklch(97% 0 0); /* 7 reads, 7 files */
     --colorNeutralBackground1Pressed: oklch(90.6% 0 0); /* 8 reads, 7 files */
     --colorNeutralBackground1Selected: oklch(93.8% 0 0); /* 4 reads, 3 files */
@@ -591,7 +588,6 @@
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.28);
 
     /* Focus */
-    --colorStrokeFocus1: oklch(0% 0 0);
     --colorStrokeFocus2: oklch(100% 0 0);
 
     /* Links */
