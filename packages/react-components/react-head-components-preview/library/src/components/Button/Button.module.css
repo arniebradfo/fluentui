@@ -112,7 +112,7 @@
           color: var(--colorNeutralForeground2Hover);
 
           .Button__icon {
-            color: var(--colorNeutralForeground2BrandHover);
+            color: var(--colorBrandForegroundHover);
           }
         }
 
@@ -122,7 +122,7 @@
           color: var(--colorNeutralForeground2Pressed);
 
           .Button__icon {
-            color: var(--colorNeutralForeground2BrandPressed);
+            color: var(--colorBrandForegroundPressed);
           }
         }
       }
@@ -133,12 +133,12 @@
 
         &:hover {
           border-color: transparent;
-          color: var(--colorNeutralForeground2BrandHover);
+          color: var(--colorBrandForegroundHover);
         }
 
         &:is(:hover:active, :active:focus-visible) {
           border-color: transparent;
-          color: var(--colorNeutralForeground2BrandPressed);
+          color: var(--colorBrandForegroundPressed);
         }
       }
 

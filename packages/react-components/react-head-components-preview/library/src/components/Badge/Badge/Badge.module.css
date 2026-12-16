@@ -175,7 +175,7 @@
       }
 
       &[data-color='brand'] {
-        color: var(--colorBrandForeground1);
+        color: var(--colorBrandForeground);
       }
 
       &[data-color='success'] {
@@ -244,7 +244,7 @@
 
       &[data-color='brand'] {
         background-color: var(--colorBrandBackground2);
-        color: var(--colorBrandForeground2);
+        color: var(--colorBrandForeground);
         border-color: var(--colorBrandStroke2);
       }
 

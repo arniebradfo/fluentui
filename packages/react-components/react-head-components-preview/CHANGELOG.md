@@ -11,6 +11,7 @@ Compared with `react-head-components-2-css-simplification`:
 - Renames the ten [font-size tokens](./library/src/TOKEN_CHANGELOG.md#level-3-font-size-tokens) to use `XS` through `6XL`, without changing their values or component props.
 - Renames [shadow tokens](./library/src/TOKEN_CHANGELOG.md#level-3-shadow-tokens) to use `XS` through `2XL` and adds `None`. Ambient shadow sizes remain `Near` and `Wide`. The layer colors are `--colorShadowAmbient` and `--colorShadowKey`.
 - Renames [stroke-width tokens](./library/src/TOKEN_CHANGELOG.md#level-3-stroke-width-tokens) to `--strokeWidth1` through `--strokeWidth4` without changing their values.
+- Consolidates [brand foreground tokens](./library/src/TOKEN_CHANGELOG.md#level-3-brand-foreground-tokens) into rest, hover, pressed, and selected roles. Tint fills are unchanged. Calendar and subtle-circular Tab use resting brand ink for tinted text on hover and shared pressed ink on press.
 
 ## Level 2: CSS simplification
 

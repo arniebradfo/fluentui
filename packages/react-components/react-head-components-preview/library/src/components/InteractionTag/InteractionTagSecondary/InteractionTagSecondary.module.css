@@ -59,12 +59,12 @@
       &:hover {
         cursor: pointer;
         background-color: var(--colorNeutralBackground3Hover);
-        color: var(--colorNeutralForeground2BrandHover);
+        color: var(--colorBrandForegroundHover);
       }
 
       &:active {
         background-color: var(--colorNeutralBackground3Pressed);
-        color: var(--colorNeutralForeground2BrandPressed);
+        color: var(--colorBrandForegroundPressed);
       }
 
       &[data-appearance='outline'] {
@@ -73,18 +73,18 @@
 
         &:hover {
           background-color: var(--colorSubtleBackgroundHover);
-          color: var(--colorNeutralForeground2BrandHover);
+          color: var(--colorBrandForegroundHover);
         }
 
         &:active {
           background-color: var(--colorSubtleBackgroundPressed);
-          color: var(--colorNeutralForeground2BrandPressed);
+          color: var(--colorBrandForegroundPressed);
         }
       }
 
       &[data-appearance='brand'] {
         background-color: var(--colorBrandBackground2);
-        color: var(--colorBrandForeground2);
+        color: var(--colorBrandForeground);
         border-inline-start-color: var(--colorBrandStroke2);
 
         &:hover {

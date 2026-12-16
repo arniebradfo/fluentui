@@ -37,7 +37,7 @@
     }
 
     &[data-checked]:not([data-disabled], [data-disabled-focusable]) .ToolbarToggleButton__icon {
-      color: var(--colorNeutralForeground2BrandSelected);
+      color: var(--colorBrandForegroundSelected);
     }
 
     @media (forced-colors: active) {

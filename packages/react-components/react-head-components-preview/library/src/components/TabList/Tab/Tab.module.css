@@ -312,18 +312,24 @@
         &[data-selected] {
           background-color: var(--colorBrandBackground2);
           border-color: var(--colorBrandCompound);
-          color: var(--colorBrandForeground2);
+          color: var(--colorBrandForeground);
 
           &:hover {
             background-color: var(--colorBrandBackground2Hover);
             border-color: var(--colorBrandCompoundHover);
-            color: var(--colorBrandForeground2Hover);
+            color: var(--colorBrandForeground);
+
+            @media (forced-colors: none) {
+              &:not(:active) > .Tab__icon {
+                color: var(--colorBrandForegroundHover);
+              }
+            }
           }
 
           &:active {
             background-color: var(--colorBrandBackground2Pressed);
             border-color: var(--colorBrandCompoundPressed);
-            color: var(--colorBrandForeground2Pressed);
+            color: var(--colorBrandForegroundPressed);
           }
         }
       }

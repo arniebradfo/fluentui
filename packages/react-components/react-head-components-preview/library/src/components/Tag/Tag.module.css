@@ -64,7 +64,7 @@
 
     &[data-appearance='brand'] {
       background-color: var(--colorBrandBackground2);
-      color: var(--colorBrandForeground2);
+      color: var(--colorBrandForeground);
     }
 
     &[data-selected]:not([data-disabled]) {

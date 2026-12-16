@@ -55,7 +55,7 @@
 
     &[data-appearance='brand'] {
       background-color: var(--colorBrandBackground2);
-      color: var(--colorBrandForeground2);
+      color: var(--colorBrandForeground);
     }
 
     &:not([data-disabled]) {
@@ -206,11 +206,11 @@
 .InteractionTagPrimary:not([data-disabled])[data-appearance='outline'] {
   &:is(:hover, :active) .InteractionTagPrimary__icon :global(.fui-Icon-filled) {
     display: inline;
-    color: var(--colorNeutralForeground2BrandHover);
+    color: var(--colorBrandForegroundHover);
   }
 
   &:active .InteractionTagPrimary__icon :global(.fui-Icon-filled) {
-    color: var(--colorNeutralForeground2BrandPressed);
+    color: var(--colorBrandForegroundPressed);
   }
 
   &:is(:hover, :active) .InteractionTagPrimary__icon :global(.fui-Icon-regular) {

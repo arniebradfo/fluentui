@@ -99,12 +99,12 @@
 
           &:hover {
             background-color: var(--colorTransparentBackgroundHover);
-            color: var(--colorNeutralForeground2BrandHover);
+            color: var(--colorBrandForegroundHover);
           }
 
           &:is(:hover:active, :active:focus-visible) {
             background-color: var(--colorTransparentBackgroundPressed);
-            color: var(--colorNeutralForeground2BrandPressed);
+            color: var(--colorBrandForegroundPressed);
           }
 
           &:is(:hover, :active:focus-visible) {
@@ -122,7 +122,7 @@
             [data-appearance='subtle']:not([data-accessible], :hover, :active:focus-visible)
           )
           .ToggleButton__icon {
-          color: var(--colorNeutralForeground2BrandSelected);
+          color: var(--colorBrandForegroundSelected);
         }
 
         /* Opt-in accessible checked styles */

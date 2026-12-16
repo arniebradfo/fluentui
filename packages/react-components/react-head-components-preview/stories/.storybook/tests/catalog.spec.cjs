@@ -169,6 +169,125 @@ async function sampleColor(locator, color, mode) {
   return normalizeComputedColors(locator.page(), computed);
 }
 
+for (const mode of ['light', 'dark']) {
+  test(`brand foreground comparisons show the before and after palette in ${mode} mode`, async ({ page }) => {
+    const root = page.getByTestId('brand-foreground-comparison');
+    const dark = mode === 'dark';
+    const readSamples = async (side, property) =>
+      (await readStyles(root.locator(`[data-testid$="-${side}"]`), [property])).map(style => style[property]);
+    const sampleRamp = steps => Promise.all(steps.map(step => sampleColor(root, `var(--colorBrandRamp${step})`)));
+
+    await page.goto(
+      `/iframe.html?id=css-modules-primitive-comparisons--brand-foreground-colors&viewMode=story&globals=theme:${mode}`,
+    );
+    await expect(root).toHaveAttribute('data-fui-mode', mode);
+    const shared = dark ? [110, 120, 110, 120] : [70, 80, 40, 60];
+    expect(await readSamples('before', 'color')).toEqual(
+      await sampleRamp(dark ? [100, 100, 90, 100] : [80, 80, 70, 80]),
+    );
+    expect(await readSamples('after', 'color')).toEqual(await sampleRamp(shared));
+
+    await page.goto(
+      `/iframe.html?id=css-modules-primitive-comparisons--brand-foreground-tint-trial&viewMode=story&globals=theme:${mode}`,
+    );
+    await expect(root).toHaveAttribute('data-fui-mode', mode);
+    expect(await readSamples('before', 'color')).toEqual(
+      await sampleRamp(dark ? [110, 130, 160, 110] : [70, 60, 30, 70]),
+    );
+    expect(await readSamples('after', 'color')).toEqual(await sampleRamp(shared));
+    const fills = await sampleRamp(dark ? [20, 40, 10, 20] : [160, 150, 130, 160]);
+    expect(await readSamples('before', 'backgroundColor')).toEqual(fills);
+    expect(await readSamples('after', 'backgroundColor')).toEqual(fills);
+  });
+}
+
+test('brand foreground tint trial shows hover, press, and synchronized selection on live controls', async ({
+  page,
+}) => {
+  await page.goto(
+    '/iframe.html?id=css-modules-primitive-comparisons--brand-foreground-tint-trial&viewMode=story&globals=theme:light',
+  );
+  const root = page.getByTestId('brand-foreground-comparison');
+  const existing = root.getByTestId('existing-tint-controls');
+  const trial = root.getByTestId('trial-tint-controls');
+  const existingToggle = existing.getByRole('button', { name: 'Tinted toggle' });
+  const trialToggle = trial.getByRole('button', { name: 'Tinted toggle' });
+  const normalSize = await root.evaluate(node =>
+    node.ownerDocument.defaultView.getComputedStyle(node).getPropertyValue('--fontSizeM').trim(),
+  );
+  const sampleRamp = step => sampleColor(root, `var(--colorBrandRamp${step})`);
+  const expectPair = async (control, ink, fill) => {
+    const color = await sampleRamp(ink);
+    const backgroundColor = await sampleRamp(fill);
+    await expect.poll(() => readStyles(control, ['color', 'backgroundColor'])).toEqual([{ color, backgroundColor }]);
+  };
+  const expectIcon = async (icon, step) => {
+    const color = await sampleRamp(step);
+    await expect.poll(() => readStyles(icon, ['color'])).toEqual([{ color }]);
+  };
+
+  const toggleIcon = trialToggle.locator('.fui-ToggleButton__icon');
+  await expect(trialToggle).toHaveCSS('font-size', normalSize);
+  await trialToggle.hover();
+  await expectPair(trialToggle, 70, 150);
+  await expectIcon(toggleIcon, 80);
+  await page.mouse.down();
+  try {
+    await expectPair(trialToggle, 40, 130);
+    await expectIcon(toggleIcon, 40);
+  } finally {
+    await page.mouse.up();
+  }
+  await page.mouse.move(0, 0);
+  await expect(trialToggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(existingToggle).toHaveAttribute('aria-pressed', 'true');
+  await expectPair(trialToggle, 60, 160);
+  await expectPair(existingToggle, 70, 160);
+
+  const trialDetails = trial.getByRole('tab', { name: 'Details' });
+  const existingDetails = existing.getByRole('tab', { name: 'Details' });
+  await trialDetails.click();
+  await page.mouse.move(0, 0);
+  await expect(trialDetails).toHaveAttribute('aria-selected', 'true');
+  await expect(existingDetails).toHaveAttribute('aria-selected', 'true');
+  await expect(trialDetails.locator('.fui-Tab__content')).toHaveCSS('font-size', normalSize);
+  await expectPair(trialDetails, 60, 160);
+  await expectPair(existingDetails, 70, 160);
+
+  const tabIcon = trialDetails.locator('.fui-Tab__icon');
+  await trialDetails.hover();
+  await expectPair(trialDetails, 60, 150);
+  await expectIcon(tabIcon, 80);
+  await page.mouse.down();
+  try {
+    await expectPair(trialDetails, 40, 130);
+    await expectIcon(tabIcon, 40);
+  } finally {
+    await page.mouse.up();
+  }
+});
+
+test('brand foreground comparisons keep the old dark pressed ink on the transparent icon only', async ({ page }) => {
+  await page.goto(
+    '/iframe.html?id=css-modules-primitive-comparisons--brand-foreground-tint-trial&viewMode=story&globals=theme:dark',
+  );
+  const root = page.getByTestId('brand-foreground-comparison');
+  const toggle = root.getByTestId('existing-tint-controls').getByRole('button', { name: 'Transparent' });
+  const labelInk = await sampleColor(root, 'var(--colorBrandRamp110)');
+  const iconInk = await sampleColor(root, 'var(--colorBrandRamp90)');
+
+  await toggle.hover();
+  await page.mouse.down();
+  try {
+    await expect.poll(() => readStyles(toggle, ['color'])).toEqual([{ color: labelInk }]);
+    await expect
+      .poll(() => readStyles(toggle.locator('.fui-ToggleButton__icon'), ['color']))
+      .toEqual([{ color: iconInk }]);
+  } finally {
+    await page.mouse.up();
+  }
+});
+
 test('plain CSS mode scopes only paint a canvas when opted in', async ({ page }) => {
   await page.setContent(`
     <div class="fui-theme" data-fui-mode="dark" data-testid="outer-mode">

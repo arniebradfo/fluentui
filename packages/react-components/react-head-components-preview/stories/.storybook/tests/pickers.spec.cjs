@@ -246,11 +246,19 @@ test('Calendar uses theme tints and preserves stock navigation outlines and rang
     page,
     await roots.candidate.evaluate(node => {
       const style = node.ownerDocument.defaultView.getComputedStyle(node);
-      const readTint = state => ({
+      const readTint = (state, foreground) => ({
         backgroundColor: style.getPropertyValue(`--colorBrandBackground2${state}`),
-        color: style.getPropertyValue(`--colorBrandForeground2${state}`),
+        color: style.getPropertyValue(foreground),
       });
-      return { hover: readTint('Hover'), active: readTint('Pressed'), selected: readTint('') };
+      return {
+        hover: readTint('Hover', '--colorBrandForeground'),
+        active: readTint('Pressed', '--colorBrandForegroundPressed'),
+        selected: readTint('', '--colorBrandForeground'),
+        navigation: {
+          hover: readTint('Hover', '--colorBrandForegroundHover'),
+          active: readTint('Pressed', '--colorBrandForegroundPressed'),
+        },
+      };
     }),
   );
   const day = {};
@@ -270,7 +278,7 @@ test('Calendar uses theme tints and preserves stock navigation outlines and rang
   expect(day.candidate).toEqual({ hover: tints.hover, active: tints.active });
   expect(day.stock.active.backgroundColor).not.toBe(day.stock.hover.backgroundColor);
   for (const state of ['hover', 'active']) {
-    expect(navigation.candidate[state]).toEqual({ ...navigation.stock[state], ...tints[state] });
+    expect(navigation.candidate[state]).toEqual({ ...navigation.stock[state], ...tints.navigation[state] });
   }
   expect(navigation.stock.active.color).not.toBe(navigation.stock.hover.color);
 
