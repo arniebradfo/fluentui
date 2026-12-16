@@ -216,15 +216,11 @@
     --colorNeutralBackgroundDisabled: oklch(95.514% 0 0); /* 11 reads, 9 files */
     --colorNeutralStrokeDisabled: oklch(90.67% 0 0); /* 22 reads, 18 files */
 
-    /* Preview Link uses only resting, hover, and pressed colors.
-       Selected does not mean visited. */
-    /* TODO - delete Selected then? not ever going to be used? */
-    /* Brand links: the default accent color. */
+    /* Brand links use resting, hover, and pressed colors. */
     /* TODO - rename to colorLinkForeground - links might not be "brand" in some themes? */
     --colorBrandForegroundLink: var(--colorBrandRamp70); /* 1 read, 1 file */
     --colorBrandForegroundLinkHover: var(--colorBrandRamp60); /* 1 read, 1 file */
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
-    --colorBrandForegroundLinkSelected: var(--colorBrandForegroundLink); /* 0 reads, 0 files */
 
     /* Neutral foreground: primary text and icons. Hover moves one emphasis step
        up, capped at Foreground1. Use the same roles for pressed and selected. */

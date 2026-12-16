@@ -172,6 +172,7 @@ override one of these roles independently.
 | `--colorNeutralForeground2LinkHover`     | `--colorNeutralForeground1`              |
 | `--colorNeutralForeground2LinkPressed`   | `--colorNeutralForeground1`              |
 | `--colorNeutralForeground2LinkSelected`  | `--colorNeutralForeground1`              |
+| `--colorBrandForegroundLinkSelected`     | `--colorBrandForegroundLink`             |
 | `--colorNeutralForeground3BrandHover`    | `--colorNeutralForeground2BrandHover`    |
 | `--colorNeutralForeground3BrandPressed`  | `--colorNeutralForeground2BrandPressed`  |
 | `--colorNeutralForeground3BrandSelected` | `--colorNeutralForeground2BrandSelected` |

@@ -35,6 +35,7 @@ const tokenRenames = new Map([
   ['--colorNeutralForeground2LinkHover', '--colorNeutralForeground1'],
   ['--colorNeutralForeground2LinkPressed', '--colorNeutralForeground1'],
   ['--colorNeutralForeground2LinkSelected', '--colorNeutralForeground1'],
+  ['--colorBrandForegroundLinkSelected', '--colorBrandForegroundLink'],
   ['--colorNeutralForegroundOnBrand', '--colorContrastForegroundFallback'],
   ['--colorNeutralShadowAmbient', '--colorShadowAmbient'],
   ['--colorNeutralShadowKey', '--colorShadowKey'],
