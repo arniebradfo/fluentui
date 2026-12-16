@@ -338,10 +338,15 @@
       }
 
       &[data-today] {
+        --fui-calendar-today-foreground: var(--colorNeutralForegroundOnBrand);
+        @supports (color: contrast-color(white)) {
+          --fui-calendar-today-foreground: contrast-color(var(--colorBrandBackground));
+        }
+
         font-weight: var(--fontWeightSemibold);
 
         & > button {
-          color: var(--colorNeutralForegroundOnBrand);
+          color: var(--fui-calendar-today-foreground);
         }
 
         & > button::before {
@@ -381,7 +386,7 @@
       }
 
       &[data-today] > button > span[aria-hidden] {
-        background-color: var(--colorNeutralForegroundOnBrand);
+        background-color: var(--fui-calendar-today-foreground);
       }
 
       @media (forced-colors: active) {
@@ -651,8 +656,11 @@
 
   .CalendarPicker[data-highlight-current] > .CalendarPicker__grid [data-current]:not([data-outside-bounds]) > button {
     background-color: var(--colorBrandBackground);
-    color: var(--colorNeutralForegroundOnBrand);
     font-weight: var(--fontWeightSemibold);
+    color: var(--colorNeutralForegroundOnBrand);
+    @supports (color: contrast-color(white)) {
+      color: contrast-color(var(--colorBrandBackground));
+    }
 
     @media (forced-colors: active) {
       background-color: WindowText;

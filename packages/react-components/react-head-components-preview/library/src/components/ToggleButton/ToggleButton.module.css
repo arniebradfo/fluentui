@@ -18,6 +18,11 @@
     composes: Button from '../Button/Button.module.css';
     composes: ButtonOnAppearance from '../Button/ButtonOnAppearance.module.css';
 
+    --fui-toggle-checked-foreground: var(--colorNeutralForegroundOnBrand);
+    @supports (color: contrast-color(white)) {
+      --fui-toggle-checked-foreground: contrast-color(var(--colorBrandBackground));
+    }
+
     &[data-checked] {
       &:not([data-disabled], [data-disabled-focusable])[data-appearance] {
         background-color: var(--fui-button-on-background);
@@ -67,7 +72,7 @@
 
           &:is(:hover, :active:focus-visible) {
             border-color: transparent;
-            color: var(--colorNeutralForegroundOnBrand);
+            color: var(--fui-button-on-foreground);
           }
         }
 
@@ -124,7 +129,7 @@
         &[data-accessible] {
           background-color: var(--colorBrandBackground);
           border-color: transparent;
-          color: var(--colorNeutralForegroundOnBrand);
+          color: var(--fui-toggle-checked-foreground);
 
           &:hover {
             background-color: var(--colorBrandBackgroundHover);
@@ -136,7 +141,7 @@
 
           &:is(:hover, :active:focus-visible) {
             border-color: transparent;
-            color: var(--colorNeutralForegroundOnBrand);
+            color: var(--fui-toggle-checked-foreground);
           }
 
           &:focus-visible:not(:active) {
@@ -145,19 +150,19 @@
 
           /* Override subtle-appearance-specific icon color on hover. */
           &[data-appearance='subtle']:hover .ToggleButton__icon {
-            color: var(--colorNeutralForegroundOnBrand);
+            color: var(--fui-toggle-checked-foreground);
           }
         }
       }
 
       &[data-accessible][data-appearance='primary'] {
         /* Primary has an inner stroke for the checked style. */
-        outline: var(--strokeWidthThin) solid var(--colorNeutralForegroundOnBrand);
+        outline: var(--strokeWidthThin) solid var(--fui-toggle-checked-foreground);
         outline-offset: calc(var(--strokeWidthThicker) * -1);
 
         /* Keep the checked outline when the focus indicator is visible. */
         &:focus-visible {
-          outline: var(--strokeWidthThin) solid var(--colorNeutralForegroundOnBrand);
+          outline: var(--strokeWidthThin) solid var(--fui-toggle-checked-foreground);
           outline-offset: calc(var(--strokeWidthThickest) * -1);
         }
       }
@@ -220,7 +225,7 @@
         &[data-accessible] {
           background-color: var(--colorBrandBackground);
           border-color: transparent;
-          color: var(--colorNeutralForegroundOnBrand);
+          color: var(--fui-toggle-checked-foreground);
 
           &:hover {
             background-color: var(--colorBrandBackgroundHover);

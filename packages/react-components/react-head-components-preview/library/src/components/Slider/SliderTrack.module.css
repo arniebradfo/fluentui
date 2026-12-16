@@ -36,26 +36,26 @@
 
     &:not([data-disabled]) {
       --fui-slider-rail-color: var(--colorNeutralStrokeAccessible);
-      --fui-slider-fill-color: var(--colorBrandCompound);
+      --fui-slider-progress-background: var(--colorBrandCompound);
       --fui-slider-thumb-color: var(--colorBrandCompound);
 
       &:hover {
-        --fui-slider-fill-color: var(--colorBrandCompoundHover);
+        --fui-slider-progress-background: var(--colorBrandCompoundHover);
         --fui-slider-thumb-color: var(--colorBrandCompoundHover);
       }
 
       &:active {
-        --fui-slider-fill-color: var(--colorBrandCompoundPressed);
+        --fui-slider-progress-background: var(--colorBrandCompoundPressed);
         --fui-slider-thumb-color: var(--colorBrandCompoundPressed);
       }
 
       @media (forced-colors: active) {
         --fui-slider-rail-color: CanvasText;
-        --fui-slider-fill-color: Highlight;
+        --fui-slider-progress-background: Highlight;
         --fui-slider-thumb-color: Highlight;
 
         &:hover {
-          --fui-slider-fill-color: Highlight;
+          --fui-slider-progress-background: Highlight;
           --fui-slider-thumb-color: Highlight;
         }
       }
@@ -63,12 +63,12 @@
 
     &[data-disabled] {
       --fui-slider-rail-color: var(--colorNeutralBackgroundDisabled);
-      --fui-slider-fill-color: var(--colorNeutralForegroundDisabled);
+      --fui-slider-progress-background: var(--colorNeutralForegroundDisabled);
       --fui-slider-thumb-color: var(--colorNeutralForegroundDisabled);
 
       @media (forced-colors: active) {
         --fui-slider-rail-color: GrayText;
-        --fui-slider-fill-color: GrayText;
+        --fui-slider-progress-background: GrayText;
         --fui-slider-thumb-color: GrayText;
       }
     }

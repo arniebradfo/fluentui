@@ -18,6 +18,10 @@
     --fui-switch-thumb-travel: calc(
       (var(--fui-switch-track-width) - var(--fui-switch-track-height)) * var(--fui-switch-inline-direction)
     );
+    --fui-switch-checked-foreground: var(--colorNeutralForegroundOnBrand);
+    @supports (color: contrast-color(white)) {
+      --fui-switch-checked-foreground: contrast-color(var(--colorBrandCompound));
+    }
 
     border-radius: var(--borderRadiusCircular);
     border: var(--strokeWidthThin) solid;
@@ -200,7 +204,7 @@
     &:enabled:checked:not([aria-disabled='true']) {
       & ~ .Switch__indicator {
         background-color: var(--colorBrandCompound);
-        color: var(--colorNeutralForegroundInverted);
+        color: var(--fui-switch-checked-foreground);
         border-color: var(--colorTransparentStroke);
       }
 

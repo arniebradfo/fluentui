@@ -18,6 +18,8 @@ Compared with `react-head-components-1-css-modules-parity`:
   single spacing scale, and typography spacing derived from font size. See the
   [token changelog](./library/src/TOKEN_CHANGELOG.md) for renames and replacements.
 - Unifies the compound brand background, foreground, and stroke colors under [`--colorBrandCompound`](./library/src/TOKEN_CHANGELOG.md#compound-brand-tokens), with hover and pressed variants. The standalone brand stroke and primary brand fill remain separate.
+- Removes five [foreground and stroke tokens](./library/src/TOKEN_CHANGELOG.md#surface-contrast). Joined seams follow their action's foreground, circular Tabs use the shared focus colors, and subtle ghost and outline Badges inherit the surrounding text color. Success, warning, and danger Badges use status colors in every appearance. Severe Badges keep the dark-orange palette. The disabled color swatch shadow uses the shared shadow channels.
+- Solid surfaces, checked marks, and the default disabled color swatch glyph use `contrast-color()` with `--colorNeutralForegroundOnBrand` as the fixed fallback. The support check stays next to the fallback and reads the resting background, not the hover or pressed background.
 - Replaces the preview `FluentProvider`'s `theme` prop with `mode` and drops
   the re-exported JS theme objects and factories. Skeleton and SkeletonItem
   are always translucent. Spinner and Link use the surrounding colors.

@@ -13,18 +13,18 @@
 
 @layer fui-components {
   .CheckboxIndicatorColors {
-    --fui-checkbox-unchecked-border: var(--colorNeutralStrokeAccessible);
-    --fui-checkbox-checked-fill: var(--colorBrandCompound);
+    --fui-checkbox-border-unchecked: var(--colorNeutralStrokeAccessible);
+    --fui-checkbox-background-checked: var(--colorBrandCompound);
 
     &:not([data-disabled]) {
       &:hover {
-        --fui-checkbox-unchecked-border: var(--colorNeutralStrokeAccessibleHover);
-        --fui-checkbox-checked-fill: var(--colorBrandCompoundHover);
+        --fui-checkbox-border-unchecked: var(--colorNeutralStrokeAccessibleHover);
+        --fui-checkbox-background-checked: var(--colorBrandCompoundHover);
       }
 
       &:active {
-        --fui-checkbox-unchecked-border: var(--colorNeutralStrokeAccessiblePressed);
-        --fui-checkbox-checked-fill: var(--colorBrandCompoundPressed);
+        --fui-checkbox-border-unchecked: var(--colorNeutralStrokeAccessiblePressed);
+        --fui-checkbox-background-checked: var(--colorBrandCompoundPressed);
       }
     }
   }
@@ -35,11 +35,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--fui-Checkbox__indicator--color, var(--fui-checkbox-checked-foreground));
-    background-color: var(--fui-Checkbox__indicator--backgroundColor, var(--fui-checkbox-checked-background));
+    color: var(--fui-Checkbox__indicator--color, var(--fui-checkbox-foreground-checked));
+    background-color: var(--fui-Checkbox__indicator--backgroundColor, var(--fui-checkbox-indicator-background));
     border-color: var(
       --fui-Checkbox__indicator--borderColor,
-      var(--fui-checkbox-checked-background, var(--fui-checkbox-unchecked-border))
+      var(--fui-checkbox-indicator-background, var(--fui-checkbox-border-unchecked))
     );
     border-style: solid;
     border-width: var(--strokeWidthThin);
@@ -53,8 +53,17 @@
   /* The listbox marks the visual slot selected. Checkbox owns its input state. */
   .Checkbox:not([data-disabled])[data-checked=''] > .CheckboxIndicator,
   .CheckboxIndicator[data-selected] {
-    --fui-checkbox-checked-background: var(--fui-checkbox-checked-fill);
-    --fui-checkbox-checked-foreground: var(--colorNeutralForegroundInverted);
+    --fui-checkbox-indicator-background: var(--fui-checkbox-background-checked);
+    --fui-checkbox-foreground-checked: var(--colorNeutralForegroundOnBrand);
+    @supports (color: contrast-color(white)) {
+      --fui-checkbox-foreground-checked: contrast-color(
+        var(--fui-Checkbox__indicator--backgroundColor, var(--colorBrandCompound))
+      );
+    }
+
+    @media (forced-colors: active) {
+      --fui-checkbox-foreground-checked: CanvasText;
+    }
   }
 
   .Checkbox {

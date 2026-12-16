@@ -26,6 +26,15 @@ export default {
 export const Avatar = () => <AvatarDefault name="Ada Lovelace" aria-label="Ada Lovelace" />;
 export const AvatarGroup = () => <AvatarGroupDefault />;
 export const Badge = () => <BadgeDefault>New</BadgeDefault>;
+export const WarningBadge = () => (
+  <>
+    {(['filled', 'ghost', 'outline', 'tint'] as const).map(appearance => (
+      <BadgeDefault key={appearance} appearance={appearance} color="warning">
+        {appearance === 'filled' ? 'Warning' : `Warning (${appearance})`}
+      </BadgeDefault>
+    ))}
+  </>
+);
 export const CounterBadge = () => <CounterBadgeDefault count={5} />;
 export const PresenceBadge = () => <PresenceBadgeDefault />;
 export const Persona = () => <PersonaDefault />;

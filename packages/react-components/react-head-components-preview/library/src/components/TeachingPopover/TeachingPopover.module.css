@@ -53,7 +53,7 @@
     margin-bottom: 0;
 
     &[data-appearance='brand'] {
-      color: var(--colorNeutralForegroundOnBrand);
+      color: var(--fui-popover-brand-foreground);
     }
   }
 
@@ -81,7 +81,7 @@
     }
 
     &[data-appearance='brand'] {
-      color: var(--colorNeutralForegroundOnBrand);
+      color: var(--fui-popover-brand-foreground);
     }
 
     &:disabled {
@@ -111,7 +111,7 @@
     margin-inline-end: var(--spacingXS);
 
     &[data-appearance='brand'] {
-      color: var(--colorNeutralForegroundOnBrand);
+      color: var(--fui-popover-brand-foreground);
     }
   }
 
@@ -127,7 +127,7 @@
     margin-bottom: 0;
 
     &[data-appearance='brand'] {
-      color: var(--colorNeutralForegroundOnBrand);
+      color: var(--fui-popover-brand-foreground);
     }
   }
 
@@ -181,50 +181,59 @@
     }
   }
 
+  .TeachingPopoverCarouselFooterButton:is([data-brand-nav='next'], [data-brand-nav='prev']):not(
+      [aria-disabled='true']
+    ) {
+    --fui-teaching-nav-background: var(--fui-popover-brand-background);
+    @supports (color: contrast-color(white)) {
+      --fui-teaching-nav-foreground: contrast-color(var(--fui-teaching-nav-background));
+    }
+  }
+
   .TeachingPopoverCarouselFooterButton[data-brand-nav='next']:not([aria-disabled='true']) {
-    color: var(--colorBrandForeground1);
+    color: var(--fui-teaching-nav-foreground, var(--colorBrandForeground1));
     border-color: var(--colorTransparentBackground);
 
     &[data-brand-background] {
-      background-color: var(--colorNeutralForegroundOnBrand);
+      --fui-teaching-nav-background: var(--fui-popover-brand-foreground);
+
+      background-color: var(--fui-popover-brand-foreground);
     }
 
     &:not([data-disabled], [data-disabled-focusable]) {
       &:hover {
-        color: var(--colorBrandCompoundHover);
+        color: var(--fui-teaching-nav-foreground, var(--colorBrandCompoundHover));
       }
 
       &:hover:active,
       &:active:focus-visible {
-        color: var(--colorBrandCompoundPressed);
+        color: var(--fui-teaching-nav-foreground, var(--colorBrandCompoundPressed));
       }
 
       &[data-brand-background]:hover,
       &[data-brand-background]:hover:active,
       &[data-brand-background]:active:focus-visible {
-        background-color: var(--colorNeutralForegroundOnBrand);
+        background-color: var(--fui-popover-brand-foreground);
       }
     }
   }
 
   .TeachingPopoverCarouselFooterButton[data-brand-nav='prev']:not([aria-disabled='true']) {
-    color: var(--colorNeutralForegroundOnBrand);
-    border-color: var(--colorNeutralForegroundOnBrand);
+    color: var(--fui-teaching-nav-foreground, var(--fui-popover-brand-foreground));
+    border-color: currentColor;
 
     &[data-brand-background] {
+      --fui-teaching-nav-background: var(--colorBrandBackground);
+
       background-color: var(--colorBrandBackground);
     }
 
     &:not([data-disabled], [data-disabled-focusable]) {
-      &:hover {
-        color: var(--colorNeutralForegroundOnBrand);
-        border-color: var(--colorNeutralForegroundOnBrand);
-      }
-
+      &:hover,
       &:hover:active,
       &:active:focus-visible {
-        color: var(--colorNeutralForegroundOnBrand);
-        border-color: var(--colorNeutralForegroundOnBrand);
+        color: var(--fui-teaching-nav-foreground, var(--fui-popover-brand-foreground));
+        border-color: currentColor;
       }
 
       &[data-brand-background]:hover {
@@ -234,6 +243,34 @@
       &[data-brand-background]:hover:active,
       &[data-brand-background]:active:focus-visible {
         background-color: var(--colorBrandBackgroundPressed);
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .TeachingPopoverCarouselFooterButton:is([data-brand-nav='next'], [data-brand-nav='prev']):not(
+        [aria-disabled='true']
+      ) {
+      --fui-teaching-nav-foreground: CanvasText;
+
+      &[data-brand-background] {
+        --fui-teaching-nav-foreground: ButtonText;
+
+        background-color: ButtonFace;
+        border-color: ButtonText;
+      }
+
+      &:not([data-disabled], [data-disabled-focusable]) {
+        &:hover,
+        &:hover:active,
+        &:active:focus-visible {
+          --fui-teaching-nav-foreground: Highlight;
+
+          &[data-brand-background] {
+            background-color: HighlightText;
+            border-color: Highlight;
+          }
+        }
       }
     }
   }
@@ -291,7 +328,7 @@
     }
 
     &[data-appearance='brand'] {
-      background-color: color-mix(in srgb, var(--colorNeutralForegroundOnBrand) 30%, transparent);
+      background-color: color-mix(in srgb, var(--fui-popover-brand-foreground) 30%, transparent);
     }
 
     &[data-selected] {
@@ -301,7 +338,7 @@
       opacity: 1;
 
       &[data-appearance='brand'] {
-        background-color: var(--colorNeutralForegroundOnBrand);
+        background-color: var(--fui-popover-brand-foreground);
       }
 
       @media (forced-colors: active) {

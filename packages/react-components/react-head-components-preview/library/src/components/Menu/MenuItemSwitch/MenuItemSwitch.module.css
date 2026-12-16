@@ -44,7 +44,7 @@
 
   [data-menu-item][data-checked] > .MenuItemSwitch__switchIndicator {
     background-color: var(--colorBrandCompound);
-    color: var(--colorNeutralForegroundInverted);
+    color: var(--fui-switch-checked-foreground);
     border-color: var(--colorTransparentStroke);
 
     & > .MenuItemSwitch__thumb,
@@ -53,13 +53,13 @@
     }
 
     &:where(:hover) {
-      color: var(--colorNeutralForegroundInverted);
+      color: var(--fui-switch-checked-foreground);
       background-color: var(--colorBrandCompoundHover);
       border-color: var(--colorTransparentStroke);
     }
 
     &:where(:hover:active) {
-      color: var(--colorNeutralForegroundInverted);
+      color: var(--fui-switch-checked-foreground);
       background-color: var(--colorBrandCompoundPressed);
       border-color: var(--colorTransparentStroke);
     }

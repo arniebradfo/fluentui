@@ -13,8 +13,12 @@
 @layer fui-components {
   /* Styles for the root slot. */
   .SkeletonItem {
-    --fui-skeleton-fill: color-mix(in oklch, var(--colorNeutralForeground1) 25%, var(--fui-skeleton-fill-alpha));
-    --fui-skeleton-fill-alpha: transparent;
+    --fui-skeleton-background: color-mix(
+      in oklch,
+      var(--colorNeutralForeground1) 25%,
+      var(--fui-skeleton-background-transparent)
+    );
+    --fui-skeleton-background-transparent: transparent;
 
     position: relative;
     overflow: hidden;
@@ -35,15 +39,15 @@
     }
 
     &[data-animation='wave'] {
-      background-color: var(--fui-skeleton-fill);
+      background-color: var(--fui-skeleton-background);
 
       &::after {
         animation-name: skeletonWave;
         background-image: linear-gradient(
           to right,
-          var(--fui-skeleton-fill-alpha) 0%,
-          var(--fui-skeleton-fill) 50%,
-          var(--fui-skeleton-fill-alpha) 100%
+          var(--fui-skeleton-background-transparent) 0%,
+          var(--fui-skeleton-background) 50%,
+          var(--fui-skeleton-background-transparent) 100%
         );
         transform: translate(-100%);
 
@@ -56,9 +60,9 @@
         animation-name: skeletonWaveRtl;
         background-image: linear-gradient(
           to left,
-          var(--fui-skeleton-fill-alpha) 0%,
-          var(--fui-skeleton-fill) 50%,
-          var(--fui-skeleton-fill-alpha) 100%
+          var(--fui-skeleton-background-transparent) 0%,
+          var(--fui-skeleton-background) 50%,
+          var(--fui-skeleton-background-transparent) 100%
         );
         transform: translate(100%);
       }
@@ -67,7 +71,7 @@
     &[data-animation='pulse']::after {
       animation-name: skeletonPulse;
       animation-duration: calc(var(--durationUltraSlow) * 2);
-      background-color: var(--fui-skeleton-fill);
+      background-color: var(--fui-skeleton-background);
     }
 
     &[data-shape='rectangle'] {

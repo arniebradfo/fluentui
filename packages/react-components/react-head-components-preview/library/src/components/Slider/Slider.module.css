@@ -57,8 +57,8 @@
 
     background-image: linear-gradient(
       var(--fui-slider-direction),
-      var(--fui-slider-fill-color) 0%,
-      var(--fui-slider-fill-color) var(--fui-Slider--progress),
+      var(--fui-slider-progress-background) 0%,
+      var(--fui-slider-progress-background) var(--fui-Slider--progress),
       var(--fui-slider-rail-color) var(--fui-Slider--progress)
     );
   }

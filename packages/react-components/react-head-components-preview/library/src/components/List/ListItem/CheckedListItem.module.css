@@ -43,7 +43,10 @@
       &:checked {
         --fui-list-check-background: var(--colorBrandCompound);
         --fui-list-check-border: var(--colorBrandCompound);
-        --fui-list-check-glyph: var(--colorNeutralForegroundInverted);
+        --fui-list-check-glyph: var(--colorNeutralForegroundOnBrand);
+        @supports (color: contrast-color(white)) {
+          --fui-list-check-glyph: contrast-color(var(--colorBrandCompound));
+        }
 
         &::after {
           /* Checkmark12Filled from @fluentui/react-icons. */

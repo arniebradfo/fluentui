@@ -113,19 +113,9 @@
     }
 
     &[data-appearance='filled'] {
-      &[data-color='brand'] {
-        background-color: var(--colorBrandBackground);
-        color: var(--colorNeutralForegroundOnBrand);
-      }
-
-      &[data-color='danger'] {
-        background-color: var(--colorPaletteRedBackground3);
-        color: var(--colorNeutralForegroundOnBrand);
-      }
-
-      &[data-color='important'] {
-        background-color: var(--colorNeutralForeground1);
-        color: var(--colorNeutralBackground1);
+      &[data-color='subtle'] {
+        background-color: var(--colorNeutralBackground1);
+        color: var(--colorNeutralForeground1);
       }
 
       &[data-color='informative'] {
@@ -133,56 +123,75 @@
         color: var(--colorNeutralForeground3);
       }
 
-      &[data-color='severe'] {
-        background-color: var(--colorPaletteDarkOrangeBackground3);
-        color: var(--colorNeutralForegroundOnBrand);
+      &[data-color='important'] {
+        background-color: var(--colorNeutralForeground1);
+        color: var(--colorNeutralBackground1);
       }
 
-      &[data-color='subtle'] {
-        background-color: var(--colorNeutralBackground1);
-        color: var(--colorNeutralForeground1);
+      &[data-color='brand'] {
+        --fui-badge-solid-background: var(--colorBrandBackground);
       }
 
       &[data-color='success'] {
-        background-color: var(--colorPaletteGreenBackground3);
-        color: var(--colorNeutralForegroundOnBrand);
+        --fui-badge-solid-background: var(--colorStatusSuccessBackground3);
       }
 
       &[data-color='warning'] {
-        background-color: var(--colorPaletteYellowBackground3);
-        color: var(--colorNeutralForeground1Static);
+        --fui-badge-solid-background: var(--colorStatusWarningBackground3);
+      }
+
+      &[data-color='severe'] {
+        --fui-badge-solid-background: var(--colorPaletteDarkOrangeBackground3);
+      }
+
+      &[data-color='danger'] {
+        --fui-badge-solid-background: var(--colorStatusDangerBackground3);
+      }
+
+      &:is(
+          [data-color='brand'],
+          [data-color='success'],
+          [data-color='warning'],
+          [data-color='severe'],
+          [data-color='danger']
+        ) {
+        background-color: var(--fui-badge-solid-background);
+        color: var(--colorNeutralForegroundOnBrand);
+        @supports (color: contrast-color(white)) {
+          color: contrast-color(var(--fui-badge-solid-background));
+        }
       }
     }
 
     &[data-appearance='ghost'],
     &[data-appearance='outline'] {
+      &[data-color='subtle'] {
+        color: inherit;
+      }
+
+      &[data-color='informative'],
+      &[data-color='important'] {
+        color: var(--colorNeutralForeground3);
+      }
+
       &[data-color='brand'] {
         color: var(--colorBrandForeground1);
       }
 
-      &[data-color='danger'] {
-        color: var(--colorPaletteRedForeground3);
+      &[data-color='success'] {
+        color: var(--colorStatusSuccessForeground3);
       }
 
-      &[data-color='important'],
-      &[data-color='informative'] {
-        color: var(--colorNeutralForeground3);
+      &[data-color='warning'] {
+        color: var(--colorStatusWarningForeground3);
       }
 
       &[data-color='severe'] {
         color: var(--colorPaletteDarkOrangeForeground3);
       }
 
-      &[data-color='subtle'] {
-        color: var(--colorNeutralForegroundStaticInverted);
-      }
-
-      &[data-color='success'] {
-        color: var(--colorPaletteGreenForeground3);
-      }
-
-      &[data-color='warning'] {
-        color: var(--colorPaletteYellowForeground2);
+      &[data-color='danger'] {
+        color: var(--colorStatusDangerForeground3);
       }
     }
 
@@ -193,40 +202,32 @@
     &[data-appearance='outline'] {
       border-color: currentColor;
 
-      &[data-color='danger'] {
-        border-color: var(--colorPaletteRedBorder2);
+      &[data-color='informative'] {
+        border-color: var(--colorNeutralStroke2);
       }
 
       &[data-color='important'] {
         border-color: var(--colorNeutralStrokeAccessible);
       }
 
-      &[data-color='informative'] {
-        border-color: var(--colorNeutralStroke2);
+      &[data-color='success'] {
+        border-color: var(--colorStatusSuccessBorder2);
       }
 
-      &[data-color='success'] {
-        border-color: var(--colorPaletteGreenBorder2);
+      &[data-color='warning'] {
+        border-color: var(--colorStatusWarningBorder2);
+      }
+
+      &[data-color='danger'] {
+        border-color: var(--colorStatusDangerBorder2);
       }
     }
 
     &[data-appearance='tint'] {
-      &[data-color='brand'] {
-        background-color: var(--colorBrandBackground2);
-        color: var(--colorBrandForeground2);
-        border-color: var(--colorBrandStroke2);
-      }
-
-      &[data-color='danger'] {
-        background-color: var(--colorPaletteRedBackground1);
-        color: var(--colorPaletteRedForeground1);
-        border-color: var(--colorPaletteRedBorder1);
-      }
-
-      &[data-color='important'] {
-        background-color: var(--colorNeutralForeground3);
-        color: var(--colorNeutralBackground1);
-        border-color: var(--colorTransparentStroke);
+      &[data-color='subtle'] {
+        background-color: var(--colorNeutralBackground1);
+        color: var(--colorNeutralForeground3);
+        border-color: var(--colorNeutralStroke2);
       }
 
       &[data-color='informative'] {
@@ -235,28 +236,40 @@
         border-color: var(--colorNeutralStroke2);
       }
 
+      &[data-color='important'] {
+        background-color: var(--colorNeutralForeground3);
+        color: var(--colorNeutralBackground1);
+        border-color: var(--colorTransparentStroke);
+      }
+
+      &[data-color='brand'] {
+        background-color: var(--colorBrandBackground2);
+        color: var(--colorBrandForeground2);
+        border-color: var(--colorBrandStroke2);
+      }
+
+      &[data-color='success'] {
+        background-color: var(--colorStatusSuccessBackground1);
+        color: var(--colorStatusSuccessForeground1);
+        border-color: var(--colorStatusSuccessBorder1);
+      }
+
+      &[data-color='warning'] {
+        background-color: var(--colorStatusWarningBackground1);
+        color: var(--colorStatusWarningForeground1);
+        border-color: var(--colorStatusWarningBorder1);
+      }
+
       &[data-color='severe'] {
         background-color: var(--colorPaletteDarkOrangeBackground1);
         color: var(--colorPaletteDarkOrangeForeground1);
         border-color: var(--colorPaletteDarkOrangeBorder1);
       }
 
-      &[data-color='subtle'] {
-        background-color: var(--colorNeutralBackground1);
-        color: var(--colorNeutralForeground3);
-        border-color: var(--colorNeutralStroke2);
-      }
-
-      &[data-color='success'] {
-        background-color: var(--colorPaletteGreenBackground1);
-        color: var(--colorPaletteGreenForeground1);
-        border-color: var(--colorPaletteGreenBorder1);
-      }
-
-      &[data-color='warning'] {
-        background-color: var(--colorPaletteYellowBackground1);
-        color: var(--colorPaletteYellowForeground1);
-        border-color: var(--colorPaletteYellowBorder1);
+      &[data-color='danger'] {
+        background-color: var(--colorStatusDangerBackground1);
+        color: var(--colorStatusDangerForeground1);
+        border-color: var(--colorStatusDangerBorder1);
       }
     }
 

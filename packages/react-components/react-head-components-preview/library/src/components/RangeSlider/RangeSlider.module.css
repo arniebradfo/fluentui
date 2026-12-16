@@ -43,8 +43,8 @@
       var(--fui-slider-direction),
       var(--fui-slider-rail-color) 0%,
       var(--fui-slider-rail-color) var(--fui-RangeSlider--start-progress),
-      var(--fui-slider-fill-color) var(--fui-RangeSlider--start-progress),
-      var(--fui-slider-fill-color) var(--fui-RangeSlider--end-progress),
+      var(--fui-slider-progress-background) var(--fui-RangeSlider--start-progress),
+      var(--fui-slider-progress-background) var(--fui-RangeSlider--end-progress),
       var(--fui-slider-rail-color) var(--fui-RangeSlider--end-progress)
     );
   }

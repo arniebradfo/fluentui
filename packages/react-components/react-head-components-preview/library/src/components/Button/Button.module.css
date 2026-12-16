@@ -15,6 +15,10 @@
   .Button {
     --fui-button-focus-radius: var(--borderRadiusM);
     --fui-button-focus-stroke: var(--strokeWidthThin);
+    --fui-button-primary-foreground: var(--colorNeutralForegroundOnBrand);
+    @supports (color: contrast-color(white)) {
+      --fui-button-primary-foreground: contrast-color(var(--colorBrandBackground));
+    }
 
     align-items: center;
     box-sizing: border-box;
@@ -70,7 +74,7 @@
       &[data-appearance='primary'] {
         background-color: var(--colorBrandBackground);
         border-color: transparent;
-        color: var(--colorNeutralForegroundOnBrand);
+        color: var(--fui-button-primary-foreground);
 
         &:hover {
           background-color: var(--colorBrandBackgroundHover);
@@ -83,7 +87,7 @@
         &:hover,
         &:is(:hover:active, :active:focus-visible) {
           border-color: transparent;
-          color: var(--colorNeutralForegroundOnBrand);
+          color: var(--fui-button-primary-foreground);
         }
       }
 
@@ -285,7 +289,7 @@
     /* Primary focus styles */
     &[data-appearance='primary']:focus-visible {
       box-shadow: var(--shadow2), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset,
-        0 0 0 var(--strokeWidthThick) var(--colorNeutralForegroundOnBrand) inset;
+        0 0 0 var(--strokeWidthThick) var(--fui-button-primary-foreground) inset;
 
       &:hover {
         box-shadow: var(--shadow2), 0 0 0 var(--fui-button-focus-stroke) var(--colorStrokeFocus2) inset;

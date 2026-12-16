@@ -194,6 +194,43 @@ test('plain CSS mode scopes only paint a canvas when opted in', async ({ page })
   await expect(canvas).toHaveCSS('font-size', '14px');
 });
 
+test('brand popover navigation uses system colors instead of the brand fallback in forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.setContent(`
+    <div class="fui-theme" style="--colorBrandBackground: #eee; --colorNeutralForegroundOnBrand: orange">
+      <div class="PopoverSurface" data-appearance="brand" data-testid="brand-surface">
+        <button class="Button TeachingPopoverCarouselFooterButton" data-appearance="secondary" data-brand-nav="next" data-brand-background>Next</button>
+        <button class="Button TeachingPopoverCarouselFooterButton" data-appearance="secondary" data-brand-nav="prev" data-brand-background>Previous</button>
+      </div>
+    </div>
+  `);
+  for (const file of [
+    'tokens.css',
+    'components/Popover/PopoverSurface/PopoverSurface.module.css',
+    'components/Button/Button.module.css',
+    'components/TeachingPopover/TeachingPopover.module.css',
+  ]) {
+    await page.addStyleTag({ path: path.resolve(__dirname, '../../../library/src', file) });
+  }
+
+  const surface = page.getByTestId('brand-surface');
+  const canvas = await sampleColor(surface, 'Canvas');
+  const canvasText = await sampleColor(surface, 'CanvasText');
+  const highlightText = await sampleColor(surface, 'HighlightText');
+  const highlight = await sampleColor(surface, 'Highlight');
+  expect(await readStyles(surface, ['backgroundColor', 'color'])).toEqual([
+    { backgroundColor: canvas, color: canvasText },
+  ]);
+
+  for (const name of ['Next', 'Previous']) {
+    const action = surface.getByRole('button', { name });
+    await action.hover();
+    await expect
+      .poll(() => readStyles(action, ['backgroundColor', 'color']))
+      .toEqual([{ backgroundColor: highlightText, color: highlight }]);
+  }
+});
+
 test('descendant scrollbars are thin and use their local mode colors', async ({ page }) => {
   await page.setContent(`
     <div class="fui-theme" data-fui-mode="dark" data-testid="dark-mode">
@@ -547,6 +584,97 @@ test('token review: filled swatches use the system highlight in forced colors an
   }
 });
 
+test('the default disabled swatch glyph contrasts with opaque colors and has an edge on other fills', async ({
+  page,
+}) => {
+  await page.goto('/iframe.html?id=css-modules-primitive-comparisons--swatches&viewMode=story&globals=theme:dark');
+  const swatch = page.getByTestId('swatches-medium-candidate').getByRole('radio', { name: 'Unavailable color' });
+  const mark = swatch.locator('.fui-ColorSwatch__disabledIcon');
+  const glyph = mark.locator('svg');
+  const setFill = fill =>
+    swatch.evaluate((node, value) => node.style.setProperty('--fui-SwatchPicker--color', value), fill);
+
+  await expect(swatch).toBeDisabled();
+  await expect(glyph).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await setFill('#000');
+  await expect(glyph).toHaveCSS('color', 'rgb(255, 255, 255)');
+
+  await setFill('linear-gradient(black, white)');
+  const fallbackColor = await sampleColor(swatch, 'var(--colorNeutralForegroundOnBrand)');
+  await expect.poll(() => readStyles(glyph, ['color'])).toEqual([{ color: fallbackColor }]);
+  await expect(glyph).toHaveCSS('stroke', 'rgb(0, 0, 0)');
+
+  await page.emulateMedia({ forcedColors: 'active' });
+  const systemInk = await sampleColor(mark, 'GrayText');
+  expect(await readStyles(glyph, ['color'])).toEqual([{ color: systemInk }]);
+  await expect(glyph).toHaveCSS('stroke', 'none');
+});
+
+test('the primary SplitButton keeps its resting ink and seam on hover and press', async ({ page }) => {
+  await page.goto(
+    '/iframe.html?id=css-modules-primitive-comparisons--joined-and-compact-controls&viewMode=story&globals=theme:dark',
+  );
+  const panel = page.getByTestId('joined-split-button-candidate');
+  const action = panel.locator('.fui-SplitButton__primaryActionButton');
+  await expect(panel).toHaveAttribute('data-fui-mode', 'dark');
+  await expect(action).toBeVisible();
+  await action.evaluate(node => {
+    node.style.setProperty('--colorBrandBackground', '#eee');
+    node.style.setProperty('--colorBrandBackgroundHover', '#121212');
+    node.style.setProperty('--colorBrandBackgroundPressed', '#ccc');
+  });
+  const hasMatchingSeam = async () => {
+    const [{ borderInlineEndColor, color }] = await readStyles(action, ['borderInlineEndColor', 'color']);
+    return borderInlineEndColor === color;
+  };
+  await expect(action).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect.poll(hasMatchingSeam).toBe(true);
+  await action.hover();
+  await expect(action).toHaveCSS('background-color', 'rgb(18, 18, 18)');
+  await expect(action).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect.poll(hasMatchingSeam).toBe(true);
+  await page.mouse.down();
+  try {
+    await expect(action).toHaveCSS('background-color', 'rgb(204, 204, 204)');
+    await expect(action).toHaveCSS('color', 'rgb(0, 0, 0)');
+    await expect.poll(hasMatchingSeam).toBe(true);
+  } finally {
+    await page.mouse.move(0, 0);
+    await page.mouse.up();
+  }
+});
+
+test('the filled warning Badge uses dark ink without changing its status fill', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-identity-and-status--warning-badge&viewMode=story');
+  const badge = page.getByText('Warning', { exact: true });
+  const fill = await sampleColor(badge, 'var(--colorStatusWarningBackground3)');
+  await expect(badge).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect.poll(() => readStyles(badge, ['backgroundColor'])).toEqual([{ backgroundColor: fill }]);
+});
+
+test('ghost, outline, and tint warning Badges use the warning status palette', async ({ page }) => {
+  await page.goto('/iframe.html?id=css-modules-identity-and-status--warning-badge&viewMode=story');
+  await page.addStyleTag({
+    content: `.fui-theme {
+      --colorStatusWarningForeground3: #123456;
+      --colorStatusWarningBorder2: #456789;
+      --colorStatusWarningBackground1: #f0eee0;
+      --colorStatusWarningForeground1: #203040;
+      --colorStatusWarningBorder1: #304050;
+    }`,
+  });
+  const ghost = page.getByText('Warning (ghost)', { exact: true });
+  const outline = page.getByText('Warning (outline)', { exact: true });
+  const tint = page.getByText('Warning (tint)', { exact: true });
+
+  await expect(ghost).toHaveCSS('color', 'rgb(18, 52, 86)');
+  await expect(outline).toHaveCSS('color', 'rgb(18, 52, 86)');
+  await expect(outline).toHaveCSS('border-top-color', 'rgb(69, 103, 137)');
+  await expect(tint).toHaveCSS('background-color', 'rgb(240, 238, 224)');
+  await expect(tint).toHaveCSS('color', 'rgb(32, 48, 64)');
+  await expect(tint).toHaveCSS('border-top-color', 'rgb(48, 64, 80)');
+});
+
 test('default rating glyphs fill their item boxes', async ({ page }) => {
   await page.goto('/iframe.html?id=css-modules-style-primitives--focus-outlines&viewMode=story');
   const rating = page.getByRole('radiogroup', { name: 'Interactive rating' });
@@ -583,6 +711,80 @@ test('multiselect options draw the v9 checkbox marker without nesting a control'
   const properties = ['width', 'height', 'backgroundColor', 'borderRadius', 'borderTopColor', 'color'];
   await expect(marker(pear)).toHaveAttribute('aria-hidden', 'true');
   expect(await readStyles(marker(pear), properties)).toEqual(await readStyles(marker(stockPear), properties));
+});
+
+test('checked Checkbox and option marks keep their resting foreground through hover and press', async ({ page }) => {
+  await page.goto(
+    '/iframe.html?id=css-modules-primitive-comparisons--checkbox-and-option&viewMode=story&globals=theme:light',
+  );
+  await page.addStyleTag({
+    content: `[data-testid="checkboxes-candidate"], [data-testid="multiselect-options-candidate"] {
+      --colorBrandCompound: #fff;
+      --colorBrandCompoundHover: #121212;
+      --colorBrandCompoundPressed: #eee;
+      --colorNeutralForegroundOnBrand: orange;
+    }`,
+  });
+  const checkbox = page
+    .getByTestId('checkboxes-candidate')
+    .locator('.fui-Checkbox')
+    .filter({ has: page.getByRole('checkbox', { name: 'Apple', exact: true }) });
+  const option = page.getByTestId('multiselect-options-candidate').getByRole('menuitemcheckbox', { name: 'Apple' });
+
+  for (const [target, marker] of [
+    [checkbox, checkbox.locator('.fui-Checkbox__indicator')],
+    [option, option.locator('.fui-Option__checkIcon')],
+  ]) {
+    await expect(marker).toHaveCSS('color', 'rgb(0, 0, 0)');
+    await target.hover();
+    await expect(marker).toHaveCSS('background-color', 'rgb(18, 18, 18)');
+    await expect(marker).toHaveCSS('color', 'rgb(0, 0, 0)');
+    await page.mouse.down();
+    try {
+      await expect(marker).toHaveCSS('background-color', 'rgb(238, 238, 238)');
+      await expect(marker).toHaveCSS('color', 'rgb(0, 0, 0)');
+    } finally {
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+  }
+
+  await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark' });
+  const systemInk = await sampleColor(checkbox, 'CanvasText');
+  const glyph = checkbox.locator('.fui-Checkbox__indicator svg path');
+  await expect.poll(() => readStyles(glyph, ['fill'])).toEqual([{ fill: systemInk }]);
+});
+
+test('checked List and Tree marks keep their resting foreground when pressed', async ({ page }) => {
+  await page.goto(
+    '/iframe.html?id=css-modules-primitive-comparisons--checked-list-items&viewMode=story&globals=theme:light',
+  );
+  await page.addStyleTag({
+    content: `[data-testid="checked-list-candidate"], [data-testid="checked-tree-candidate"] {
+      --colorBrandCompound: #121212;
+      --colorBrandCompoundHover: #121212;
+      --colorBrandCompoundPressed: #eee;
+    }`,
+  });
+  for (const [pane, selector] of [
+    ['checked-list-candidate', '.fui-ListItem__checkmark'],
+    ['checked-tree-candidate', '.fui-TreeItemLayout__selector'],
+  ]) {
+    const marker = page.getByTestId(pane).locator(`${selector}:checked:enabled`);
+    await marker.hover();
+    await page.mouse.down();
+    try {
+      await expect(marker).toHaveCSS('background-color', 'rgb(238, 238, 238)');
+      await expect
+        .poll(() =>
+          marker.evaluate(node => node.ownerDocument.defaultView.getComputedStyle(node, '::after').backgroundColor),
+        )
+        .toBe('rgb(255, 255, 255)');
+    } finally {
+      await page.mouse.move(0, 0);
+      await page.mouse.up();
+    }
+  }
 });
 
 for (const theme of ['light', 'dark']) {

@@ -292,6 +292,7 @@ with actual v9 components, including the v9 RangeSlider preview and compat
 DatePicker. The [comparison stories](./stories/src/PrimitiveComparisons.stories.tsx)
 use the same fixtures and direction on both sides and compare light and dark
 modes. The drawer story lets you scroll all four bodies together.
+Use **Badge Colors** to compare each `color` value in all four appearances.
 For the newer recipes, use **Input Appearances**, **Input Sizes And Actions**,
 **Selected Buttons**, **Choice Rows**, **Navigation Details**,
 **Focus And Clipped Content**, and **Feedback Details**. These include native
