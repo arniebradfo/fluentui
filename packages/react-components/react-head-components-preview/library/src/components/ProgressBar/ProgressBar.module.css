@@ -18,7 +18,7 @@
     --fui-ProgressBar--thickness: var(--strokeWidth2);
     --fui-ProgressBar--barColor: var(--colorBrandCompound);
     display: block;
-    background-color: var(--colorNeutralBackground6);
+    background-color: var(--colorNeutralBackgroundMuted);
     width: 100%;
     height: var(--fui-ProgressBar--thickness);
     overflow: hidden;
@@ -62,9 +62,9 @@
       position: relative;
       background-image: linear-gradient(
         to right,
-        var(--colorNeutralBackground6) 0%,
+        var(--colorNeutralBackgroundMuted) 0%,
         var(--colorTransparentBackground) 50%,
-        var(--colorNeutralBackground6) 100%
+        var(--colorNeutralBackgroundMuted) 100%
       );
       animation-name: progressBarIndeterminate;
       animation-duration: calc(var(--durationUltraSlow) * 6);
@@ -75,9 +75,9 @@
       &:dir(rtl) {
         background-image: linear-gradient(
           to left,
-          var(--colorNeutralBackground6) 0%,
+          var(--colorNeutralBackgroundMuted) 0%,
           var(--colorTransparentBackground) 50%,
-          var(--colorNeutralBackground6) 100%
+          var(--colorNeutralBackgroundMuted) 100%
         );
       }
 

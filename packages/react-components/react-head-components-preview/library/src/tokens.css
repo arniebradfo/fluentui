@@ -265,10 +265,8 @@
     /* Background5 can tint a quiet badge;  */
     --colorNeutralBackground5: oklch(94.007% 0 0); /* 2 reads, 2 files */
 
-    /* Background6 fills tracks and neutral Avatars. 6 is lighter than
-       1 in dark mode, so these are not evenly ordered surface levels. */
-    /* TODO - rename to --colorNeutralBackgroundMuted because its not part of the ramp. */
-    --colorNeutralBackground6: oklch(92.494% 0 0); /* 7 reads, 3 files */
+    /* Muted background: a visible fill for tracks, empty rating glyphs, and neutral Avatars. */
+    --colorNeutralBackgroundMuted: oklch(92.494% 0 0); /* 7 reads, 3 files */
 
     /* Modal backdrop: dim the content behind Dialog or a modal Drawer. */
     --colorBackgroundOverlay: oklch(0% 0 0 / 0.4); /* 3 reads, 3 files */
@@ -631,7 +629,7 @@
     --colorNeutralBackground4Selected: oklch(21.779% 0 0);
 
     --colorNeutralBackground5: oklch(0% 0 0);
-    --colorNeutralBackground6: oklch(32.109% 0 0);
+    --colorNeutralBackgroundMuted: oklch(32.109% 0 0);
 
     /* Subtle backgrounds */
     --colorSubtleBackgroundHover: oklch(34.07% 0 0);

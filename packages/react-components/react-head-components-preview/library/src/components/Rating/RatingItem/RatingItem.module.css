@@ -82,7 +82,7 @@
     }
 
     &[data-icon-appearance='filled'] .RatingItem__unselectedIcon {
-      color: var(--colorNeutralBackground6);
+      color: var(--colorNeutralBackgroundMuted);
       stroke: var(--colorTransparentStroke);
     }
 

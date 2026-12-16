@@ -18,7 +18,7 @@
     --fui-Avatar-size: 32px;
     --fui-Avatar-icon-size: var(--fontSizeXL);
     --fui-Avatar-foreground: var(--colorNeutralForeground3);
-    --fui-Avatar-background: var(--colorNeutralBackground6);
+    --fui-Avatar-background: var(--colorNeutralBackgroundMuted);
     --fui-Avatar-ring-color: var(--colorBrandStroke1);
     --fui-Avatar-ringWidth: initial;
     --fui-Avatar-badge-mask: none;
