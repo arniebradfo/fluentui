@@ -46,9 +46,9 @@
 
     /* Overrides when the Link appears subtle. */
     &[data-appearance='subtle'] {
-      --fui-Link-color: var(--colorNeutralForeground2Link);
-      --fui-Link-color-hover: var(--colorNeutralForeground2LinkHover);
-      --fui-Link-color-pressed: var(--colorNeutralForeground2LinkPressed);
+      --fui-Link-color: var(--colorNeutralForeground2);
+      --fui-Link-color-hover: var(--colorNeutralForeground2Hover);
+      --fui-Link-color-pressed: var(--colorNeutralForeground2Pressed);
     }
 
     /* Overrides when the Link is rendered inline within text. */

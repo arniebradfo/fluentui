@@ -221,12 +221,6 @@
     --colorBrandForegroundLinkPressed: var(--colorBrandRamp40); /* 1 read, 1 file */
     --colorBrandForegroundLinkSelected: var(--colorBrandForegroundLink); /* 0 reads, 0 files */
 
-    /* Neutral links: the subtle appearance. */
-    --colorNeutralForeground2Link: var(--colorNeutralForeground2); /* 1 read, 1 file */
-    --colorNeutralForeground2LinkHover: var(--colorNeutralForeground2Hover); /* 1 read, 1 file */
-    --colorNeutralForeground2LinkPressed: var(--colorNeutralForeground2Pressed); /* 1 read, 1 file */
-    --colorNeutralForeground2LinkSelected: var(--colorNeutralForeground2Selected); /* 0 reads, 0 files */
-
     /* Neutral foreground: text and icons on unavailable controls. */
     --colorNeutralForegroundDisabled: oklch(79.837% 0 0); /* 64 reads, 34 files */
 
@@ -240,9 +234,9 @@
     /* Neutral foreground: secondary text and icons, such as a CompoundButton
        description. Its neutral states take Foreground1; the Brand states use
        the accent instead, for example on a selected toolbar toggle. */
-    --colorNeutralForeground2: oklch(37.909% 0 0); /* 24 reads, 20 files */
-    --colorNeutralForeground2Hover: var(--colorNeutralForeground1); /* 11 reads, 8 files */
-    --colorNeutralForeground2Pressed: var(--colorNeutralForeground1); /* 10 reads, 7 files */
+    --colorNeutralForeground2: oklch(37.909% 0 0); /* 26 reads, 22 files */
+    --colorNeutralForeground2Hover: var(--colorNeutralForeground1); /* 12 reads, 9 files */
+    --colorNeutralForeground2Pressed: var(--colorNeutralForeground1); /* 11 reads, 8 files */
     --colorNeutralForeground2Selected: var(--colorNeutralForeground1); /* 3 reads, 3 files */
     --colorNeutralForeground2BrandHover: var(--colorBrandRamp80); /* 8 reads, 6 files */
     --colorNeutralForeground2BrandPressed: var(--colorBrandRamp70); /* 8 reads, 6 files */
