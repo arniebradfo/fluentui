@@ -32,7 +32,7 @@
 
     &:focus-visible > :global(.fui-TreeItemLayout) {
       border-radius: var(--borderRadiusM);
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+      outline: var(--strokeWidthThick) solid var(--colorFocusStroke);
 
       @media (forced-colors: active) {
         outline-color: Highlight;

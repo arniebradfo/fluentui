@@ -476,7 +476,7 @@ for (const mode of ['light', 'dark']) {
     await link.focus();
     await expect(link).toHaveCSS('text-decoration-style', 'double');
     expect(await readStyles(link, ['textDecorationColor'])).toEqual([
-      { textDecorationColor: await sampleColor(info, 'var(--colorStrokeFocus2)') },
+      { textDecorationColor: await sampleColor(info, 'var(--colorFocusStroke)') },
     ]);
 
     await page.emulateMedia({ forcedColors: 'active' });
@@ -560,7 +560,7 @@ for (const [mode, forcedColors] of [
     const circularTabs = page.getByTestId('focus-tabs-filled-circular-candidate');
     const outlineColor = await sampleColor(
       buttons,
-      forcedColors === 'active' ? 'Highlight' : 'var(--colorStrokeFocus2)',
+      forcedColors === 'active' ? 'Highlight' : 'var(--colorFocusStroke)',
     );
 
     await page.keyboard.press('Tab');
@@ -639,7 +639,7 @@ test('token review: filled swatches use the system highlight in forced colors an
     await page.keyboard.press('Tab');
     await color.focus();
     expect(await color.evaluate(element => element.matches(':focus-visible'))).toBe(true);
-    const focus = await sampleColor(panel, 'var(--colorStrokeFocus2)');
+    const focus = await sampleColor(panel, 'var(--colorFocusStroke)');
     expect(await readRing(color)).toContain(focus);
     expect(await readRing(color)).not.toContain(highlight);
   }

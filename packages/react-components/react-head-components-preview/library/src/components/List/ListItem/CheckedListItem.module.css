@@ -30,7 +30,7 @@
     }
 
     &:focus-visible {
-      outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+      outline: var(--strokeWidthThick) solid var(--colorFocusStroke);
       outline-offset: var(--strokeWidthThick);
 
       @media (forced-colors: active) {

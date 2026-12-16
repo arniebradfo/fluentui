@@ -79,7 +79,7 @@
 
     /* A selected, hovered swatch keeps its hover shadow even with keyboard focus. */
     &[data-size]:focus-visible:not([data-selected]:hover) {
-      --fui-swatch-ring-color: var(--colorStrokeFocus2);
+      --fui-swatch-ring-color: var(--colorFocusStroke);
       --fui-swatch-ring-width: var(--strokeWidthThick);
       --fui-swatch-ring-companion-width: var(--strokeWidthThicker);
 

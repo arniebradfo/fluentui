@@ -8,6 +8,8 @@ stock token names and values. It does not change stock v9.
 
 ### Focus strokes
 
+Rename `--colorStrokeFocus2` to `--colorFocusStroke` in preview styles and theme overrides. The default color is unchanged.
+
 Buttons use a single inset outline by default, and tabs use an outer outline. Primary buttons and selected filled-circular tabs offset the outline by one thin stroke to separate it from the brand background. The secondary `--colorStrokeFocus1` is removed. Filled swatches still use inset rings for their states, with a companion color derived from the ring where `contrast-color()` is supported and the neutral canvas as a fallback.
 
 Accessible primary toggles use the selected brand background while checked, including on hover, instead of drawing an inset checked stroke.

@@ -163,7 +163,7 @@
     }
 
     &:focus-visible {
-      border: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+      border: var(--strokeWidthThick) solid var(--colorFocusStroke);
       outline-style: none;
     }
   }

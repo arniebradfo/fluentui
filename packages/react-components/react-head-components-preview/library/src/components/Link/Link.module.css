@@ -80,7 +80,7 @@
 
     /* Disabled-focusable links retain a visible keyboard focus indicator. */
     &:focus-visible {
-      text-decoration-color: var(--colorStrokeFocus2);
+      text-decoration-color: var(--colorFocusStroke);
       text-decoration-line: underline;
       text-decoration-style: double;
       outline-style: none;

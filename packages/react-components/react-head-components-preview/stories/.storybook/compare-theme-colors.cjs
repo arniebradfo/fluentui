@@ -10,6 +10,7 @@ const modes = ['light', 'dark'];
 const themePath = path.resolve(__dirname, '../../library/src/tokens.css');
 const neutral = (role, level, state) => `--colorNeutral${role}${level}${state}`;
 const tokenRenames = new Map([
+  ['--colorStrokeFocus2', '--colorFocusStroke'],
   ['--colorTransparentBackgroundHover', '--colorTransparentBackground'],
   ['--colorTransparentBackgroundPressed', '--colorTransparentBackground'],
   ['--colorTransparentBackgroundSelected', '--colorTransparentBackground'],

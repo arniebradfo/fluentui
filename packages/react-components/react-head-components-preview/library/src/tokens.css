@@ -207,7 +207,7 @@
       var(--shadowKey64Geometry) var(--colorNeutralShadowKey); /* 2 reads, 2 files */
 
     /* Focus: the main stroke for visible keyboard focus. */
-    --colorStrokeFocus2: oklch(0% 0 0); /* 20 reads, 14 files */
+    --colorFocusStroke: oklch(0% 0 0); /* 20 reads, 14 files */
 
     /* Preview Link uses only resting, hover, and pressed colors.
        Selected does not mean visited. */
@@ -588,7 +588,7 @@
     --colorNeutralShadowKey: oklch(var(--shadowColorChannels) / 0.28);
 
     /* Focus */
-    --colorStrokeFocus2: oklch(100% 0 0);
+    --colorFocusStroke: oklch(100% 0 0);
 
     /* Links */
     --colorBrandForegroundLink: var(--colorBrandRamp100);
