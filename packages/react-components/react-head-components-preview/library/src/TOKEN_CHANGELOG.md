@@ -145,6 +145,10 @@ override one of these roles independently.
 
 | Removed CSS token                        | Matching CSS token                       |
 | ---------------------------------------- | ---------------------------------------- |
+| `--colorNeutralForeground2Link`          | `--colorNeutralForeground2`              |
+| `--colorNeutralForeground2LinkHover`     | `--colorNeutralForeground2Hover`         |
+| `--colorNeutralForeground2LinkPressed`   | `--colorNeutralForeground2Pressed`       |
+| `--colorNeutralForeground2LinkSelected`  | `--colorNeutralForeground2Selected`      |
 | `--colorNeutralForeground3BrandHover`    | `--colorNeutralForeground2BrandHover`    |
 | `--colorNeutralForeground3BrandPressed`  | `--colorNeutralForeground2BrandPressed`  |
 | `--colorNeutralForeground3BrandSelected` | `--colorNeutralForeground2BrandSelected` |
@@ -154,6 +158,9 @@ override one of these roles independently.
 | `--colorNeutralForeground5Selected`      | `--colorNeutralForeground2Selected`      |
 | `--colorBrandBackground3Static`          | `--colorBrandRamp60`                     |
 | `--colorBrandBackground4Static`          | `--colorBrandRamp40`                     |
+
+Subtle Link uses the shared foreground colors at rest, on hover, and while
+pressed. It has no selected style. Brand Link colors are unchanged.
 
 ### Other deletions
 
